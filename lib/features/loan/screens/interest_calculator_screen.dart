@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../theme/app_colors.dart';
-import '../../../utils/formatIndianNumber.dart';
-import '../../../utils/slide_route.dart';
-import '../../../widgets/commonDateSelector.dart';
-import '../../../widgets/common_bottom_sheet_selector.dart';
-import '../providers/interest_calculator_provider.dart';
-import 'historyScreen.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/formatIndianNumber.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/commonDateSelector.dart';
+import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
+import 'package:farmabook/features/loan/providers/interest_calculator_provider.dart';
+import 'package:farmabook/features/loan/screens/interest_history_screen.dart';
 
 enum InterestType { simple, compound }
 

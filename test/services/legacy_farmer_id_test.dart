@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:farmabook/screens/loanManagement/services/interest_service.dart';
+import 'package:farmabook/features/loan/data/interest_service.dart';
 import 'package:farmabook/screens/tractorTrack/services/tractor_repository.dart';
 import 'package:farmabook/services/TractorService/tractor_service.dart';
 import 'package:farmabook/services/auth_service.dart';
-import 'package:farmabook/services/loan_service.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

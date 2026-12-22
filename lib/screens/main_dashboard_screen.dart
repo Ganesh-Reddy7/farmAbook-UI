@@ -4,7 +4,7 @@ import '../models/user.dart';
 import 'package:farmabook/core/session/session_manager.dart';
 import '../utils/slide_route.dart';
 import 'dashboard_screen.dart';
-import 'loanManagement/loan_management_screen.dart';
+import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'tractorTrack/tractor_screen.dart';
 
 class MainDashboardScreen extends StatefulWidget {

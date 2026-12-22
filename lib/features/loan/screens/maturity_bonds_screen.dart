@@ -1,10 +1,10 @@
 import 'dart:ui';
-import 'package:farmabook/screens/loanManagement/detail_screen/loan_detail_screen.dart';
-import 'package:farmabook/services/loan_service.dart';
+import 'package:farmabook/features/loan/screens/loan_detail_screen.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
 import 'package:flutter/material.dart';
-import '../../models/lentDto.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
+import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
 
 class MaturityBondsScreen extends StatefulWidget {
   const MaturityBondsScreen({Key? key}) : super(key: key);

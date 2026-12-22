@@ -1,9 +1,9 @@
-import 'package:farmabook/services/loan_service.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
 import 'package:flutter/material.dart';
-import '../../../models/PaymentHistoryDTO.dart';
-import '../../../models/lentDto.dart';
+import 'package:farmabook/features/loan/models/payment_history_dto.dart';
+import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
 import 'dart:ui';
-import '../../../theme/app_colors.dart';
+import 'package:farmabook/theme/app_colors.dart';
 
 enum AmountType { actual, updatedPrincipal, returns, total }
 

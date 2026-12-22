@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../widgets/frosted_card.dart';
-import '../../theme/app_colors.dart';
-import 'summary_screen.dart';
-import 'lent_screen.dart';
-import 'debt_screen.dart';
-import 'maturity_bonds_screen.dart';
+import 'package:farmabook/widgets/frosted_card.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/features/loan/screens/loan_summary_screen.dart';
+import 'package:farmabook/features/loan/screens/lent_screen.dart';
+import 'package:farmabook/features/loan/screens/debt_screen.dart';
+import 'package:farmabook/features/loan/screens/maturity_bonds_screen.dart';
 
 class LoanManagementScreen extends StatefulWidget {
   const LoanManagementScreen({Key? key}) : super(key: key);

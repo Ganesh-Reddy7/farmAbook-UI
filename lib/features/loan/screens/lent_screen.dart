@@ -1,28 +1,28 @@
 import 'dart:ui';
-import 'package:farmabook/screens/loanManagement/add_entity/add_lent.dart';
 import 'package:flutter/material.dart';
-import 'package:farmabook/models/lentDto.dart';
-import 'package:farmabook/services/loan_service.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
-import 'detail_screen/loan_detail_screen.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/features/loan/screens/add_loan_screen.dart';
+import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
 
-class DebtScreen extends StatefulWidget {
-  const DebtScreen({Key? key}) : super(key: key);
+import 'package:farmabook/features/loan/screens/loan_detail_screen.dart';
+
+class LentScreen extends StatefulWidget {
+  const LentScreen({Key? key}) : super(key: key);
 
   @override
-  State<DebtScreen> createState() => _DebtScreenState();
+  State<LentScreen> createState() => _LentScreenState();
 }
-
 enum LoanFilter { active, closed, nearMaturity }
 enum LoanSort { amount, interest, maturity }
 enum AmountType { actual, updatedPrincipal, returns, total }
 
-class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMixin{
+class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMixin{
   @override
   bool get wantKeepAlive => true;
-  List<LentLoanDTO> allDebts = [];
-  List<LentLoanDTO> filteredDebts = [];
+  List<LentLoanDTO> allLoans = [];
+  List<LentLoanDTO> filteredLoans = [];
   LoanFilter selectedFilter = LoanFilter.active;
   LoanSort? selectedSort;
   AmountType selectedAmountType = AmountType.actual;
@@ -32,12 +32,12 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
   @override
   void initState() {
     super.initState();
-    fetchDebts();
+    fetchLentLoans();
   }
 
-  Future<void> fetchDebts() async {
+  Future<void> fetchLentLoans() async {
     setState(() => isLoading = true);
-    allDebts = await LoanService().getLentLoansForFarmer(isGiven: false);
+    allLoans = await LoanService().getLentLoansForFarmer(isGiven: true);
     applyFilter();
     setState(() => isLoading = false);
   }
@@ -47,16 +47,15 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
     // Filter
     switch (selectedFilter) {
       case LoanFilter.active:
-        temp = allDebts.where((loan) => loan.isClosed != true).toList();
+        temp = allLoans.where((loan) => loan.isClosed != true).toList();
         break;
       case LoanFilter.closed:
-        temp = allDebts.where((loan) => loan.isClosed == true).toList();
+        temp = allLoans.where((loan) => loan.isClosed == true).toList();
         break;
       case LoanFilter.nearMaturity:
-        temp = allDebts.where((loan) => loan.nearMaturity == true && loan.isClosed == false).toList();
+        temp = allLoans.where((loan) => loan.nearMaturity == true).toList();
         break;
     }
-
     // Search
     if (searchQuery.isNotEmpty) {
       temp = temp.where((loan) => (loan.source ?? '').toLowerCase().contains(searchQuery.toLowerCase())).toList();
@@ -72,8 +71,12 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
           break;
         case LoanSort.maturity:
           temp.sort((a, b) {
-            final aDate = a.nextMaturityDate != null ? DateTime.tryParse(a.nextMaturityDate!) : null;
-            final bDate = b.nextMaturityDate != null ? DateTime.tryParse(b.nextMaturityDate!) : null;
+            final aDate = a.nextMaturityDate != null
+                ? DateTime.tryParse(a.nextMaturityDate!)
+                : null;
+            final bDate = b.nextMaturityDate != null
+                ? DateTime.tryParse(b.nextMaturityDate!)
+                : null;
             if (aDate == null && bDate == null) return 0;
             if (aDate == null) return 1;
             if (bDate == null) return -1;
@@ -82,30 +85,33 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
           break;
       }
     }
-
-    filteredDebts = temp;
+    filteredLoans = temp;
   }
-
-  int get totalDebt {
+  // Dynamic card values based on toggle
+  int get totalLent {
+    final activeLoans = allLoans.where((e) => e.isClosed == false).toList();
     switch (selectedAmountType) {
       case AmountType.actual:
-        return allDebts.fold(0, (sum, e) => sum + (e.principal?.toInt() ?? 0));
+        return activeLoans.fold(0, (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),);
       case AmountType.updatedPrincipal:
-        return allDebts.fold(0, (sum, e) => sum + (e.updatedPrincipal?.toInt() ?? 0));
+        return activeLoans.fold(0, (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),);
       case AmountType.returns:
-        return allDebts.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
+        return activeLoans.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0),);
       case AmountType.total:
-        return allDebts.fold(0, (sum, e) =>
-        sum + ((e.updatedPrincipal ?? 0).toInt() + (e.currentInterest ?? 0).toInt()));
+        return activeLoans.fold(0,
+              (sum, e) => sum +
+              ((e.remainingPrincipal ?? 0).toInt() +
+                  (e.currentInterest ?? 0).toInt()),
+        );
     }
   }
 
-  int get totalInterest => allDebts.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
-  int get activeCount => allDebts.where((e) => e.isClosed != true).length;
-  int get closedCount => allDebts.where((e) => e.isClosed == true).length;
-  int get nearMaturityCount => allDebts.where((e) => e.nearMaturity == true && e.isClosed == false).length;
+  int get totalInterest => allLoans.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
+  int get activeCount => allLoans.where((e) => e.isClosed != true).length;
+  int get closedCount => allLoans.where((e) => e.isClosed == true).length;
+  int get nearMaturityCount => allLoans.where((e) => e.nearMaturity == true).length;
 
-  Future<void> _refreshDebts() async => fetchDebts();
+  Future<void> _refreshLoans() async => fetchLentLoans();
 
   String getAmountLabel() {
     switch (selectedAmountType) {
@@ -124,16 +130,15 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
-    final Color accent = isDark ? Colors.redAccent.shade200 : Colors.red.shade700;
+    final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
 
     return Scaffold(
       backgroundColor: colors.card,
       body: RefreshIndicator(
-        onRefresh: _refreshDebts,
+        onRefresh: _refreshLoans,
         backgroundColor: colors.card,
         color: Colors.green,
-        child: isLoading
-            ? const Center(child: CircularProgressIndicator())
+        child: isLoading ? const Center(child: CircularProgressIndicator())
             : ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -143,39 +148,39 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
               runSpacing: 10,
               children: [
                 RepaintBoundary(
-                  child: _buildSummaryCard(
-                    "Total Debt",
-                    "₹$totalDebt",
-                    Icons.attach_money,
-                    accent,
-                    colors.primaryText,
+                  child: buildSummaryCard(
+                    title: "Total Lent",
+                    value: "₹$totalLent",
+                    icon: Icons.attach_money,
+                    iconColor: Colors.green,
+                    textColor: Colors.white,
                   ),
                 ),
                 RepaintBoundary(
-                  child: _buildSummaryCard(
-                    "Interest",
-                    "₹$totalInterest",
-                    Icons.percent,
-                    Colors.orangeAccent,
-                    colors.primaryText,
+                  child: buildSummaryCard(
+                    title: "Interest",
+                    value: "₹$totalInterest",
+                    icon: Icons.percent,
+                    iconColor: Colors.orange,
+                    textColor: Colors.white,
                   ),
                 ),
                 RepaintBoundary(
-                  child: _buildSummaryCard(
-                    "Active Debts",
-                    "$activeCount",
-                    Icons.play_arrow,
-                    Colors.green,
-                    colors.primaryText,
+                  child: buildSummaryCard(
+                    title: "Active Loans",
+                    value: "$activeCount",
+                    icon: Icons.play_arrow,
+                    iconColor: Colors.greenAccent,
+                    textColor: Colors.white,
                   ),
                 ),
                 RepaintBoundary(
-                  child: _buildSummaryCard(
-                    "Closed Debts",
-                    "$closedCount",
-                    Icons.done_all,
-                    Colors.grey,
-                    colors.primaryText,
+                  child: buildSummaryCard(
+                    title: "Closed Loans",
+                    value: "$closedCount",
+                    icon: Icons.done_all,
+                    iconColor: Colors.grey,
+                    textColor: Colors.white,
                   ),
                 ),
               ],
@@ -213,8 +218,6 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
               ],
             ),
             const SizedBox(height: 16),
-
-            // Search
             SizedBox(
               height: 40,
               child: TextField(
@@ -246,12 +249,11 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                 },
               ),
             ),
-
             const SizedBox(height: 12),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // Sort Button (Left Edge)
                 GestureDetector(
                   onTap: () async {
                     final selected = await showModalBottomSheet<LoanSort>(
@@ -300,14 +302,12 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                     ),
                   ),
                 ),
-
+                // Amount Type Toggle (Right Edge)
                 GestureDetector(
                   onTap: () {
                     setState(() {
-                      final currentIndex =
-                      AmountType.values.indexOf(selectedAmountType);
-                      final nextIndex =
-                          (currentIndex + 1) % AmountType.values.length;
+                      final currentIndex = AmountType.values.indexOf(selectedAmountType);
+                      final nextIndex = (currentIndex + 1) % AmountType.values.length;
                       selectedAmountType = AmountType.values[nextIndex];
                     });
                   },
@@ -332,28 +332,24 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                 ),
               ],
             ),
-
-
             const SizedBox(height: 12),
-            // Debt List
-            if (filteredDebts.isEmpty)
+            if (filteredLoans.isEmpty)
               _noDataContainer(colors.card, colors.secondaryText)
             else
-              ...filteredDebts.map((loan) => _buildLoanCard(loan, accent, colors.primaryText, colors.secondaryText)),
+              ...filteredLoans.map((loan) => _buildLoanCard(loan, accent, colors.primaryText, colors.secondaryText)),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        heroTag: "debt_fab",
+        heroTag: "lent_fab",
         onPressed: () async {
           final result = await Navigator.of(context).push(
             SlideFromRightRoute(
-              page: const AddLoanScreen(isGiven: false),
+              page: const AddLoanScreen(isGiven: true),
             ),
           );
-
           if (result == true) {
-            fetchDebts();
+            fetchLentLoans();
           }
         },
         backgroundColor: accent,
@@ -383,11 +379,11 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
           Icon(Icons.hourglass_empty,
               size: 60, color: secondaryText.withOpacity(0.6)),
           const SizedBox(height: 16),
-          Text("No Debts to Display",
+          Text("No Loans to Display",
               style: TextStyle(
                   color: secondaryText, fontSize: 16, fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
-          Text("Try changing the filter, search, or add a new debt.",
+          Text("Try changing the filter, search, or add a new loan.",
               style: TextStyle(color: secondaryText.withOpacity(0.8), fontSize: 14),
               textAlign: TextAlign.center),
         ],
@@ -395,88 +391,76 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
     );
   }
 
-  Widget _buildSummaryCard(
-      String title,
-      String value,
-      IconData icon,
-      Color iconColor,
-      Color textColor,
-      ) {
-    final TextStyle titleStyle = TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      color: textColor,
-    );
+  Widget buildSummaryCard({
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color iconColor,
+    required Color textColor,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double width = (constraints.maxWidth / 2.1).clamp(140.0, 220.0);
 
-    final TextStyle valueStyle = TextStyle(
-      fontSize: 16,
-      fontWeight: FontWeight.bold,
-      color: textColor,
-    );
-
-    return RepaintBoundary(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final double cardWidth =
-          (constraints.maxWidth / 2.1).clamp(140.0, 220.0);
-
-          return Container(
-            width: cardWidth,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  iconColor.withOpacity(0.10),
-                  iconColor.withOpacity(0.05),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: iconColor.withOpacity(0.30),
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x14000000), // cheaper than opacity()
-                  blurRadius: 10,
-                  offset: Offset(0, 5),
-                ),
+        return Container(
+          width: width,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                iconColor.withOpacity(0.10),
+                iconColor.withOpacity(0.04),
               ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: iconColor.withOpacity(0.20),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: iconColor,
-                    size: 28,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: titleStyle,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  value,
-                  style: valueStyle,
-                ),
-              ],
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: iconColor.withOpacity(0.25),
             ),
-          );
-        },
-      ),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x14000000),
+                blurRadius: 8,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: iconColor.withOpacity(0.18),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: iconColor, size: 26),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: textColor,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -543,11 +527,11 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: accent.withOpacity(0.3),
               width: 1.5,
             ),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(
@@ -591,7 +575,6 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
       ),
     );
   }
-
 
   String selectedSortLabel(LoanSort sort) {
     switch (sort) {

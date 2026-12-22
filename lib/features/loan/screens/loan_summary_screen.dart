@@ -1,11 +1,11 @@
 import 'dart:ui';
-import 'package:farmabook/models/lentDto.dart';
+import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../../services/loan_service.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
-import 'calculatorScreen/InterestCalculatorScreen.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
   final VoidCallback? onSeeAllLent;

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../theme/app_colors.dart';
-import '../../../models/BottomSheetNote.dart';
-import '../../../utils/formatIndianNumber.dart';
-import '../../../widgets/common_info_bottom_sheet.dart';
-import '../models/interest_history.dart';
-import '../providers/interest_calculator_provider.dart';
-import '../widgets/InterestHistoryShimmer.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/models/BottomSheetNote.dart';
+import 'package:farmabook/utils/formatIndianNumber.dart';
+import 'package:farmabook/widgets/common_info_bottom_sheet.dart';
+import 'package:farmabook/features/loan/models/interest_history.dart';
+import 'package:farmabook/features/loan/providers/interest_calculator_provider.dart';
+import 'package:farmabook/features/loan/widgets/interest_history_shimmer.dart';
 
 class InterestHistoryScreen extends ConsumerStatefulWidget {
   const InterestHistoryScreen({Key? key}) : super(key: key);

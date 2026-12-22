@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import '../../../services/loan_service.dart';
-import '../../../theme/app_colors.dart';
-import '../../../widgets/FrostedInput.dart';
+import 'package:farmabook/features/loan/data/loan_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/widgets/FrostedInput.dart';
 
 class AddLoanScreen extends StatefulWidget {
   final bool isGiven;

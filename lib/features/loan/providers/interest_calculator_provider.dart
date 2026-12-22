@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../calculatorScreen/InterestCalculatorScreen.dart';
-import '../models/interest_response.dart';
-import '../models/interest_history.dart';
-import '../services/interest_service.dart';
+import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
+import 'package:farmabook/features/loan/models/interest_response.dart';
+import 'package:farmabook/features/loan/models/interest_history.dart';
+import 'package:farmabook/features/loan/data/interest_service.dart';
 
 final interestServiceProvider =
 Provider((ref) => InterestService());
