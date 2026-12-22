@@ -7,7 +7,7 @@ import '../widgets/frosted_card.dart';
 import 'dashboard/summary_screen.dart';
 import 'dashboard/investments_screen.dart';
 import 'dashboard/returns_screen.dart';
-import 'dashboard/crop_screen.dart';
+import 'package:farmabook/features/cultivation/screens/crop_cycles_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final VoidCallback onToggleTheme;
@@ -142,7 +142,7 @@ class _DashboardScreenState extends State<DashboardScreen>
               ReturnsScreen(
                 onDataChanged: _loadReports,
               ),
-              CropsScreen(),
+              const CropCyclesScreen(),
             ],
           ),
         ),

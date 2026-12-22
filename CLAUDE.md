@@ -22,8 +22,10 @@ Inspect pubspec.yaml to identify actual Flutter and package versions.
 
 The app is moving to a feature-first layout. `features/loan` and `features/tractor` are the patterns to copy.
 
-- `lib/core/`: shared code with no feature logic. `ApiClient` (all HTTP calls) and `SessionManager` (stored login, farmer ID).
+- `lib/core/`: shared code with no feature logic. `ApiClient` (all HTTP calls), `SessionManager` (stored login, farmer ID), `widgets/` (form fields, messages, dialogs) and `utils/` (financial year, formats).
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
+- `features/cultivation` (crop cycles) replaces the old crop screens, `CropService` and `Crop` model. Do not extend those; remove them once investments and returns have moved.
+- The year runs April to March. Use `financialYearOf`; do not hardcode the months.
 - Not moved yet: `lib/screens/`, `lib/services/`, `lib/models/`. Move one feature at a time, with tests.
 - New services call `ApiClient`. Do not use `http`, `dotenv` or the login keys in SharedPreferences directly.
 - Use snake_case file names and `package:farmabook/...` imports across folders.

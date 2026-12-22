@@ -1,0 +1,202 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../theme/app_colors.dart';
+
+/// Colours for the current theme. The app maps its light mode to the dark
+/// palette, so keep that rule in this one place.
+AppColors appColorsOf(BuildContext context) =>
+    AppColors.fromTheme(Theme.of(context).brightness != Brightness.dark);
+
+InputDecoration appInputDecoration(
+  AppColors colors,
+  String label,
+  IconData icon, {
+  Widget? suffixIcon,
+}) {
+  OutlineInputBorder border(Color color) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: color),
+      );
+  return InputDecoration(
+    labelText: label,
+    labelStyle: TextStyle(color: colors.secondaryText, fontSize: 14),
+    prefixIcon: Icon(icon, color: colors.secondaryText, size: 20),
+    suffixIcon: suffixIcon,
+    enabledBorder: border(colors.border),
+    focusedBorder: border(colors.accent),
+    errorBorder: border(Colors.redAccent),
+    focusedErrorBorder: border(Colors.redAccent),
+  );
+}
+
+/// Text input. [decimal] allows only numbers with up to four decimals.
+class AppTextField extends StatelessWidget {
+  const AppTextField({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.controller,
+    this.decimal = false,
+    this.validator,
+  });
+
+  final String label;
+  final IconData icon;
+  final TextEditingController controller;
+  final bool decimal;
+  final String? Function(String?)? validator;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return TextFormField(
+      controller: controller,
+      validator: validator,
+      keyboardType:
+          decimal ? const TextInputType.numberWithOptions(decimal: true) : null,
+      inputFormatters: [
+        if (decimal)
+          FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,4}'))
+        else
+          LengthLimitingTextInputFormatter(100),
+      ],
+      style: TextStyle(color: colors.primaryText, fontSize: 15),
+      cursorColor: colors.accent,
+      decoration: appInputDecoration(colors, label, icon),
+    );
+  }
+}
+
+/// Drop-down for a short, fixed list of choices.
+class AppDropdown<T> extends StatelessWidget {
+  const AppDropdown({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.items,
+    required this.itemLabel,
+    required this.value,
+    required this.onChanged,
+    this.validator,
+  });
+
+  final String label;
+  final IconData icon;
+  final List<T> items;
+  final String Function(T) itemLabel;
+  final T? value;
+  final ValueChanged<T?> onChanged;
+  final String? Function(T?)? validator;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return DropdownButtonFormField<T>(
+      initialValue: value,
+      isExpanded: true,
+      validator: validator,
+      onChanged: onChanged,
+      dropdownColor: colors.card,
+      iconEnabledColor: colors.secondaryText,
+      style: TextStyle(color: colors.primaryText, fontSize: 15),
+      decoration: appInputDecoration(colors, label, icon),
+      items: [
+        for (final item in items)
+          DropdownMenuItem(
+            value: item,
+            child: Text(itemLabel(item), overflow: TextOverflow.ellipsis),
+          ),
+      ],
+    );
+  }
+}
+
+/// Looks like an input but opens something else, such as a date picker.
+class AppTapField extends StatelessWidget {
+  const AppTapField({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.value,
+    required this.onTap,
+    this.onClear,
+  });
+
+  final String label;
+  final IconData icon;
+  final String? value;
+  final VoidCallback onTap;
+
+  /// Shows a clear button when there is a value.
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: InputDecorator(
+          isEmpty: value == null,
+          decoration: appInputDecoration(
+            colors,
+            label,
+            icon,
+            suffixIcon: value != null && onClear != null
+                ? IconButton(
+                    tooltip: 'Clear',
+                    icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
+                    onPressed: onClear,
+                  )
+                : Icon(Icons.chevron_right, color: colors.secondaryText),
+          ),
+          child: value == null
+              ? null
+              : Text(value!,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: colors.primaryText, fontSize: 15)),
+        ),
+      ),
+    );
+  }
+}
+
+class AppSaveButton extends StatelessWidget {
+  const AppSaveButton({
+    super.key,
+    required this.label,
+    required this.saving,
+    required this.onPressed,
+  });
+
+  final String label;
+  final bool saving;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: saving ? null : onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: appColorsOf(context).accent,
+          foregroundColor: Colors.black87,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+        child: saving
+            ? const SizedBox(
+                height: 18,
+                width: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+}

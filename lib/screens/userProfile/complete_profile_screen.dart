@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../models/location_option.dart';
 import '../../models/user.dart';
-import '../../services/location_service.dart';
 import '../../services/profile_service.dart';
 import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/features/location/models/location_option.dart';
+import 'package:farmabook/features/location/widgets/village_picker.dart';
 import '../main_dashboard_screen.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
@@ -47,31 +47,11 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   DateTime? _dob;
   String? _gender;
 
-  final _locationService = LocationService();
   final _profileService  = ProfileService();
 
-  List<LocationOption> _states = [];
-  List<LocationOption> _districts = [];
-  List<LocationOption> _subDistricts = [];
-  List<LocationOption> _villages = [];
-
-  LocationOption? _selectedState;
-  LocationOption? _selectedDistrict;
-  LocationOption? _selectedSubDistrict;
   LocationOption? _selectedVillage;
 
-  bool _statesLoading = false, _statesError = false;
-  bool _districtsLoading = false, _districtsError = false;
-  bool _subDistrictsLoading = false, _subDistrictsError = false;
-  bool _villagesLoading = false, _villagesError = false;
-
   bool _submitting = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadStates();
-  }
 
   @override
   void dispose() {
@@ -80,79 +60,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     _farmSizeCtrl.dispose();
     _pincodeCtrl.dispose();
     super.dispose();
-  }
-
-  // ─── Data loading ────────────────────────────────────────────────────────
-  Future<void> _loadStates() async {
-    setState(() { _statesLoading = true; _statesError = false; });
-    try {
-      final data = await _locationService.fetchStates();
-      if (!mounted) return;
-      setState(() { _states = data; _statesLoading = false; });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() { _statesLoading = false; _statesError = true; });
-    }
-  }
-
-  Future<void> _onStateChanged(LocationOption? state) async {
-    setState(() {
-      _selectedState = state;
-      _selectedDistrict = null;
-      _selectedSubDistrict = null;
-      _selectedVillage = null;
-      _districts = []; _subDistricts = []; _villages = [];
-      _districtsError = false; _subDistrictsError = false; _villagesError = false;
-    });
-    if (state == null) return;
-    setState(() => _districtsLoading = true);
-    try {
-      final data = await _locationService.fetchDistricts(state.id);
-      if (!mounted) return;
-      setState(() { _districts = data; _districtsLoading = false; });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() { _districtsLoading = false; _districtsError = true; });
-    }
-  }
-
-  Future<void> _onDistrictChanged(LocationOption? district) async {
-    setState(() {
-      _selectedDistrict = district;
-      _selectedSubDistrict = null;
-      _selectedVillage = null;
-      _subDistricts = []; _villages = [];
-      _subDistrictsError = false; _villagesError = false;
-    });
-    if (district == null) return;
-    setState(() => _subDistrictsLoading = true);
-    try {
-      final data = await _locationService.fetchSubDistricts(district.id);
-      if (!mounted) return;
-      setState(() { _subDistricts = data; _subDistrictsLoading = false; });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() { _subDistrictsLoading = false; _subDistrictsError = true; });
-    }
-  }
-
-  Future<void> _onSubDistrictChanged(LocationOption? subDistrict) async {
-    setState(() {
-      _selectedSubDistrict = subDistrict;
-      _selectedVillage = null;
-      _villages = [];
-      _villagesError = false;
-    });
-    if (subDistrict == null) return;
-    setState(() => _villagesLoading = true);
-    try {
-      final data = await _locationService.fetchVillages(subDistrict.id);
-      if (!mounted) return;
-      setState(() { _villages = data; _villagesLoading = false; });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() { _villagesLoading = false; _villagesError = true; });
-    }
   }
 
   Future<void> _pickDob() async {
@@ -407,58 +314,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: _textPrimary)),
                           const SizedBox(height: 16),
 
-                          _label('State'),
-                          const SizedBox(height: 8),
-                          _LocationDropdown(
-                            options: _states,
-                            value: _selectedState,
-                            loading: _statesLoading,
-                            error: _statesError,
-                            enabled: true,
-                            hint: 'Select state',
-                            onRetry: _loadStates,
-                            onChanged: _onStateChanged,
-                          ),
-                          const SizedBox(height: 20),
-
-                          _label('District'),
-                          const SizedBox(height: 8),
-                          _LocationDropdown(
-                            options: _districts,
-                            value: _selectedDistrict,
-                            loading: _districtsLoading,
-                            error: _districtsError,
-                            enabled: _selectedState != null,
-                            hint: _selectedState == null ? 'Select state first' : 'Select district',
-                            onRetry: () => _onStateChanged(_selectedState),
-                            onChanged: _onDistrictChanged,
-                          ),
-                          const SizedBox(height: 20),
-
-                          _label('Sub-District'),
-                          const SizedBox(height: 8),
-                          _LocationDropdown(
-                            options: _subDistricts,
-                            value: _selectedSubDistrict,
-                            loading: _subDistrictsLoading,
-                            error: _subDistrictsError,
-                            enabled: _selectedDistrict != null,
-                            hint: _selectedDistrict == null ? 'Select district first' : 'Select sub-district',
-                            onRetry: () => _onDistrictChanged(_selectedDistrict),
-                            onChanged: _onSubDistrictChanged,
-                          ),
-                          const SizedBox(height: 20),
-
-                          _label('Village'),
-                          const SizedBox(height: 8),
-                          _LocationDropdown(
-                            options: _villages,
-                            value: _selectedVillage,
-                            loading: _villagesLoading,
-                            error: _villagesError,
-                            enabled: _selectedSubDistrict != null,
-                            hint: _selectedSubDistrict == null ? 'Select sub-district first' : 'Select village',
-                            onRetry: () => _onSubDistrictChanged(_selectedSubDistrict),
+                          VillagePicker(
+                            labelBuilder: _label,
                             onChanged: (v) => setState(() => _selectedVillage = v),
                           ),
 
@@ -594,124 +451,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 : const Text('Save & Continue',
                 style: TextStyle(color: _onGreen, fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: 0.2)),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Reusable cascading dropdown with loading / error-retry / populated states.
-class _LocationDropdown extends StatelessWidget {
-  static const _inputBg     = Color(0xFF111E0E);
-  static const _inputBorder = Color(0xFF243820);
-  static const _textDim     = Color(0xFF4E6B3C);
-  static const _textSub     = Color(0xFF8FAF78);
-  static const _textPrimary = Color(0xFFEAF3DC);
-  static const _green       = Color(0xFF7CB950);
-  static const _error       = Color(0xFFFF6B6B);
-
-  final List<LocationOption> options;
-  final LocationOption? value;
-  final bool loading;
-  final bool error;
-  final bool enabled;
-  final String hint;
-  final VoidCallback onRetry;
-  final ValueChanged<LocationOption?> onChanged;
-
-  const _LocationDropdown({
-    required this.options,
-    required this.value,
-    required this.loading,
-    required this.error,
-    required this.enabled,
-    required this.hint,
-    required this.onRetry,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (!enabled) {
-      return Container(
-        height: 50,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-          color: _inputBg.withOpacity(0.5),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _inputBorder, width: 0.8),
-        ),
-        child: Text(hint, style: const TextStyle(fontSize: 13, color: _textDim)),
-      );
-    }
-
-    if (loading) {
-      return Container(
-        height: 50,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: _inputBg,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _inputBorder, width: 0.8),
-        ),
-        child: Row(
-          children: const [
-            SizedBox(width: 15, height: 15, child: CircularProgressIndicator(strokeWidth: 2, color: _green)),
-            SizedBox(width: 10),
-            Text('Loading…', style: TextStyle(fontSize: 13, color: _textSub)),
-          ],
-        ),
-      );
-    }
-
-    if (error || options.isEmpty) {
-      return GestureDetector(
-        onTap: onRetry,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: _inputBg,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _error.withOpacity(0.3), width: 0.8),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.error_outline_rounded, size: 16, color: _error),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  options.isEmpty && !error ? 'No options available' : 'Could not load · Tap to retry',
-                  style: const TextStyle(fontSize: 13, color: _textSub),
-                ),
-              ),
-              const Icon(Icons.refresh_rounded, size: 16, color: _textDim),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      decoration: BoxDecoration(
-        color: _inputBg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _inputBorder, width: 0.8),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<LocationOption>(
-          value: value,
-          isExpanded: true,
-          hint: Text(hint, style: const TextStyle(fontSize: 14, color: _textDim)),
-          icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: _textDim),
-          dropdownColor: const Color(0xFF111E0E),
-          borderRadius: BorderRadius.circular(12),
-          style: const TextStyle(fontSize: 15, color: _textPrimary),
-          items: options
-              .map((o) => DropdownMenuItem(value: o, child: Text(o.name)))
-              .toList(),
-          onChanged: onChanged,
         ),
       ),
     );
