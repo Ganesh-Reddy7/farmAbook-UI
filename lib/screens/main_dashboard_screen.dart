@@ -1,7 +1,7 @@
 import 'package:farmabook/screens/userProfile/profile_screen.dart';
 import 'package:flutter/material.dart';
 import '../models/user.dart';
-import '../services/session_service.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 import '../utils/slide_route.dart';
 import 'dashboard_screen.dart';
 import 'loanManagement/loan_management_screen.dart';
@@ -27,7 +27,7 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
   }
 
   void _loadUser() async {
-    User? user = await SessionService().getUser();
+    User? user = await SessionManager.getUser();
     setState(() {
       _user = user;
       _screens = [

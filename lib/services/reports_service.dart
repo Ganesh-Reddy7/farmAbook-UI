@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import '../models/CropData.dart';
 import '../models/SummaryData.dart';
 import '../models/user.dart';
-import 'session_service.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 
 class ReportsService {
   final String? baseUrl = dotenv.env['API_BASE_URL'];
@@ -13,7 +13,7 @@ class ReportsService {
   /// Get report data for top cards and tab content
   Future<Map<String, dynamic>?> getReports({required User farmer, required int year}) async {
     try {
-      String? token = await SessionService().getToken();
+      String? token = await SessionManager.getToken();
       if (token == null) return null;
       final response = await http.post(
         Uri.parse("${baseUrl}/reports/farmer/yearly?farmerId=${farmer.farmerId}&year=$year"),
@@ -36,8 +36,8 @@ class ReportsService {
 
   Future<List<SummaryData>?> getYearlyReports({required int year}) async {
     try {
-      String? token = await SessionService().getToken();
-      User? userDetails = await SessionService().getUser();
+      String? token = await SessionManager.getToken();
+      User? userDetails = await SessionManager.getUser();
       int? farmerId= userDetails?.farmerId as int?;
       if (token == null) return null;
 
@@ -65,8 +65,8 @@ class ReportsService {
   }
 
   Future<Map<String, List<CropData>>> getCropsDistributionData({required int year}) async {
-    String? token = await SessionService().getToken();
-    User? userDetails = await SessionService().getUser();
+    String? token = await SessionManager.getToken();
+    User? userDetails = await SessionManager.getUser();
     int? farmerId = userDetails?.farmerId as int?;
 
     if (token == null || farmerId == null) return {'topCrops': [], 'lowCrops': []};

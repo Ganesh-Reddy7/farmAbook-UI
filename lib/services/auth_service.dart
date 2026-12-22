@@ -5,8 +5,8 @@ import 'dart:developer';
 
 import '../models/user.dart';
 import '../models/RoleType.dart';
-import '../utils/api_exception.dart';
-import '../utils/token_manager.dart';
+import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 
 class AuthService {
   final String? baseUrl = dotenv.env['API_BASE_URL'];
@@ -61,8 +61,8 @@ class AuthService {
 
 
     // IMPORTANT: Save token & expiry here
-    TokenManager.saveToken(token);
-    TokenManager.saveUser(user.toJson());
+    SessionManager.saveToken(token);
+    SessionManager.saveUser(user.toJson());
 
     return user;
   }
@@ -159,8 +159,8 @@ class AuthService {
   }
 
   /// ---------------- GET TOKEN ----------------
-  Future<String?> getToken() async => TokenManager.getToken();
+  Future<String?> getToken() async => SessionManager.getToken();
 
   /// ---------------- LOGOUT ----------------
-  Future<void> logout() async => TokenManager.clear();
+  Future<void> logout() async => SessionManager.clear();
 }

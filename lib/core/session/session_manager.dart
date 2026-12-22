@@ -2,7 +2,12 @@ import 'dart:convert';
 import 'dart:developer'; // Added for logging errors
 import 'package:shared_preferences/shared_preferences.dart';
 
-class TokenManager {
+import '../../models/user.dart';
+import '../network/api_exception.dart';
+
+/// Owns the stored login: token, expiry and user. Nothing else should read
+/// these SharedPreferences keys.
+class SessionManager {
   // Use constants for keys to prevent typos
   static const _authTokenKey = "auth_token";
   static const _tokenExpiryKey = "token_expiry";
@@ -93,6 +98,24 @@ class TokenManager {
     final prefs = await SharedPreferences.getInstance();
     // Assuming 'user' is already a Map<String, dynamic> or similar.
     await prefs.setString(_userDataKey, jsonEncode(user));
+  }
+
+  /// The signed-in user, or null when nobody is signed in.
+  static Future<User?> getUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getString(_userDataKey);
+    return stored == null ? null : User.fromJson(jsonDecode(stored));
+  }
+
+  /// Numeric farmer id for endpoints that do not accept the UUID yet.
+  /// Missing for users without a farmer profile, or who signed in before the
+  /// backend started sending it.
+  static Future<int> requireFarmerId() async {
+    final farmerId = (await getUser())?.legacyFarmerId;
+    if (farmerId == null) {
+      throw ApiException('Farmer details missing. Please login again.');
+    }
+    return farmerId;
   }
 
   /// Checks if a valid, non-expired token exists.

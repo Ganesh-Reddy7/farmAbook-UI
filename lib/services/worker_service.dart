@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import '../models/investment.dart';
-import 'session_service.dart'; // Make sure you have this service to get the token
+import 'package:farmabook/core/session/session_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -45,7 +45,7 @@ class WorkerService {
   /// Fetch workers for an investment
   Future<List<Worker>> fetchWorkersByInvestment(int investmentId) async {
     try {
-      String? token = await SessionService().getToken();
+      String? token = await SessionManager.getToken();
       if (token == null) return [];
 
       final url = Uri.parse("$baseUrl/investments/$investmentId/workers");
@@ -72,7 +72,7 @@ class WorkerService {
   /// Add a new worker to an investment
   Future<Worker?> addWorker(Worker worker, int investmentId) async {
     try {
-      String? token = await SessionService().getToken();
+      String? token = await SessionManager.getToken();
       if (token == null) return null;
 
       final url = Uri.parse("$baseUrl/investments/$investmentId/workers");
@@ -100,7 +100,7 @@ class WorkerService {
   /// Delete a worker
   Future<bool> deleteWorker(int workerId) async {
     try {
-      String? token = await SessionService().getToken();
+      String? token = await SessionManager.getToken();
       if (token == null) return false;
 
       final url = Uri.parse("$baseUrl/workers/$workerId");

@@ -4,8 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../models/location_option.dart';
-import '../utils/api_exception.dart';
-import '../utils/token_manager.dart';
+import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 
 /// NOTE: the endpoint paths and query param names below are placeholders —
 /// adjust them to match your actual location API.
@@ -13,7 +13,7 @@ class LocationService {
   final String? baseUrl = dotenv.env['API_BASE_URL'];
 
   Future<Map<String, String>> _headers() async {
-    final token = await TokenManager.getToken();
+    final token = await SessionManager.getToken();
     return {
       "Content-Type": "application/json",
       if (token != null) "Authorization": "Bearer $token",

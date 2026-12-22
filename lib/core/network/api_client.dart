@@ -1,0 +1,105 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:http/http.dart' as http;
+
+import '../session/session_manager.dart';
+import 'api_exception.dart';
+
+/// The single place that talks to the backend: base URL, auth header, timeout,
+/// JSON and errors. Every failure is thrown as an [ApiException].
+///
+/// Successful calls return the decoded JSON. Replies in the backend's
+/// `ApiResponse` wrapper (`result`, `message`, `response`) are unwrapped to
+/// their `response` value; older endpoints that return plain JSON are passed on
+/// unchanged.
+class ApiClient {
+  const ApiClient({this.timeout = const Duration(seconds: 30)});
+
+  final Duration timeout;
+
+  Future<dynamic> get(String path, {Map<String, dynamic>? query}) =>
+      _send('GET', path, query: query);
+
+  Future<dynamic> post(String path, {Object? body}) =>
+      _send('POST', path, body: body);
+
+  Future<dynamic> put(String path, {Object? body}) =>
+      _send('PUT', path, body: body);
+
+  Future<dynamic> patch(String path, {Object? body}) =>
+      _send('PATCH', path, body: body);
+
+  Future<dynamic> delete(String path) => _send('DELETE', path);
+
+  Future<dynamic> _send(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+  }) async {
+    final token = await SessionManager.getToken();
+    if (token == null) {
+      throw ApiException('Session expired. Please login again.', statusCode: 401);
+    }
+
+    var uri = Uri.parse('${dotenv.env['API_BASE_URL']}$path');
+    if (query != null) {
+      uri = uri.replace(
+        queryParameters: query.map((key, value) => MapEntry(key, '$value')),
+      );
+    }
+
+    final request = http.Request(method, uri)
+      ..headers['Content-Type'] = 'application/json'
+      ..headers['Authorization'] = 'Bearer $token';
+    if (body != null) request.body = jsonEncode(body);
+
+    final client = http.Client();
+    try {
+      final response = await client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(timeout);
+      return _read(response);
+    } on TimeoutException {
+      throw ApiException('The server took too long to respond');
+    } on ApiException {
+      rethrow;
+    } catch (_) {
+      throw ApiException('Unable to connect to server');
+    } finally {
+      client.close();
+    }
+  }
+
+  dynamic _read(http.Response response) {
+    final status = response.statusCode;
+    final ok = status >= 200 && status < 300;
+
+    dynamic body;
+    try {
+      final text = utf8.decode(response.bodyBytes);
+      body = text.isEmpty ? null : jsonDecode(text);
+    } on FormatException {
+      if (ok) {
+        throw ApiException('Invalid server response', statusCode: status);
+      }
+    }
+
+    final wrapped = body is Map && body['result'] is bool;
+    if (ok && !(wrapped && body['result'] == false)) {
+      return wrapped ? body['response'] : body;
+    }
+
+    // Do not show internal error details from the server
+    final message = body is Map && status < 500 ? body['message'] : null;
+    throw ApiException(
+      message is String && message.isNotEmpty
+          ? message
+          : 'Something went wrong ($status)',
+      statusCode: status,
+    );
+  }
+}

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/user.dart';
-import '../../services/session_service.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 import '../auth_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -14,7 +14,7 @@ class ProfileScreen extends StatelessWidget {
   }) : super(key: key);
 
   void _logout(BuildContext context) async {
-    await SessionService().logout();
+    await SessionManager.clear();
     if (!context.mounted) return;
 
     Navigator.of(context).pushAndRemoveUntil(

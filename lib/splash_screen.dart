@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:farmabook/screens/auth_screen.dart';
 import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
-import '../utils/token_manager.dart';
+import 'package:farmabook/core/session/session_manager.dart';
 
 
 class SplashScreen extends StatefulWidget {
@@ -70,9 +70,9 @@ class _SplashScreenState extends State<SplashScreen>
     });
   }
 
-  // 💡 FIX: Replaced manual token check with the TokenManager utility
+  // 💡 FIX: Replaced manual token check with the SessionManager utility
   Future<bool> checkTokenValidity() async {
-    return await TokenManager.isLoggedIn();
+    return await SessionManager.isLoggedIn();
   }
 
   void _runSplashFlow() async {

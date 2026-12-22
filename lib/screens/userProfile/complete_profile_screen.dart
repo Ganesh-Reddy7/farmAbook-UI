@@ -5,7 +5,7 @@ import '../../models/location_option.dart';
 import '../../models/user.dart';
 import '../../services/location_service.dart';
 import '../../services/profile_service.dart';
-import '../../utils/api_exception.dart';
+import 'package:farmabook/core/network/api_exception.dart';
 import '../main_dashboard_screen.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
