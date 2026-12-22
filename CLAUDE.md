@@ -26,7 +26,6 @@ The app is moving to a feature-first layout. `features/loan` is the pattern to c
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
 - Not moved yet: `lib/screens/`, `lib/services/`, `lib/models/`. Move one feature at a time, with tests.
 - New services call `ApiClient`. Do not use `http`, `dotenv` or the login keys in SharedPreferences directly.
-- `lib/services/ApiService.dart` is unused and sends the wrong farmer ID. Do not use it.
 - Use snake_case file names and `package:farmabook/...` imports across folders.
 
 ## Flutter Development

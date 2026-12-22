@@ -1,68 +1,45 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'dart:developer';
-
-import '../models/user.dart';
-import '../models/RoleType.dart';
+import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/core/session/session_manager.dart';
 
+import '../models/RoleType.dart';
+import '../models/user.dart';
+
 class AuthService {
-  final String? baseUrl = dotenv.env['API_BASE_URL'];
+  AuthService({this.api = const ApiClient()});
+
+  final ApiClient api;
+
+  /// The backend sends these codes as the message of a failed login.
+  static const _loginErrors = {
+    'INVALID_CREDENTIALS': 'Wrong mobile number or password',
+    'ACCOUNT_DISABLED': 'This account has been disabled',
+    'ACCOUNT_LOCKED': 'Too many failed attempts. Please try again later.',
+  };
 
   /// ---------------- LOGIN ----------------
+  /// Never log this response: it contains the login token.
   Future<User> login(String phone, String password) async {
-    final url = Uri.parse("$baseUrl/users/login");
-
+    final dynamic data;
     try {
-      final response = await http.post(
-        url,
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({"phone": phone, "password": password}),
-      );
-
-      return _handleLoginResponse(response);
-
-    } catch (e) {
-      throw ApiException("Unable to connect to server");
+      data = await api.post('/users/login',
+          authenticated: false, body: {'phone': phone, 'password': password});
+    } on ApiException catch (e) {
+      throw ApiException(_loginErrors[e.message] ?? e.message,
+          statusCode: e.statusCode);
     }
-  }
+    if (data == null) throw ApiException('Invalid server response');
 
-  User _handleLoginResponse(http.Response response) {
-    log("Login Status: ${response.statusCode}");
-    log("Login Body: ${response.body}");
-
-    final body = jsonDecode(response.body);
-    log("GKaaxx :: ${body}");
-    final bool result = body["result"] ?? false;
-    final String message = body["message"] ?? "Unknown error";
-
-    if (!result) {
-      throw ApiException(message);
-    }
-
-    final data = body["response"];
-    if (data == null) {
-      throw ApiException("Invalid server response");
-    }
-
-    final token = data["token"];
-    final user = User.fromJson(data["user"]);
+    final user = User.fromJson(data['user']);
 
     // "profileStatus" is a sibling of "user" in the response, not nested
     // inside it — attach it to the User separately.
-    final profileStatusRaw = data["profileStatus"] as List<dynamic>? ?? [];
-    user.profileStatus = profileStatusRaw
+    user.profileStatus = (data['profileStatus'] as List<dynamic>? ?? [])
         .map((e) => ProfileStatus.fromJson(e as Map<String, dynamic>))
         .toList();
 
-    log("GKaaxx :: ${token} , ${user}");
-
-
-    // IMPORTANT: Save token & expiry here
-    SessionManager.saveToken(token);
-    SessionManager.saveUser(user.toJson());
+    await SessionManager.saveToken(data['token']);
+    await SessionManager.saveUser(user.toJson());
 
     return user;
   }
@@ -75,38 +52,13 @@ class AuthService {
     required String email,
     required String roleType,
   }) async {
-    final url = Uri.parse("$baseUrl/users/register");
-
-    try {
-      final response = await http.post(
-        url,
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({
-          "username": username,
-          "phone": phone,
-          "password": password,
-          "email": email,
-          "roleType": roleType,
-        }),
-      );
-
-      return _handleRegisterResponse(response);
-
-    } catch (e) {
-      throw ApiException("Unable to connect to server");
-    }
-  }
-
-  bool _handleRegisterResponse(http.Response response) {
-    final body = jsonDecode(response.body);
-
-    final result = body["result"] ?? false;
-    final String? message = body["message"];
-
-    if (!result) {
-      throw ApiException(message ?? "Registration failed");
-    }
-
+    await api.post('/users/register', authenticated: false, body: {
+      'username': username,
+      'phone': phone,
+      'password': password,
+      'email': email,
+      'roleType': roleType,
+    });
     return true;
   }
 
@@ -114,48 +66,11 @@ class AuthService {
   /// Fetches the list of selectable roles for registration.
   /// Public endpoint: GET /api/roles (the backend leaves out ADMIN).
   Future<List<RoleType>> fetchRoleTypes() async {
-    final url = Uri.parse("$baseUrl/roles");
-
-    try {
-      final response = await http.get(
-        url,
-        headers: {"Content-Type": "application/json"},
-      );
-
-      log("RoleTypes Status: ${response.statusCode}");
-      log("RoleTypes Body: ${response.body}");
-
-      final body = jsonDecode(response.body);
-
-      // Supports two shapes:
-      // 1) { "result": true, "response": [ {roleName, roleUUID}, ... ] }
-      // 2) [ {roleName, roleUUID}, ... ]  (a raw list)
-      List<dynamic> rawList;
-      if (body is List) {
-        rawList = body;
-      } else if (body is Map<String, dynamic>) {
-        final bool result = body["result"] ?? true;
-        final String message = body["message"] ?? "Unable to load roles";
-        if (!result) {
-          throw ApiException(message);
-        }
-        final data = body["response"];
-        if (data is! List) {
-          throw ApiException("Invalid server response");
-        }
-        rawList = data;
-      } else {
-        throw ApiException("Invalid server response");
-      }
-
-      return rawList
-          .map((e) => RoleType.fromJson(e as Map<String, dynamic>))
-          .toList();
-    } on ApiException {
-      rethrow;
-    } catch (e) {
-      throw ApiException("Unable to connect to server");
-    }
+    final data = await api.get('/roles', authenticated: false);
+    if (data is! List) throw ApiException('Invalid server response');
+    return data
+        .map((e) => RoleType.fromJson(e as Map<String, dynamic>))
+        .toList();
   }
 
   /// ---------------- GET TOKEN ----------------

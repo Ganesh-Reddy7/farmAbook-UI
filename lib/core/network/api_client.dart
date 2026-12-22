@@ -19,11 +19,22 @@ class ApiClient {
 
   final Duration timeout;
 
-  Future<dynamic> get(String path, {Map<String, dynamic>? query}) =>
-      _send('GET', path, query: query);
+  Future<dynamic> get(
+    String path, {
+    Map<String, dynamic>? query,
+    bool authenticated = true,
+  }) =>
+      _send('GET', path, query: query, authenticated: authenticated);
 
-  Future<dynamic> post(String path, {Object? body}) =>
-      _send('POST', path, body: body);
+  /// Pass `authenticated: false` for public endpoints such as login.
+  Future<dynamic> post(
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool authenticated = true,
+  }) =>
+      _send('POST', path,
+          query: query, body: body, authenticated: authenticated);
 
   Future<dynamic> put(String path, {Object? body}) =>
       _send('PUT', path, body: body);
@@ -38,9 +49,10 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? query,
     Object? body,
+    bool authenticated = true,
   }) async {
-    final token = await SessionManager.getToken();
-    if (token == null) {
+    final token = authenticated ? await SessionManager.getToken() : null;
+    if (authenticated && token == null) {
       throw ApiException('Session expired. Please login again.', statusCode: 401);
     }
 
@@ -52,8 +64,8 @@ class ApiClient {
     }
 
     final request = http.Request(method, uri)
-      ..headers['Content-Type'] = 'application/json'
-      ..headers['Authorization'] = 'Bearer $token';
+      ..headers['Content-Type'] = 'application/json';
+    if (token != null) request.headers['Authorization'] = 'Bearer $token';
     if (body != null) request.body = jsonEncode(body);
 
     final client = http.Client();

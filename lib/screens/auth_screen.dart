@@ -1,3 +1,4 @@
+import 'package:farmabook/core/network/api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/RoleType.dart';
@@ -206,6 +207,8 @@ class _AuthScreenState extends State<AuthScreen>
         _toast('Account created! Please sign in.', error: false);
         _switchTab(true);
       }
+    } on ApiException catch (e) {
+      if (mounted) _toast(e.message, error: true);
     } catch (_) {
       if (mounted) _toast('Something went wrong. Please try again.', error: true);
     } finally {
