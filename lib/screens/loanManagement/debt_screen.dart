@@ -37,7 +37,6 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
 
   Future<void> fetchDebts() async {
     setState(() => isLoading = true);
-    // Replace isGiven: false for debts
     allDebts = await LoanService().getLentLoansForFarmer(isGiven: false);
     applyFilter();
     setState(() => isLoading = false);
@@ -60,33 +59,21 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
 
     // Search
     if (searchQuery.isNotEmpty) {
-      temp = temp
-          .where((loan) =>
-          (loan.source ?? '')
-              .toLowerCase()
-              .contains(searchQuery.toLowerCase()))
-          .toList();
+      temp = temp.where((loan) => (loan.source ?? '').toLowerCase().contains(searchQuery.toLowerCase())).toList();
     }
-
     // Sort
     if (selectedSort != null) {
       switch (selectedSort!) {
         case LoanSort.amount:
-          temp.sort(
-                  (a, b) => (b.principal ?? 0).compareTo(a.principal ?? 0));
+          temp.sort((a, b) => (b.principal ?? 0).compareTo(a.principal ?? 0));
           break;
         case LoanSort.interest:
-          temp.sort((a, b) =>
-              (b.currentInterest ?? 0).compareTo(a.currentInterest ?? 0));
+          temp.sort((a, b) => (b.currentInterest ?? 0).compareTo(a.currentInterest ?? 0));
           break;
         case LoanSort.maturity:
           temp.sort((a, b) {
-            final aDate = a.nextMaturityDate != null
-                ? DateTime.tryParse(a.nextMaturityDate!)
-                : null;
-            final bDate = b.nextMaturityDate != null
-                ? DateTime.tryParse(b.nextMaturityDate!)
-                : null;
+            final aDate = a.nextMaturityDate != null ? DateTime.tryParse(a.nextMaturityDate!) : null;
+            final bDate = b.nextMaturityDate != null ? DateTime.tryParse(b.nextMaturityDate!) : null;
             if (aDate == null && bDate == null) return 0;
             if (aDate == null) return 1;
             if (bDate == null) return -1;
@@ -113,12 +100,10 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
     }
   }
 
-  int get totalInterest =>
-      allDebts.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
+  int get totalInterest => allDebts.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
   int get activeCount => allDebts.where((e) => e.isClosed != true).length;
   int get closedCount => allDebts.where((e) => e.isClosed == true).length;
-  int get nearMaturityCount =>
-      allDebts.where((e) => e.nearMaturity == true && e.isClosed == false).length;
+  int get nearMaturityCount => allDebts.where((e) => e.nearMaturity == true && e.isClosed == false).length;
 
   Future<void> _refreshDebts() async => fetchDebts();
 
@@ -139,15 +124,10 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
-    final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
-    final Color primaryText = isDark ? Colors.white : Colors.black87;
-    final Color secondaryText =
-    isDark ? Colors.grey.shade300 : Colors.grey.shade700;
-    final Color accent =
-    isDark ? Colors.redAccent.shade200 : Colors.red.shade700;
+    final Color accent = isDark ? Colors.redAccent.shade200 : Colors.red.shade700;
 
     return Scaffold(
-      backgroundColor: scaffoldBg,
+      backgroundColor: colors.card,
       body: RefreshIndicator(
         onRefresh: _refreshDebts,
         backgroundColor: colors.card,
@@ -168,7 +148,7 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                     "₹$totalDebt",
                     Icons.attach_money,
                     accent,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
                 RepaintBoundary(
@@ -177,7 +157,7 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                     "₹$totalInterest",
                     Icons.percent,
                     Colors.orangeAccent,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
                 RepaintBoundary(
@@ -186,7 +166,7 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                     "$activeCount",
                     Icons.play_arrow,
                     Colors.green,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
                 RepaintBoundary(
@@ -195,7 +175,7 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
                     "$closedCount",
                     Icons.done_all,
                     Colors.grey,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
               ],
@@ -355,12 +335,11 @@ class _DebtScreenState extends State<DebtScreen> with AutomaticKeepAliveClientMi
 
 
             const SizedBox(height: 12),
-
             // Debt List
             if (filteredDebts.isEmpty)
-              _noDataContainer(scaffoldBg, secondaryText)
+              _noDataContainer(colors.card, colors.secondaryText)
             else
-              ...filteredDebts.map((loan) => _buildLoanCard(loan, accent, primaryText, secondaryText)),
+              ...filteredDebts.map((loan) => _buildLoanCard(loan, accent, colors.primaryText, colors.secondaryText)),
           ],
         ),
       ),

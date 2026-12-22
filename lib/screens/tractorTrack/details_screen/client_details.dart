@@ -147,9 +147,9 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
     final colors = AppColors.fromTheme(isDark);
 
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.card,
       appBar: AppBar(
-        backgroundColor: colors.background,
+        backgroundColor: colors.card,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: colors.text),
@@ -185,7 +185,7 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
           // ---------- TOP STATS ----------
           Padding(
             padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -356,7 +356,7 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: colors.card,
+              color: colors.background,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
@@ -432,10 +432,10 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
   Widget _buildInfoCard(String title, String value, Color color, AppColors colors) {
     return Expanded(
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        margin: const EdgeInsets.symmetric(horizontal: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
-          color: colors.card,
+          color: colors.background,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(

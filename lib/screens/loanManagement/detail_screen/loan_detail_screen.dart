@@ -1,11 +1,9 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'package:farmabook/services/loan_service.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../../../models/PaymentHistoryDTO.dart';
 import '../../../models/lentDto.dart';
-import 'dart:ui'; // <-- needed for BackdropFilter blur
+import 'dart:ui';
+import '../../../theme/app_colors.dart';
 
 enum AmountType { actual, updatedPrincipal, returns, total }
 
@@ -33,7 +31,6 @@ class _LoanDetailScreenState extends State<LoanDetailScreen> {
   Future<void> _fetchPayments() async {
     setState(() => _loadingPayments = true);
     final payments = await LoanService().getPaymentHistory(widget.loan.id!);
-    log("GKaaxx :: payments :: $payments");
     setState(() {
       _paymentHistory = payments;
       _loadingPayments = false;
@@ -44,8 +41,7 @@ class _LoanDetailScreenState extends State<LoanDetailScreen> {
   Widget build(BuildContext context) {
     final loan = widget.loan;
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final Color primaryText = isDark ? Colors.white : Colors.black87;
-    final Color secondaryText = isDark ? Colors.grey.shade300 : Colors.grey.shade700;
+    final colors = AppColors.fromTheme(isDark);
     final Color accent = Colors.greenAccent.shade400;
 
     double actualAmount = loan.principal ?? 0;
@@ -56,23 +52,23 @@ class _LoanDetailScreenState extends State<LoanDetailScreen> {
     return Scaffold(
       backgroundColor: isDark ? const Color(0xFF081712) : Colors.grey[100],
       appBar: AppBar(
-        title: Text("Loan Details", style: TextStyle(color: primaryText)),
+        title: Text("Loan Details", style: TextStyle(color: colors.primaryText)),
         backgroundColor: isDark ? const Color(0xFF081712) : Colors.green,
         elevation: 0,
-        iconTheme: IconThemeData(color: primaryText),
+        iconTheme: IconThemeData(color: colors.primaryText),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildOverviewCard(loan, primaryText, secondaryText, accent, isDark),
+          _buildOverviewCard(loan, colors.primaryText, colors.secondaryText, accent, isDark),
           const SizedBox(height: 20),
           _buildAmountToggle(accent, isDark),
           const SizedBox(height: 20),
           _buildAmountDisplay(accent, actualAmount, updatedAmount, returnsAmount, totalAmount),
           const SizedBox(height: 20),
-          _buildMaturityProgress(loan, accent, secondaryText),
+          _buildMaturityProgress(loan, accent, colors.secondaryText),
           const SizedBox(height: 20),
-          _buildDetailsSection(loan, primaryText, secondaryText, totalAmount),
+          _buildDetailsSection(loan, colors.primaryText, colors.secondaryText, totalAmount),
           const SizedBox(height: 40),
           _buildPaymentHistorySection(),
         ],
@@ -344,11 +340,40 @@ class _LoanDetailScreenState extends State<LoanDetailScreen> {
       return Container(
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(12)),
-        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text(label, style: TextStyle(color: secondaryText, fontWeight: FontWeight.w500)),
-          Text(value, style: TextStyle(color: primaryText, fontWeight: FontWeight.bold)),
-        ]),
+        decoration: BoxDecoration(
+          color: Colors.white12,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: secondaryText,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: Text(
+                value,
+                maxLines: 2,
+                textAlign: TextAlign.end,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: primaryText,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
       );
     }
 

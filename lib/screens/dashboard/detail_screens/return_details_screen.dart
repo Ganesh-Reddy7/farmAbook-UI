@@ -7,10 +7,12 @@ import '../widgets/shimmerBox.dart';
 
 class ReturnDetailsScreen extends StatefulWidget {
   final ReturnsList crop;
+  final int year;
 
   const ReturnDetailsScreen({
     Key? key,
     required this.crop,
+    required this.year,
   }) : super(key: key);
 
   @override
@@ -31,17 +33,56 @@ class _ReturnDetailsScreenState extends State<ReturnDetailsScreen> {
     try {
       final fetched = await ReturnService().getReturnsByCropAndYear(
         cropId: widget.crop.cropId,
-        year: DateTime.now().year,
+        year: widget.year,
       );
       setState(() => _returns = fetched);
     } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Failed to fetch returns")),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Failed to fetch returns")),
+        );
+      }
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
+
+  // ─── Helpers ───────────────────────────────────────────────────────────────
+
+  String _monthName(int m) {
+    const months = [
+      "Jan","Feb","Mar","Apr","May","Jun",
+      "Jul","Aug","Sep","Oct","Nov","Dec"
+    ];
+    return months[m - 1];
+  }
+
+  String _formatDate(DateTime d) =>
+      "${d.day.toString().padLeft(2, '0')} ${_monthName(d.month)} ${d.year}";
+
+  Map<String, List<ReturnDetailModel>> _groupByMonth(
+      List<ReturnDetailModel> list) {
+    final Map<String, List<ReturnDetailModel>> grouped = {};
+    for (final r in list) {
+      final key = "${_monthName(r.date.month)} ${r.date.year}";
+      grouped.putIfAbsent(key, () => []).add(r);
+    }
+    return grouped;
+  }
+
+  double _monthTotal(List<ReturnDetailModel> list) =>
+      list.fold(0, (s, e) => s + e.amount);
+
+  double _monthQty(List<ReturnDetailModel> list) =>
+      list.fold(0, (s, e) => s + e.quantity);
+
+  double get _grandTotal =>
+      _returns.fold(0, (s, e) => s + e.amount);
+
+  double get _grandQty =>
+      _returns.fold(0, (s, e) => s + e.quantity);
+
+  // ─── Build ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -50,85 +91,188 @@ class _ReturnDetailsScreenState extends State<ReturnDetailsScreen> {
 
     return Scaffold(
       backgroundColor: colors.card,
-      appBar: AppBar(
-        backgroundColor: colors.card,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colors.text),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          "Return Details",
-          style: TextStyle(
-            color: colors.text,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
+      appBar: _buildAppBar(colors),
       body: Column(
         children: [
-          _summaryCard(colors),
+          // ── Summary KPI ─────────────────────────────────────────────
+          _buildKpiCards(colors),
+
+          // ── List ────────────────────────────────────────────────────
           Expanded(
             child: _isLoading
-                ? _shimmerList(context)
+                ? _buildShimmer(context)
                 : _returns.isEmpty
-                ? Center(
-              child: Text(
-                "No return records available",
-                style: TextStyle(color: colors.secondaryText),
-              ),
-            )
-                : _returnsList(colors),
+                ? _buildEmpty(colors)
+                : _buildList(colors),
           ),
         ],
       ),
     );
   }
 
-  // ---------------- SUMMARY ----------------
+  // ─── AppBar ────────────────────────────────────────────────────────────────
 
-  Widget _summaryCard(AppColors colors) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: LinearGradient(
-          colors: [
-            colors.cardGradientStart.withOpacity(0.25),
-            colors.cardGradientEnd.withOpacity(0.15),
-          ],
-        ),
-        border: Border.all(color: colors.border.withOpacity(0.4)),
-      ),
-      child: Column(
+  PreferredSizeWidget _buildAppBar(AppColors colors) {
+    return AppBar(
+      backgroundColor: colors.card,
+      elevation: 0,
+      iconTheme: IconThemeData(color: colors.primaryText),
+      titleSpacing: 0,
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             widget.crop.cropName,
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: colors.text,
+              color: colors.primaryText,
+              fontWeight: FontWeight.w700,
+              fontSize: 18,
             ),
           ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _summaryItem(
-                icon: Icons.agriculture,
-                label: "Quantity",
-                value: widget.crop.totalProduction.toString(),
-                colors: colors,
-              ),
-              _summaryItem(
-                icon: Icons.currency_rupee,
-                label: "Returns",
-                value: IndianCurrencyFormatter.format(
-                  widget.crop.totalReturns.toString(),
+          Text(
+            "Returns · ${widget.year}",
+            style: TextStyle(
+              color: colors.secondaryText,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
+      ),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(0.5),
+        child: Divider(
+            height: 0.5,
+            thickness: 0.5,
+            color: colors.border.withOpacity(0.3)),
+      ),
+    );
+  }
+
+  // ─── KPI Cards ─────────────────────────────────────────────────────────────
+  //
+  //  Row 1 (full width):
+  //  ┌──────────────────────────────────────────────┐
+  //  │  💰 Total Returns   ₹X.XL        2024        │
+  //  └──────────────────────────────────────────────┘
+  //
+  //  Row 2 (half + half):
+  //  ┌─────────────────────┬────────────────────────┐
+  //  │  📦 Total Quantity  │  📋 Transactions        │
+  //  │  1,240 units        │  18 entries             │
+  //  └─────────────────────┴────────────────────────┘
+
+  Widget _buildKpiCards(AppColors colors) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Column(
+        children: [
+          // Row 1 — Total returns wide
+          Container(
+            width: double.infinity,
+            padding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: Colors.green.withOpacity(0.07),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                  color: Colors.green.withOpacity(0.22), width: 0.8),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: Colors.green.withOpacity(0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.savings_outlined,
+                      size: 22, color: Colors.green),
                 ),
-                colors: colors,
-                highlight: true,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Total Returns",
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colors.secondaryText,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        "₹${IndianCurrencyFormatter.format(_grandTotal.toString())}",
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.green.shade700,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        "${widget.crop.cropName}  ·  ${widget.year}",
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colors.secondaryText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Colors.green.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    "${widget.year}",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.green.shade700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          // Row 2 — Quantity + entries
+          Row(
+            children: [
+              Expanded(
+                child: _kpiSmallCard(
+                  label: "Total Quantity",
+                  value: _isLoading
+                      ? "—"
+                      : "${_grandQty.toStringAsFixed(1)} units",
+                  icon: Icons.inventory_2_outlined,
+                  iconColor: colors.accent,
+                  iconBg: colors.accent.withOpacity(0.12),
+                  valueColor: colors.primaryText,
+                  colors: colors,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _kpiSmallCard(
+                  label: "Transactions",
+                  value: _isLoading ? "—" : "${_returns.length} entries",
+                  icon: Icons.receipt_long_outlined,
+                  iconColor: Colors.orange.shade700,
+                  iconBg: Colors.orange.withOpacity(0.12),
+                  valueColor: colors.primaryText,
+                  colors: colors,
+                ),
               ),
             ],
           ),
@@ -137,107 +281,242 @@ class _ReturnDetailsScreenState extends State<ReturnDetailsScreen> {
     );
   }
 
-  Widget _summaryItem({
-    required IconData icon,
-    required String label,
-    required String value,
+  Widget _kpiSmallCard({
+    required String    label,
+    required String    value,
+    required IconData  icon,
+    required Color     iconColor,
+    required Color     iconBg,
+    required Color     valueColor,
     required AppColors colors,
-    bool highlight = false,
   }) {
-    return Column(
-      children: [
-        Icon(icon, color: colors.accent),
-        const SizedBox(height: 6),
-        Text(label, style: TextStyle(color: colors.secondaryText)),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: highlight ? colors.accent : colors.text,
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.cardGradientStart.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border.withOpacity(0.22)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: iconBg,
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Icon(icon, size: 16, color: iconColor),
           ),
-        ),
-      ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: colors.secondaryText,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: valueColor,
+                    height: 1.1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _returnsList(AppColors colors) {
-    final grouped = groupByMonth(_returns);
+  // ─── List ──────────────────────────────────────────────────────────────────
+
+  Widget _buildList(AppColors colors) {
+    final grouped = _groupByMonth(_returns);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: grouped.entries.map((entry) {
+        final monthTotal = _monthTotal(entry.value);
+        final monthQty   = _monthQty(entry.value);
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(
-                entry.key,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: colors.text,
-                ),
-              ),
+            // ── Month header ──────────────────────────────────────
+            _buildMonthHeader(
+              month: entry.key,
+              total: monthTotal,
+              qty: monthQty,
+              count: entry.value.length,
+              colors: colors,
             ),
+            const SizedBox(height: 8),
 
-            ...entry.value.map(
-                  (ret) => _returnRow(ret, colors),
-            ),
+            // ── Return rows ───────────────────────────────────────
+            ...entry.value.map((r) => _buildReturnRow(r, colors)),
 
-            // ✅ Monthly footer
-            _monthFooter(entry.value, colors),
+            // ── Month footer ──────────────────────────────────────
+            _buildMonthFooter(monthTotal, monthQty, colors),
+            const SizedBox(height: 16),
           ],
         );
       }).toList(),
     );
   }
 
+  // ─── Month Header ──────────────────────────────────────────────────────────
 
-  Widget _returnRow(ReturnDetailModel ret, AppColors colors) {
+  Widget _buildMonthHeader({
+    required String    month,
+    required double    total,
+    required double    qty,
+    required int       count,
+    required AppColors colors,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 3,
+              height: 16,
+              decoration: BoxDecoration(
+                color: Colors.green,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              month,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: colors.primaryText,
+              ),
+            ),
+          ],
+        ),
+        Container(
+          padding:
+          const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(
+            color: Colors.green.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            "₹${IndianCurrencyFormatter.format(total.toString())}  ·  $count entries",
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: Colors.green.shade700,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ─── Return Row ────────────────────────────────────────────────────────────
+
+  Widget _buildReturnRow(ReturnDetailModel ret, AppColors colors) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: colors.card.withOpacity(0.7),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border.withOpacity(0.4)),
+        color: colors.cardGradientStart.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border.withOpacity(0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Top row: date · quantity · amount
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "${ret.date.day}-${ret.date.month}-${ret.date.year}",
-                style: TextStyle(color: colors.secondaryText, fontSize: 13),
-              ),
-              Text(
-                "${ret.quantity} units",
-                style: TextStyle(
-                  color: colors.accent,
-                  fontWeight: FontWeight.w600,
+              // Date
+              Expanded(
+                child: Row(
+                  children: [
+                    Icon(Icons.calendar_today_outlined,
+                        size: 13, color: colors.secondaryText),
+                    const SizedBox(width: 5),
+                    Text(
+                      _formatDate(ret.date),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.secondaryText,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              // Quantity badge
+              Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: colors.accent.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.scale_outlined,
+                        size: 11, color: colors.accent),
+                    const SizedBox(width: 3),
+                    Text(
+                      "${ret.quantity} units",
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: colors.accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Amount
               Text(
                 "₹${IndianCurrencyFormatter.format(ret.amount.toString())}",
-                style: const TextStyle(
-                  color: Colors.green,
-                  fontWeight: FontWeight.bold,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.green.shade700,
                 ),
               ),
             ],
           ),
+
+          // Description
           if (ret.description.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              ret.description,
-              style: TextStyle(
-                color: colors.text,
-                fontSize: 14,
-              ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(Icons.notes_rounded,
+                    size: 13, color: colors.secondaryText),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: Text(
+                    ret.description,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: colors.primaryText,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ],
@@ -245,64 +524,73 @@ class _ReturnDetailsScreenState extends State<ReturnDetailsScreen> {
     );
   }
 
-  Widget _monthFooter(
-      List<ReturnDetailModel> returns,
-      AppColors colors,
-      ) {
-    final totalAmount = _monthTotalAmount(returns);
-    final totalQty = _monthTotalQuantity(returns);
+  // ─── Month Footer ──────────────────────────────────────────────────────────
 
+  Widget _buildMonthFooter(
+      double total, double qty, AppColors colors) {
     return Container(
-      margin: const EdgeInsets.only(top: 8, bottom: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        color: colors.card.withOpacity(0.9),
-        border: Border.all(color: colors.border.withOpacity(0.5)),
+        color: Colors.green.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+            color: Colors.green.withOpacity(0.18), width: 0.5),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Quantity
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Total Quantity",
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colors.secondaryText,
+          // Quantity summary
+          Expanded(
+            child: Row(
+              children: [
+                Icon(Icons.inventory_2_outlined,
+                    size: 14, color: colors.secondaryText),
+                const SizedBox(width: 6),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Quantity",
+                        style: TextStyle(
+                            fontSize: 10, color: colors.secondaryText)),
+                    Text(
+                      qty.toStringAsFixed(2),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: colors.primaryText,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                totalQty.toStringAsFixed(2),
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: colors.text,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-
-          // Amount
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Container(
+            width: 0.5,
+            height: 28,
+            color: colors.border.withOpacity(0.3),
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+          ),
+          // Amount summary
+          Row(
             children: [
-              Text(
-                "Total Returns",
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colors.secondaryText,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                "₹${IndianCurrencyFormatter.format(totalAmount.toString())}",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: colors.accent,
-                ),
+              Icon(Icons.currency_rupee_outlined,
+                  size: 14, color: Colors.green.shade600),
+              const SizedBox(width: 6),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Total Returns",
+                      style: TextStyle(
+                          fontSize: 10, color: colors.secondaryText)),
+                  Text(
+                    "₹${IndianCurrencyFormatter.format(total.toString())}",
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.green.shade700,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -311,79 +599,54 @@ class _ReturnDetailsScreenState extends State<ReturnDetailsScreen> {
     );
   }
 
-  double _monthTotalAmount(List<ReturnDetailModel> list) {
-    return list.fold(0, (sum, e) => sum + e.amount);
-  }
+  // ─── Empty ─────────────────────────────────────────────────────────────────
 
-  double _monthTotalQuantity(List<ReturnDetailModel> list) {
-    return list.fold(0, (sum, e) => sum + e.quantity);
-  }
-
-
-  Map<String, List<ReturnDetailModel>> groupByMonth(
-      List<ReturnDetailModel> returns) {
-    final Map<String, List<ReturnDetailModel>> grouped = {};
-    for (var ret in returns) {
-      final key = "${_monthName(ret.date.month)} ${ret.date.year}";
-      grouped.putIfAbsent(key, () => []).add(ret);
-    }
-    return grouped;
-  }
-
-  String _monthName(int month) {
-    const months = [
-      "Jan","Feb","Mar","Apr","May","Jun",
-      "Jul","Aug","Sep","Oct","Nov","Dec"
-    ];
-    return months[month - 1];
-  }
-
-  Widget _monthlyShimmer(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Month header
-        shimmerBox(
-          context: context,
-          height: 18,
-          width: 140,
-          margin: const EdgeInsets.symmetric(vertical: 12),
-        ),
-
-        // Return cards
-        shimmerBox(
-          context: context,
-          height: 80,
-          margin: const EdgeInsets.only(bottom: 8),
-        ),
-        shimmerBox(
-          context: context,
-          height: 80,
-          margin: const EdgeInsets.only(bottom: 8),
-        ),
-        shimmerBox(
-          context: context,
-          height: 80,
-        ),
-
-        // Monthly footer
-        shimmerBox(
-          context: context,
-          height: 56,
-          margin: const EdgeInsets.only(top: 10, bottom: 20),
-        ),
-      ],
-    );
-  }
-
-  Widget _shimmerList(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: List.generate(
-        3, // show 3 months shimmer
-            (_) => _monthlyShimmer(context),
+  Widget _buildEmpty(AppColors colors) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.receipt_long_outlined,
+              size: 48, color: colors.secondaryText),
+          const SizedBox(height: 14),
+          Text(
+            "No return records for ${widget.year}",
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              color: colors.secondaryText,
+            ),
+          ),
+        ],
       ),
     );
   }
 
+  // ─── Shimmer ───────────────────────────────────────────────────────────────
+
+  Widget _buildShimmer(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: List.generate(
+        3,
+            (_) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            shimmerBox(
+              context: context,
+              height: 18,
+              width: 140,
+              margin: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            shimmerBox(context: context, height: 72,
+                margin: const EdgeInsets.only(bottom: 8)),
+            shimmerBox(context: context, height: 72,
+                margin: const EdgeInsets.only(bottom: 8)),
+            shimmerBox(context: context, height: 48,
+                margin: const EdgeInsets.only(top: 4, bottom: 20)),
+          ],
+        ),
+      ),
+    );
+  }
 }

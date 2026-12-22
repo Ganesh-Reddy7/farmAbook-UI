@@ -37,10 +37,14 @@ class LoanService {
       }
 
       final user = jsonDecode(userData);
-      final userId = user['id'];
+      final farmerId = user['legacyFarmerId'];
+      if (farmerId == null) {
+        log("Farmer ID missing - sign in again");
+        return false;
+      }
 
       final body = jsonEncode({
-        "farmerId": userId,
+        "farmerId": farmerId,
         "source": source,
         "principal": amount,
         "interestRate": interest,
@@ -81,7 +85,11 @@ class LoanService {
       }
 
       final user = jsonDecode(userData);
-      final farmerId = user['id'];
+      final farmerId = user['legacyFarmerId'];
+      if (farmerId == null) {
+        log("Farmer ID missing - sign in again");
+        return [];
+      }
 
       final uri = Uri.parse("$baseUrl/loans/farmer/$farmerId/type?isGiven=$isGiven");
 
@@ -120,7 +128,11 @@ class LoanService {
       }
 
       final user = jsonDecode(userData);
-      final farmerId = user['id'];
+      final farmerId = user['legacyFarmerId'];
+      if (farmerId == null) {
+        log("Farmer ID missing - sign in again");
+        return [];
+      }
 
       final uri = Uri.parse("$baseUrl/loans/farmer/$farmerId");
 

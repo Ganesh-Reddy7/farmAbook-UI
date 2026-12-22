@@ -19,7 +19,7 @@ class CommonBarChart extends StatefulWidget {
   final String? legend1;
   final String? legend2;
 
-  final bool isLoading; // 👈 NEW FLAG
+  final bool isLoading;
 
   const CommonBarChart({
     Key? key,
@@ -34,7 +34,7 @@ class CommonBarChart extends StatefulWidget {
     this.barColor2 = Colors.orangeAccent,
     this.barWidth = 20,
     this.height = 270,
-    this.isLoading = false, // 👈 DEFAULT FALSE
+    this.isLoading = false,
   }) : super(key: key);
 
   @override

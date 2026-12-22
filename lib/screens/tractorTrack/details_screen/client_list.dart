@@ -75,7 +75,7 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
     final colors = AppColors.fromTheme(isDark);
 
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.card,
       appBar: _buildAppBar(colors),
       body: isLoading
           ? Center(
@@ -107,7 +107,7 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
   AppBar _buildAppBar(AppColors colors) {
     return AppBar(
       elevation: 0,
-      backgroundColor: colors.background,
+      backgroundColor: colors.card,
       leading: IconButton(
         icon: Icon(Icons.arrow_back, color: colors.text),
         onPressed: () => Navigator.pop(context),

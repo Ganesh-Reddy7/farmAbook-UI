@@ -75,7 +75,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-     - assets/icon/Main_Icon.png
+     - assets/icon/Upgraded_Icon.png
      - .env
 
   # To add assets to your application, add an assets section, like this:
@@ -111,4 +111,4 @@ flutter:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/icon/Main_Icon.png"
+  image_path: "assets/icon/Upgraded_Icon.png"

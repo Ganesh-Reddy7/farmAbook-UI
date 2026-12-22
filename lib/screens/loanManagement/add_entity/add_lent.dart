@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../services/loan_service.dart';
+import '../../../theme/app_colors.dart';
 import '../../../widgets/FrostedInput.dart';
 
 class AddLoanScreen extends StatefulWidget {
@@ -40,12 +41,12 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
+    final colors = AppColors.fromTheme(isDark);
     final Color accent = widget.isGiven ? (isDark ? Colors.greenAccent.shade200 : Colors.green.shade700) : (isDark ? Colors.redAccent.shade200 : Colors.red.shade700);
     final String title = widget.isGiven ? "Add Lent Loan" : "Add Debt";
 
     return Scaffold(
-      backgroundColor: scaffoldBg,
+      backgroundColor: colors.card,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -176,7 +177,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                               "Add",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: Colors.white, // change this to what you want
+                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

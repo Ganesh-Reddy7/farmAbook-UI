@@ -3,6 +3,7 @@ import 'package:farmabook/screens/loanManagement/detail_screen/loan_detail_scree
 import 'package:farmabook/services/loan_service.dart';
 import 'package:flutter/material.dart';
 import '../../models/lentDto.dart';
+import '../../theme/app_colors.dart';
 import '../../utils/slide_route.dart';
 
 class MaturityBondsScreen extends StatefulWidget {
@@ -103,21 +104,17 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
-    final Color primaryText = isDark ? Colors.white : Colors.black87;
-    final Color secondaryText =
-    isDark ? Colors.grey.shade300 : Colors.grey.shade700;
-    final Color accent =
-    isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
+    final colors = AppColors.fromTheme(isDark);
+    final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
 
     return Scaffold(
-      backgroundColor: scaffoldBg,
+      backgroundColor: colors.card,
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
         onRefresh: _onRefresh,
         color: accent,
-        backgroundColor: scaffoldBg,
+        backgroundColor: colors.card,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(), // ✅ REQUIRED
           padding: const EdgeInsets.all(16),
@@ -127,7 +124,7 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
               "$totalBonds",
               Icons.bar_chart,
               Colors.blue,
-              primaryText,
+              colors.primaryText,
               fullWidth: true,
             ),
             const SizedBox(height: 12),
@@ -140,7 +137,7 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
                     "$lentCount",
                     Icons.upload,
                     accent,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -150,7 +147,7 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
                     "$debtCount",
                     Icons.download,
                     Colors.red,
-                    primaryText,
+                    colors.primaryText,
                   ),
                 ),
               ],
@@ -176,11 +173,11 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
                     applyFilter();
                   });
                 },
-                style: TextStyle(fontSize: 14, color: primaryText),
+                style: TextStyle(fontSize: 14, color: colors.primaryText),
                 decoration: InputDecoration(
                   hintText: 'Search by Bond Source',
-                  hintStyle: TextStyle(color: secondaryText, fontSize: 14),
-                  prefixIcon: Icon(Icons.search, size: 20, color: secondaryText),
+                  hintStyle: TextStyle(color: colors.secondaryText, fontSize: 14),
+                  prefixIcon: Icon(Icons.search, size: 20, color: colors.secondaryText),
                   filled: true,
                   fillColor: Colors.white12,
                   isDense: true,
@@ -195,7 +192,7 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: primaryText),
+                    borderSide: BorderSide(color: colors.primaryText),
                   ),
                 ),
               ),
@@ -269,8 +266,7 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
                     setState(() {
                       if (selectedFilter == BondFilter.all) {
                         selectedFilter = BondFilter.lent;
-                      } else if (selectedFilter ==
-                          BondFilter.lent) {
+                      } else if (selectedFilter == BondFilter.lent) {
                         selectedFilter = BondFilter.debt;
                       } else {
                         selectedFilter = BondFilter.all;
@@ -298,11 +294,11 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
             const SizedBox(height: 12),
 
             if (filteredBonds.isEmpty)
-              _buildNoDataCard(secondaryText)
+              _buildNoDataCard(colors.secondaryText)
             else
               ...filteredBonds.map(
                     (bond) =>
-                    _buildBondCard(bond, accent, secondaryText),
+                    _buildBondCard(bond, accent, colors.secondaryText),
               ),
           ],
         ),
@@ -426,14 +422,8 @@ class _MaturityBondsScreenState extends State<MaturityBondsScreen> with Automati
   }
 
   // Bond Card
-  Widget _buildBondCard(
-      LentLoanDTO bond,
-      Color primaryText,
-      Color secondaryText,
-      ) {
-    final Color accentColor =
-    bond.isGiven == true ? Colors.blue : Colors.red;
-
+  Widget _buildBondCard(LentLoanDTO bond, Color primaryText, Color secondaryText,) {
+    final Color accentColor = bond.isGiven == true ? Colors.blue : Colors.red;
     final TextStyle titleStyle = TextStyle(
       color: primaryText,
       fontWeight: FontWeight.bold,

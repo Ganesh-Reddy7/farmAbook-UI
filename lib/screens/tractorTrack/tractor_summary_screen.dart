@@ -1,6 +1,8 @@
+import 'package:farmabook/screens/tractorTrack/tractorSchedule/tractorScheduleHome.dart';
 import 'package:flutter/material.dart';
 import '../../services/TractorService/tractor_service.dart';
 import '../../theme/app_colors.dart';
+import '../../utils/slide_route.dart';
 import '../../widgets/NegativeBarChart.dart';
 import '../../widgets/barChart.dart';
 import '../../widgets/sectionTitle.dart';
@@ -128,6 +130,17 @@ class _TractorSummaryScreenState extends State<TractorSummaryScreen> with Automa
               ),
             ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.green,
+        child: const Icon(Icons.schedule_outlined, color: Colors.white),
+        onPressed: () {
+          Navigator.of(context).push(
+            SlideFromRightRoute(
+              page: const TractorDashboard(),
+            ),
+          ).then((_) => _loadSummaryData());
+        },
       ),
     );
   }

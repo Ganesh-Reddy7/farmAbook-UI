@@ -23,9 +23,12 @@ class TractorService {
       throw Exception("User not authenticated. Please login again.");
     }
 
-    final farmerId = jsonDecode(userData)['id'].toString();
+    final farmerId = jsonDecode(userData)['legacyFarmerId'];
+    if (farmerId == null) {
+      throw Exception("Farmer details missing. Please login again.");
+    }
 
-    return {"token": token, "farmerId": farmerId};
+    return {"token": token, "farmerId": farmerId.toString()};
   }
 
   // ---------------------------------------------------------------------------
@@ -277,7 +280,7 @@ class TractorService {
         "acresWorked": returnData["acresWorked"],
         "amountEarned": returnData["amountEarned"],
         "notes": returnData["notes"],
-        "clientId": returnData["clientId"] ?? 0,
+        "clientId": returnData["clientId"], // null = walk-in client, uses clientName
       };
 
       log("ADD RETURN → ${jsonEncode(body)}");
@@ -533,7 +536,7 @@ class TractorService {
     String base = "$baseUrl/tractor/monthly?farmerId=$farmerId&year=$year";
     late Uri url;
     if(tractorId != null){
-      url = Uri.parse("$base?tractorId=$tractorId");
+      url = Uri.parse("$base&tractorId=$tractorId");
     }else{
       url = Uri.parse("$base");
     }

@@ -13,9 +13,6 @@ class ProfileScreen extends StatelessWidget {
     required this.onToggleTheme,
   }) : super(key: key);
 
-  // ------------------------------
-  // LOGOUT HANDLER
-  // ------------------------------
   void _logout(BuildContext context) async {
     await SessionService().logout();
     if (!context.mounted) return;
@@ -58,9 +55,6 @@ class ProfileScreen extends StatelessWidget {
         ],
       ),
 
-      // ------------------------------
-      // BODY
-      // ------------------------------
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -154,9 +148,6 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // ------------------------------
-  // REUSABLE DETAIL TILE
-  // ------------------------------
   Widget _buildDetailTile(
       BuildContext context, {
         required IconData icon,
@@ -203,9 +194,6 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// ------------------------
-// THEME CLASS (Same as other screens)
-// ------------------------
 class _AppColors {
   final Color background;
   final Color card;

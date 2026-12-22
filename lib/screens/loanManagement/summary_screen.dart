@@ -59,9 +59,6 @@ class _SummaryScreenState extends State<SummaryScreen> with AutomaticKeepAliveCl
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
-
-    final primary = isDark ? Colors.white : Colors.black87;
-    final secondary = isDark ? Colors.white70 : Colors.grey.shade600;
     final cardBg = isDark ? Colors.white.withOpacity(0.05) : Colors.white;
 
     final lent = loans.where((l) => l.isGiven == true && l.isClosed == false).toList();
@@ -89,8 +86,8 @@ class _SummaryScreenState extends State<SummaryScreen> with AutomaticKeepAliveCl
               children: [
                 _pieSection(
                   title: "Loan Distribution",
-                  primary: primary,
-                  secondary: secondary,
+                  primary: colors.primaryText,
+                  secondary: colors.secondaryText,
                   cardBg: cardBg,
                   isCount: true,
                   sections: [
@@ -100,8 +97,8 @@ class _SummaryScreenState extends State<SummaryScreen> with AutomaticKeepAliveCl
                 ),
                 _pieSection(
                   title: "Lent Breakdown",
-                  primary: primary,
-                  secondary: secondary,
+                  primary: colors.primaryText,
+                  secondary: colors.secondaryText,
                   cardBg: cardBg,
                   sections: [
                     _pie(sumPrincipal(lent), Colors.blueAccent, "Principal"),
@@ -111,8 +108,8 @@ class _SummaryScreenState extends State<SummaryScreen> with AutomaticKeepAliveCl
 
                 _pieSection(
                   title: "Debt Breakdown",
-                  primary: primary,
-                  secondary: secondary,
+                  primary: colors.primaryText,
+                  secondary: colors.secondaryText,
                   cardBg: cardBg,
                   sections: [
                     _pie(sumPrincipal(debt), Colors.redAccent, "Principal"),
@@ -123,22 +120,22 @@ class _SummaryScreenState extends State<SummaryScreen> with AutomaticKeepAliveCl
                 _loanSection(
                   "Lent Loans",
                   lent,
-                  primary,
-                  secondary,
+                  colors.primaryText,
+                  colors.secondaryText,
                   widget.onSeeAllLent,
                 ),
                 _loanSection(
                   "Debt Loans",
                   debt,
-                  primary,
-                  secondary,
+                  colors.primaryText,
+                  colors.secondaryText,
                   widget.onSeeAllDebt,
                 ),
                 _loanSection(
                   "Near Maturity Loans",
                   near,
-                  primary,
-                  secondary,
+                  colors.primaryText,
+                  colors.secondaryText,
                   widget.onSeeAllMaturity,
                 ),
               ],

@@ -17,8 +17,11 @@ class InterestService {
       throw Exception("User not authenticated. Please login again.");
     }
 
-    final farmerId = jsonDecode(userData)['id'].toString();
-    return {"token": token, "farmerId": farmerId};
+    final farmerId = jsonDecode(userData)['legacyFarmerId'];
+    if (farmerId == null) {
+      throw Exception("Farmer details missing. Please login again.");
+    }
+    return {"token": token, "farmerId": farmerId.toString()};
   }
 
   String get baseUrl => dotenv.env['API_BASE_URL']!;

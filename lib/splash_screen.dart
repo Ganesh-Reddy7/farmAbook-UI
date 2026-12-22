@@ -153,7 +153,7 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                     child: ClipOval(
                       child: Image.asset(
-                        "assets/icon/Main_Icon.png",
+                        "assets/icon/Upgraded_Icon.png",
                         fit: BoxFit.contain,
                       ),
                     ),

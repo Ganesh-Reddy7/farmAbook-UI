@@ -56,27 +56,18 @@ class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMi
         temp = allLoans.where((loan) => loan.nearMaturity == true).toList();
         break;
     }
-
     // Search
     if (searchQuery.isNotEmpty) {
-      temp = temp
-          .where((loan) =>
-          (loan.source ?? '')
-              .toLowerCase()
-              .contains(searchQuery.toLowerCase()))
-          .toList();
+      temp = temp.where((loan) => (loan.source ?? '').toLowerCase().contains(searchQuery.toLowerCase())).toList();
     }
-
     // Sort
     if (selectedSort != null) {
       switch (selectedSort!) {
         case LoanSort.amount:
-          temp.sort(
-                  (a, b) => (b.principal ?? 0).compareTo(a.principal ?? 0));
+          temp.sort((a, b) => (b.principal ?? 0).compareTo(a.principal ?? 0));
           break;
         case LoanSort.interest:
-          temp.sort((a, b) =>
-              (b.currentInterest ?? 0).compareTo(a.currentInterest ?? 0));
+          temp.sort((a, b) => (b.currentInterest ?? 0).compareTo(a.currentInterest ?? 0));
           break;
         case LoanSort.maturity:
           temp.sort((a, b) {
@@ -94,32 +85,20 @@ class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMi
           break;
       }
     }
-
     filteredLoans = temp;
   }
-
   // Dynamic card values based on toggle
   int get totalLent {
     final activeLoans = allLoans.where((e) => e.isClosed == false).toList();
     switch (selectedAmountType) {
       case AmountType.actual:
-        return activeLoans.fold(
-          0,
-              (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),
-        );
+        return activeLoans.fold(0, (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),);
       case AmountType.updatedPrincipal:
-        return activeLoans.fold(
-          0,
-              (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),
-        );
+        return activeLoans.fold(0, (sum, e) => sum + (e.remainingPrincipal?.toInt() ?? 0),);
       case AmountType.returns:
-        return activeLoans.fold(
-          0,
-              (sum, e) => sum + (e.currentInterest?.toInt() ?? 0),
-        );
+        return activeLoans.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0),);
       case AmountType.total:
-        return activeLoans.fold(
-          0,
+        return activeLoans.fold(0,
               (sum, e) => sum +
               ((e.remainingPrincipal ?? 0).toInt() +
                   (e.currentInterest ?? 0).toInt()),
@@ -127,12 +106,10 @@ class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMi
     }
   }
 
-  int get totalInterest =>
-      allLoans.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
+  int get totalInterest => allLoans.fold(0, (sum, e) => sum + (e.currentInterest?.toInt() ?? 0));
   int get activeCount => allLoans.where((e) => e.isClosed != true).length;
   int get closedCount => allLoans.where((e) => e.isClosed == true).length;
-  int get nearMaturityCount =>
-      allLoans.where((e) => e.nearMaturity == true).length;
+  int get nearMaturityCount => allLoans.where((e) => e.nearMaturity == true).length;
 
   Future<void> _refreshLoans() async => fetchLentLoans();
 
@@ -153,15 +130,10 @@ class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMi
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
-    final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
-    final Color primaryText = isDark ? Colors.white : Colors.black87;
-    final Color secondaryText =
-    isDark ? Colors.grey.shade300 : Colors.grey.shade700;
-    final Color accent =
-    isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
+    final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
 
     return Scaffold(
-      backgroundColor: scaffoldBg,
+      backgroundColor: colors.card,
       body: RefreshIndicator(
         onRefresh: _refreshLoans,
         backgroundColor: colors.card,
@@ -362,9 +334,9 @@ class _LentScreenState extends State<LentScreen> with AutomaticKeepAliveClientMi
             ),
             const SizedBox(height: 12),
             if (filteredLoans.isEmpty)
-              _noDataContainer(scaffoldBg, secondaryText)
+              _noDataContainer(colors.card, colors.secondaryText)
             else
-              ...filteredLoans.map((loan) => _buildLoanCard(loan, accent, primaryText, secondaryText)),
+              ...filteredLoans.map((loan) => _buildLoanCard(loan, accent, colors.primaryText, colors.secondaryText)),
           ],
         ),
       ),

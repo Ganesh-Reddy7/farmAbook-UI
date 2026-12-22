@@ -1,5 +1,3 @@
-import 'dart:ui';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../../models/investment.dart';
@@ -15,26 +13,24 @@ import 'worker_list_screen.dart';
 
 class InvestmentsScreen extends StatefulWidget {
   final VoidCallback? onDataChanged;
-
-  const InvestmentsScreen({
-    this.onDataChanged,
-    Key? key,
-  }) : super(key: key);
+  const InvestmentsScreen({this.onDataChanged, Key? key}) : super(key: key);
 
   @override
   _InvestmentsScreenState createState() => _InvestmentsScreenState();
 }
 
-class _InvestmentsScreenState extends State<InvestmentsScreen> with AutomaticKeepAliveClientMixin{
+class _InvestmentsScreenState extends State<InvestmentsScreen>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
+
   int _selectedYear = DateTime.now().year;
   bool _isLineChart = false;
+
   Map<int, List<Investment>> investmentsByYear = {};
   Map<int, double> yearlyInvestments = {};
   List<double> chartInvestments = [];
   List<String> chartYears = [];
-
 
   @override
   void initState() {
@@ -49,8 +45,8 @@ class _InvestmentsScreenState extends State<InvestmentsScreen> with AutomaticKee
       endYear: DateTime.now().year,
     );
     setState(() {
-      chartYears = fetched.map<String>((y) => y.year.toString()).toList();
-      chartInvestments = fetched.map<double>((y) => y.totalAmount.toDouble()).toList();
+      chartYears        = fetched.map<String>((y) => y.year.toString()).toList();
+      chartInvestments  = fetched.map<double>((y) => y.totalAmount.toDouble()).toList();
       yearlyInvestments = {for (var e in fetched) e.year: e.totalAmount};
     });
   }
@@ -60,445 +56,851 @@ class _InvestmentsScreenState extends State<InvestmentsScreen> with AutomaticKee
       year: year,
       includeWorkers: includeWorkers,
     );
-    setState(() {
-      investmentsByYear[year] = fetched;
-    });
+    setState(() => investmentsByYear[year] = fetched);
   }
 
-  Future<void> _refreshCurrentYearInvestments() async {
+  Future<void> _refresh() async {
     await _fetchInvestmentsForYear(_selectedYear, true);
-    if (widget.onDataChanged != null) {
-      widget.onDataChanged!();
-    }
+    widget.onDataChanged?.call();
   }
+
+  String _fmt(num v) {
+    final a = v.abs();
+    if (a >= 10000000) return "${(a / 10000000).toStringAsFixed(1)}Cr";
+    if (a >= 100000)   return "${(a / 100000).toStringAsFixed(1)}L";
+    if (a >= 1000)     return "${(a / 1000).toStringAsFixed(1)}K";
+    return a.toStringAsFixed(0);
+  }
+
+  String _formatDate(DateTime d) =>
+      "${d.day.toString().padLeft(2, '0')} ${_monthName(d.month)} ${d.year}";
+
+  String _monthName(int m) {
+    const months = [
+      "Jan","Feb","Mar","Apr","May","Jun",
+      "Jul","Aug","Sep","Oct","Nov","Dec"
+    ];
+    return months[m - 1];
+  }
+
+  static const _pieColors = [
+    Color(0xFFFF9800), Color(0xFF2196F3), Color(0xFF4CAF50),
+    Color(0xFF9C27B0), Color(0xFFE91E63), Color(0xFF00BCD4),
+    Color(0xFFFF5722), Color(0xFF8BC34A), Color(0xFF3F51B5),
+    Color(0xFF009688),
+  ];
+
+  Color _pieColor(int i) => _pieColors[i % _pieColors.length];
+
+  // ─── Build ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness != Brightness.dark;
-    final colors = AppColors.fromTheme(isDark);
-    final currentYearInvestments = investmentsByYear[_selectedYear] ?? [];
-    final totalInvestment = currentYearInvestments.fold<double>(
-      0.0,
-          (sum, inv) => sum + inv.amount,
-    );
-    final totalRemaining = currentYearInvestments.fold<double>(
-      0.0,
-          (sum, inv) => sum + (inv.remainingAmount ?? 0.0),
-    );
-    final lastFiveYears = List.generate(5, (i) => DateTime.now().year - i).reversed.toList();
+    super.build(context);
+    final isDark       = Theme.of(context).brightness != Brightness.dark;
+    final colors       = AppColors.fromTheme(isDark);
+    final investments  = investmentsByYear[_selectedYear] ?? [];
+    final total        = investments.fold<double>(0, (s, i) => s + i.amount);
+    final pending      = investments.fold<double>(0, (s, i) => s + (i.remainingAmount ?? 0));
+    final paid         = total - pending;
+    final years        = List.generate(5, (i) => DateTime.now().year - i)
+        .reversed.toList();
+
     return Scaffold(
       backgroundColor: colors.card,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: IconThemeData(color: colors.primaryText),
-        title: SectionTitle(title: "Investments", isDark: isDark , fontSize:16),
-        actions: [
-          IconButton(
-            icon: Icon(
-              _isLineChart ? Icons.bar_chart : Icons.show_chart,
-              color: colors.accent,
-            ),
-            onPressed: () => setState(() => _isLineChart = !_isLineChart),
-          )
-        ],
-      ),
+      appBar: _buildAppBar(isDark, colors),
+      floatingActionButton: _buildFab(colors),
       body: RefreshIndicator(
-        onRefresh: _refreshCurrentYearInvestments,
+        onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 12),
-              if(_isLineChart)
-                  CommonLineChart(
-                  isDark: isDark,
-                  labels: chartYears,
-                  values: chartInvestments,
-                  legend1: "Total Investment",
-                  lineColor1: Colors.orange,
-                )
-              else
-                CommonBarChart(
-                  isDark: isDark,
-                  chartBg: colors.card,
-                  labels: chartYears,
-                  values: chartInvestments,
-                  legend1: "Total Investment",
-                  barColor: Colors.orange,
-                  barWidth: 16,
-                ),
-              const SizedBox(height: 12),
-              Divider(color: colors.divider),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SectionTitle(title: "Select Year:", isDark: isDark , fontSize:16),
-                  GestureDetector(
-                    onTap: () async {
-                      final selectedYear = await CommonBottomSheetSelector.show<int>(
-                        context: context,
-                        title: "Select Year",
-                        items: lastFiveYears,
-                        displayText: (year) => year.toString(),
-                        backgroundColor: colors.card,
-                        textColor: colors.primaryText,
-                        selected: _selectedYear,
-                      );
-                      if (selectedYear != null) {
-                        setState(() => _selectedYear = selectedYear);
-                        _fetchInvestmentsForYear(selectedYear, true);
-                      }
-                    },
-                    child: Row(
-                      children: [
-                        Text(
-                          _selectedYear.toString(),
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: colors.primaryText,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Icon(Icons.arrow_drop_down, color: colors.primaryText),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              _totalAndPendingCard(totalInvestment, totalRemaining , colors),
+              // 1. Chart
+              RepaintBoundary(child: _buildChart(isDark, colors)),
               const SizedBox(height: 20),
-              _investmentPieChart(currentYearInvestments, totalInvestment , colors),
-              const SizedBox(height: 20),
-              SectionTitle(title: "Investments in $_selectedYear:", isDark: isDark , fontSize:16),
-              const SizedBox(height: 20),
-              currentYearInvestments.isEmpty
-                  ? _noInvestmentsCard(colors)
-                  : Column(children: currentYearInvestments.map((inv) => _investmentCard(inv , colors)).toList(),
-              ),
+
+              // 2. Year selector
+              _buildYearRow(colors, years),
+              const SizedBox(height: 12),
+
+              // 3. KPI cards  — Total + Pending + Paid
+              _buildKpiCards(total, pending, paid, colors),
+              const SizedBox(height: 24),
+
+              // 4. Pie
+              _buildPieSection(isDark, colors, investments, total),
+              const SizedBox(height: 24),
+
+              // 5. List
+              _buildListSection(isDark, colors, investments, total),
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        mini: true,
-        backgroundColor: colors.accent,
-        heroTag: "add-investment",
-        onPressed: () async {
-          final result = await Navigator.of(context).push(
-            SlideFromRightRoute(
-              page: AddInvestmentScreen(
-              ),
+    );
+  }
+
+  // ─── AppBar ────────────────────────────────────────────────────────────────
+
+  PreferredSizeWidget _buildAppBar(bool isDark, AppColors colors) {
+    return AppBar(
+      backgroundColor: colors.card,
+      elevation: 0,
+      iconTheme: IconThemeData(color: colors.primaryText),
+      titleSpacing: 0,
+      title: SectionTitle(title: "Investments", isDark: isDark, fontSize: 18),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(0.5),
+        child: Divider(
+            height: 0.5,
+            thickness: 0.5,
+            color: colors.border.withOpacity(0.3)),
+      ),
+      actions: [
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          transitionBuilder: (child, anim) =>
+              ScaleTransition(scale: anim, child: child),
+          child: IconButton(
+            key: ValueKey(_isLineChart),
+            icon: Icon(
+              _isLineChart ? Icons.bar_chart_rounded : Icons.show_chart_rounded,
+              color: colors.accent,
             ),
-          );
-          if (result == true) {
-            _refreshCurrentYearInvestments();
-          }
-        },
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
-    );
-  }
-
-  Widget _totalAndPendingCard(double total, double pending , AppColors colors) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          colors: [
-            colors.cardGradientStart.withOpacity(0.1),
-            colors.cardGradientEnd.withOpacity(0.05),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(color: colors.border.withOpacity(0.3)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _totalPendingColumn(
-              icon: Icons.account_balance_wallet,
-              iconBg: colors.accent.withOpacity(0.2),
-              amount: total,
-              title: "Total Investment",
-              amountColor: colors.accent,
-              colors: colors
+            onPressed: () => setState(() => _isLineChart = !_isLineChart),
           ),
-          Container(width: 1, height: 60, color: colors.border.withOpacity(0.3)),
-          _totalPendingColumn(
-              icon: Icons.pending_actions,
-              iconBg: Colors.orange.withOpacity(0.2),
-              amount: pending,
-              title: "Pending Amount",
-              amountColor: Colors.orange.shade700,
-              colors: colors
-          ),
-        ],
-      ),
-    );
-  }
-
-  Column _totalPendingColumn(
-      {required IconData icon,
-        required Color iconBg,
-        required double amount,
-        required String title,
-        required Color amountColor,
-        required AppColors colors
-      }) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-          child: Icon(icon, color: amountColor, size: 28),
-        ),
-        const SizedBox(height: 8),
-        Text(title, style: TextStyle(fontSize: 14, color: colors.secondaryText)),
-        const SizedBox(height: 4),
-        Text(
-          "₹${amount.toStringAsFixed(0)}",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: amountColor),
         ),
       ],
     );
   }
 
-  Widget _investmentPieChart(List<Investment> investments, double total , AppColors colors) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: colors.cardGradientStart.withOpacity(0.05),
-        border: Border.all(color: colors.border),
-      ),
-      child: SizedBox(
-        height: 220,
-        child: investments.isEmpty
-            ? Center(
-          child: Text(
-            "No pie chart data available",
-            style: TextStyle(
-                color: colors.secondaryText,
-                fontSize: 16,
-                fontWeight: FontWeight.bold),
+  // ─── FAB ───────────────────────────────────────────────────────────────────
+
+  Widget _buildFab(AppColors colors) {
+    return FloatingActionButton(
+      backgroundColor: colors.accent,
+      heroTag: "add-investment",
+      onPressed: () async {
+        final result = await Navigator.of(context).push(
+          SlideFromRightRoute(
+            page: AddInvestmentScreen(year: _selectedYear),
           ),
-        )
-            : PieChart(
-          PieChartData(
-            sections: investments.map((inv) {
-              final percentage = total > 0 ? (inv.amount / total) * 100 : 0.0;
-              return PieChartSectionData(
-                value: inv.amount,
-                color: Colors.primaries[investments.indexOf(inv) % Colors.primaries.length],
-                title:
-                "${inv.description}\n₹${inv.amount.toStringAsFixed(0)}\n${percentage.toStringAsFixed(1)}%",
-                radius: 60,
-                titleStyle: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              );
-            }).toList(),
-            centerSpaceRadius: 40,
-            sectionsSpace: 2,
-          ),
+        );
+        if (result == true) _refresh();
+      },
+      child: const Icon(Icons.add, color: Colors.white),
+    );
+  }
+
+  // ─── Chart ─────────────────────────────────────────────────────────────────
+
+  Widget _buildChart(bool isDark, AppColors colors) {
+    if (chartYears.isEmpty) {
+      return SizedBox(
+        height: 80,
+        child: Center(
+          child: Text("No chart data",
+              style: TextStyle(color: colors.secondaryText)),
         ),
+      );
+    }
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      switchInCurve: Curves.easeIn,
+      switchOutCurve: Curves.easeOut,
+      child: _isLineChart
+          ? CommonLineChart(
+        key: const ValueKey('line'),
+        isDark: isDark,
+        labels: chartYears,
+        values: chartInvestments,
+        legend1: "Total Investment",
+        lineColor1: Colors.orange,
+      )
+          : CommonBarChart(
+        key: const ValueKey('bar'),
+        isDark: isDark,
+        chartBg: colors.card,
+        labels: chartYears,
+        values: chartInvestments,
+        legend1: "Total Investment",
+        barColor: Colors.orange,
+        barWidth: 18,
       ),
     );
   }
 
-  Widget _noInvestmentsCard(AppColors colors) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      margin: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            colors.cardGradientStart.withOpacity(0.1),
-            colors.cardGradientEnd.withOpacity(0.05),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.border.withOpacity(0.3)),
-      ),
-      child: Column(
-        children: [
-          Icon(Icons.info_outline, size: 40, color: colors.accent),
-          const SizedBox(height: 12),
-          Text(
-            "No investments available",
-            style: TextStyle(
-                fontSize: 16, fontWeight: FontWeight.bold, color: colors.secondaryText),
+  // ─── Year Row ──────────────────────────────────────────────────────────────
+
+  Widget _buildYearRow(AppColors colors, List<int> years) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Year Overview",
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: colors.primaryText,
           ),
-          const SizedBox(height: 6),
-          Text(
-            "Please add investments to view details.",
-            style: TextStyle(color: colors.secondaryText),
+        ),
+        GestureDetector(
+          onTap: () async {
+            final sel = await CommonBottomSheetSelector.show<int>(
+              context: context,
+              title: "Select Year",
+              items: years,
+              displayText: (y) => y.toString(),
+              backgroundColor: colors.card,
+              textColor: colors.primaryText,
+              selected: _selectedYear,
+            );
+            if (sel != null && sel != _selectedYear) {
+              setState(() => _selectedYear = sel);
+              _fetchInvestmentsForYear(sel, true);
+            }
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            decoration: BoxDecoration(
+              color: colors.cardGradientStart.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: colors.border.withOpacity(0.35)),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  _selectedYear.toString(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.primaryText,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Icon(Icons.keyboard_arrow_down_rounded,
+                    size: 18, color: colors.primaryText),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ─── KPI Cards ─────────────────────────────────────────────────────────────
+  //
+  //  Row 1 (full width):
+  //  ┌──────────────────────────────────────────────┐
+  //  │  💼 Total Investment   ₹2.4L     2024        │
+  //  └──────────────────────────────────────────────┘
+  //
+  //  Row 2 (half + half):
+  //  ┌──────────────────────┬───────────────────────┐
+  //  │  ✅ Paid             │  ⏳ Pending           │
+  //  │  ₹1.8L               │  ₹60K                 │
+  //  └──────────────────────┴───────────────────────┘
+
+  Widget _buildKpiCards(
+      double total, double pending, double paid, AppColors colors) {
+    return Column(
+      children: [
+        // ── Row 1: Total wide card ───────────────────────────────────────
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: Colors.orange.withOpacity(0.07),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+                color: Colors.orange.withOpacity(0.22), width: 0.8),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: Colors.orange.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 22,
+                  color: Colors.orange,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Total Investment",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.secondaryText,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      "₹${_fmt(total)}",
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.orange.shade800,
+                        height: 1.1,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      "${investmentsByYear[_selectedYear]?.length ?? 0} entries  ·  $_selectedYear",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.secondaryText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  _selectedYear.toString(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.orange.shade800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 10),
+
+        // ── Row 2: Paid + Pending ────────────────────────────────────────
+        Row(
+          children: [
+            Expanded(
+              child: _kpiSmallCard(
+                label: "Amount Paid",
+                value: "₹${_fmt(paid)}",
+                icon: Icons.check_circle_outline_rounded,
+                iconColor: Colors.green,
+                iconBg: Colors.green.withOpacity(0.12),
+                valueColor: Colors.green.shade700,
+                colors: colors,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _kpiSmallCard(
+                label: "Pending Amount",
+                value: "₹${_fmt(pending)}",
+                icon: Icons.pending_actions_outlined,
+                iconColor: Colors.orange.shade700,
+                iconBg: Colors.orange.withOpacity(0.12),
+                valueColor: Colors.orange.shade800,
+                colors: colors,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _kpiSmallCard({
+    required String    label,
+    required String    value,
+    required IconData  icon,
+    required Color     iconColor,
+    required Color     iconBg,
+    required Color     valueColor,
+    required AppColors colors,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.cardGradientStart.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border.withOpacity(0.22)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: iconBg,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 17, color: iconColor),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: colors.secondaryText,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: valueColor,
+                    height: 1.1,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _investmentCard(Investment inv , AppColors colors) {
-    final bool hasWorkers = inv.workers != null && inv.workers!.isNotEmpty;
+  // ─── Pie Section ───────────────────────────────────────────────────────────
 
-    final double screenW = MediaQuery.of(context).size.width;
-
-    // Dynamic responsive sizes
-    final double iconBox = screenW < 360 ? 34 : 40;
-    final double titleSize = screenW < 360 ? 14 : 15;
-    final double dateSize = screenW < 360 ? 12 : 13;
-    final double statusSize = screenW < 360 ? 12.5 : 13.5;
-    final double amountSize = screenW < 360 ? 16 : 17;
-
-    final Color paidColor = Colors.green.shade600;
-    final Color remainingColor = Colors.orange.shade700;
-
-    return GestureDetector(
-      onTap: () {
-        if (hasWorkers) {
-          Navigator.of(context).push(
-            SlideFromRightRoute(
-              page: WorkerListScreen(
-                investment: inv,
+  Widget _buildPieSection(bool isDark, AppColors colors,
+      List<Investment> investments, double total) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 3,
+              height: 18,
+              decoration: BoxDecoration(
+                color: Colors.orange,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
-          );
-        }
-      },
-      child: RepaintBoundary(
-        child: Container(
+            const SizedBox(width: 8),
+            Text(
+              "Expense Breakdown",
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: colors.primaryText,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
           padding: const EdgeInsets.all(16),
-          margin: const EdgeInsets.only(bottom: 12),
           decoration: BoxDecoration(
-            color: colors.cardGradientStart.withOpacity(0.07),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colors.border.withOpacity(0.25)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 6,
-                offset: const Offset(2, 3),
-              )
-            ],
+            color: colors.cardGradientStart.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: colors.border.withOpacity(0.2)),
           ),
-
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: investments.isEmpty
+              ? _buildEmptyState(
+            icon: Icons.pie_chart_outline_rounded,
+            message: "No expense data for $_selectedYear",
+            colors: colors,
+          )
+              : Row(
             children: [
-              Container(
-                width: iconBox,
-                height: iconBox,
-                decoration: BoxDecoration(
-                  color: colors.accent.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.work_outline,
-                  color: colors.accent,
-                  size: iconBox * 0.55,
+              // Pie
+              SizedBox(
+                width: 160,
+                height: 160,
+                child: PieChart(
+                  PieChartData(
+                    sections: investments.asMap().entries.map((e) {
+                      final pct = total > 0
+                          ? (e.value.amount / total * 100)
+                          : 0.0;
+                      return PieChartSectionData(
+                        value: e.value.amount,
+                        color: _pieColor(e.key),
+                        title: "${pct.toStringAsFixed(0)}%",
+                        radius: 52,
+                        titleStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      );
+                    }).toList(),
+                    centerSpaceRadius: 32,
+                    sectionsSpace: 2,
+                  ),
                 ),
               ),
-
-              const SizedBox(width: 14),
-
+              const SizedBox(width: 16),
+              // Legend
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      inv.description,
-                      style: TextStyle(
-                        color: colors.primaryText,
-                        fontSize: titleSize,
-                        fontWeight: FontWeight.w700,
+                  children: investments.asMap().entries.map((e) {
+                    final pct = total > 0
+                        ? (e.value.amount / total * 100)
+                        : 0.0;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: _pieColor(e.key),
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  e.value.description,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: colors.primaryText,
+                                  ),
+                                ),
+                                Text(
+                                  "₹${_fmt(e.value.amount)}  ·  ${pct.toStringAsFixed(1)}%",
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: colors.secondaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-
-                    const SizedBox(height: 4),
-
-                    Text(
-                      "Date: ${inv.date.year}-${inv.date.month.toString().padLeft(2, '0')}-${inv.date.day.toString().padLeft(2, '0')}",
-                      style: TextStyle(
-                        color: colors.secondaryText,
-                        fontSize: dateSize,
-                      ),
-                    ),
-
-                    const SizedBox(height: 6),
-
-                    if (inv.remainingAmount != null)
-                      Text(
-                        inv.remainingAmount! > 0
-                            ? "Remaining: ₹${inv.remainingAmount!.toStringAsFixed(0)}"
-                            : "Fully Paid",
-                        style: TextStyle(
-                          fontSize: statusSize,
-                          fontWeight: FontWeight.w600,
-                          color: inv.remainingAmount! > 0
-                              ? remainingColor
-                              : paidColor,
-                        ),
-                      ),
-                  ],
+                    );
+                  }).toList(),
                 ),
               ),
-
-              const SizedBox(width: 10),
-
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  // AMOUNT
-                  Text(
-                    "₹${inv.amount.toStringAsFixed(0)}",
-                    style: TextStyle(
-                      fontSize: amountSize,
-                      fontWeight: FontWeight.bold,
-                      color: colors.accent,
-                    ),
-                  ),
-
-                  if (hasWorkers) ...[
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.people,
-                          size: 18,
-                          color: colors.accent,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          "${inv.workers!.length}",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: colors.accent,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      ],
-                    )
-                  ]
-                ],
-              )
             ],
           ),
         ),
+      ],
+    );
+  }
+
+  // ─── List Section ──────────────────────────────────────────────────────────
+
+  Widget _buildListSection(bool isDark, AppColors colors,
+      List<Investment> investments, double total) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 3,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: Colors.orange,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  "Investments in $_selectedYear",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: colors.primaryText,
+                  ),
+                ),
+              ],
+            ),
+            if (investments.isNotEmpty)
+              Container(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  "${investments.length} entries",
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.orange.shade700,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        investments.isEmpty
+            ? _buildEmptyState(
+          icon: Icons.account_balance_wallet_outlined,
+          message: "No investments for $_selectedYear",
+          subMessage: "Tap + to add an investment",
+          colors: colors,
+        )
+            : Column(
+          children: investments
+              .map((inv) => _buildInvestmentCard(inv, total, colors))
+              .toList(),
+        ),
+      ],
+    );
+  }
+
+  // ─── Investment Card ───────────────────────────────────────────────────────
+
+  Widget _buildInvestmentCard(
+      Investment inv, double total, AppColors colors) {
+    final hasWorkers  = inv.workers != null && inv.workers!.isNotEmpty;
+    final isPaid      = (inv.remainingAmount ?? 0) == 0;
+    final remaining   = inv.remainingAmount ?? 0;
+    final barWidth    = total > 0 ? (inv.amount / total) : 0.0;
+
+    return RepaintBoundary(
+      child: GestureDetector(
+        onTap: () {
+          if (hasWorkers) {
+            Navigator.of(context).push(
+              SlideFromRightRoute(
+                page: WorkerListScreen(investment: inv),
+              ),
+            );
+          }
+        },
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: colors.cardGradientStart.withOpacity(0.07),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: colors.border.withOpacity(0.22)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ── Top row ──────────────────────────────────────────────
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Icon
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(Icons.work_outline_rounded,
+                        size: 20, color: Colors.orange.shade700),
+                  ),
+                  const SizedBox(width: 12),
+
+                  // Description + date
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          inv.description,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: colors.primaryText,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          _formatDate(inv.date),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: colors.secondaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Amount + workers badge
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "₹${_fmt(inv.amount)}",
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.orange.shade800,
+                        ),
+                      ),
+                      if (hasWorkers) ...[
+                        const SizedBox(height: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: colors.accent.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.people_outline_rounded,
+                                  size: 12, color: colors.accent),
+                              const SizedBox(width: 3),
+                              Text(
+                                "${inv.workers!.length}",
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.accent,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              // ── Progress bar ─────────────────────────────────────────
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: barWidth.clamp(0.0, 1.0),
+                  minHeight: 4,
+                  backgroundColor: colors.border.withOpacity(0.25),
+                  valueColor: AlwaysStoppedAnimation(Colors.orange.shade400),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // ── Status row ───────────────────────────────────────────
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Payment status
+                  Row(
+                    children: [
+                      Icon(
+                        isPaid
+                            ? Icons.check_circle_outline_rounded
+                            : Icons.pending_actions_outlined,
+                        size: 13,
+                        color: isPaid
+                            ? Colors.green.shade600
+                            : Colors.orange.shade700,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        isPaid
+                            ? "Fully Paid"
+                            : "Pending: ₹${_fmt(remaining)}",
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: isPaid
+                              ? Colors.green.shade600
+                              : Colors.orange.shade700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  // Share of total
+                  Text(
+                    "${(barWidth * 100).toStringAsFixed(1)}% of total",
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: colors.secondaryText,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ─── Empty State ───────────────────────────────────────────────────────────
+
+  Widget _buildEmptyState({
+    required IconData  icon,
+    required String    message,
+    String?            subMessage,
+    required AppColors colors,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 36),
+      decoration: BoxDecoration(
+        color: colors.cardGradientStart.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border.withOpacity(0.18)),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 38, color: colors.secondaryText),
+          const SizedBox(height: 12),
+          Text(
+            message,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: colors.secondaryText,
+            ),
+          ),
+          if (subMessage != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              subMessage,
+              style: TextStyle(
+                fontSize: 12,
+                color: colors.secondaryText.withOpacity(0.6),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

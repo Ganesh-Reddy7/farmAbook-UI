@@ -38,7 +38,7 @@ class ReportsService {
     try {
       String? token = await SessionService().getToken();
       User? userDetails = await SessionService().getUser();
-      int? farmerId= userDetails?.farmerId;
+      int? farmerId= userDetails?.farmerId as int?;
       if (token == null) return null;
 
       final response = await http.get(
@@ -67,7 +67,7 @@ class ReportsService {
   Future<Map<String, List<CropData>>> getCropsDistributionData({required int year}) async {
     String? token = await SessionService().getToken();
     User? userDetails = await SessionService().getUser();
-    int? farmerId = userDetails?.farmerId;
+    int? farmerId = userDetails?.farmerId as int?;
 
     if (token == null || farmerId == null) return {'topCrops': [], 'lowCrops': []};
 
