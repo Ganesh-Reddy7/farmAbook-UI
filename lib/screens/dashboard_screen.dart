@@ -5,7 +5,7 @@ import '../services/reports_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/frosted_card.dart';
 import 'dashboard/summary_screen.dart';
-import 'dashboard/investments_screen.dart';
+import 'package:farmabook/features/cultivation/screens/investments_screen.dart';
 import 'dashboard/returns_screen.dart';
 import 'package:farmabook/features/cultivation/screens/crop_cycles_screen.dart';
 

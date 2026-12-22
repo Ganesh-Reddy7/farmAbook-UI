@@ -13,13 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/crop_cycle.dart';
 import '../models/crop_option.dart';
 import '../providers/crop_cycle_providers.dart';
+import '../widgets/year_button.dart';
 import 'select_crop_screen.dart';
-
-/// Next year and the last five, newest first.
-List<int> cropYears() {
-  final current = financialYearOf(DateTime.now());
-  return [for (var year = current + 1; year >= current - 4; year--) year];
-}
 
 /// Closes with the saved [CropCycle].
 class AddCropCycleScreen extends ConsumerStatefulWidget {

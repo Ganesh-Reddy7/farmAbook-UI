@@ -6,13 +6,12 @@ import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
 import 'package:farmabook/features/land/screens/parcels_screen.dart';
 import 'package:farmabook/utils/slide_route.dart';
-import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../models/crop_cycle.dart';
 import '../providers/crop_cycle_providers.dart';
+import '../widgets/year_button.dart';
 import 'add_crop_cycle_screen.dart';
 
 /// The Crops tab: crops grown in one year, optionally one season.
@@ -39,20 +38,6 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     } catch (_) {
       // the list shows the error
     }
-  }
-
-  Future<void> _pickYear() async {
-    final colors = appColorsOf(context);
-    final year = await CommonBottomSheetSelector.show<int>(
-      context: context,
-      title: 'Select year',
-      items: cropYears(),
-      displayText: financialYearLabel,
-      backgroundColor: colors.card,
-      textColor: colors.primaryText,
-      selected: _year,
-    );
-    if (year != null && mounted) setState(() => _year = year);
   }
 
   Future<void> _add() async {
@@ -156,15 +141,9 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextButton.icon(
-          onPressed: _pickYear,
-          style: TextButton.styleFrom(padding: EdgeInsets.zero),
-          icon: Icon(Icons.date_range, size: 18, color: colors.primaryText),
-          label: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(financialYearLabel(_year),
-                style: TextStyle(fontSize: 16, color: colors.primaryText)),
-            Icon(Icons.arrow_drop_down, color: colors.primaryText),
-          ]),
+        YearButton(
+          year: _year,
+          onChanged: (year) => setState(() => _year = year),
         ),
         Wrap(
           spacing: 8,
@@ -238,8 +217,6 @@ class _CycleCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  static final _money = NumberFormat('#,##,##0');
-
   final CropCycle cycle;
   final String? landName;
   final VoidCallback onDelete;
@@ -252,7 +229,7 @@ class _CycleCard extends StatelessWidget {
       cycle.season.label,
       if (cycle.area != null) '${formatNumber(cycle.area!)} acres',
       if (cycle.sowingDate != null)
-        'Sown ${DateFormat('d MMM yyyy').format(cycle.sowingDate!)}',
+        'Sown ${formatDate(cycle.sowingDate!)}',
     ];
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -293,9 +270,9 @@ class _CycleCard extends StatelessWidget {
           Wrap(
             spacing: 16,
             children: [
-              Text('Invested ₹${_money.format(cycle.totalInvestment)}',
+              Text('Invested ${formatMoney(cycle.totalInvestment)}',
                   style: const TextStyle(fontSize: 13, color: Colors.orange)),
-              Text('Returns ₹${_money.format(cycle.totalReturns)}',
+              Text('Returns ${formatMoney(cycle.totalReturns)}',
                   style: const TextStyle(fontSize: 13, color: Colors.green)),
             ],
           ),

@@ -14,6 +14,8 @@ class FakeFarmApi {
   final requests = <http.Request>[];
   final parcels = <Map<String, dynamic>>[];
   final cycles = <Map<String, dynamic>>[];
+  final investments = <Map<String, dynamic>>[];
+  final workers = <Map<String, dynamic>>[];
 
   /// Paths that currently fail, with the status and message to reply with.
   final failures = <String, (int, String)>{};
@@ -51,6 +53,105 @@ class FakeFarmApi {
         'totalInvestment': 123456.0,
         'totalReturns': 0.0,
       });
+
+  void addInvestment(String id, String cycleId, num amount, String date,
+      {String description = 'Seeds', num? unpaid}) {
+    final cycle = cycles.firstWhere((c) => c['cycleId'] == cycleId);
+    investments.add({
+      'investmentId': id,
+      'amount': amount,
+      'remainingAmount': unpaid ?? amount,
+      'description': description,
+      'date': date,
+      'cycleId': cycleId,
+      'cropName': cycle['cropName'],
+      'year': cycle['year'],
+      'season': cycle['season'],
+    });
+  }
+
+  void addWorker(String id, String investmentId, String name, num wage,
+          {bool paid = false}) =>
+      workers.add({
+        'workerId': id,
+        'investmentId': investmentId,
+        'name': name,
+        'role': 'Weeding',
+        'wage': wage,
+        'paymentDone': paid,
+      });
+
+  /// Same rule as the backend: with workers, unpaid is their unpaid wages.
+  void _recalculate(Map<String, dynamic> investment, {bool paid = false}) {
+    final mine = workers
+        .where((w) => w['investmentId'] == investment['investmentId'])
+        .toList();
+    investment['remainingAmount'] = mine.isEmpty
+        ? (paid ? 0 : investment['amount'])
+        : mine
+            .where((w) => !w['paymentDone'])
+            .fold<num>(0, (sum, w) => sum + w['wage']);
+  }
+
+  http.Response _investmentReply(http.Request request, List<String> parts) {
+    final query = request.url.queryParameters;
+    if (parts[1] == 'workers') {
+      if (parts[2] == 'investment') {
+        return _ok(
+            workers.where((w) => w['investmentId'] == parts[3]).toList());
+      }
+      final worker = workers.firstWhere((w) => w['workerId'] == parts[2]);
+      worker['paymentDone'] = query['paymentDone'] == 'true';
+      _recalculate(investments
+          .firstWhere((i) => i['investmentId'] == worker['investmentId']));
+      return _ok(worker);
+    }
+    if (request.method == 'POST') {
+      final body = jsonDecode(request.body);
+      final List added = body['workers'] ?? [];
+      final amount = added.isEmpty
+          ? num.parse(query['amount']!)
+          : added.fold<num>(0, (sum, w) => sum + w['wage']);
+      addInvestment('new', body['cycleId'], amount, body['date'],
+          description: body['description'],
+          unpaid: body['paid'] == true ? 0 : amount);
+      return _ok(investments.last);
+    }
+    if (parts[2] == 'financial-year') {
+      if (parts[3] == 'range') {
+        return _ok([
+          for (var year = int.parse(query['startYear']!);
+              year <= int.parse(query['endYear']!);
+              year++)
+            {
+              'year': year,
+              'totalAmount': _inYear(year)
+                  .fold<num>(0, (sum, i) => sum + i['amount'])
+                  .toDouble(),
+            },
+        ]);
+      }
+      return _ok(_inYear(int.parse(parts[3])).toList());
+    }
+    final investment =
+        investments.firstWhere((i) => i['investmentId'] == parts[2]);
+    if (request.method == 'DELETE') {
+      investments.remove(investment);
+      return _ok(null);
+    }
+    if (request.method == 'PATCH') {
+      final paid = query['paymentDone'] == 'true';
+      for (final worker in workers) {
+        if (worker['investmentId'] == parts[2]) worker['paymentDone'] = paid;
+      }
+      _recalculate(investment, paid: paid);
+    }
+    return _ok(investment);
+  }
+
+  Iterable<Map<String, dynamic>> _inYear(int year) => investments.where((i) =>
+      i['date'].compareTo('$year-04-01') >= 0 &&
+      i['date'].compareTo('${year + 1}-03-31') <= 0);
 
   Iterable<http.Request> sent(String method) =>
       requests.where((r) => r.method == method);
@@ -142,6 +243,9 @@ class FakeFarmApi {
     }
 
     final parts = path.split('/');
+    if (parts[1] == 'investments' || parts[1] == 'workers') {
+      return _investmentReply(request, parts);
+    }
     if (request.method == 'DELETE') {
       parcels.removeWhere((p) => p['parcelId'] == parts.last);
       cycles.removeWhere((c) => c['cycleId'] == parts.last);
