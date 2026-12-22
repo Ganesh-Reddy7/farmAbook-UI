@@ -1,49 +1,32 @@
+import 'package:farmabook/core/utils/financial_year.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/features/cultivation/providers/report_providers.dart';
+import 'package:farmabook/features/cultivation/screens/crop_cycles_screen.dart';
+import 'package:farmabook/features/cultivation/screens/crop_returns_screen.dart';
+import 'package:farmabook/features/cultivation/screens/investments_screen.dart';
+import 'package:farmabook/features/cultivation/screens/summary_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import '../models/user.dart';
-import '../services/reports_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../theme/app_colors.dart';
 import '../widgets/frosted_card.dart';
-import 'dashboard/summary_screen.dart';
-import 'package:farmabook/features/cultivation/screens/investments_screen.dart';
-import 'dashboard/returns_screen.dart';
-import 'package:farmabook/features/cultivation/screens/crop_cycles_screen.dart';
 
-class DashboardScreen extends StatefulWidget {
-  final VoidCallback onToggleTheme;
-  final User? user;
-
-  const DashboardScreen({required this.onToggleTheme, this.user, Key? key})
-      : super(key: key);
+class DashboardScreen extends ConsumerStatefulWidget {
+  const DashboardScreen({super.key});
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen>
-    with TickerProviderStateMixin {
-  Map<String, dynamic>? _reportData;
-  late TabController _tabController;
-  final NumberFormat _formatter = NumberFormat("#,##,###");
+class _DashboardScreenState extends ConsumerState<DashboardScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController =
+      TabController(length: 4, vsync: this);
 
   @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 4, vsync: this);
-    _loadReports();
-  }
-
-  void _loadReports() async {
-    if (widget.user != null) {
-      int year = _getFinancialYear();
-      Map<String, dynamic>? data = await ReportsService().getReports(farmer: widget.user!, year: year);
-      setState(() => _reportData = data);
-    }
-  }
-
-  int _getFinancialYear() {
-    DateTime now = DateTime.now();
-    return now.month >= 5 ? now.year : now.year - 1;
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   @override
@@ -51,35 +34,38 @@ class _DashboardScreenState extends State<DashboardScreen>
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
 
-    final double profitOrLoss = (_reportData?['profitOrLoss'] ?? 0).toDouble();
-    final double totalInvestment = (_reportData?['totalInvestment'] ?? 0).toDouble();
-    final double totalReturns = (_reportData?['totalReturns'] ?? 0).toDouble();
-    final double profitLossPercentage = totalInvestment > 0 ? (profitOrLoss / totalInvestment) * 100 : 0;
-    final Color profitLossColor = profitOrLoss >= 0 ? Colors.green : Colors.red;
+    // This year's totals; a dash until they are loaded
+    final report = ref
+        .watch(yearReportsProvider)
+        .valueOrNull?[financialYearOf(DateTime.now())];
+    String money(double? value) => value == null ? '–' : formatMoney(value);
+    final profitLossColor = profitColor(report?.profit ?? 0);
 
     final cardData = [
       {
         'title': 'Profit/Loss',
-        'value': "₹${_formatter.format(profitOrLoss)}",
+        'value': money(report?.profit),
         'color': profitLossColor,
         'icon': Icons.trending_up,
       },
       {
         'title': 'Investments',
-        'value': "₹${_formatter.format(totalInvestment)}",
+        'value': money(report?.investment),
         'color': Colors.orange,
         'icon': Icons.account_balance_wallet,
       },
       {
         'title': 'Returns',
-        'value': "₹${_formatter.format(totalReturns)}",
+        'value': money(report?.returns),
         'color': Colors.blue,
         'icon': Icons.attach_money,
       },
       {
         'title': 'Profit/Loss %',
-        'value': "${profitLossPercentage.toStringAsFixed(1)}%",
-        'color': profitLossPercentage >= 0 ? Colors.green : Colors.red,
+        'value': report == null
+            ? '–'
+            : '${report.profitPercentage.toStringAsFixed(1)}%',
+        'color': profitLossColor,
         'icon': Icons.percent,
       },
     ];
@@ -134,15 +120,11 @@ class _DashboardScreenState extends State<DashboardScreen>
         Expanded(
           child: TabBarView(
             controller: _tabController,
-            children: [
+            children: const [
               SummaryScreen(),
-              InvestmentsScreen(
-                onDataChanged: _loadReports,
-              ),
-              ReturnsScreen(
-                onDataChanged: _loadReports,
-              ),
-              const CropCyclesScreen(),
+              InvestmentsScreen(),
+              CropReturnsScreen(),
+              CropCyclesScreen(),
             ],
           ),
         ),

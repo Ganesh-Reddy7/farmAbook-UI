@@ -15,15 +15,6 @@ class InvestmentService {
     return data.map((e) => Investment.fromJson(e)).toList();
   }
 
-  Future<List<YearlyInvestment>> getYearlyTotals(
-      int startYear, int endYear) async {
-    final List data = await api.get(
-            '/investments/financial-year/range/summary',
-            query: {'startYear': startYear, 'endYear': endYear}) ??
-        [];
-    return data.map((e) => YearlyInvestment.fromJson(e)).toList();
-  }
-
   Future<Investment> getInvestment(String id) async =>
       Investment.fromJson(await api.get('/investments/$id'));
 

@@ -16,6 +16,7 @@ class FakeFarmApi {
   final cycles = <Map<String, dynamic>>[];
   final investments = <Map<String, dynamic>>[];
   final workers = <Map<String, dynamic>>[];
+  final returns = <Map<String, dynamic>>[];
 
   /// Paths that currently fail, with the status and message to reply with.
   final failures = <String, (int, String)>{};
@@ -118,20 +119,7 @@ class FakeFarmApi {
       return _ok(investments.last);
     }
     if (parts[2] == 'financial-year') {
-      if (parts[3] == 'range') {
-        return _ok([
-          for (var year = int.parse(query['startYear']!);
-              year <= int.parse(query['endYear']!);
-              year++)
-            {
-              'year': year,
-              'totalAmount': _inYear(year)
-                  .fold<num>(0, (sum, i) => sum + i['amount'])
-                  .toDouble(),
-            },
-        ]);
-      }
-      return _ok(_inYear(int.parse(parts[3])).toList());
+      return _ok(_inYear(investments, int.parse(parts[3])).toList());
     }
     final investment =
         investments.firstWhere((i) => i['investmentId'] == parts[2]);
@@ -149,9 +137,96 @@ class FakeFarmApi {
     return _ok(investment);
   }
 
-  Iterable<Map<String, dynamic>> _inYear(int year) => investments.where((i) =>
-      i['date'].compareTo('$year-04-01') >= 0 &&
-      i['date'].compareTo('${year + 1}-03-31') <= 0);
+  void addReturn(String id, String cycleId, num amount, String date,
+      {num quantity = 0, String? description}) {
+    final cycle = cycles.firstWhere((c) => c['cycleId'] == cycleId);
+    returns.add({
+      'returnId': id,
+      'date': date,
+      'amount': amount,
+      'quantity': quantity,
+      'description': description,
+      'cycleId': cycleId,
+      'cropId': cycle['cropId'],
+      'cropName': cycle['cropName'],
+      'year': cycle['year'],
+      'season': cycle['season'],
+    });
+  }
+
+  http.Response _returnReply(http.Request request, List<String> parts) {
+    if (request.method == 'POST') {
+      final body = jsonDecode(request.body);
+      addReturn('new', body['cycleId'], body['amount'], body['date'],
+          quantity: body['quantity'] ?? 0, description: body['description']);
+      return _ok(returns.last);
+    }
+    if (request.method == 'DELETE') {
+      returns.removeWhere((r) => r['returnId'] == parts[2]);
+      return _ok(null);
+    }
+    return _ok(_inYear(returns, int.parse(parts[3])).toList());
+  }
+
+  http.Response _reportReply(http.Request request, List<String> parts) {
+    final query = request.url.queryParameters;
+    num sum(Iterable<Map<String, dynamic>> rows, String key) =>
+        rows.fold<num>(0, (total, row) => total + row[key]);
+    if (parts[2] == 'overview') {
+      return _ok([
+        for (var year = int.parse(query['startYear']!);
+            year <= int.parse(query['endYear']!);
+            year++)
+          () {
+            final invested = sum(_inYear(investments, year), 'amount');
+            final returned = sum(_inYear(returns, year), 'amount');
+            return {
+              'year': year,
+              'totalInvestment': invested,
+              'totalRemaining':
+                  sum(_inYear(investments, year), 'remainingAmount'),
+              'totalReturns': returned,
+              'totalProduction': sum(_inYear(returns, year), 'quantity'),
+              'profitOrLoss': returned - invested,
+              'profitPercentage':
+                  invested == 0 ? 0 : (returned - invested) * 100 / invested,
+            };
+          }(),
+      ]);
+    }
+    Iterable<Map<String, dynamic>> rows(List<Map<String, dynamic>> all) =>
+        query['year'] == null ? all : _inYear(all, int.parse(query['year']!));
+    final names = {
+      for (final row in [...rows(investments), ...rows(returns)])
+        row['cropName'],
+    };
+    final crops = [
+      for (final name in names)
+        () {
+          final invested = sum(
+              rows(investments).where((r) => r['cropName'] == name), 'amount');
+          final mine = rows(returns).where((r) => r['cropName'] == name);
+          return {
+            'cropId': 'crop-$name',
+            'cropName': name,
+            'totalInvestment': invested,
+            'totalReturns': sum(mine, 'amount'),
+            'totalProduction': sum(mine, 'quantity'),
+            'profit': sum(mine, 'amount') - invested,
+          };
+        }(),
+    ]..sort((a, b) => b['profit'].compareTo(a['profit']));
+    return _ok({
+      'topCrops': crops.take(5).toList(),
+      'lowCrops': crops.reversed.take(5).toList(),
+    });
+  }
+
+  Iterable<Map<String, dynamic>> _inYear(
+          List<Map<String, dynamic>> rows, int year) =>
+      rows.where((row) =>
+          row['date'].compareTo('$year-04-01') >= 0 &&
+          row['date'].compareTo('${year + 1}-03-31') <= 0);
 
   Iterable<http.Request> sent(String method) =>
       requests.where((r) => r.method == method);
@@ -246,6 +321,8 @@ class FakeFarmApi {
     if (parts[1] == 'investments' || parts[1] == 'workers') {
       return _investmentReply(request, parts);
     }
+    if (parts[1] == 'crop-returns') return _returnReply(request, parts);
+    if (parts[1] == 'cultivation-reports') return _reportReply(request, parts);
     if (request.method == 'DELETE') {
       parcels.removeWhere((p) => p['parcelId'] == parts.last);
       cycles.removeWhere((c) => c['cycleId'] == parts.last);

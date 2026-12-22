@@ -36,10 +36,8 @@ void main() {
   }
 
   testWidgets('an expense is saved and shown as paid', (tester) async {
-    var refreshed = 0;
     await api.run(() async {
-      await api.open(
-          tester, InvestmentsScreen(onDataChanged: () => refreshed++));
+      await api.open(tester, const InvestmentsScreen());
       await tap(tester, find.text('Add investment'));
       await chooseRice(tester);
       await enter(tester, 'What was it for?', 'Fertiliser');
@@ -59,7 +57,6 @@ void main() {
     expect(find.byType(AddInvestmentScreen), findsNothing);
     expect(find.text('Fertiliser'), findsOneWidget);
     expect(find.text('Paid'), findsNWidgets(2)); // total and card
-    expect(refreshed, 1);
   });
 
   testWidgets('wages are added up from the workers', (tester) async {
@@ -120,7 +117,7 @@ void main() {
       expect(find.text('₹3,000 · 75%'), findsOneWidget);
       expect(find.text('₹1,000 unpaid'), findsOneWidget);
       expect(find.text('₹999'), findsNothing);
-      expect(find.text('Total investment'), findsOneWidget); // chart
+      expect(find.text('Investment'), findsOneWidget); // chart
 
       await tap(tester, find.byIcon(Icons.arrow_drop_down));
       await tap(tester, find.text(financialYearLabel(year - 1)).last);

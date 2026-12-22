@@ -296,13 +296,16 @@ class _CommonBarChartState extends State<CommonBarChart>
 
     final isDark = widget.isDark;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    // Wraps when both legends do not fit on a small phone
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 20,
       children: [
         if (widget.legend1 != null)
           GestureDetector(
             onTap: () => setState(() => show1 = !show1),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 _legendDot(
                     widget.barColor.withOpacity(show1 ? 1 : 0.25)),
@@ -321,10 +324,10 @@ class _CommonBarChartState extends State<CommonBarChart>
           ),
 
         if (widget.legend2 != null) ...[
-          const SizedBox(width: 20),
           GestureDetector(
             onTap: () => setState(() => show2 = !show2),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 _legendDot(widget.barColor2
                     .withOpacity(show2 ? 1 : 0.25)),

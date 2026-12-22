@@ -12,9 +12,17 @@ String formatNumber(num value) {
   return text.replaceFirst(RegExp(r'\.?0+$'), '');
 }
 
-/// 123456 -> "₹1,23,456"
+/// 123456 -> "₹1,23,456", -500 -> "-₹500"
 String formatMoney(num value) =>
-    '₹${NumberFormat('#,##,##0.##').format(value)}';
+    '${value < 0 ? '-' : ''}₹${NumberFormat('#,##,##0.##').format(value.abs())}';
+
+/// A number with at most two decimals, or null when [text] is not one, is
+/// below [min] or is unreasonably large.
+double? parseAmount(String? text, {double min = 0.01}) {
+  final value = double.tryParse(text?.trim() ?? '');
+  if (value == null || value < min || value >= 100000000) return null;
+  return double.parse(value.toStringAsFixed(2));
+}
 
 /// "5 Jul 2026"
 String formatDate(DateTime date) => DateFormat('d MMM yyyy').format(date);

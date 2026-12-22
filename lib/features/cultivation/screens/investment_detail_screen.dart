@@ -8,24 +8,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/investment.dart';
 import '../providers/investment_providers.dart';
+import '../providers/report_providers.dart';
 
 /// "Paid" or "₹500 unpaid"
 class PaymentLabel extends StatelessWidget {
-  const PaymentLabel({super.key, required this.investment});
+  const PaymentLabel({super.key, required this.investment, this.textAlign});
 
   final Investment investment;
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) => Text(
-        investment.isPaid ? 'Paid' : '${formatMoney(investment.unpaid)} unpaid',
-        style: TextStyle(
-          fontSize: 13,
-          color: investment.isPaid ? Colors.green : Colors.redAccent,
-        ),
-      );
+    investment.isPaid ? 'Paid' : '${formatMoney(investment.unpaid)} unpaid',
+    textAlign: textAlign,
+    style: TextStyle(
+      fontSize: 13,
+      color: investment.isPaid ? Colors.green : Colors.redAccent,
+    ),
+  );
 }
 
-/// One investment with its workers. Closes with true if anything changed.
+/// One investment with its workers.
 class InvestmentDetailScreen extends ConsumerStatefulWidget {
   const InvestmentDetailScreen({super.key, required this.investment});
 
@@ -44,7 +47,6 @@ class _InvestmentDetailScreenState
   List<Worker>? _workers;
   Object? _error;
   bool _busy = false;
-  bool _changed = false;
 
   @override
   void initState() {
@@ -54,8 +56,9 @@ class _InvestmentDetailScreenState
 
   Future<void> _loadWorkers() async {
     try {
-      final workers =
-          await ref.read(investmentServiceProvider).getWorkers(_investment.id);
+      final workers = await ref
+          .read(investmentServiceProvider)
+          .getWorkers(_investment.id);
       if (mounted) setState(() => _workers = workers);
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -68,8 +71,7 @@ class _InvestmentDetailScreenState
     final service = ref.read(investmentServiceProvider);
     try {
       await change();
-      _changed = true;
-      refreshInvestments(ref);
+      refreshMoney(ref);
       final (investment, workers) = await (
         service.getInvestment(_investment.id),
         service.getWorkers(_investment.id),
@@ -81,7 +83,10 @@ class _InvestmentDetailScreenState
       });
     } on ParallelWaitError {
       if (mounted) {
-        showMessage(context, 'Saved, but the latest details could not be loaded');
+        showMessage(
+          context,
+          'Saved, but the latest details could not be loaded',
+        );
       }
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
@@ -94,7 +99,8 @@ class _InvestmentDetailScreenState
     final agreed = await confirm(
       context,
       title: 'Remove this investment?',
-      message: '${_investment.description}, ${formatMoney(_investment.amount)}, '
+      message:
+          '${_investment.description}, ${formatMoney(_investment.amount)}, '
           'will be removed from your records.',
       confirmLabel: 'Remove',
     );
@@ -102,8 +108,8 @@ class _InvestmentDetailScreenState
     setState(() => _busy = true);
     try {
       await ref.read(investmentServiceProvider).delete(_investment.id);
-      refreshInvestments(ref);
-      if (mounted) Navigator.pop(context, true);
+      refreshMoney(ref);
+      if (mounted) Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -115,70 +121,76 @@ class _InvestmentDetailScreenState
   Widget build(BuildContext context) {
     final colors = appColorsOf(context);
     final service = ref.read(investmentServiceProvider);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) Navigator.pop(context, _changed);
-      },
-      child: Scaffold(
-        backgroundColor: colors.card,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          iconTheme: IconThemeData(color: colors.primaryText),
-          title: Text('Investment',
-              style: TextStyle(
-                  color: colors.primaryText,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18)),
-          actions: [
-            IconButton(
-              tooltip: 'Remove investment',
-              icon: const Icon(Icons.delete_outline),
-              onPressed: _busy ? null : _delete,
-            ),
-          ],
+    return Scaffold(
+      backgroundColor: colors.card,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: IconThemeData(color: colors.primaryText),
+        title: Text(
+          'Investment',
+          style: TextStyle(
+            color: colors.primaryText,
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(_investment.description,
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: colors.primaryText)),
-            const SizedBox(height: 4),
-            Text(_details(),
-                style: TextStyle(fontSize: 13, color: colors.secondaryText)),
-            const SizedBox(height: 12),
-            Text(formatMoney(_investment.amount),
-                style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: colors.primaryText)),
-            PaymentLabel(investment: _investment),
-            const SizedBox(height: 16),
-            AppSaveButton(
-              label: _investment.isPaid ? 'Mark as unpaid' : 'Mark as paid',
-              saving: _busy,
-              onPressed: () => _update(
-                  () => service.setPaid(_investment.id, !_investment.isPaid)),
+        actions: [
+          IconButton(
+            tooltip: 'Remove investment',
+            icon: const Icon(Icons.delete_outline),
+            onPressed: _busy ? null : _delete,
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            _investment.description,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: colors.primaryText,
             ),
-            const SizedBox(height: 16),
-            ..._workerList(),
-          ],
-        ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _details(),
+            style: TextStyle(fontSize: 13, color: colors.secondaryText),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            formatMoney(_investment.amount),
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: colors.primaryText,
+            ),
+          ),
+          PaymentLabel(investment: _investment),
+          const SizedBox(height: 16),
+          AppSaveButton(
+            label: _investment.isPaid ? 'Mark as unpaid' : 'Mark as paid',
+            saving: _busy,
+            onPressed: () => _update(
+              () => service.setPaid(_investment.id, !_investment.isPaid),
+            ),
+          ),
+          const SizedBox(height: 16),
+          ..._workerList(),
+        ],
       ),
     );
   }
 
   String _details() => [
-        if (_investment.cropName != null) _investment.cropName!,
-        if (_investment.season != null && _investment.cropYear != null)
-          '${_investment.season!.label} '
-              '${financialYearLabel(_investment.cropYear!)}',
-        if (_investment.date != null) formatDate(_investment.date!),
-      ].join(' · ');
+    if (_investment.cropName != null) _investment.cropName!,
+    if (_investment.season != null && _investment.cropYear != null)
+      '${_investment.season!.label} '
+          '${financialYearLabel(_investment.cropYear!)}',
+    if (_investment.date != null) formatDate(_investment.date!),
+  ].join(' · ');
 
   List<Widget> _workerList() {
     final colors = appColorsOf(context);
@@ -201,27 +213,34 @@ class _InvestmentDetailScreenState
     }
     if (workers.isEmpty) return const [];
     return [
-      Text('Workers (${workers.length})',
-          style: TextStyle(fontSize: 14, color: colors.secondaryText)),
+      Text(
+        'Workers (${workers.length})',
+        style: TextStyle(fontSize: 14, color: colors.secondaryText),
+      ),
       for (final worker in workers)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           activeThumbColor: Colors.green,
-          title: Text(worker.name,
-              style: TextStyle(fontSize: 15, color: colors.primaryText)),
+          title: Text(
+            worker.name,
+            style: TextStyle(fontSize: 15, color: colors.primaryText),
+          ),
           subtitle: Text(
-              [
-                if (worker.role?.isNotEmpty ?? false) worker.role!,
-                formatMoney(worker.wage),
-                worker.isPaid ? 'Paid' : 'Unpaid',
-              ].join(' · '),
-              style: TextStyle(fontSize: 13, color: colors.secondaryText)),
+            [
+              if (worker.role?.isNotEmpty ?? false) worker.role!,
+              formatMoney(worker.wage),
+              worker.isPaid ? 'Paid' : 'Unpaid',
+            ].join(' · '),
+            style: TextStyle(fontSize: 13, color: colors.secondaryText),
+          ),
           value: worker.isPaid,
           onChanged: _busy
               ? null
-              : (paid) => _update(() => ref
-                  .read(investmentServiceProvider)
-                  .setWorkerPaid(worker.id, paid)),
+              : (paid) => _update(
+                  () => ref
+                      .read(investmentServiceProvider)
+                      .setWorkerPaid(worker.id, paid),
+                ),
         ),
     ];
   }

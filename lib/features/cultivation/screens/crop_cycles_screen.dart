@@ -60,7 +60,8 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
       context,
       title: 'Remove ${cycle.cropName}?',
       message: 'It will be removed from ${cycle.season.label} '
-          '${financialYearLabel(cycle.year)}.',
+          '${financialYearLabel(cycle.year)}. Money already recorded for it '
+          'stays in your investments and returns.',
       confirmLabel: 'Remove',
     );
     if (!agreed) return;

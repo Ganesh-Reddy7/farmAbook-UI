@@ -24,7 +24,8 @@ The app is moving to a feature-first layout. `features/loan` and `features/tract
 
 - `lib/core/`: shared code with no feature logic. `ApiClient` (all HTTP calls), `SessionManager` (stored login, farmer ID), `widgets/` (form fields, messages, dialogs) and `utils/` (financial year, formats).
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
-- `features/cultivation` (crop cycles, investments, workers) replaces the old crop, investment and worker screens, services and models. Do not extend those; remove them once returns and reports have moved.
+- `features/cultivation` (crop cycles, investments, workers, returns, summary) replaces `lib/screens/dashboard/` and its services and models. Those are unused; do not extend them.
+- After any change to investments, payments or returns call `refreshMoney(ref)`, which updates every tab and the dashboard cards.
 - The year runs April to March. Use `financialYearOf`; do not hardcode the months.
 - Not moved yet: `lib/screens/`, `lib/services/`, `lib/models/`. Move one feature at a time, with tests.
 - New services call `ApiClient`. Do not use `http`, `dotenv` or the login keys in SharedPreferences directly.

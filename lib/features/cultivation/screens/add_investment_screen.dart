@@ -1,18 +1,13 @@
 import 'package:farmabook/core/network/api_error_text.dart';
-import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
-import 'package:farmabook/features/land/providers/parcel_providers.dart';
-import 'package:farmabook/utils/slide_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/crop_cycle.dart';
-import '../providers/crop_cycle_providers.dart';
 import '../providers/investment_providers.dart';
-import '../widgets/year_button.dart';
-import 'add_crop_cycle_screen.dart';
+import '../providers/report_providers.dart';
+import '../widgets/crop_cycle_field.dart';
 
 /// Text fields for one worker.
 class _WorkerFields {
@@ -45,7 +40,6 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
   final _amount = TextEditingController();
   final _workers = [_WorkerFields()];
 
-  late int _year = widget.year;
   String? _cycleId;
   DateTime _date = DateUtils.dateOnly(DateTime.now());
   bool _forWorkers = false;
@@ -62,18 +56,11 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
     super.dispose();
   }
 
-  /// Rupees and paise, or null when [text] is not a usable amount.
-  double? _money(String text) {
-    final value = double.tryParse(text.trim());
-    if (value == null || value < 0.01 || value >= 100000000) return null;
-    return double.parse(value.toStringAsFixed(2));
-  }
-
   double get _totalWages => _workers.fold(
-      0, (sum, worker) => sum + (_money(worker.wage.text) ?? 0));
+      0, (sum, worker) => sum + (parseAmount(worker.wage.text) ?? 0));
 
   String? _validateMoney(String? text) =>
-      _money(text ?? '') == null ? 'Enter a valid amount' : null;
+      parseAmount(text) == null ? 'Enter a valid amount' : null;
 
   String? _validateName(String? text) =>
       text == null || text.trim().isEmpty ? 'Enter the name' : null;
@@ -87,16 +74,6 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
       lastDate: now,
     );
     if (picked != null && mounted) setState(() => _date = picked);
-  }
-
-  Future<void> _addCrop() async {
-    final cycle = await Navigator.of(context).push<CropCycle>(
-        SlideFromRightRoute(page: AddCropCycleScreen(year: _year)));
-    if (cycle == null || !mounted) return;
-    setState(() {
-      _year = cycle.year;
-      _cycleId = cycle.id;
-    });
   }
 
   Future<void> _save() async {
@@ -122,20 +99,20 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
               (
                 name: worker.name.text.trim(),
                 role: worker.role.text.trim(),
-                wage: _money(worker.wage.text)!,
+                wage: parseAmount(worker.wage.text)!,
               ),
           ],
         );
       } else {
         await service.addExpense(
           cycleId: cycleId,
-          amount: _money(_amount.text)!,
+          amount: parseAmount(_amount.text)!,
           description: description,
           date: _date,
           paid: _paid,
         );
       }
-      refreshInvestments(ref);
+      refreshMoney(ref);
       if (mounted) Navigator.pop(context, _date);
     } catch (e) {
       if (!mounted) return;
@@ -170,21 +147,10 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
               children: [
                 _typeSelector(),
                 gap,
-                AppDropdown<int>(
-                  // A new key shows the year of a crop added from this screen
-                  key: ValueKey('year $_year'),
-                  label: 'Crop year',
-                  icon: Icons.date_range,
-                  items: cropYears(),
-                  itemLabel: financialYearLabel,
-                  value: _year,
-                  onChanged: (year) => setState(() {
-                    _year = year ?? _year;
-                    _cycleId = null;
-                  }),
+                CropCycleField(
+                  initialYear: widget.year,
+                  onChanged: (cycle) => _cycleId = cycle?.id,
                 ),
-                gap,
-                _cropField(),
                 gap,
                 AppTextField(
                   label: 'What was it for?',
@@ -234,54 +200,6 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
       onSelectionChanged: (choice) =>
           setState(() => _forWorkers = choice.single),
     );
-  }
-
-  Widget _cropField() {
-    final colors = appColorsOf(context);
-    return ref.watch(cropCyclesProvider(_year)).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => TextButton(
-            onPressed: () => ref.invalidate(cropCyclesProvider(_year)),
-            child: Text('${apiErrorText(error)} · Tap to retry',
-                style: const TextStyle(color: Colors.redAccent)),
-          ),
-          data: (cycles) {
-            if (cycles.isEmpty) {
-              return Row(children: [
-                Expanded(
-                  child: Text(
-                      'No crops recorded for ${financialYearLabel(_year)}.',
-                      style: TextStyle(color: colors.secondaryText)),
-                ),
-                TextButton(
-                  onPressed: _addCrop,
-                  child: Text('Add crop', style: TextStyle(color: colors.accent)),
-                ),
-              ]);
-            }
-            // The land tells apart the same crop grown in two places
-            final lands = {
-              for (final parcel
-                  in ref.watch(parcelsProvider).valueOrNull ?? const [])
-                parcel.id: parcel.title,
-            };
-            final selected =
-                cycles.where((cycle) => cycle.id == _cycleId).firstOrNull;
-            return AppDropdown<CropCycle>(
-              key: ValueKey('crop $_year ${selected?.id}'),
-              label: 'Crop',
-              icon: Icons.grass,
-              items: cycles,
-              itemLabel: (cycle) => [
-                cycle.cropName,
-                cycle.season.label,
-                if (lands[cycle.parcelId] != null) lands[cycle.parcelId]!,
-              ].join(' · '),
-              value: selected,
-              onChanged: (cycle) => setState(() => _cycleId = cycle?.id),
-            );
-          },
-        );
   }
 
   List<Widget> _expenseFields() => [

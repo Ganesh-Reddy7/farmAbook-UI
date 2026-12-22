@@ -31,7 +31,7 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
     setState(() {
       _user = user;
       _screens = [
-        DashboardScreen(onToggleTheme: widget.onToggleTheme, user: _user),
+        const DashboardScreen(),
         const LoanManagementScreen(),
         const TractorScreen(),
       ];

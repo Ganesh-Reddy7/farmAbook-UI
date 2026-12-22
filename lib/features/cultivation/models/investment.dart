@@ -69,17 +69,3 @@ class Worker {
 
 /// A worker being entered in the form, not saved yet.
 typedef NewWorker = ({String name, String role, double wage});
-
-/// Total spent in one year (April to March).
-class YearlyInvestment {
-  const YearlyInvestment({required this.year, required this.total});
-
-  final int year;
-  final double total;
-
-  factory YearlyInvestment.fromJson(Map<String, dynamic> json) =>
-      YearlyInvestment(
-        year: json['year'],
-        total: (json['totalAmount'] as num).toDouble(),
-      );
-}

@@ -4,22 +4,22 @@ import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/utils/slide_route.dart';
-import 'package:farmabook/widgets/barChart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/investment.dart';
 import '../providers/investment_providers.dart';
+import '../providers/report_providers.dart';
+import '../widgets/crop_shares.dart';
+import '../widgets/money_figures.dart';
 import '../widgets/year_button.dart';
+import '../widgets/yearly_chart.dart';
 import 'add_investment_screen.dart';
 import 'investment_detail_screen.dart';
 
 /// The Investments tab: what was spent in one year, and what is still unpaid.
 class InvestmentsScreen extends ConsumerStatefulWidget {
-  const InvestmentsScreen({super.key, this.onDataChanged});
-
-  /// Lets the dashboard refresh its own totals.
-  final VoidCallback? onDataChanged;
+  const InvestmentsScreen({super.key});
 
   @override
   ConsumerState<InvestmentsScreen> createState() => _InvestmentsScreenState();
@@ -33,7 +33,7 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
   bool get wantKeepAlive => true;
 
   Future<void> _refresh() async {
-    refreshInvestments(ref);
+    refreshMoney(ref);
     try {
       await ref.read(investmentsProvider(_year).future);
     } catch (_) {
@@ -46,15 +46,11 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
         SlideFromRightRoute(page: AddInvestmentScreen(year: _year)));
     if (date == null || !mounted) return;
     setState(() => _year = financialYearOf(date));
-    widget.onDataChanged?.call();
     showMessage(context, 'Investment saved');
   }
 
-  Future<void> _open(Investment investment) async {
-    final changed = await Navigator.of(context).push<bool>(SlideFromRightRoute(
-        page: InvestmentDetailScreen(investment: investment)));
-    if (changed == true && mounted) widget.onDataChanged?.call();
-  }
+  void _open(Investment investment) => Navigator.of(context).push(
+      SlideFromRightRoute(page: InvestmentDetailScreen(investment: investment)));
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +83,7 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
           children: [
-            _chart(),
+            const YearlyChart(showReturns: false),
             Align(
               alignment: Alignment.centerLeft,
               child: YearButton(
@@ -118,22 +114,6 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
     );
   }
 
-  /// Extra information: left out until loaded, and when nothing was spent.
-  Widget _chart() {
-    final years = ref.watch(yearlyInvestmentsProvider).valueOrNull ?? const [];
-    if (years.every((year) => year.total == 0)) return const SizedBox.shrink();
-    return CommonBarChart(
-      isDark: Theme.of(context).brightness != Brightness.dark,
-      chartBg: appColorsOf(context).card,
-      labels: [for (final year in years) financialYearLabel(year.year)],
-      values: [for (final year in years) year.total],
-      legend1: 'Total investment',
-      barColor: Colors.orange,
-      barWidth: 18,
-      height: 220,
-    );
-  }
-
   List<Widget> _content(List<Investment> investments) {
     if (investments.isEmpty) {
       return [
@@ -147,9 +127,19 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
     }
     final newestFirst = [...investments]..sort((a, b) =>
         (b.date ?? DateTime(0)).compareTo(a.date ?? DateTime(0)));
+    final total = investments.fold<double>(0, (sum, i) => sum + i.amount);
+    final unpaid = investments.fold<double>(0, (sum, i) => sum + i.unpaid);
     return [
-      _totals(investments),
-      _byCrop(investments),
+      MoneyFigures(figures: [
+        ('Total', formatMoney(total), Colors.orange),
+        ('Paid', formatMoney(total - unpaid), Colors.green),
+        ('Unpaid', formatMoney(unpaid), Colors.redAccent),
+      ]),
+      CropShares(
+        title: 'Spending by crop',
+        color: Colors.orange,
+        amounts: [for (final i in investments) (i.cropName, i.amount)],
+      ),
       for (final investment in newestFirst)
         _InvestmentCard(
           investment: investment,
@@ -158,78 +148,6 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
     ];
   }
 
-  Widget _totals(List<Investment> investments) {
-    final colors = appColorsOf(context);
-    final total = investments.fold<double>(0, (sum, i) => sum + i.amount);
-    final unpaid = investments.fold<double>(0, (sum, i) => sum + i.unpaid);
-    Widget figure(String label, double value, Color color) => Expanded(
-          child: Column(children: [
-            Text(label,
-                style: TextStyle(fontSize: 12, color: colors.secondaryText)),
-            const SizedBox(height: 2),
-            FittedBox(
-              child: Text(formatMoney(value),
-                  style: TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w600, color: color)),
-            ),
-          ]),
-        );
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(children: [
-        figure('Total', total, Colors.orange),
-        figure('Paid', total - unpaid, Colors.green),
-        figure('Unpaid', unpaid, Colors.redAccent),
-      ]),
-    );
-  }
-
-  /// Share of the year's spending per crop, largest first.
-  Widget _byCrop(List<Investment> investments) {
-    final colors = appColorsOf(context);
-    final amounts = <String, double>{};
-    for (final investment in investments) {
-      final crop = investment.cropName ?? 'No crop';
-      amounts[crop] = (amounts[crop] ?? 0) + investment.amount;
-    }
-    final total = amounts.values.fold<double>(0, (sum, value) => sum + value);
-    if (amounts.length < 2 || total <= 0) return const SizedBox(height: 8);
-
-    final largestFirst = amounts.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    final style = TextStyle(fontSize: 13, color: colors.primaryText);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Spending by crop',
-              style: TextStyle(fontSize: 13, color: colors.secondaryText)),
-          for (final entry in largestFirst) ...[
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(child: Text(entry.key, style: style)),
-              Text(
-                  '${formatMoney(entry.value)} · '
-                  '${(entry.value / total * 100).round()}%',
-                  style: style),
-            ]),
-            const SizedBox(height: 4),
-            LinearProgressIndicator(
-              value: entry.value / total,
-              color: Colors.orange,
-              backgroundColor: colors.border,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 }
 
 class _InvestmentCard extends StatelessWidget {
@@ -275,17 +193,19 @@ class _InvestmentCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Flexible(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(formatMoney(investment.amount),
+                      textAlign: TextAlign.end,
                       style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: colors.primaryText)),
                   const SizedBox(height: 4),
-                  PaymentLabel(investment: investment),
+                  PaymentLabel(
+                      investment: investment, textAlign: TextAlign.end),
                 ],
               ),
             ),
