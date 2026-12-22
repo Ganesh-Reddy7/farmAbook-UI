@@ -1,9 +1,12 @@
-/// Units the backend can convert to acres in every state. It also accepts
-/// guntha, bigha, kanal and marla, but does not convert those yet, which would
-/// leave the parcel without a usable size.
+/// Bigha, kanal and marla differ by state, so ask the backend which units it
+/// can convert to acres (`ParcelService.getAreaUnits`) before offering them.
 enum AreaUnit {
   acre('ACRE', 'Acres'),
   hectare('HECTARE', 'Hectares'),
+  guntha('GUNTHA', 'Guntha'),
+  bigha('BIGHA', 'Bigha'),
+  kanal('KANAL', 'Kanal'),
+  marla('MARLA', 'Marla'),
   cent('CENT', 'Cents'),
   squareFeet('SQUARE_FEET', 'Square feet'),
   squareMeter('SQUARE_METER', 'Square metres');
@@ -11,6 +14,9 @@ enum AreaUnit {
   const AreaUnit(this.code, this.label);
   final String code;
   final String label;
+
+  /// The same size in every state, so always safe to offer.
+  static const everywhere = [acre, hectare, cent, squareFeet, squareMeter];
 }
 
 enum OwnershipType {

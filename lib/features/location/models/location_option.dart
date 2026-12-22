@@ -7,12 +7,16 @@ class LocationOption {
   final String id;
   final String name;
 
-  LocationOption({required this.id, required this.name});
+  /// Government code, e.g. "29" for Karnataka.
+  final String? code;
+
+  LocationOption({required this.id, required this.name, this.code});
 
   factory LocationOption.fromJson(Map<String, dynamic> json) {
     return LocationOption(
       id: (json['id'] ?? json['uuid'] ?? '').toString(),
       name: (json['nameEn'] ?? '').toString(),
+      code: json['code']?.toString(),
     );
   }
 

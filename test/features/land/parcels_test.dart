@@ -31,7 +31,7 @@ void main() {
       await choose(tester, 'Select sub-district', 'Shamshabad');
       await choose(tester, 'Select village', 'Kothur');
       await tester.enterText(find.byType(TextFormField).at(0), '2.5');
-      await choose(tester, 'Acres', 'Hectares');
+      await choose(tester, 'Acres', 'Guntha');
       await tester.enterText(
           find.widgetWithText(TextFormField, 'Survey number (optional)'), '12/A');
       await tester.tap(find.text('Save land'));
@@ -41,7 +41,7 @@ void main() {
     expect(api.bodyOf('POST'), {
       'villageId': 'v1',
       'area': 2.5,
-      'areaUnit': 'HECTARE',
+      'areaUnit': 'GUNTHA',
       'surveyNumber': '12/A',
     });
     expect(find.byType(AddParcelScreen), findsNothing);
@@ -68,10 +68,36 @@ void main() {
       await api.open(tester, const AddParcelScreen());
       await choose(tester, 'Select state', 'Telangana');
       await choose(tester, 'Select district', 'District s1');
-      await choose(tester, 'Telangana', 'Karnataka');
+      await choose(tester, 'Telangana', 'Punjab');
       expect(find.text('District s1'), findsNothing);
       expect(find.text('Select district'), findsOneWidget);
       expect(find.text('Select district first'), findsOneWidget);
+    });
+  });
+
+  testWidgets('units follow the state', (tester) async {
+    await api.run(() async {
+      await api.open(tester, const AddParcelScreen());
+      await choose(tester, 'Select state', 'Punjab');
+      await choose(tester, 'Acres', 'Kanal');
+      // Kanal is not known in Telangana, so the unit goes back to acres
+      await choose(tester, 'Punjab', 'Telangana');
+      expect(find.text('Kanal'), findsNothing);
+      await tester.tap(find.text('Acres'));
+      await tester.pumpAndSettle();
+      expect(find.text('Guntha'), findsWidgets);
+      expect(find.text('Kanal'), findsNothing);
+    });
+  });
+
+  testWidgets('without the unit list the common units still work',
+      (tester) async {
+    api.failures['/parcels/area-units'] = (500, 'down');
+    await api.run(() async {
+      await api.open(tester, const AddParcelScreen());
+      await choose(tester, 'Select state', 'Punjab');
+      await choose(tester, 'Acres', 'Cents');
+      expect(find.text('Cents'), findsOneWidget);
     });
   });
 

@@ -14,6 +14,14 @@ class ParcelService {
     return data.map((e) => Parcel.fromJson(e)).toList();
   }
 
+  /// Units the backend can convert to acres in this state.
+  Future<List<AreaUnit>> getAreaUnits(String stateCode) async {
+    final List codes = await api
+            .get('/parcels/area-units', query: {'stateCode': stateCode}) ??
+        [];
+    return AreaUnit.values.where((unit) => codes.contains(unit.code)).toList();
+  }
+
   Future<Parcel> addParcel({
     required String villageId,
     required double area,

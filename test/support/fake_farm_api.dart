@@ -99,14 +99,15 @@ class FakeFarmApi {
       return _json({'result': false, 'message': failure.$2}, failure.$1);
     }
 
-    List<Map<String, String>> option(String id, String name) => [
-          {'id': id, 'nameEn': name, 'code': '1'},
+    List<Map<String, String>> option(String id, String name,
+            [String code = '1']) => [
+          {'id': id, 'nameEn': name, 'code': code},
         ];
     switch (path) {
       case '/locations/states':
         return _json([
-          ...option('s1', 'Telangana'),
-          ...option('s2', 'Karnataka'),
+          ...option('s1', 'Telangana', '36'),
+          ...option('s2', 'Punjab', '3'),
         ]);
       case '/locations/districts':
         return _json(option('d-${query['stateId']}', 'District ${query['stateId']}'));
@@ -125,6 +126,13 @@ class FakeFarmApi {
             .contains((query['search'] ?? '').toLowerCase())).toList());
       case '/parcels/getParcels':
         return _ok(parcels);
+      case '/parcels/area-units':
+        return _ok([
+          'ACRE',
+          'HECTARE',
+          'GUNTHA',
+          if (query['stateCode'] == '3') ...['KANAL', 'MARLA'],
+        ]);
       case '/parcels/createParcel':
         addParcel('new');
         return _ok(parcels.last);

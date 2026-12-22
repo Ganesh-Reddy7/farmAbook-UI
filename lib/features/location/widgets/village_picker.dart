@@ -49,10 +49,12 @@ class VillagePicker extends StatefulWidget {
     super.key,
     required this.onChanged,
     required this.labelBuilder,
+    this.onStateChanged,
     this.colors = const VillagePickerColors(),
   });
 
   final ValueChanged<LocationOption?> onChanged;
+  final ValueChanged<LocationOption?>? onStateChanged;
   final Widget Function(String label) labelBuilder;
   final VillagePickerColors colors;
 
@@ -117,6 +119,7 @@ class _VillagePickerState extends State<VillagePicker> {
         level.reset();
       }
     });
+    if (index == 0) widget.onStateChanged?.call(option);
     widget.onChanged(_levels.last.selected);
     if (option != null && index + 1 < _levels.length) _load(index + 1);
   }

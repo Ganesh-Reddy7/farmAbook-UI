@@ -22,7 +22,9 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
   final _area = TextEditingController();
   final _surveyNumber = TextEditingController();
 
+  LocationOption? _state;
   LocationOption? _village;
+  List<AreaUnit> _units = AreaUnit.everywhere;
   AreaUnit _unit = AreaUnit.acre;
   OwnershipType? _ownership;
   bool _saving = false;
@@ -32,6 +34,23 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
     _area.dispose();
     _surveyNumber.dispose();
     super.dispose();
+  }
+
+  Future<void> _onStateChanged(LocationOption? state) async {
+    _state = state;
+    var units = AreaUnit.everywhere;
+    if (state?.code != null) {
+      try {
+        units = await ref.read(parcelServiceProvider).getAreaUnits(state!.code!);
+      } catch (_) {
+        // the units that work everywhere are still offered
+      }
+    }
+    if (!mounted || _state != state) return;
+    setState(() {
+      _units = units.isEmpty ? AreaUnit.everywhere : units;
+      if (!_units.contains(_unit)) _unit = AreaUnit.acre;
+    });
   }
 
   String? _validateArea(String? text) {
@@ -102,6 +121,7 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                     text: colors.primaryText,
                     accent: colors.accent,
                   ),
+                  onStateChanged: _onStateChanged,
                   onChanged: (village) => _village = village,
                 ),
                 const SizedBox(height: 24),
@@ -114,9 +134,11 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                 ),
                 const SizedBox(height: 16),
                 AppDropdown<AreaUnit>(
+                  // A new list rebuilds the field with the units of that state
+                  key: ObjectKey(_units),
                   label: 'Unit',
                   icon: Icons.straighten,
-                  items: AreaUnit.values,
+                  items: _units,
                   itemLabel: (unit) => unit.label,
                   value: _unit,
                   onChanged: (unit) => _unit = unit ?? _unit,
