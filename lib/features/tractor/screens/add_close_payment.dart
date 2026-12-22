@@ -1,8 +1,9 @@
+import 'package:farmabook/core/network/api_exception.dart';
 import 'package:flutter/material.dart';
-import '../../../services/TractorService/tractor_service.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:flutter/services.dart';
 
-import '../../../theme/app_colors.dart';
+import 'package:farmabook/theme/app_colors.dart';
 
 class PaymentDetailsPage extends StatefulWidget {
   final int activityId;
@@ -226,15 +227,12 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
     }
 
     setState(() => _loading = true);
-    final res = await tractorService.addClosePayment(
-      activityId: widget.activityId,
-      paymentAmount: amount,
-    );
+    final paid = await _pay(amount);
     setState(() => _loading = false);
 
     if (!mounted) return;
 
-    if (res.statusCode == 200) {
+    if (paid) {
       _showSnack("Payment added!", Colors.green);
       Navigator.pop(context, true);
     } else {
@@ -242,19 +240,26 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
     }
   }
 
+  Future<bool> _pay(double amount) async {
+    try {
+      await tractorService.addClosePayment(
+          activityId: widget.activityId, paymentAmount: amount);
+      return true;
+    } on ApiException {
+      return false;
+    }
+  }
+
   Future<void> _closePaymentAPI() async {
     setState(() => _loading = true);
 
-    final res = await tractorService.addClosePayment(
-      activityId: widget.activityId,
-      paymentAmount: remaining,
-    );
+    final paid = await _pay(remaining);
 
     setState(() => _loading = false);
 
     if (!mounted) return;
 
-    if (res.statusCode == 200) {
+    if (paid) {
       _showSnack("Payment closed!", Colors.green);
       Navigator.pop(context, true);
     } else {

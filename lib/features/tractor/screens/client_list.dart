@@ -1,11 +1,11 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import '../../../theme/app_colors.dart';
-import '../../../utils/slide_route.dart';
-import '../../../widgets/no_data_widget.dart';
-import '../add_entities/add_client.dart';
-import 'client_details.dart';
-import '../../../services/TractorService/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/no_data_widget.dart';
+import 'package:farmabook/features/tractor/screens/add_client.dart';
+import 'package:farmabook/features/tractor/screens/client_details.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
 
 class ViewClientsPage extends StatefulWidget {
   const ViewClientsPage({Key? key}) : super(key: key);

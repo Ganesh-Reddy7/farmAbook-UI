@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
 
 class AddClientPage extends StatefulWidget {
   const AddClientPage({Key? key}) : super(key: key);
@@ -46,24 +46,15 @@ class _AddClientPageState extends State<AddClientPage> {
         "notes": _descriptionController.text.trim(),
       };
       try {
-        final response = await tractorService.addClient(payload);
+        await tractorService.addClient(payload);
 
-        if (response.statusCode == 200 || response.statusCode == 201) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("✅ Client added successfully!"),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.pop(context);
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("❌ Failed: ${response.body}"),
-              backgroundColor: Colors.red,
-            ),
-          );
-        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("✅ Client added successfully!"),
+            backgroundColor: Colors.green,
+          ),
+        );
+        Navigator.pop(context);
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

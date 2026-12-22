@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
-import '../../../widgets/NegativeBarChart.dart';
-import '../../../widgets/barChart.dart';
-import '../../../widgets/sectionTitle.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/widgets/NegativeBarChart.dart';
+import 'package:farmabook/widgets/barChart.dart';
+import 'package:farmabook/widgets/sectionTitle.dart';
 
 class TractorDetailPage extends StatefulWidget {
   final Map<String, dynamic> tractor;

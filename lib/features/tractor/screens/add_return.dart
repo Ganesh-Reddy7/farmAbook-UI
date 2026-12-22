@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../models/Tractor.dart';
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
+import 'package:farmabook/features/tractor/models/tractor.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
 
 class AddReturnPage extends StatefulWidget {
   final int? clientId;
@@ -148,26 +148,17 @@ class _AddReturnPageState extends State<AddReturnPage> {
     setState(() => _isSubmitting = true);
 
     try {
-      final response = await tractorService.addReturn(payload);
+      await tractorService.addReturn(payload);
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("✅ Return added successfully!"),
-            backgroundColor: Colors.green,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("✅ Return added successfully!"),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
 
-        Navigator.pop(context, payload);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Failed to add return: ${response.body}"),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
+      Navigator.pop(context, payload);
     } catch (e) {
       debugPrint("Error adding return: $e");
       ScaffoldMessenger.of(context).showSnackBar(

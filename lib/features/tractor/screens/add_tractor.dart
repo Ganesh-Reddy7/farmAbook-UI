@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
-import '../../../widgets/common_bottom_sheet.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/widgets/common_bottom_sheet.dart';
 
 class AddTractorPage extends StatefulWidget {
   const AddTractorPage({Key? key}) : super(key: key);
@@ -72,27 +72,17 @@ class _AddTractorPageState extends State<AddTractorPage> {
     setState(() => _isLoading = true);
 
     try {
-      final response = await tractorService.addTractor(body);
+      await tractorService.addTractor(body);
       setState(() => _isLoading = false);
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("✅ Tractor added successfully!"),
-            backgroundColor: Colors.green,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-        Navigator.pop(context);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("❌ Failed to add tractor (${response.statusCode})"),
-            backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("✅ Tractor added successfully!"),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      Navigator.pop(context);
     } catch (e) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(

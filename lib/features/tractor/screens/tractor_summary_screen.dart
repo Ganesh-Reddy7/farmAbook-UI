@@ -1,11 +1,11 @@
-import 'package:farmabook/screens/tractorTrack/tractorSchedule/tractorScheduleHome.dart';
+import 'package:farmabook/features/tractor/screens/tractor_schedule_home.dart';
 import 'package:flutter/material.dart';
-import '../../services/TractorService/tractor_service.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
-import '../../widgets/NegativeBarChart.dart';
-import '../../widgets/barChart.dart';
-import '../../widgets/sectionTitle.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/NegativeBarChart.dart';
+import 'package:farmabook/widgets/barChart.dart';
+import 'package:farmabook/widgets/sectionTitle.dart';
 
 class TractorSummaryScreen extends StatefulWidget {
   const TractorSummaryScreen({Key? key}) : super(key: key);

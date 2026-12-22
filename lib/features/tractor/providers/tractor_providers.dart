@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../services/tractor_repository.dart';
+import 'package:farmabook/features/tractor/data/tractor_repository.dart';
+import '../models/tractor_yearly_stats.dart';
 
 final tractorRepositoryProvider = Provider((ref) => TractorRepository());
 

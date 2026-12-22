@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../models/Tractor.dart';
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
+import 'package:farmabook/features/tractor/models/tractor.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
 
 class AddExpensePage extends StatefulWidget {
   const AddExpensePage({Key? key}) : super(key: key);
@@ -93,25 +93,16 @@ class _AddExpensePageState extends State<AddExpensePage> {
       };
 
       try {
-        final response = await tractorService.addTractorExpense(payload);
-        if (response.statusCode == 200 || response.statusCode == 201) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Expense added successfully!"),
-              backgroundColor: Colors.green,
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+        await tractorService.addTractorExpense(payload);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Expense added successfully!"),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
 
-          Navigator.pop(context, payload);
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("Failed: ${response.body}"),
-              backgroundColor: Colors.red,
-            ),
-          );
-        }
+        Navigator.pop(context, payload);
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

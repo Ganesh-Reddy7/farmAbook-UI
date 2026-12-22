@@ -1,15 +1,15 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import '../../models/expense.dart';
-import '../../services/TractorService/tractor_service.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/formatIndianNumber.dart';
-import '../../utils/slide_route.dart';
-import '../../widgets/no_data_widget.dart';
-import '../../widgets/sectionTitle.dart';
-import 'add_entities/add_expense.dart';
-import '../../widgets/barChart.dart';
-import '../../widgets/tractorInfoCard.dart';
+import 'package:farmabook/features/tractor/models/expense.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/formatIndianNumber.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/no_data_widget.dart';
+import 'package:farmabook/widgets/sectionTitle.dart';
+import 'package:farmabook/features/tractor/screens/add_expense.dart';
+import 'package:farmabook/widgets/barChart.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_info_card.dart';
 
 class TractorExpensesScreen extends StatefulWidget {
   const TractorExpensesScreen({Key? key}) : super(key: key);

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
-import '../../widgets/NegativeBarChart.dart';
-import '../../widgets/barChart.dart';
-import '../../widgets/sectionTitle.dart';
-import 'add_entities/add_tractor.dart';
-import 'details_screen/tractor_details_page.dart';
-import '../../services/TractorService/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/NegativeBarChart.dart';
+import 'package:farmabook/widgets/barChart.dart';
+import 'package:farmabook/widgets/sectionTitle.dart';
+import 'package:farmabook/features/tractor/screens/add_tractor.dart';
+import 'package:farmabook/features/tractor/screens/tractor_details_page.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
 
 class TractorDetailsScreen extends StatefulWidget {
   const TractorDetailsScreen({super.key});

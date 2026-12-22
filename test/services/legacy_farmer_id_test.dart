@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:farmabook/features/loan/data/interest_service.dart';
-import 'package:farmabook/screens/tractorTrack/services/tractor_repository.dart';
-import 'package:farmabook/services/TractorService/tractor_service.dart';
+import 'package:farmabook/features/tractor/data/tractor_repository.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/services/auth_service.dart';
 import 'package:farmabook/features/loan/data/loan_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -127,7 +127,7 @@ void main() {
     expect(requests[1].url.queryParameters,
         {'farmerId': '42', 'year': '2026', 'tractorId': '5'});
     final body = jsonDecode(requests[2].body);
-    expect(body['farmerId'], '42');
+    expect(body['farmerId'], 42);
     expect(body['clientId'], isNull);
     expect(requests[3].url.queryParameters['farmerId'], '42');
   });

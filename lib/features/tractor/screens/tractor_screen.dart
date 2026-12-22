@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../theme/app_colors.dart';
-import '../../widgets/frosted_card.dart';
-import 'tractor_summary_screen.dart';
-import 'tractor_expenses_screen.dart';
-import 'tractor_returns_screen.dart';
-import 'tractor_details_screen.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/widgets/frosted_card.dart';
+import 'package:farmabook/features/tractor/screens/tractor_summary_screen.dart';
+import 'package:farmabook/features/tractor/screens/tractor_expenses_screen.dart';
+import 'package:farmabook/features/tractor/screens/tractor_returns_screen.dart';
+import 'package:farmabook/features/tractor/screens/tractor_details_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'providers/tractor_providers.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 
 class TractorScreen extends ConsumerStatefulWidget {
   const TractorScreen({Key? key}) : super(key: key);

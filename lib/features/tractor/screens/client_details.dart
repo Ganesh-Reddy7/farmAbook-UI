@@ -1,12 +1,12 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../services/TractorService/tractor_service.dart';
-import '../../../theme/app_colors.dart';
-import '../../../utils/slide_route.dart';
-import '../../../widgets/no_data_widget.dart';
-import '../add_entities/add_close_payment.dart';
-import '../add_entities/add_return.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/no_data_widget.dart';
+import 'package:farmabook/features/tractor/screens/add_close_payment.dart';
+import 'package:farmabook/features/tractor/screens/add_return.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ClientDetailsPage extends StatefulWidget {

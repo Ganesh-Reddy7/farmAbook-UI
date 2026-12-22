@@ -1,15 +1,15 @@
 import 'package:farmabook/utils/formatIndianNumber.dart';
 import 'package:farmabook/widgets/barChart.dart';
 import 'package:farmabook/widgets/sectionTitle.dart';
-import 'package:farmabook/widgets/tractorInfoCard.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_info_card.dart';
 import 'package:flutter/material.dart';
-import '../../services/TractorService/tractor_service.dart';
-import '../../theme/app_colors.dart';
-import '../../utils/slide_route.dart';
-import '../../widgets/no_data_widget.dart';
-import 'add_entities/add_close_payment.dart';
-import 'add_entities/add_return.dart';
-import 'details_screen/client_list.dart';
+import 'package:farmabook/features/tractor/data/tractor_service.dart';
+import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:farmabook/widgets/no_data_widget.dart';
+import 'package:farmabook/features/tractor/screens/add_close_payment.dart';
+import 'package:farmabook/features/tractor/screens/add_return.dart';
+import 'package:farmabook/features/tractor/screens/client_list.dart';
 
 class TractorReturnsScreen extends StatefulWidget {
   const TractorReturnsScreen({Key? key}) : super(key: key);

@@ -20,7 +20,7 @@ Inspect pubspec.yaml to identify actual Flutter and package versions.
 
 ## Folder Structure
 
-The app is moving to a feature-first layout. `features/loan` is the pattern to copy.
+The app is moving to a feature-first layout. `features/loan` and `features/tractor` are the patterns to copy.
 
 - `lib/core/`: shared code with no feature logic. `ApiClient` (all HTTP calls) and `SessionManager` (stored login, farmer ID).
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
