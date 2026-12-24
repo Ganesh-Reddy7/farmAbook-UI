@@ -1,3 +1,4 @@
+import 'package:farmabook/features/tractor/widgets/bottom_sheet_selector.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,6 +38,11 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
   final TextEditingController _earnedController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
+  /// The saved client chosen here; "Others" means the name is typed instead.
+  JsonRow? _client;
+
+  bool get _typesName => _client?['clientType'] == 'OTHERS';
+
   bool _isSubmitting = false;
 
   @override
@@ -70,6 +76,41 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
     }
+  }
+
+  Future<void> _pickClient() async {
+    // A failed load is tried again on the next tap
+    if (ref.read(tractorClientsProvider).hasError) {
+      ref.invalidate(tractorClientsProvider);
+    }
+    final List<JsonRow> clients;
+    try {
+      clients = await ref.read(tractorClientsProvider.future);
+    } catch (e) {
+      if (mounted) showMessage(context, apiErrorText(e));
+      return;
+    }
+    if (!mounted) return;
+    bool isOthers(JsonRow c) => c['clientType'] == 'OTHERS';
+    final selected = await showBottomSheetSelector<JsonRow>(
+      context: context,
+      title: "Select Client",
+      items: [
+        ...clients.where((c) => !isOthers(c)),
+        clients.firstWhere(isOthers,
+            orElse: () => {'name': 'Others', 'clientType': 'OTHERS'}),
+      ],
+      displayText: (c) {
+        if (isOthers(c)) return "Others (type a name)";
+        final phone = (c['phone'] ?? '').toString();
+        return phone.isEmpty ? c['name'] : "${c['name']} • $phone";
+      },
+      selected: _client,
+      color: AppColors.fromTheme(
+              Theme.of(context).brightness != Brightness.dark)
+          .background,
+    );
+    if (selected != null && mounted) setState(() => _client = selected);
   }
 
   Future<void> _pickDate() async {
@@ -129,11 +170,8 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
       return;
     }
 
-    // If clientId not passed, ensure name provided
-    if (widget.clientId == null && _nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter the worker / client name')),
-      );
+    if (widget.clientId == null && _client == null) {
+      showMessage(context, 'Please select the client');
       return;
     }
 
@@ -145,13 +183,15 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
           : DateFormat('yyyy-MM-dd').format(_selectedDate!),
       "startTime": _formatTimeOfDay(_startTime!),
       "endTime": _formatTimeOfDay(_endTime!),
-      "clientName": widget.clientName ?? _nameController.text.trim(),
+      "clientName": widget.clientName ??
+          (_typesName ? _nameController.text.trim() : _client?['name']),
       "acresWorked": double.tryParse(_areaTripsController.text) ?? 0.0,
       "amountEarned": double.tryParse(_earnedController.text) ?? 0.0,
       "notes": _descriptionController.text.trim().isNotEmpty
           ? _descriptionController.text.trim()
           : null,
-      "clientId": widget.clientId,
+      // Not sent for "Others": the backend would replace the typed name
+      "clientId": widget.clientId ?? (_typesName ? null : _client?['id']),
       // farmerId will be appended by service (if your service does so)
     };
 
@@ -192,6 +232,8 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
 
+    // Loads the clients early and keeps them while the form is open
+    if (widget.clientId == null) ref.watch(tractorClientsProvider);
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
@@ -243,12 +285,23 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               // Name / Worked With (hide if client passed in)
               if (widget.clientId == null) ...[
                 _fieldLabel("Worked With / Name", colors.text),
-                _buildTextField(
-                  controller: _nameController,
-                  hint: "Enter name",
-                  validator: (v) => v == null || v.isEmpty ? "Enter name" : null,
-                  colors: colors,
+                GestureDetector(
+                  onTap: _pickClient,
+                  child: _dropdownLikeField(
+                    value: _client?['name'] ?? "Select client",
+                    colors: colors,
+                  ),
                 ),
+                if (_typesName) ...[
+                  const SizedBox(height: 10),
+                  _buildTextField(
+                    controller: _nameController,
+                    hint: "Enter name",
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty ? "Enter name" : null,
+                    colors: colors,
+                  ),
+                ],
                 const SizedBox(height: 20),
               ],
 
@@ -456,78 +509,4 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
       ),
     );
   }
-}
-
-Future<T?> showBottomSheetSelector<T>({
-  required BuildContext context,
-  required String title,
-  required List<T> items,
-  required String Function(T) displayText,
-  required Color color,
-  T? selected,
-}) {
-  return showModalBottomSheet<T>(
-    context: context,
-    backgroundColor: color,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    builder: (ctx) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                    color: Colors.grey.shade400,
-                    borderRadius: BorderRadius.circular(10)),
-              ),
-              const SizedBox(height: 16),
-
-              Text(title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  )),
-              const SizedBox(height: 12),
-
-              Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: items.length,
-                  itemBuilder: (_, i) {
-                    final item = items[i];
-                    final isSelected = item == selected;
-
-                    return ListTile(
-                      title: Text(
-                        displayText(item),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: isSelected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                        ),
-                      ),
-                      trailing: isSelected
-                          ? Icon(Icons.check_circle,
-                          color: Colors.green.shade600)
-                          : Icon(Icons.chevron_right,
-                          color: Colors.white.withOpacity(0.6)),
-                      onTap: () => Navigator.pop(context, item),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
 }

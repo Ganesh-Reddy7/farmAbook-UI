@@ -1,3 +1,4 @@
+import 'package:farmabook/features/tractor/widgets/bottom_sheet_selector.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -387,81 +388,4 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
       ),
     );
   }
-}
-
-Future<T?> showBottomSheetSelector<T>({
-  required BuildContext context,
-  required String title,
-  required List<T> items,
-  required String Function(T) displayText,
-  required Color color,
-  T? selected,
-
-}) {
-  return showModalBottomSheet<T>(
-    context: context,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    backgroundColor: color,
-    builder: (ctx) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Handle bar
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade400,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-
-              const SizedBox(height: 16),
-              Text(
-                title,
-                style: const TextStyle(
-                    fontSize: 18, fontWeight: FontWeight.w700 , color: Colors.white),
-              ),
-              const SizedBox(height: 12),
-
-              Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: items.length,
-                  itemBuilder: (_, index) {
-                    final item = items[index];
-                    final isSelected = item == selected;
-
-                    return ListTile(
-                      contentPadding:
-                      const EdgeInsets.symmetric(vertical: 4),
-                      title: Text(
-                        displayText(item),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal,
-                          color: Colors.white
-                        ),
-                      ),
-                      trailing: isSelected
-                          ? Icon(Icons.check_circle,
-                          color: Colors.green.shade700)
-                          : Icon(Icons.chevron_right),
-                      onTap: () => Navigator.pop(context, item),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
 }

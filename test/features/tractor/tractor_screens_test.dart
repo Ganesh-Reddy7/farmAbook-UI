@@ -211,6 +211,57 @@ void main() {
     });
   });
 
+  Future<void> fillReturn(WidgetTester tester, String client) async {
+    await open(tester, 'Returns', mode: ThemeMode.dark);
+    await tap(tester, find.byTooltip('Add return'));
+    for (var i = 0; i < 2; i++) {
+      await tap(tester, find.textContaining('Select ').hitTestable().last);
+      await tap(tester, find.text('OK'));
+    }
+    await tap(tester, find.text('Select client'));
+    // Readable on the light sheet
+    expect(tester.widget<Text>(find.text('Select Client')).style!.color,
+        isNot(Colors.white));
+    await tap(tester, find.text(client));
+  }
+
+  Future<void> saveReturn(WidgetTester tester) async {
+    final fields = find.byType(TextFormField);
+    final count = tester.widgetList(fields).length;
+    await tester.enterText(fields.at(count - 3), '2');
+    await tester.enterText(fields.at(count - 2), '6000');
+    await tap(tester, find.text('Save Return'));
+  }
+
+  testWidgets("a return for a saved client counts in the client's balance",
+      (tester) async {
+    await api.run(() async {
+      await fillReturn(tester, 'Ramesh • 098765 43210');
+      expect(find.text('Enter name'), findsNothing);
+      await saveReturn(tester);
+      final body = jsonDecode(api.sent('POST').single.body);
+      expect(body['clientId'], 1);
+      expect(body['clientName'], 'Ramesh');
+      await tap(tester, find.byTooltip('Clients'));
+      expect(find.text('₹90,000 due • 6.5 acres'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a return for someone else keeps the typed name',
+      (tester) async {
+    await api.run(() async {
+      await fillReturn(tester, 'Others (type a name)');
+      await saveReturn(tester);
+      expect(api.sent('POST'), isEmpty); // the name is missing
+      await tester.enterText(find.byType(TextFormField).first, 'Walk-in');
+      await tap(tester, find.text('Save Return'));
+      final body = jsonDecode(api.sent('POST').single.body);
+      expect(body['clientId'], isNull);
+      expect(body['clientName'], 'Walk-in');
+      expect(find.text('Walk-in'), findsOneWidget);
+    });
+  });
+
   testWidgets('a failed load says so and can be retried', (tester) async {
     api.failure = 'Server is busy';
     await api.run(() async {
