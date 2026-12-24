@@ -1,16 +1,18 @@
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/widgets/common_bottom_sheet.dart';
 
-class AddTractorPage extends StatefulWidget {
+class AddTractorPage extends ConsumerStatefulWidget {
   const AddTractorPage({Key? key}) : super(key: key);
 
   @override
-  State<AddTractorPage> createState() => _AddTractorPageState();
+  ConsumerState<AddTractorPage> createState() => _AddTractorPageState();
 }
-class _AddTractorPageState extends State<AddTractorPage> {
+class _AddTractorPageState extends ConsumerState<AddTractorPage> {
   final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _serialController = TextEditingController();
@@ -58,7 +60,7 @@ class _AddTractorPageState extends State<AddTractorPage> {
   Future<void> _saveTractor() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final tractorService = TractorService();
+    final tractorService = ref.read(tractorServiceProvider);
 
     final body = {
       "serialNumber": _serialController.text.trim(),
@@ -75,6 +77,10 @@ class _AddTractorPageState extends State<AddTractorPage> {
       await tractorService.addTractor(body);
       setState(() => _isLoading = false);
 
+      if (!mounted) return;
+
+      refreshTractor(ref);
+
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("✅ Tractor added successfully!"),
@@ -84,10 +90,11 @@ class _AddTractorPageState extends State<AddTractorPage> {
       );
       Navigator.pop(context);
     } catch (e) {
+        if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("$e"),
+          content: Text(apiErrorText(e)),
           backgroundColor: Colors.red,
           behavior: SnackBarBehavior.floating,
         ),

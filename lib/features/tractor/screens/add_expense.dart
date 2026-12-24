@@ -1,19 +1,24 @@
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:farmabook/features/tractor/models/tractor.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
 
-class AddExpensePage extends StatefulWidget {
+class AddExpensePage extends ConsumerStatefulWidget {
   const AddExpensePage({Key? key}) : super(key: key);
 
   @override
-  State<AddExpensePage> createState() => _AddExpensePageState();
+  ConsumerState<AddExpensePage> createState() => _AddExpensePageState();
 }
 
-class _AddExpensePageState extends State<AddExpensePage> {
+class _AddExpensePageState extends ConsumerState<AddExpensePage> {
   final _formKey = GlobalKey<FormState>();
-  final tractorService = TractorService();
+  TractorService get tractorService => ref.read(tractorServiceProvider);
 
   List<Tractor> tractorNames = [];
   Tractor? _selectedTractor;
@@ -46,6 +51,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
   Future<void> _loadTractors() async {
     try {
       final tractors = await tractorService.getTractorList();
+      if (!mounted) return;
 
       setState(() {
         tractorNames = tractors;
@@ -55,7 +61,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
         }
       });
     } catch (e) {
-      debugPrint("Error loading tractors: $e");
+      if (mounted) showMessage(context, apiErrorText(e));
     }
   }
 
@@ -71,7 +77,14 @@ class _AddExpensePageState extends State<AddExpensePage> {
     }
   }
 
+  bool _saving = false;
+
   void _saveExpense() async {
+    if (_saving) return;
+    if (_selectedTractor == null) {
+      showMessage(context, 'Please add an active tractor first');
+      return;
+    }
     if (_formKey.currentState!.validate()) {
       final tractorId = _selectedTractor?.id;
       final date = _selectedDate?.toIso8601String();
@@ -92,8 +105,11 @@ class _AddExpensePageState extends State<AddExpensePage> {
         "notes": notes,
       };
 
+      setState(() => _saving = true);
       try {
         await tractorService.addTractorExpense(payload);
+        if (!mounted) return;
+        refreshTractor(ref);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Expense added successfully!"),
@@ -104,9 +120,11 @@ class _AddExpensePageState extends State<AddExpensePage> {
 
         Navigator.pop(context, payload);
       } catch (e) {
+        if (!mounted) return;
+        setState(() => _saving = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Error: $e"),
+            content: Text(apiErrorText(e)),
             backgroundColor: Colors.orange,
           ),
         );
@@ -220,13 +238,13 @@ class _AddExpensePageState extends State<AddExpensePage> {
                 _buildTextField(
                   controller: _litresController,
                   hint: "Enter litres",
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   validator: (val) {
                     if (_selectedExpenseType == "Fuel") {
                       if (val == null || val.isEmpty) {
                         return "Please enter litres";
                       }
-                      if (double.tryParse(val) == null) {
+                      if (parseAmount(val) == null) {
                         return "Enter valid number";
                       }
                     }
@@ -243,10 +261,10 @@ class _AddExpensePageState extends State<AddExpensePage> {
               _buildTextField(
                 controller: _amountController,
                 hint: "Enter expense amount",
-                keyboardType: TextInputType.number,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 validator: (val) {
                   if (val == null || val.isEmpty) return "Please enter amount";
-                  if (double.tryParse(val) == null) return "Enter valid number";
+                  if (parseAmount(val) == null) return "Enter valid number";
                   return null;
                 },
                 colors: colors,
@@ -264,7 +282,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: _saveExpense,
+                  onPressed: _saving ? null : _saveExpense,
                   icon: const Icon(Icons.save, color: Colors.white),
                   label: const Text(
                     "Save Expense",
@@ -304,12 +322,15 @@ class _AddExpensePageState extends State<AddExpensePage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 16,
-              color: colors.text.withOpacity(
-                  value.startsWith("Select") ? 0.5 : 1),
+          Expanded(
+            child: Text(
+              value,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 16,
+                color: colors.text.withOpacity(
+                    value.startsWith("Select") ? 0.5 : 1),
+              ),
             ),
           ),
           Icon(Icons.keyboard_arrow_down, color: Colors.green.shade700),

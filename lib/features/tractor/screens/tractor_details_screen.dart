@@ -1,164 +1,60 @@
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:farmabook/features/tractor/widgets/monthly_tractor_charts.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/utils/slide_route.dart';
-import 'package:farmabook/widgets/NegativeBarChart.dart';
-import 'package:farmabook/widgets/barChart.dart';
-import 'package:farmabook/widgets/sectionTitle.dart';
 import 'package:farmabook/features/tractor/screens/add_tractor.dart';
 import 'package:farmabook/features/tractor/screens/tractor_details_page.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 
-class TractorDetailsScreen extends StatefulWidget {
+class TractorDetailsScreen extends ConsumerStatefulWidget {
   const TractorDetailsScreen({super.key});
+
   @override
-  State<TractorDetailsScreen> createState() => _TractorDetailsScreenState();
+  ConsumerState<TractorDetailsScreen> createState() =>
+      _TractorDetailsScreenState();
 }
-class _TractorDetailsScreenState extends State<TractorDetailsScreen> with AutomaticKeepAliveClientMixin{
+
+class _TractorDetailsScreenState extends ConsumerState<TractorDetailsScreen>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
-  final TractorService _tractorService = TractorService();
-  List<Map<String, dynamic>> tractors = [];
-  List<String> monthlyChartLabels = [];
-  List<double> monthlyReturns = [];
-  List<double> monthlyExpenses = [];
-  List<double> monthlyAcresWorked = [];
-  List<double> monthlyFuelConsumed= [];
-  List<double> monthlyProfit = [];
-
-
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadTractors();
-    _loadMonthlyChartData();
-  }
-
-  Future<void> _loadTractors() async {
-    final data = await _tractorService.fetchTractors();
-    setState(() {
-      tractors = data;
-      isLoading = false;
-    });
-  }
-
-  Future<void> _loadMonthlyChartData() async {
-    try {
-      int year = DateTime.now().year;
-      final data = await _tractorService.getMonthlyTractorStats(
-          year: year,
-      );
-      if (data.isNotEmpty) {
-        monthlyChartLabels = monthlyChartLabels = data.map((m) {
-          final s = m["month"].toString();
-          return  s;
-        }).toList();
-        monthlyReturns = data.map<double>((m) => (m["returnsAmount"] as num).toDouble()).toList();
-        monthlyExpenses = data.map<double>((m) => (m["expenseAmount"] as num).toDouble()).toList();
-        monthlyAcresWorked = data.map<double>((m) => (m["acresWorked"] as num).toDouble()).toList();;
-        monthlyFuelConsumed = data.map<double>((m) => (m["fuelLitres"] as num).toDouble()).toList();;
-        monthlyProfit = data.map<double>((m) => (m["totalProfit"] as num).toDouble()).toList();;
-      }
-    } catch (e) {
-      debugPrint("Error loading monthly chart: $e");
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final colors = AppColors.fromTheme(isDark);
-    if (isLoading) {
-      return Scaffold(
-        backgroundColor: colors.card,
-        body: const Center(
-          child: CircularProgressIndicator(color: Colors.green),
-        ),
-      );
-    }
+    final colors = appColorsOf(context);
     return Scaffold(
       backgroundColor: colors.card,
-      body: SafeArea(
-        child: RefreshIndicator(
-          color: Colors.green,
-          strokeWidth: 2.5,
-          onRefresh: _loadTractors,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    const SizedBox(height: 8),
-                    SectionTitle(title: "Monthly Returns and Expenses (₹)", isDark: isDark),
-                    const SizedBox(height: 16),
-                    CommonBarChart(
-                      isDark: isDark,
-                      chartBg: colors.card,
-                      labels: monthlyChartLabels,
-                      values: monthlyReturns,
-                      values2: monthlyExpenses,
-                      legend1: "Returns",
-                      legend2: "Expenses",
-                      barColor2: Colors.blue,
-                      barColor: Colors.green,
-                      barWidth: 8,
-                    ),
-                    const SizedBox(height: 16),
-                    SectionTitle(title: "Monthly Fuel and Acres", isDark: isDark),
-                    const SizedBox(height: 16),
-                    CommonBarChart(
-                      isDark: isDark,
-                      chartBg: colors.card,
-                      labels: monthlyChartLabels,
-                      values: monthlyFuelConsumed,
-                      values2: monthlyAcresWorked,
-                      legend1: "Fuel",
-                      legend2: "Acres Worked",
-                      barColor: Colors.limeAccent,
-                      barColor2: Colors.brown,
-                      barWidth: 8,
-                    ),
-                    const SizedBox(height: 16),
-                    SectionTitle(title: "Monthly Profit (₹)", isDark: isDark),
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      height: 300,
-                      child: SingleMetricChart(
-                        years: monthlyChartLabels,
-                        values: monthlyProfit,
-                        isDark: isDark,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    _TractorListSection(
-                      tractors: tractors,
-                      colors: AppColors.fromTheme(isDark),
-                    ),
-                  ]),
-                ),
-              ),
-            ],
-          ),
+      body: TractorRefresh(
+        waitFor: [
+          tractorMonthlyStatsProvider(null).future,
+          tractorListProvider.future,
+        ],
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 24, 16, 90),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const MonthlyTractorCharts(),
+            const SizedBox(height: 24),
+            TractorAsync(
+              value: ref.watch(tractorListProvider),
+              builder: (tractors) =>
+                  _TractorListSection(tractors: tractors, colors: colors),
+            ),
+          ]),
         ),
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: "add-tractor",
+        tooltip: 'Add tractor',
         backgroundColor: Colors.green.shade700,
-        onPressed: () => _navigateToAddTractor(context),
+        onPressed: () => Navigator.of(context)
+            .push(SlideFromRightRoute(page: const AddTractorPage())),
         child: const Icon(Icons.add, color: Colors.white),
-      ),
-    );
-  }
-
-
-  void _navigateToAddTractor(BuildContext context) {
-    Navigator.of(context).push(
-      SlideFromRightRoute(
-        page: const AddTractorPage(),
       ),
     );
   }
@@ -223,7 +119,7 @@ class _TractorTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isProfit = (tractor['totalReturns'] ?? 0) > (tractor['totalExpenses'] ?? 0);
+    final isProfit = (tractor['netProfit'] ?? 0) >= 0;
     final profitColor = isProfit ? Colors.green : Colors.red;
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
@@ -282,17 +178,17 @@ class _TractorTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    "Expenses ₹${tractor['totalExpenses'] ?? 0} | Returns ₹${tractor['totalReturns'] ?? 0}",
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                    "Expenses ${formatMoney(tractor['totalExpenses'] ?? 0)} | Returns ${formatMoney(tractor['totalReturns'] ?? 0)}",
+                    style: TextStyle(color: colors.secondaryText, fontSize: 13),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    "Fuel ${tractor['totalFuelLitres'] ?? 0}L | Area ${tractor['totalAreaWorked'] ?? 0}ac",
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                    "Fuel ${formatNumber(tractor['totalFuelLitres'] ?? 0)} L | Area ${formatNumber(tractor['totalAreaWorked'] ?? 0)} acres",
+                    style: TextStyle(color: colors.secondaryText, fontSize: 13),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    "Net ₹${tractor['netProfit'] ?? 0}",
+                    "Net ${formatMoney(tractor['netProfit'] ?? 0)}",
                     style: TextStyle(
                       color: profitColor,
                       fontSize: 13,

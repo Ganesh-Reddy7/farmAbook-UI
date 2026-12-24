@@ -1,72 +1,29 @@
-import 'dart:developer';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/utils/slide_route.dart';
 import 'package:farmabook/widgets/no_data_widget.dart';
 import 'package:farmabook/features/tractor/screens/add_client.dart';
 import 'package:farmabook/features/tractor/screens/client_details.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 
-class ViewClientsPage extends StatefulWidget {
+class ViewClientsPage extends ConsumerStatefulWidget {
   const ViewClientsPage({Key? key}) : super(key: key);
 
   @override
-  State<ViewClientsPage> createState() => _ViewClientsPageState();
+  ConsumerState<ViewClientsPage> createState() => _ViewClientsPageState();
 }
 
-class _ViewClientsPageState extends State<ViewClientsPage> {
-  List<Map<String, dynamic>> clients = [];
-  List<Map<String, dynamic>> filteredClients = [];
-
+class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
   bool isSearching = false;
-  bool isLoading = true;
-
   final TextEditingController searchController = TextEditingController();
-  final tractorService = TractorService();
 
   @override
-  void initState() {
-    super.initState();
-    _loadClients();
-  }
-
-  Future<void> _loadClients() async {
-    try {
-      final data = await tractorService.getClients();
-      log("Clients Loaded: $data");
-
-      setState(() {
-        clients = data.map((c) {
-          return {
-            "id": c["id"],
-            "name": c["name"],
-            "amount": c["pendingAmount"],
-            "area": c["totalAcresWorked"],
-            "phone": c["phone"],
-          };
-        }).toList();
-        filteredClients = List.from(clients);
-      });
-    } catch (e) {
-      debugPrint("Error loading clients: $e");
-    } finally {
-      setState(() => isLoading = false);
-    }
-  }
-
-  void _searchClient(String query) {
-    setState(() {
-      if (query.isEmpty) {
-        filteredClients = List.from(clients);
-      } else {
-        filteredClients = clients
-            .where((client) =>
-            (client['name'] as String)
-                .toLowerCase()
-                .contains(query.toLowerCase()))
-            .toList();
-      }
-    });
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -77,11 +34,19 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
     return Scaffold(
       backgroundColor: colors.card,
       appBar: _buildAppBar(colors),
-      body: isLoading
-          ? Center(
-            child: CircularProgressIndicator(color: Colors.green.shade600),
-      )
-          : _buildClientList(colors , isDark),
+      body: TractorRefresh(
+        waitFor: [tractorClientsProvider.future],
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 90),
+          children: [
+            TractorAsync(
+              value: ref.watch(tractorClientsProvider),
+              builder: (clients) => _buildClientList(clients, colors, isDark),
+            ),
+          ],
+        ),
+      ),
 
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: Colors.green,
@@ -90,20 +55,12 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
           "Add Client",
           style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
         ),
-        onPressed: () async {
-          final added = await Navigator.of(context).push(
-            SlideFromRightRoute(
-              page: const AddClientPage(),
-            ),
-          );
-          if (added == true) {
-            setState(() => isLoading = true);
-            await _loadClients();
-          }
-        },
+        onPressed: () => Navigator.of(context)
+            .push(SlideFromRightRoute(page: const AddClientPage())),
       ),
     );
   }
+
   AppBar _buildAppBar(AppColors colors) {
     return AppBar(
       elevation: 0,
@@ -116,7 +73,7 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
           ? TextField(
         controller: searchController,
         autofocus: true,
-        onChanged: _searchClient,
+        onChanged: (_) => setState(() {}),
         style: TextStyle(color: colors.text),
         cursorColor: Colors.green,
         decoration: InputDecoration(
@@ -143,7 +100,6 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
             setState(() {
               if (isSearching) {
                 searchController.clear();
-                filteredClients = List.from(clients);
               }
               isSearching = !isSearching;
             });
@@ -153,51 +109,34 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
     );
   }
 
-  Widget _buildClientList(AppColors colors , bool isDark) {
-    if (filteredClients.isEmpty) {
-      return NoDataWidget(
-        message: "No Client Data found",
-        isDark: isDark,
-      );
+  Widget _buildClientList(
+      List<JsonRow> clients, AppColors colors, bool isDark) {
+    final query = searchController.text.trim().toLowerCase();
+    final shown = clients
+        .where((c) => (c['name'] as String).toLowerCase().contains(query))
+        .toList();
+    if (shown.isEmpty) {
+      return NoDataWidget(message: "No Client Data found", isDark: isDark);
     }
-
-    return RefreshIndicator(
-      color: Colors.green.shade700,
-      backgroundColor: colors.background.withOpacity(0.9),
-      onRefresh: () async {
-        await _loadClients();
-      },
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        itemCount: filteredClients.length,
-        separatorBuilder: (_, __) => Divider(
-          height: 0,
-          color: colors.text.withOpacity(0.08),
-          indent: 64,
+    return Column(children: [
+      for (final (index, client) in shown.indexed) ...[
+        if (index > 0)
+          Divider(
+              height: 0,
+              indent: 64,
+              color: colors.text.withValues(alpha: 0.08)),
+        InkWell(
+          onTap: () => Navigator.of(context).push(SlideFromRightRoute(
+            page: ClientDetailsPage(
+              clientId: client["id"],
+              clientName: client["name"],
+              phone: client["phone"],
+            ),
+          )),
+          child: _buildClientTile(client, colors),
         ),
-        itemBuilder: (context, index) {
-          final client = filteredClients[index];
-
-          return InkWell(
-            onTap: () async {
-              final updated = await Navigator.of(context).push(
-                SlideFromRightRoute(
-                  page: ClientDetailsPage(
-                    clientId: client["id"],
-                    clientName: client["name"],
-                    phone: client["phone"],
-                  ),
-                ),
-              );
-              if (updated == true) {
-                await _loadClients();
-              }
-            },
-            child: _buildClientTile(client, colors),
-          );
-        },
-      ),
-    );
+      ],
+    ]);
   }
 
   Widget _buildClientTile(Map<String, dynamic> client, AppColors colors) {
@@ -214,7 +153,7 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
             ),
             alignment: Alignment.center,
             child: Text(
-              client["name"][0].toUpperCase(),
+              "${client["name"]} "[0].toUpperCase(),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -238,7 +177,8 @@ class _ViewClientsPageState extends State<ViewClientsPage> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  "₹${client["amount"]} • ${client["area"]} acres",
+                  "${formatMoney(client["pendingAmount"])} due • "
+                  "${formatNumber(client["totalAcresWorked"])} acres",
                   style: TextStyle(
                     fontSize: 14,
                     color: colors.text.withOpacity(0.6),

@@ -1,14 +1,13 @@
-import 'dart:developer';
 
 import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/session/session_manager.dart';
 
 import '../models/expense.dart';
-import '../models/tractor.dart';
+import 'package:farmabook/features/tractor/models/tractor.dart';
+import 'package:farmabook/features/tractor/models/tractor_job.dart';
+import 'package:farmabook/features/tractor/models/tractor_period.dart';
 
-/// Failed calls throw ApiException, except the three list calls that fill
-/// lists and dropdowns ([fetchTractors], [getTractorList], [getClients]):
-/// screens expect those to return an empty list.
+/// Every failed call throws an ApiException.
 class TractorService {
   TractorService({this.api = const ApiClient()});
 
@@ -23,39 +22,37 @@ class TractorService {
   }
 
   /// All tractors with their totals (profit, trips, fuel etc.)
-  Future<List<Map<String, dynamic>>> fetchTractors() =>
-      _listOrEmpty('fetch tractors', () async {
-        final farmerId = await SessionManager.requireFarmerId();
-        final List list =
-            await api.get('/tractor/farmer/$farmerId/getTractorDetails');
-        return list.map<Map<String, dynamic>>((t) {
-          return {
-            'tractorId': (t['tractorId'] ?? 0),
-            'serialNumber': t['serialNumber'] ?? '-',
-            'model': t['model'] ?? 'Unknown Model',
-            'make': t['make'] ?? 'N/A',
-            'capacityHp': (t['capacityHp'] ?? 0).toDouble(),
-            'status': t['status'] ?? 'Inactive',
-            'totalExpenses': (t['totalExpenses'] ?? 0).toDouble(),
-            'totalReturns': (t['totalReturns'] ?? 0).toDouble(),
-            'netProfit': (t['netProfit'] ?? 0).toDouble(),
-            'totalAreaWorked': (t['totalAreaWorked'] ?? 0).toDouble(),
-            'totalTrips': (t['totalTrips'] ?? 0),
-            'totalFuelLitres': (t['totalFuelLitres'] ?? 0).toDouble(),
-          };
-        }).toList();
-      });
+  Future<List<Map<String, dynamic>>> fetchTractors() async {
+      final farmerId = await SessionManager.requireFarmerId();
+      final List list =
+          await api.get('/tractor/farmer/$farmerId/getTractorDetails');
+      return list.map<Map<String, dynamic>>((t) {
+        return {
+          'tractorId': (t['tractorId'] ?? 0),
+          'serialNumber': t['serialNumber'] ?? '-',
+          'model': t['model'] ?? 'Unknown Model',
+          'make': t['make'] ?? 'N/A',
+          'capacityHp': (t['capacityHp'] ?? 0).toDouble(),
+          'status': t['status'] ?? 'Inactive',
+          'totalExpenses': (t['totalExpenses'] ?? 0).toDouble(),
+          'totalReturns': (t['totalReturns'] ?? 0).toDouble(),
+          'netProfit': (t['netProfit'] ?? 0).toDouble(),
+          'totalAreaWorked': (t['totalAreaWorked'] ?? 0).toDouble(),
+          'totalTrips': (t['totalTrips'] ?? 0),
+          'totalFuelLitres': (t['totalFuelLitres'] ?? 0).toDouble(),
+        };
+      }).toList();
+  }
 
   /// Active tractors only, for dropdowns
-  Future<List<Tractor>> getTractorList() =>
-      _listOrEmpty('fetch tractor list', () async {
-        final farmerId = await SessionManager.requireFarmerId();
-        final List data = await api.get('/tractor/farmer/$farmerId');
-        return data
-            .map((e) => Tractor.fromJson(e))
-            .where((t) => t.status.toLowerCase() == 'active')
-            .toList();
-      });
+  Future<List<Tractor>> getTractorList() async {
+      final farmerId = await SessionManager.requireFarmerId();
+      final List data = await api.get('/tractor/farmer/$farmerId');
+      return data
+          .map((e) => Tractor.fromJson(e))
+          .where((t) => t.status.toLowerCase() == 'active')
+          .toList();
+  }
 
   // ---------------- CLIENTS ----------------
   Future<void> addClient(Map<String, dynamic> clientData) async {
@@ -68,22 +65,22 @@ class TractorService {
     });
   }
 
-  Future<List<Map<String, dynamic>>> getClients() =>
-      _listOrEmpty('fetch clients', () async {
-        final farmerId = await SessionManager.requireFarmerId();
-        final List data = await api.get('/tractor-clients/farmer/$farmerId');
-        return data.map<Map<String, dynamic>>((c) {
-          return {
-            'id': c['id'] ?? 0,
-            'name': c['name'] ?? 'Unknown',
-            'totalAmount': (c['totalAmount'] ?? 0).toDouble(),
-            'pendingAmount': (c['pendingAmount'] ?? 0).toDouble(),
-            'totalAcresWorked': (c['totalAcresWorked'] ?? 0).toDouble(),
-            'totalTrips': c['totalTrips'] ?? 0,
-            'phone': c['phone'],
-          };
-        }).toList();
-      });
+  Future<List<Map<String, dynamic>>> getClients() async {
+      final farmerId = await SessionManager.requireFarmerId();
+      final List data = await api.get('/tractor-clients/farmer/$farmerId');
+      return data.map<Map<String, dynamic>>((c) {
+        return {
+          'id': c['id'] ?? 0,
+          'name': c['name'] ?? 'Unknown',
+          'totalAmount': (c['totalAmount'] ?? 0).toDouble(),
+          'pendingAmount': (c['pendingAmount'] ?? 0).toDouble(),
+          'totalAcresWorked': (c['totalAcresWorked'] ?? 0).toDouble(),
+          'totalTrips': c['totalTrips'] ?? 0,
+          'phone': c['phone'],
+        'clientType': c['clientType'],
+        };
+      }).toList();
+  }
 
   Future<Map<String, dynamic>> getClientActivities(int clientId) async =>
       await api.get('/tractor-clients/client/$clientId/activities');
@@ -246,20 +243,32 @@ class TractorService {
         .toList();
   }
 
-  // ---------------- HELPERS ----------------
-  Future<List<T>> _listOrEmpty<T>(
-      String action, Future<List<T>> Function() call) async {
-    try {
-      return await call();
-    } catch (e) {
-      log('Failed to $action: $e');
-      return [];
-    }
+  // ---------------- JOBS (SCHEDULE) ----------------
+
+  Future<List<TractorJob>> getJobs() async {
+    final farmerId = await SessionManager.requireFarmerId();
+    final List list = await api.get('/tractor/schedule/farmer/$farmerId');
+    return list.map((e) => TractorJob.fromJson(e)).toList();
   }
 
+  Future<void> addJob(Map<String, dynamic> job) async {
+    await api.post('/tractor/schedule', body: {
+      ...job,
+      'farmerId': await SessionManager.requireFarmerId(),
+    });
+  }
+
+  Future<void> setJobStatus(int jobId, JobStatus status) => api
+      .patch('/tractor/schedule/$jobId/updateStatus?status=${status.code}');
+
+  // ---------------- HELPERS ----------------
   Map<String, dynamic>? _periodQuery(String filter, int? year, int? month) =>
       switch (filter) {
-        'monthly' => {'year': year, 'month': month},
+        // For one month the backend expects the calendar year
+        'monthly' => {
+            'year': calendarYearOf(year!, month!),
+            'month': month,
+          },
         'yearly' => {'year': year},
         _ => null,
       };

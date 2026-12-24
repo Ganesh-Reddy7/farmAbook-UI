@@ -1,40 +1,35 @@
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
 
-class AddClientPage extends StatefulWidget {
+class AddClientPage extends ConsumerStatefulWidget {
   const AddClientPage({Key? key}) : super(key: key);
 
   @override
-  State<AddClientPage> createState() => _AddClientPageState();
+  ConsumerState<AddClientPage> createState() => _AddClientPageState();
 }
 
-class _AddClientPageState extends State<AddClientPage> {
+class _AddClientPageState extends ConsumerState<AddClientPage> {
   final _formKey = GlobalKey<FormState>();
-  final tractorService = TractorService();
+  TractorService get tractorService => ref.read(tractorServiceProvider);
 
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _dateController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
-  DateTime? selectedDate;
+  bool _saving = false;
 
-  Future<void> _pickDate(BuildContext context) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
-    );
-    if (picked != null) {
-      setState(() {
-        selectedDate = picked;
-        _dateController.text = DateFormat('dd MMM yyyy').format(picked);
-      });
-    }
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _addressController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
   }
 
   void _saveClient() async {
@@ -45,8 +40,13 @@ class _AddClientPageState extends State<AddClientPage> {
         "address": _addressController.text.trim(),
         "notes": _descriptionController.text.trim(),
       };
+      setState(() => _saving = true);
       try {
         await tractorService.addClient(payload);
+
+        if (!mounted) return;
+
+        refreshTractor(ref);
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -56,9 +56,11 @@ class _AddClientPageState extends State<AddClientPage> {
         );
         Navigator.pop(context);
       } catch (e) {
+        if (!mounted) return;
+        setState(() => _saving = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("⚠ Error: $e"),
+            content: Text(apiErrorText(e)),
             backgroundColor: Colors.orange,
           ),
         );
@@ -105,21 +107,6 @@ class _AddClientPageState extends State<AddClientPage> {
               ),
               const SizedBox(height: 20),
 
-              _fieldLabel("Date", colors.text),
-              TextFormField(
-                controller: _dateController,
-                readOnly: true,
-                onTap: () => _pickDate(context),
-                decoration: _inputDecoration("Select date", colors).copyWith(
-                  suffixIcon:
-                  Icon(Icons.calendar_today, color: Colors.green.shade600),
-                ),
-                style: TextStyle(color: colors.text),
-                validator: (value) =>
-                value == null || value.isEmpty ? "Please select a date" : null,
-              ),
-              const SizedBox(height: 20),
-
               _fieldLabel("Phone Number", colors.text),
               _buildTextField(
                 controller: _phoneController,
@@ -155,7 +142,7 @@ class _AddClientPageState extends State<AddClientPage> {
               SizedBox(
                 width:double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: _saveClient,
+                  onPressed: _saving ? null : _saveClient,
                   icon: const Icon(Icons.save, color: Colors.white),
                   label: const Text(
                     "Save Client",
