@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
 
@@ -27,9 +28,15 @@ class VillagePickerColors {
 
 /// One selector in the chain, with its options and loading state.
 class _Level {
-  _Level(this.name);
+  _Level(this.name, this.choose, [this.chooseFirst]);
 
-  final String name;
+  final String Function(AppTexts) name;
+
+  /// context.texts.selectState
+  final String Function(AppTexts) choose;
+
+  /// Shown on the level below while this one is empty.
+  final String Function(AppTexts)? chooseFirst;
   List<LocationOption> options = [];
   LocationOption? selected;
   bool loading = false;
@@ -66,10 +73,12 @@ class VillagePicker extends StatefulWidget {
 class _VillagePickerState extends State<VillagePicker> {
   final _service = LocationService();
   final _levels = [
-    _Level('State'),
-    _Level('District'),
-    _Level('Sub-District'),
-    _Level('Village'),
+    _Level((t) => t.state, (t) => t.selectState, (t) => t.selectStateFirst),
+    _Level((t) => t.district, (t) => t.selectDistrict,
+        (t) => t.selectDistrictFirst),
+    _Level((t) => t.subDistrict, (t) => t.selectSubDistrict,
+        (t) => t.selectSubDistrictFirst),
+    _Level((t) => t.village, (t) => t.selectVillage),
   ];
 
   @override
@@ -132,7 +141,7 @@ class _VillagePickerState extends State<VillagePicker> {
       children: [
         for (var i = 0; i < _levels.length; i++) ...[
           if (i > 0) const SizedBox(height: 20),
-          widget.labelBuilder(_levels[i].name),
+          widget.labelBuilder(_levels[i].name(context.texts)),
           const SizedBox(height: 8),
           _selector(i),
         ],
@@ -158,13 +167,13 @@ class _VillagePickerState extends State<VillagePicker> {
   Widget _selector(int index) {
     final colors = widget.colors;
     final level = _levels[index];
-    final name = level.name.toLowerCase();
     final hintStyle = TextStyle(fontSize: 14, color: colors.hint);
 
     if (index > 0 && _levels[index - 1].selected == null) {
-      final parent = _levels[index - 1].name.toLowerCase();
       return _box(
-          opacity: 0.5, child: Text('Select $parent first', style: hintStyle));
+          opacity: 0.5,
+          child: Text(_levels[index - 1].chooseFirst!(context.texts),
+              style: hintStyle));
     }
 
     if (level.loading) {
@@ -177,7 +186,7 @@ class _VillagePickerState extends State<VillagePicker> {
                 CircularProgressIndicator(strokeWidth: 2, color: colors.accent),
           ),
           const SizedBox(width: 10),
-          Text('Loading…',
+          Text(context.texts.loading,
               style: TextStyle(fontSize: 13, color: colors.secondaryText)),
         ]),
       );
@@ -194,8 +203,8 @@ class _VillagePickerState extends State<VillagePicker> {
             Expanded(
               child: Text(
                 level.error
-                    ? 'Could not load · Tap to retry'
-                    : 'No options available',
+                    ? context.texts.couldNotLoadRetry
+                    : context.texts.noOptions,
                 style: TextStyle(fontSize: 13, color: colors.secondaryText),
               ),
             ),
@@ -214,7 +223,7 @@ class _VillagePickerState extends State<VillagePicker> {
           child: Row(children: [
             Expanded(
               child: Text(
-                selected?.name ?? 'Select $name',
+                selected?.name ?? level.choose(context.texts),
                 overflow: TextOverflow.ellipsis,
                 style: selected == null
                     ? hintStyle
@@ -234,7 +243,7 @@ class _VillagePickerState extends State<VillagePicker> {
     final level = _levels[index];
     final option = await CommonBottomSheetSelector.show<LocationOption>(
       context: context,
-      title: 'Select ${level.name.toLowerCase()}',
+      title: level.choose(context.texts),
       items: level.options,
       displayText: (option) => option.name,
       backgroundColor: widget.colors.fill,

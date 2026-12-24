@@ -14,6 +14,8 @@ final reminderSyncProvider = FutureProvider.autoDispose<void>((ref) async {
   final (forLoans, forJobs) = ref.watch(appSettingsProvider
       .select((settings) => (settings.loanReminders, settings.jobReminders)));
   if (!forLoans && !forJobs) return;
+  // The texts are fixed when a reminder is set
+  ref.watch(appSettingsProvider.select((settings) => settings.language));
   final loans = forLoans ? ref.watch(loansProvider.future) : null;
   final jobs = forJobs ? ref.watch(tractorJobsProvider.future) : null;
   // If either cannot load, the reminders set earlier stay as they are

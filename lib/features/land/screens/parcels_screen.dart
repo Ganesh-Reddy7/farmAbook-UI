@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -10,7 +11,7 @@ import '../models/parcel.dart';
 import '../providers/parcel_providers.dart';
 import 'add_parcel_screen.dart';
 
-/// "My land": the farmer's parcels.
+/// context.texts.myLand: the farmer's parcels.
 class ParcelsScreen extends ConsumerWidget {
   const ParcelsScreen({super.key});
 
@@ -27,16 +28,15 @@ class ParcelsScreen extends ConsumerWidget {
       BuildContext context, WidgetRef ref, Parcel parcel) async {
     final agreed = await confirm(
       context,
-      title: 'Remove this land?',
-      message: '${parcel.title} will be removed from your land. '
-          'Crops already recorded on it stay in your crop list.',
-      confirmLabel: 'Remove',
+      title: context.texts.removeLandTitle,
+      message: context.texts.removeLandText(parcel.title),
+      confirmLabel: context.texts.remove,
     );
     if (!agreed) return;
     try {
       await ref.read(parcelServiceProvider).deleteParcel(parcel.id);
       ref.invalidate(parcelsProvider);
-      if (context.mounted) showMessage(context, 'Land removed');
+      if (context.mounted) showMessage(context, context.texts.landRemoved);
     } catch (e) {
       if (context.mounted) showMessage(context, apiErrorText(e));
     }
@@ -55,7 +55,7 @@ class ParcelsScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('My land',
+        title: Text(context.texts.myLand,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -64,7 +64,7 @@ class ParcelsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         mini: true,
         heroTag: 'add-parcel',
-        tooltip: 'Add land',
+        tooltip: context.texts.addLand,
         backgroundColor: colors.accent,
         onPressed: add,
         child: const Icon(Icons.add, color: Colors.black87),
@@ -85,7 +85,7 @@ class ParcelsScreen extends ConsumerWidget {
               StateMessage(
                 icon: Icons.cloud_off,
                 message: apiErrorText(error),
-                actionLabel: 'Try again',
+                actionLabel: context.texts.tryAgain,
                 onAction: () => ref.invalidate(parcelsProvider),
               ),
             ],
@@ -93,8 +93,8 @@ class ParcelsScreen extends ConsumerWidget {
                 ? [
                     StateMessage(
                       icon: Icons.landscape_outlined,
-                      message: 'No land added yet.',
-                      actionLabel: 'Add land',
+                      message: context.texts.noLand,
+                      actionLabel: context.texts.addLand,
                       onAction: add,
                     ),
                   ]
@@ -123,8 +123,8 @@ class _ParcelCard extends StatelessWidget {
     final colors = appColorsOf(context);
     final area = parcel.areaInAcres;
     final details = [
-      area == null ? 'Size in acres unknown' : '${formatNumber(area)} acres',
-      if (parcel.ownership != null) parcel.ownership!.label,
+      area == null ? context.texts.sizeUnknown : context.texts.acresValue(formatNumber(area)),
+      if (parcel.ownership != null) parcel.ownership!.label(context.texts),
       if (parcel.districtName != null) parcel.districtName!,
     ];
     return Container(
@@ -153,7 +153,7 @@ class _ParcelCard extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Remove land',
+            tooltip: context.texts.removeLand,
             icon: Icon(Icons.delete_outline, color: colors.secondaryText),
             onPressed: onDelete,
           ),

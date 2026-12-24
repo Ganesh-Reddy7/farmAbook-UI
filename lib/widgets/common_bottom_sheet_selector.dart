@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 
 /// The app's way to pick one item from a list: a sheet from the bottom of the
@@ -100,7 +101,7 @@ class _SelectorSheetState<T> extends State<_SelectorSheet<T>> {
               onChanged: _search,
               style: TextStyle(color: textColor),
               decoration: InputDecoration(
-                hintText: 'Search',
+                hintText: context.texts.search,
                 hintStyle: TextStyle(color: faded),
                 prefixIcon: Icon(Icons.search, color: faded),
                 enabledBorder: OutlineInputBorder(
@@ -116,7 +117,7 @@ class _SelectorSheetState<T> extends State<_SelectorSheet<T>> {
           if (_shown.isEmpty)
             Padding(
               padding: const EdgeInsets.all(24),
-              child: Text('Nothing found', style: TextStyle(color: faded)),
+              child: Text(context.texts.nothingFound, style: TextStyle(color: faded)),
             ),
           Flexible(
             child: ListView.builder(

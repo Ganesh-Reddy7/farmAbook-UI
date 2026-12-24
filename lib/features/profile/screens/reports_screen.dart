@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
@@ -20,6 +21,8 @@ import '../data/statement_pdf.dart';
 import '../models/year_statement.dart';
 import '../providers/profile_providers.dart';
 import '../widgets/profile_tiles.dart';
+
+enum _ShareWay { pdf, whatsApp, copy }
 
 /// Statement of one year: crops, tractor and loans together.
 class ReportsScreen extends ConsumerStatefulWidget {
@@ -48,12 +51,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
   Future<void> _pickYear() async {
     final current = currentFinancialYear();
-    final picked = await _choose('Select year',
+    final picked = await _choose(context.texts.selectYear,
         [for (var i = 0; i < 5; i++) current - i], financialYearLabel, _year);
     if (picked != null && mounted) setState(() => _year = picked);
   }
-
-  static const _pdf = 'Share as PDF';
 
   Future<void> _sharePdf(YearStatement statement) async {
     final user = ref.read(currentUserProvider).valueOrNull;
@@ -68,7 +69,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       await ref.read(sharePdfProvider)(
           file, 'FarmAbook ${financialYearLabel(statement.year)}.pdf');
     } catch (_) {
-      if (mounted) showMessage(context, 'Could not make the PDF');
+      if (mounted) showMessage(context, context.texts.pdfFailed);
     }
   }
 
@@ -79,16 +80,24 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   }
 
   Future<void> _share(YearStatement statement) async {
-    final how = await _choose<String>('Share statement',
-        const [_pdf, 'Send on WhatsApp', 'Copy text'], (label) => label, null);
+    final texts = context.texts;
+    final how = await _choose<_ShareWay>(
+        texts.shareStatement,
+        _ShareWay.values,
+        (way) => switch (way) {
+              _ShareWay.pdf => texts.shareAsPdf,
+              _ShareWay.whatsApp => texts.sendOnWhatsApp,
+              _ShareWay.copy => texts.copyText,
+            },
+        null);
     if (how == null || !mounted) return;
-    if (how == _pdf) return _sharePdf(statement);
+    if (how == _ShareWay.pdf) return _sharePdf(statement);
     final text = statement.toText(
         name: ref.read(currentUserProvider).valueOrNull?.username ?? '',
         today: DateTime.now());
-    if (how == 'Copy text') {
+    if (how == _ShareWay.copy) {
       await Clipboard.setData(ClipboardData(text: text));
-      if (mounted) showMessage(context, 'Statement copied');
+      if (mounted) showMessage(context, context.texts.statementCopied);
       return;
     }
     var opened = false;
@@ -99,7 +108,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     } on PlatformException {
       opened = false;
     }
-    if (!opened && mounted) showMessage(context, 'Could not open WhatsApp');
+    if (!opened && mounted) showMessage(context, context.texts.whatsAppFailed);
   }
 
   @override
@@ -110,7 +119,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final value = ref.watch(yearStatementProvider(_year));
     final statement = value.valueOrNull;
     return ProfilePage(
-      title: 'Reports',
+      title: context.texts.reports,
       actions: [
         TextButton.icon(
           onPressed: _pickYear,
@@ -131,7 +140,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                   child: StateMessage(
                     icon: Icons.cloud_off_outlined,
                     message: apiErrorText(value.error ?? ''),
-                    actionLabel: 'Try again',
+                    actionLabel: context.texts.tryAgain,
                     onAction: () => refreshStatements(ref),
                   ),
                 )
@@ -161,7 +170,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(s.profit < 0 ? 'Total loss' : 'Total profit',
+                      Text(s.profit < 0 ? context.texts.totalLoss : context.texts.totalProfit,
                           style: TextStyle(
                               fontSize: 14, color: colors.secondaryText)),
                       const SizedBox(height: 2),
@@ -176,38 +185,39 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       const SizedBox(height: 6),
                       Text(
                           s.empty
-                              ? 'Nothing recorded in ${financialYearLabel(_year)}'
-                              : '${money(s.income)} income, '
-                                  '${money(s.spending)} spending',
+                              ? context.texts
+                                  .nothingRecorded(financialYearLabel(_year))
+                              : context.texts.incomeAndSpending(
+                                  money(s.income), money(s.spending)),
                           style: TextStyle(
                               fontSize: 14, color: colors.secondaryText)),
                     ]),
               ),
-              const SectionTitle('Crops'),
+              SectionTitle(context.texts.crops),
               MoneyFigures(figures: [
-                ('Returns', money(s.cropReturns), Colors.green),
-                ('Investment', money(s.cropInvestment), Colors.orange),
-                ('Profit', money(s.cropProfit), profitColor(s.cropProfit)),
+                (context.texts.returns, money(s.cropReturns), Colors.green),
+                (context.texts.investment, money(s.cropInvestment), Colors.orange),
+                (context.texts.profit, money(s.cropProfit), profitColor(s.cropProfit)),
               ]),
               ..._crops(),
-              const SectionTitle('Tractor'),
+              SectionTitle(context.texts.tabTractor),
               MoneyFigures(figures: [
-                ('Returns', money(s.tractor.totalReturns), Colors.green),
-                ('Expenses', money(s.tractor.totalExpenses), Colors.orange),
+                (context.texts.returns, money(s.tractor.totalReturns), Colors.green),
+                (context.texts.expenses, money(s.tractor.totalExpenses), Colors.orange),
                 (
-                  'Profit',
+                  context.texts.profit,
                   money(s.tractorProfit),
                   profitColor(s.tractorProfit)
                 ),
               ]),
-              const SectionTitle('Open loans today'),
+              SectionTitle(context.texts.openLoansToday),
               MoneyFigures(figures: [
-                ('You lent', money(s.lent), Colors.green),
-                ('You owe', money(s.owed), Colors.redAccent),
+                (context.texts.youLent, money(s.lent), Colors.green),
+                (context.texts.youOwe, money(s.owed), Colors.redAccent),
               ]),
-              Text('With interest up to today, whichever year is selected.',
+              Text(context.texts.openLoansNote,
                   style: TextStyle(fontSize: 13, color: colors.secondaryText)),
-              const SectionTitle('Crops in the last five years'),
+              SectionTitle(context.texts.lastFiveYears),
               const YearlyChart(),
             ],
           ),
@@ -216,7 +226,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: AppSaveButton(
-            label: 'Share statement',
+            label: context.texts.shareStatement,
             saving: false,
             onPressed: () => _share(s)),
       ),

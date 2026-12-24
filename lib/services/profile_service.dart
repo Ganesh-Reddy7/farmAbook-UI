@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -37,10 +38,10 @@ class ProfileService {
         body: jsonEncode({
           "name": name,
           "dateOfBirth": dateOfBirth,
-          "gender": gender,
+          appTexts.missingGender: gender,
           "aadhaarNumber": aadhaarNumber,
           "farmSizeInAcres": farmSizeInAcres,
-          "pincode": pincode,
+          appTexts.missingPincode: pincode,
           "villageId": villageId,
         }),
       );
@@ -52,13 +53,13 @@ class ProfileService {
       final String? message = body["message"];
 
       if (!result) {
-        throw ApiException(message ?? "Could not save your details");
+        throw ApiException(message ?? appTexts.errorSaveDetails);
       }
       return true;
     } on ApiException {
       rethrow;
     } catch (e) {
-      throw ApiException("Unable to connect to server");
+      throw ApiException(appTexts.errorNoConnection);
     }
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
@@ -53,7 +54,7 @@ class ApiClient {
   }) async {
     final token = authenticated ? await SessionManager.getToken() : null;
     if (authenticated && token == null) {
-      throw ApiException('Session expired. Please login again.', statusCode: 401);
+      throw ApiException(appTexts.errorSessionExpired, statusCode: 401);
     }
 
     var uri = Uri.parse('${dotenv.env['API_BASE_URL']}$path');
@@ -76,11 +77,11 @@ class ApiClient {
           .timeout(timeout);
       return _read(response);
     } on TimeoutException {
-      throw ApiException('The server took too long to respond');
+      throw ApiException(appTexts.errorTimeout);
     } on ApiException {
       rethrow;
     } catch (_) {
-      throw ApiException('Unable to connect to server');
+      throw ApiException(appTexts.errorNoConnection);
     } finally {
       client.close();
     }
@@ -96,7 +97,7 @@ class ApiClient {
       body = text.isEmpty ? null : jsonDecode(text);
     } on FormatException {
       if (ok) {
-        throw ApiException('Invalid server response', statusCode: status);
+        throw ApiException(appTexts.errorInvalidResponse, statusCode: status);
       }
     }
 
@@ -110,7 +111,7 @@ class ApiClient {
     throw ApiException(
       message is String && message.isNotEmpty
           ? message
-          : 'Something went wrong ($status)',
+          : appTexts.errorStatus(status),
       statusCode: status,
     );
   }

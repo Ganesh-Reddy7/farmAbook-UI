@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -55,8 +56,8 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
 
   String? _validateArea(String? text) {
     final area = double.tryParse(text?.trim() ?? '');
-    if (area == null || area < 0.01) return 'Enter the area, at least 0.01';
-    if (area >= 100000000) return 'This area is too large';
+    if (area == null || area < 0.01) return context.texts.enterArea;
+    if (area >= 100000000) return context.texts.areaTooLarge;
     return null;
   }
 
@@ -64,7 +65,7 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     if (_village == null) {
-      showMessage(context, 'Please select the village');
+      showMessage(context, context.texts.pleaseSelectVillage);
       return;
     }
 
@@ -95,7 +96,7 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Add land',
+        title: Text(context.texts.addLand,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -126,7 +127,7 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                 ),
                 const SizedBox(height: 24),
                 AppTextField(
-                  label: 'Area',
+                  label: context.texts.area,
                   icon: Icons.square_foot,
                   controller: _area,
                   decimal: true,
@@ -134,32 +135,32 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                 ),
                 const SizedBox(height: 16),
                 AppSelectField<AreaUnit>(
-                  label: 'Unit',
+                  label: context.texts.unit,
                   icon: Icons.straighten,
                   items: _units,
-                  itemLabel: (unit) => unit.label,
+                  itemLabel: (unit) => unit.label(context.texts),
                   value: _unit,
                   onChanged: (unit) => setState(() => _unit = unit),
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
-                  label: 'Survey number (optional)',
+                  label: context.texts.surveyOptional,
                   icon: Icons.tag,
                   controller: _surveyNumber,
                 ),
                 const SizedBox(height: 16),
                 AppSelectField<OwnershipType>(
-                  label: 'Ownership (optional)',
+                  label: context.texts.ownershipOptional,
                   icon: Icons.person_outline,
                   items: OwnershipType.values,
-                  itemLabel: (type) => type.label,
+                  itemLabel: (type) => type.label(context.texts),
                   value: _ownership,
                   onChanged: (type) => setState(() => _ownership = type),
                   onClear: () => setState(() => _ownership = null),
                 ),
                 const SizedBox(height: 24),
                 AppSaveButton(
-                    label: 'Save land', saving: _saving, onPressed: _save),
+                    label: context.texts.saveLand, saving: _saving, onPressed: _save),
               ],
             ),
           ),

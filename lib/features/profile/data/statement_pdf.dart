@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/cultivation/models/profit_report.dart';
@@ -104,35 +105,35 @@ void _draw(Canvas canvas, YearStatement s, String name, String phone,
   y += write(financialYearLabel(s.year), y,
           size: 22, bold: true, toRight: true) +
       4;
-  write('Yearly statement, April to March', y, color: _grey);
-  y += write('Made on ${formatDate(today)}', y, color: _grey, toRight: true) +
+  write(appTexts.statementPeriod, y, color: _grey);
+  y += write(appTexts.madeOn(formatDate(today)), y, color: _grey, toRight: true) +
       14;
   y += write(name, y, size: 14, bold: true) + 2;
   y += write(phone, y, color: _grey) + 4;
 
-  heading('Summary');
-  row('Income', s.income);
-  row('Spending', s.spending);
-  row(s.profit < 0 ? 'Loss' : 'Profit', s.profit.abs(),
+  heading(appTexts.summary);
+  row(appTexts.income, s.income);
+  row(appTexts.spending, s.spending);
+  row(s.profit < 0 ? appTexts.loss : appTexts.profit, s.profit.abs(),
       bold: true, color: result(s.profit));
 
-  heading('Crops');
-  row('Returns', s.cropReturns);
-  row('Investment', s.cropInvestment);
-  row('Profit', s.cropProfit, bold: true, color: result(s.cropProfit));
+  heading(appTexts.crops);
+  row(appTexts.returns, s.cropReturns);
+  row(appTexts.investment, s.cropInvestment);
+  row(appTexts.profit, s.cropProfit, bold: true, color: result(s.cropProfit));
   // The backend sends the best and the lowest few, which fit on the page
   for (final crop in crops.take(10)) {
     row('   ${crop.cropName}', crop.profit);
   }
 
-  heading('Tractor');
-  row('Returns', s.tractor.totalReturns);
-  row('Expenses', s.tractor.totalExpenses);
-  row('Profit', s.tractorProfit, bold: true, color: result(s.tractorProfit));
+  heading(appTexts.tabTractor);
+  row(appTexts.returns, s.tractor.totalReturns);
+  row(appTexts.expenses, s.tractor.totalExpenses);
+  row(appTexts.profit, s.tractorProfit, bold: true, color: result(s.tractorProfit));
 
-  heading('Open loans on ${formatDate(today)}, with interest');
-  row('You lent', s.lent);
-  row('You owe', s.owed);
+  heading(appTexts.openLoansOn(formatDate(today)));
+  row(appTexts.youLent, s.lent);
+  row(appTexts.youOwe, s.owed);
 }
 
 typedef SharePdf = Future<void> Function(Uint8List pdf, String fileName);

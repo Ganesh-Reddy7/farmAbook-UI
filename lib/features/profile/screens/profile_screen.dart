@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/notifications/reminder_service.dart';
@@ -8,6 +9,7 @@ import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/core/widgets/language_picker.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
@@ -41,9 +43,9 @@ class ProfileScreen extends ConsumerWidget {
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
     final sure = await confirm(
       context,
-      title: 'Log out?',
-      message: 'Your records stay saved. You can log in again at any time.',
-      confirmLabel: 'Log out',
+      title: context.texts.logOutTitle,
+      message: context.texts.logOutText,
+      confirmLabel: context.texts.logOut,
     );
     if (!sure || !context.mounted) return;
     await signOut(ref);
@@ -56,13 +58,13 @@ class ProfileScreen extends ConsumerWidget {
   Future<void> _setAppLock(BuildContext context, WidgetRef ref, bool on) async {
     final result = await ref
         .read(deviceAuthProvider)
-        .ask(on ? 'Turn on the app lock' : 'Turn off the app lock');
+        .ask(on ? context.texts.lockTurnOn : context.texts.lockTurnOff);
     if (!context.mounted) return;
     switch (result) {
       case DeviceAuthResult.confirmed:
         ref.read(appSettingsProvider.notifier).setAppLock(on);
       case DeviceAuthResult.unavailable:
-        showMessage(context, 'Set up a screen lock on your phone first');
+        showMessage(context, context.texts.setScreenLock);
       case DeviceAuthResult.refused:
         break;
     }
@@ -76,7 +78,7 @@ class ProfileScreen extends ConsumerWidget {
       if ((loans ?? jobs)! && !await service.requestPermission()) {
         if (context.mounted) {
           showMessage(context,
-              'Allow notifications for FarmAbook in your phone settings');
+              context.texts.allowNotifications);
         }
         return;
       }
@@ -87,7 +89,7 @@ class ProfileScreen extends ConsumerWidget {
         await service.replaceAll(const []);
       }
     } on Exception {
-      if (context.mounted) showMessage(context, 'Reminders do not work here');
+      if (context.mounted) showMessage(context, context.texts.remindersFailed);
     }
   }
 
@@ -95,9 +97,9 @@ class ProfileScreen extends ConsumerWidget {
     final colors = appColorsOf(context);
     final picked = await CommonBottomSheetSelector.show<StartTab>(
       context: context,
-      title: 'Open the app on',
+      title: context.texts.openAppOn,
       items: StartTab.values,
-      displayText: (tab) => tab.label,
+      displayText: (tab) => tab.label(context.texts),
       backgroundColor: colors.card,
       textColor: colors.primaryText,
       selected: ref.read(appSettingsProvider).startTab,
@@ -111,14 +113,14 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider).valueOrNull;
     if (user == null) {
-      return const ProfilePage(title: 'Profile', child: SizedBox.shrink());
+      return ProfilePage(title: context.texts.profile, child: SizedBox.shrink());
     }
     final farmer = user.isFarmer;
     final settings = ref.watch(appSettingsProvider);
     void open(Widget page) =>
         Navigator.of(context).push(SlideFromRightRoute(page: page));
     return ProfilePage(
-      title: 'Profile',
+      title: context.texts.profile,
       child: RefreshIndicator(
         onRefresh: () async {
           if (!farmer) return;
@@ -144,102 +146,113 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: (profile) =>
                       open(EditProfileScreen(user: user, profile: profile))),
               OverviewCard(onOpenReports: () => open(const ReportsScreen())),
-              TileGroup(title: 'Reports and records', children: [
+              TileGroup(title: context.texts.reportsAndRecords, children: [
                 ProfileTile(
                   icon: Icons.bar_chart_rounded,
-                  title: 'Reports',
-                  subtitle: 'Yearly statement to view and share',
+                  title: context.texts.reports,
+                  subtitle: context.texts.reportsHint,
                   onTap: () => open(const ReportsScreen()),
                 ),
                 ProfileTile(
                   icon: Icons.landscape_outlined,
-                  title: 'My land',
-                  subtitle: _landText(ref),
+                  title: context.texts.myLand,
+                  subtitle: _landText(context, ref),
                   onTap: () => open(const ParcelsScreen()),
                 ),
                 ProfileTile(
                   icon: Icons.people_outline,
-                  title: 'Tractor clients',
-                  subtitle: 'Work done and money due',
+                  title: context.texts.tractorClients,
+                  subtitle: context.texts.tractorClientsHint,
                   onTap: () => open(const ViewClientsPage()),
                 ),
                 ProfileTile(
                   icon: Icons.calculate_outlined,
-                  title: 'Interest calculator',
+                  title: context.texts.interestCalculator,
                   onTap: () => open(const InterestCalculatorScreen()),
                 ),
               ]),
             ],
-            TileGroup(title: 'Account and security', children: [
+            TileGroup(title: context.texts.accountAndSecurity, children: [
               ProfileTile(
                 icon: Icons.person_outline,
-                title: 'Personal details',
+                title: context.texts.personalDetails,
                 subtitle:
-                    farmer ? 'Name, email, address and farm' : 'Name and email',
+                    farmer ? context.texts.personalDetailsFarmer : context.texts.personalDetailsOther,
                 onTap: () => open(const PersonalDetailsScreen()),
               ),
               ProfileTile(
                 icon: Icons.lock_outline,
-                title: 'Change password',
+                title: context.texts.changePassword,
                 onTap: () => open(const ChangePasswordScreen()),
               ),
               SwitchTile(
                 icon: Icons.fingerprint,
-                title: 'App lock',
-                subtitle: 'Open with fingerprint or phone PIN',
+                title: context.texts.appLock,
+                subtitle: context.texts.appLockHint,
                 value: settings.appLock,
                 onChanged: (on) => _setAppLock(context, ref, on),
               ),
             ]),
             if (farmer)
-              TileGroup(title: 'Reminders', children: [
+              TileGroup(title: context.texts.reminders, children: [
                 SwitchTile(
                   icon: Icons.account_balance_outlined,
-                  title: 'Loans',
-                  subtitle: 'A week before a loan matures, and on the day',
+                  title: context.texts.loans,
+                  subtitle: context.texts.loanRemindersHint,
                   value: settings.loanReminders,
                   onChanged: (on) => _setReminders(context, ref, loans: on),
                 ),
                 SwitchTile(
                   icon: Icons.agriculture_outlined,
-                  title: 'Tractor jobs',
-                  subtitle: 'One hour before a job starts',
+                  title: context.texts.tractorJobs,
+                  subtitle: context.texts.jobRemindersHint,
                   value: settings.jobReminders,
                   onChanged: (on) => _setReminders(context, ref, jobs: on),
                 ),
               ]),
-            TileGroup(title: 'Settings', children: [
+            TileGroup(title: context.texts.settings, children: [
+              ProfileTile(
+                icon: Icons.language,
+                title: context.texts.language,
+                value: settings.language.nativeName,
+                onTap: () {
+                  final colors = appColorsOf(context);
+                  chooseLanguage(context, ref,
+                      backgroundColor: colors.card,
+                      textColor: colors.primaryText);
+                },
+              ),
               const ThemePicker(),
               ProfileTile(
                 icon: Icons.home_outlined,
-                title: 'Open the app on',
-                value: settings.startTab.label,
+                title: context.texts.openAppOn,
+                value: settings.startTab.label(context.texts),
                 onTap: () => _chooseStartTab(context, ref),
               ),
             ]),
-            TileGroup(title: 'Help', children: [
+            TileGroup(title: context.texts.help, children: [
               ProfileTile(
                 icon: Icons.help_outline,
-                title: 'How FarmAbook works',
+                title: context.texts.howAppWorks,
                 onTap: () => open(const HelpScreen()),
               ),
               ProfileTile(
                 icon: Icons.info_outline,
-                title: 'About',
-                value: 'Version $appVersion',
+                title: context.texts.about,
+                value: context.texts.versionLabel(appVersion),
                 onTap: () => open(const AboutScreen()),
               ),
             ]),
             TileGroup(children: [
               ProfileTile(
                 icon: Icons.logout,
-                title: 'Log out',
+                title: context.texts.logOut,
                 color: Colors.redAccent,
                 onTap: () => _logout(context, ref),
               ),
               ProfileTile(
                 icon: Icons.person_off_outlined,
-                title: 'Close account',
+                title: context.texts.closeAccount,
                 onTap: () => open(const CloseAccountScreen()),
               ),
             ]),
@@ -250,14 +263,12 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   /// "3 parcels, 5.25 acres"
-  String _landText(WidgetRef ref) {
+  String _landText(BuildContext context, WidgetRef ref) {
     final parcels = ref.watch(parcelsProvider).valueOrNull;
-    if (parcels == null || parcels.isEmpty) return 'Your parcels of land';
+    if (parcels == null || parcels.isEmpty) return context.texts.yourParcels;
     final acres =
         parcels.fold<double>(0, (sum, p) => sum + (p.areaInAcres ?? 0));
-    final count = parcels.length;
-    return '$count ${count == 1 ? 'parcel' : 'parcels'}, '
-        '${formatNumber(acres)} acres';
+    return context.texts.landSummary(parcels.length, formatNumber(acres));
   }
 }
 
@@ -321,7 +332,7 @@ class _CompletionCard extends StatelessWidget {
     final profile = this.profile;
     if (profile == null || profile.complete) return const SizedBox.shrink();
     final colors = appColorsOf(context);
-    final missing = profile.missing;
+    final missing = profile.missing(context.texts);
     return SurfaceCard(
       gap: 16,
       tint: Colors.orange,
@@ -329,7 +340,7 @@ class _CompletionCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
-            child: Text('Complete your profile',
+            child: Text(context.texts.completeProfile,
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -353,7 +364,7 @@ class _CompletionCard extends StatelessWidget {
         ),
         if (missing.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text('Add your ${missing.join(', ')}',
+          Text(context.texts.addYour(missing.join(', ')),
               style: TextStyle(fontSize: 13, color: colors.secondaryText)),
         ],
       ]),

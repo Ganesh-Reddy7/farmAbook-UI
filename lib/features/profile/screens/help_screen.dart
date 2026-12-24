@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -23,60 +24,32 @@ class HelpScreen extends StatelessWidget {
     } on PlatformException {
       opened = false;
     }
-    if (!opened && context.mounted) showMessage(context, 'Could not open this');
+    if (!opened && context.mounted) showMessage(context, context.texts.couldNotOpen);
   }
-
-
-  static const _answers = [
-    (
-      'Which months does a year cover?',
-      'A year runs from April to March. 2026-27 means April 2026 to March '
-          '2027. Crops, tractor and reports all use the same year.'
-    ),
-    (
-      'How is my profit worked out?',
-      'Crop returns and tractor returns, minus crop investments and tractor '
-          'expenses. Loans are not part of the profit and are shown '
-          'separately.'
-    ),
-    (
-      'How do I record a crop?',
-      'Add your land under Profile, My land. Then open Dashboard, Crops and '
-          'add the crop on that land. Investments and returns are added to '
-          'the crop.'
-    ),
-    (
-      "How do I count tractor work in a client's balance?",
-      'Choose the saved client when you add a return. A return with only a '
-          'typed name appears in your returns, but not in a client’s balance.'
-    ),
-    (
-      'What is a tractor job?',
-      'Work planned for later. Open the clock button on the Tractor tab to '
-          'add, start and end jobs. Add a return as well to record the money '
-          'you earned.'
-    ),
-    (
-      'How do I share my accounts?',
-      'Open Profile, Reports, choose the year and tap Share statement. You '
-          'can share a PDF, send it on WhatsApp or copy the text.'
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
     final colors = appColorsOf(context);
+    final texts = context.texts;
+    final answers = [
+      (texts.helpYearQ, texts.helpYearA),
+      (texts.helpProfitQ, texts.helpProfitA),
+      (texts.helpCropQ, texts.helpCropA),
+      (texts.helpClientQ, texts.helpClientA),
+      (texts.helpJobQ, texts.helpJobA),
+      (texts.helpShareQ, texts.helpShareA),
+    ];
     return ProfilePage(
-      title: 'How FarmAbook works',
+      title: context.texts.howAppWorks,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           if (phone.isNotEmpty || email.isNotEmpty)
-            TileGroup(title: 'Contact us', children: [
+            TileGroup(title: context.texts.contactUs, children: [
               if (phone.isNotEmpty) ...[
                 ProfileTile(
                   icon: Icons.call_outlined,
-                  title: 'Call',
+                  title: context.texts.call,
                   value: phone,
                   onTap: () => _open(context, 'tel:+91$phone'),
                 ),
@@ -89,13 +62,13 @@ class HelpScreen extends StatelessWidget {
               if (email.isNotEmpty)
                 ProfileTile(
                   icon: Icons.mail_outline,
-                  title: 'Email',
+                  title: context.texts.email,
                   subtitle: email,
                   onTap: () => _open(context, 'mailto:$email'),
                 ),
             ]),
-          TileGroup(title: 'Questions', children: [
-            for (final (question, answer) in _answers)
+          TileGroup(title: context.texts.questions, children: [
+            for (final (question, answer) in answers)
               Theme(
                 data: Theme.of(context)
                     .copyWith(dividerColor: Colors.transparent),

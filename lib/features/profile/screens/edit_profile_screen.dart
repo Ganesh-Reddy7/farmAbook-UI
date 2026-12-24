@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -97,7 +98,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         ref.invalidate(farmerProfileProvider);
       }
       if (!mounted) return;
-      showMessage(context, 'Details saved');
+      showMessage(context, context.texts.detailsSaved);
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
@@ -113,77 +114,75 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     Widget spaced(Widget child) =>
         Padding(padding: const EdgeInsets.only(bottom: 14), child: child);
     return ProfilePage(
-      title: 'Edit details',
+      title: context.texts.editDetails,
       child: Form(
         key: _form,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const SectionTitle('Account'),
+            SectionTitle(context.texts.account),
             spaced(AppTextField(
-              label: 'Name',
+              label: context.texts.name,
               icon: Icons.person_outline,
               controller: _name,
               validator: (text) =>
-                  text!.trim().isEmpty ? 'Please enter your name' : null,
+                  text!.trim().isEmpty ? context.texts.pleaseEnterName : null,
             )),
             spaced(AppTextField(
-              label: 'Email',
+              label: context.texts.email,
               icon: Icons.mail_outline,
               controller: _email,
               validator: (text) =>
                   RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text!.trim())
                       ? null
-                      : 'Please enter a valid email',
+                      : context.texts.pleaseEnterEmail,
             )),
-            Text('Your mobile number ${widget.user.phone} is your login and '
-                'cannot be changed here.',
+            Text(context.texts.mobileIsLogin(widget.user.phone),
                 style: TextStyle(fontSize: 13, color: colors.secondaryText)),
             if (profile != null) ...[
               const SizedBox(height: 8),
-              const SectionTitle('Farmer details'),
+              SectionTitle(context.texts.farmerDetails),
               spaced(AppTapField(
-                label: 'Date of birth',
+                label: context.texts.dateOfBirth,
                 icon: Icons.cake_outlined,
                 value: _birthDate == null ? null : formatDate(_birthDate!),
                 onTap: _pickBirthDate,
               )),
               spaced(AppSelectField<Gender>(
-                label: 'Gender',
+                label: context.texts.gender,
                 icon: Icons.wc_outlined,
                 items: Gender.values,
-                itemLabel: (gender) => gender.label,
+                itemLabel: (gender) => gender.label(context.texts),
                 value: _gender,
                 onChanged: (gender) => setState(() => _gender = gender),
               )),
               spaced(_DigitsField(
                 label: profile.maskedAadhaar == null
-                    ? 'Aadhaar number'
-                    : 'New Aadhaar number (optional)',
+                    ? context.texts.aadhaarNumber
+                    : context.texts.newAadhaar,
                 helper: profile.maskedAadhaar == null
                     ? null
-                    : 'Saved: ${profile.maskedAadhaar}',
+                    : context.texts.savedValue(profile.maskedAadhaar!),
                 icon: Icons.badge_outlined,
                 controller: _aadhaar,
                 length: 12,
               )),
               spaced(AppTextField(
-                label: 'Farm size in acres',
+                label: context.texts.farmSizeInAcres,
                 icon: Icons.landscape_outlined,
                 controller: _farmSize,
                 decimal: true,
                 validator: (text) =>
                     text!.trim().isEmpty || parseAmount(text) != null
                         ? null
-                        : 'Enter a valid farm size',
+                        : context.texts.validFarmSize,
               )),
               spaced(Text(
-                  'Adding a parcel under My land sets the farm size to the '
-                  'total of your parcels.',
+                  context.texts.farmSizeNote,
                   style: TextStyle(fontSize: 13, color: colors.secondaryText))),
               spaced(_DigitsField(
-                label: 'Pincode',
+                label: context.texts.pincode,
                 icon: Icons.local_post_office_outlined,
                 controller: _pincode,
                 length: 6,
@@ -206,7 +205,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 )
               else
                 AppTapField(
-                  label: 'Address',
+                  label: context.texts.address,
                   icon: Icons.location_on_outlined,
                   value: profile.address,
                   trailingIcon: Icons.edit_outlined,
@@ -214,7 +213,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 ),
             ],
             const SizedBox(height: 24),
-            AppSaveButton(label: 'Save', saving: _saving, onPressed: _save),
+            AppSaveButton(label: context.texts.save, saving: _saving, onPressed: _save),
           ]),
         ),
       ),
@@ -250,7 +249,7 @@ class _DigitsField extends StatelessWidget {
       ],
       validator: (text) => text!.isEmpty || text.length == length
           ? null
-          : 'Must be $length digits',
+          : context.texts.mustBeDigits('$length'),
       style: TextStyle(color: colors.primaryText, fontSize: 15),
       cursorColor: colors.accent,
       decoration: appInputDecoration(colors, label, icon).copyWith(

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -185,10 +186,10 @@ class AuthPhoneField extends StatelessWidget {
 
   static String? validate(String? value) {
     final phone = value ?? '';
-    if (phone.isEmpty) return 'Enter your mobile number';
-    if (phone.length != 10) return 'Enter all 10 digits';
+    if (phone.isEmpty) return appTexts.enterMobile;
+    if (phone.length != 10) return appTexts.enterTenDigits;
     if (!RegExp(r'^[6-9]').hasMatch(phone)) {
-      return 'Enter a valid Indian mobile number';
+      return appTexts.enterIndianMobile;
     }
     return null;
   }
@@ -196,7 +197,7 @@ class AuthPhoneField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuthTextField(
-      label: 'Mobile number',
+      label: context.texts.mobileNumber,
       controller: controller,
       validator: validate,
       keyboardType: TextInputType.phone,
@@ -259,7 +260,7 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
       ],
       onDone: widget.onDone,
       suffix: IconButton(
-        tooltip: _visible ? 'Hide password' : 'Show password',
+        tooltip: _visible ? context.texts.hidePassword : context.texts.showPassword,
         icon: Icon(
             _visible
                 ? Icons.visibility_off_outlined
@@ -296,12 +297,12 @@ class AuthButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: loading
-          ? const SizedBox.square(
+          ? SizedBox.square(
               dimension: 22,
               child: CircularProgressIndicator(
                   strokeWidth: 2.4,
                   color: AuthColors.onAccent,
-                  semanticsLabel: 'Please wait'),
+                  semanticsLabel: context.texts.pleaseWait),
             )
           : Text(label,
               style:

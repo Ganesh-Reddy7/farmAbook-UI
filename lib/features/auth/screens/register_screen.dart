@@ -1,3 +1,5 @@
+import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
@@ -68,16 +70,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  String _roleLabel(RoleType role) => role.roleName.isEmpty
-      ? role.roleName
-      : role.roleName[0].toUpperCase() +
+  /// Roles the app does not know yet keep the name of the backend.
+  String _roleLabel(RoleType role) => role.roleName == 'FARMER'
+      ? context.texts.roleFarmer
+      : role.roleName.isEmpty
+          ? role.roleName
+          : role.roleName[0].toUpperCase() +
           role.roleName.substring(1).toLowerCase();
 
   Future<void> _pickRole() async {
     FocusScope.of(context).unfocus();
     final picked = await CommonBottomSheetSelector.show<RoleType>(
       context: context,
-      title: 'Select role',
+      title: context.texts.selectRole,
       items: _roles,
       displayText: _roleLabel,
       backgroundColor: AuthColors.field,
@@ -124,10 +129,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       TextInput.finishAutofillContext();
       Navigator.of(context).pop(_phone.text);
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = apiErrorText(e));
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Something went wrong. Please try again.');
+        setState(() => _error = context.texts.errorUnknown);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -171,27 +176,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const AuthHeading(
-              title: 'Create your account',
-              subtitle: 'You will sign in with your mobile number.',
+            AuthHeading(
+              title: context.texts.createYourAccount,
+              subtitle: context.texts.registerSubtitle,
             ),
             const SizedBox(height: 28),
             AuthTextField(
-              label: 'Full name',
+              label: context.texts.fullName,
               controller: _name,
               icon: Icons.person_outline_rounded,
               keyboardType: TextInputType.name,
               textCapitalization: TextCapitalization.words,
               autofillHints: const [AutofillHints.name],
               validator: (value) => (value ?? '').trim().isEmpty
-                  ? 'Enter your full name'
+                  ? context.texts.enterFullName
                   : null,
             ),
             const SizedBox(height: 16),
             AuthPhoneField(controller: _phone),
             const SizedBox(height: 16),
             AuthTextField(
-              label: 'Email',
+              label: context.texts.email,
               controller: _email,
               icon: Icons.mail_outline_rounded,
               keyboardType: TextInputType.emailAddress,
@@ -199,17 +204,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
               validator: (value) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
                       .hasMatch((value ?? '').trim())
                   ? null
-                  : 'Enter a valid email address',
+                  : context.texts.enterEmail,
               onDone: _continue,
             ),
             const SizedBox(height: 16),
             _roleField(),
             const SizedBox(height: 28),
-            AuthButton(label: 'Continue', onPressed: _continue),
+            AuthButton(label: context.texts.continueLabel, onPressed: _continue),
             const SizedBox(height: 16),
             AuthSwitchLink(
-              question: 'Already have an account?',
-              action: 'Sign in',
+              question: context.texts.haveAccount,
+              action: context.texts.signIn,
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],
@@ -223,11 +228,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final failed = !_rolesLoading && _roles.isEmpty;
     final String text;
     if (_rolesLoading) {
-      text = 'Loading roles…';
+      text = context.texts.loadingRoles;
     } else if (failed) {
-      text = 'Tap to try again';
+      text = context.texts.tapToTryAgain;
     } else {
-      text = role == null ? 'Select role' : _roleLabel(role);
+      text = role == null ? context.texts.selectRole : _roleLabel(role);
     }
     return Semantics(
       button: true,
@@ -236,9 +241,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         borderRadius: BorderRadius.circular(12),
         child: InputDecorator(
           decoration: authInputDecoration(
-            'Role',
+            context.texts.role,
             icon: Icons.badge_outlined,
-            errorText: failed ? 'Could not load roles' : null,
+            errorText: failed ? context.texts.rolesFailed : null,
             suffix: Icon(
                 failed
                     ? Icons.refresh_rounded
@@ -262,8 +267,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AuthHeading(
-              title: 'Set a password',
-              subtitle: 'For the account with +91 ${_phone.text}.',
+              title: context.texts.setPassword,
+              subtitle: context.texts.setPasswordFor(_phone.text),
             ),
             const SizedBox(height: 28),
             if (_error != null) ...[
@@ -271,28 +276,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 20),
             ],
             AuthPasswordField(
-              label: 'Password',
+              label: context.texts.password,
               controller: _password,
               isNew: true,
               validator: (value) => (value ?? '').length < 8
-                  ? 'Password must be at least 8 characters'
+                  ? context.texts.passwordMin
                   : null,
             ),
             PasswordStrength(controller: _password),
             const SizedBox(height: 16),
             AuthPasswordField(
-              label: 'Confirm password',
+              label: context.texts.confirmPassword,
               controller: _confirm,
               isNew: true,
               validator: (value) =>
-                  value != _password.text ? 'Passwords do not match' : null,
+                  value != _password.text ? context.texts.passwordsDoNotMatch : null,
               onDone: _createAccount,
             ),
             const SizedBox(height: 12),
             _terms(),
             const SizedBox(height: 20),
             AuthButton(
-                label: 'Create account',
+                label: context.texts.createAccount,
                 loading: _loading,
                 onPressed: _createAccount),
           ],
@@ -313,11 +318,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
       side: BorderSide(
           color: missing ? AuthColors.error : AuthColors.secondaryText,
           width: 1.5),
-      title: const Text('I agree to the Terms of Service and Privacy Policy',
+      title: Text(context.texts.acceptTerms,
           style: TextStyle(
               fontSize: 14, height: 1.4, color: AuthColors.secondaryText)),
       subtitle: missing
-          ? const Text('Accept the terms to continue',
+          ? Text(context.texts.acceptTermsFirst,
               style: TextStyle(fontSize: 13, color: AuthColors.error))
           : null,
     );
@@ -354,7 +359,7 @@ class _StepProgress extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text('Step $step of $_steps',
+          Text(context.texts.stepOf(step, _steps),
               style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/widgets/barChart.dart';
@@ -32,8 +33,8 @@ class YearlyChart extends ConsumerWidget {
     double investment(YearReport report) => report.investment;
     double returns(YearReport report) => report.returns;
     final series = [
-      if (showInvestment) ('Investment', Colors.orange, investment),
-      if (showReturns) ('Returns', Colors.green, returns),
+      if (showInvestment) (context.texts.investment, Colors.orange, investment),
+      if (showReturns) (context.texts.returns, Colors.green, returns),
     ];
     if (years.every((year) => series.every((s) => s.$3(year) == 0))) {
       return const SizedBox.shrink();

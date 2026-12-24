@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,11 +58,11 @@ class ReminderService {
         body: reminder.body,
         // A fixed moment, so the time zone database is not needed
         scheduledDate: tz.TZDateTime.from(reminder.at, tz.UTC),
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'reminders',
-            'Reminders',
-            channelDescription: 'Loans that mature and tractor jobs',
+            appTexts.reminders,
+            channelDescription: appTexts.remindersChannelHint,
             importance: Importance.high,
             priority: Priority.high,
           ),

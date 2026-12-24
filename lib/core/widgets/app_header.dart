@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 
 import 'app_logo.dart';
@@ -74,7 +75,7 @@ class AppHeader extends StatelessWidget {
         const SizedBox(width: 8),
         ...actions,
         IconButton(
-          tooltip: 'Profile',
+          tooltip: context.texts.profile,
           padding: EdgeInsets.zero,
           icon: CircleAvatar(
             radius: 18,

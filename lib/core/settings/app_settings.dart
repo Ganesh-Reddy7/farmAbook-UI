@@ -1,15 +1,24 @@
+import 'dart:ui';
+
+import 'package:farmabook/core/l10n/app_language.dart';
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum AppThemeChoice {
-  dark('Dark', Icons.dark_mode_outlined),
-  light('Light', Icons.light_mode_outlined),
-  system('Auto', Icons.phone_android_outlined);
+  dark(Icons.dark_mode_outlined),
+  light(Icons.light_mode_outlined),
+  system(Icons.phone_android_outlined);
 
-  const AppThemeChoice(this.label, this.icon);
-  final String label;
+  const AppThemeChoice(this.icon);
   final IconData icon;
+
+  String label(AppTexts texts) => switch (this) {
+        dark => texts.themeDark,
+        light => texts.themeLight,
+        system => texts.themeAuto,
+      };
 
   /// The app maps its light mode to the dark palette, see `appColorsOf`, so
   /// the two are swapped here.
@@ -23,17 +32,21 @@ enum AppThemeChoice {
 
 /// The tab the app opens with. In the order of the bottom bar.
 enum StartTab {
-  dashboard('Dashboard'),
-  loans('Loan Management'),
-  tractor('Tractor');
+  dashboard,
+  loans,
+  tractor;
 
-  const StartTab(this.label);
-  final String label;
+  String label(AppTexts texts) => switch (this) {
+        dashboard => texts.tabDashboard,
+        loans => texts.tabLoans,
+        tractor => texts.tabTractor,
+      };
 }
 
 /// Choices kept on this phone.
 class AppSettings {
   const AppSettings({
+    this.language = AppLanguage.english,
     this.theme = AppThemeChoice.dark,
     this.startTab = StartTab.dashboard,
     this.hideAmounts = false,
@@ -42,6 +55,7 @@ class AppSettings {
     this.jobReminders = false,
   });
 
+  final AppLanguage language;
   final AppThemeChoice theme;
   final StartTab startTab;
 
@@ -54,6 +68,7 @@ class AppSettings {
   final bool jobReminders;
 
   AppSettings copyWith({
+    AppLanguage? language,
     AppThemeChoice? theme,
     StartTab? startTab,
     bool? hideAmounts,
@@ -62,6 +77,7 @@ class AppSettings {
     bool? jobReminders,
   }) =>
       AppSettings(
+        language: language ?? this.language,
         theme: theme ?? this.theme,
         startTab: startTab ?? this.startTab,
         hideAmounts: hideAmounts ?? this.hideAmounts,
@@ -75,10 +91,15 @@ class AppSettings {
 /// chosen theme. Without it, settings last until the app is closed.
 final sharedPreferencesProvider = Provider<SharedPreferences?>((_) => null);
 
+/// Used until the user chooses a language.
+final phoneLanguagesProvider =
+    Provider<List<Locale>>((_) => PlatformDispatcher.instance.locales);
+
 final appSettingsProvider =
     NotifierProvider<AppSettingsNotifier, AppSettings>(AppSettingsNotifier.new);
 
 class AppSettingsNotifier extends Notifier<AppSettings> {
+  static const _language = 'app_language';
   static const _theme = 'app_theme';
   static const _startTab = 'start_tab';
   static const _hideAmounts = 'hide_amounts';
@@ -91,8 +112,12 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
   @override
   AppSettings build() {
     final prefs = ref.watch(sharedPreferencesProvider);
+    final language = AppLanguage.fromCode(prefs?.getString(_language)) ??
+        AppLanguage.ofPhone(ref.watch(phoneLanguagesProvider));
+    useLanguage(language);
     // Unknown names, for example from a newer version, fall back to the default
     return AppSettings(
+      language: language,
       theme: AppThemeChoice.values.asNameMap()[prefs?.getString(_theme)] ??
           AppThemeChoice.dark,
       startTab: StartTab.values.asNameMap()[prefs?.getString(_startTab)] ??
@@ -102,6 +127,12 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
       loanReminders: prefs?.getBool(_loanReminders) ?? false,
       jobReminders: prefs?.getBool(_jobReminders) ?? false,
     );
+  }
+
+  void setLanguage(AppLanguage language) {
+    useLanguage(language);
+    state = state.copyWith(language: language);
+    _prefs?.setString(_language, language.code);
   }
 
   void setTheme(AppThemeChoice theme) {

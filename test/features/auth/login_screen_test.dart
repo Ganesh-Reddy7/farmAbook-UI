@@ -5,6 +5,7 @@ import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/screens/userProfile/complete_profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -30,7 +31,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await http.runWithClient(() async {
-      await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
+      await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: LoginScreen())));
       await tester.enterText(
           find.widgetWithText(TextFormField, 'Mobile number'), phone);
       await tester.enterText(
@@ -96,7 +97,7 @@ void main() {
 
   testWidgets('forgot password does not claim that a link was sent',
       (tester) async {
-    await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
+    await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: LoginScreen())));
     await tester.ensureVisible(find.text('Forgot password?'));
     await tester.tap(find.text('Forgot password?'));
     await tester.pumpAndSettle();

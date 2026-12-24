@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -158,7 +159,7 @@ class AppTapField extends StatelessWidget {
             icon,
             suffixIcon: value != null && onClear != null
                 ? IconButton(
-                    tooltip: 'Clear',
+                    tooltip: context.texts.clear,
                     icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
                     onPressed: onClear,
                   )

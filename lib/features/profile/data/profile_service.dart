@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -36,10 +37,10 @@ class ProfileService {
   }) async {
     final changes = {
       if (dateOfBirth != null) 'dateOfBirth': apiDate(dateOfBirth),
-      if (gender != null) 'gender': gender.code,
+      if (gender != null) appTexts.missingGender: gender.code,
       if (aadhaarNumber != null) 'aadhaarNumber': aadhaarNumber,
       if (farmSizeInAcres != null) 'farmSizeInAcres': farmSizeInAcres,
-      if (pincode != null) 'pincode': pincode,
+      if (pincode != null) appTexts.missingPincode: pincode,
       if (villageId != null) 'villageId': villageId,
     };
     if (changes.isNotEmpty) await api.patch('/farmers/me', body: changes);
@@ -70,10 +71,10 @@ class ProfileService {
     } on ApiException catch (e) {
       throw switch (e.message) {
         'INVALID_CREDENTIALS' =>
-          ApiException('That is not your current password',
+          ApiException(appTexts.errorWrongPassword,
               statusCode: e.statusCode),
         'ACCOUNT_LOCKED' => ApiException(
-            'Too many wrong attempts. Please try again later.',
+            appTexts.errorTooManyWrong,
             statusCode: e.statusCode),
         _ => e,
       };

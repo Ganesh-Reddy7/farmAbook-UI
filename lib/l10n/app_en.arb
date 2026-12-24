@@ -1,0 +1,527 @@
+{
+  "@@locale": "en",
+  "cancel": "Cancel",
+  "close": "Close",
+  "clear": "Clear",
+  "edit": "Edit",
+  "save": "Save",
+  "remove": "Remove",
+  "search": "Search",
+  "nothingFound": "Nothing found",
+  "tryAgain": "Try again",
+  "loading": "Loading…",
+  "pleaseWait": "Please wait",
+  "acresValue": "{value} acres",
+  "@acresValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUnknown": "Something went wrong. Please try again.",
+  "errorStatus": "Something went wrong ({code})",
+  "@errorStatus": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorTapToRetry": "{error}. Tap to try again.",
+  "@errorTapToRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errorSessionExpired": "Session expired. Please login again.",
+  "errorTimeout": "The server took too long to respond",
+  "errorNoConnection": "Unable to connect to server",
+  "errorInvalidResponse": "Invalid server response",
+  "errorProfileIncomplete": "Please complete your farmer profile first",
+  "errorAccessDenied": "You do not have access to this",
+  "errorWrongLogin": "Wrong mobile number or password",
+  "errorAccountDisabled": "This account has been disabled",
+  "errorAccountLocked": "Too many failed attempts. Please try again later.",
+  "errorTooManyWrong": "Too many wrong attempts. Please try again later.",
+  "errorWrongPassword": "That is not your current password",
+  "errorPhoneTaken": "This mobile number is already registered",
+  "errorEmailTaken": "This email is already registered",
+  "errorAadhaarTaken": "This Aadhaar number is already registered",
+  "errorPhotoType": "Please choose a JPEG or PNG picture",
+  "errorPhotoTooLarge": "Photo is too large",
+  "errorSaveDetails": "Could not save your details",
+  "tagline": "Smart farming.\nSmarter profits.",
+  "tabDashboard": "Dashboard",
+  "tabLoans": "Loan Management",
+  "tabTractor": "Tractor",
+  "profile": "Profile",
+  "language": "Language",
+  "chooseLanguage": "Choose language",
+  "welcomeBack": "Welcome back",
+  "signInSubtitle": "Sign in to manage your farm.",
+  "signIn": "Sign in",
+  "password": "Password",
+  "enterPassword": "Enter your password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordTitle": "Forgot your password?",
+  "forgotPasswordText": "Password reset is not available in the app yet.",
+  "newToApp": "New to FarmAbook?",
+  "createAccount": "Create account",
+  "accountCreated": "Account created. Enter your password to sign in.",
+  "mobileNumber": "Mobile number",
+  "enterMobile": "Enter your mobile number",
+  "enterTenDigits": "Enter all 10 digits",
+  "enterIndianMobile": "Enter a valid Indian mobile number",
+  "strengthTooShort": "Too short",
+  "strengthWeak": "Weak",
+  "strengthGood": "Good",
+  "strengthStrong": "Strong",
+  "createYourAccount": "Create your account",
+  "registerSubtitle": "You will sign in with your mobile number.",
+  "fullName": "Full name",
+  "enterFullName": "Enter your full name",
+  "email": "Email",
+  "enterEmail": "Enter a valid email address",
+  "continueLabel": "Continue",
+  "haveAccount": "Already have an account?",
+  "role": "Role",
+  "roleFarmer": "Farmer",
+  "selectRole": "Select role",
+  "loadingRoles": "Loading roles…",
+  "tapToTryAgain": "Tap to try again",
+  "rolesFailed": "Could not load roles",
+  "setPassword": "Set a password",
+  "setPasswordFor": "For the account with +91 {phone}.",
+  "@setPasswordFor": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordMin": "Password must be at least 8 characters",
+  "confirmPassword": "Confirm password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "acceptTerms": "I agree to the Terms of Service and Privacy Policy",
+  "acceptTermsFirst": "Accept the terms to continue",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "hiName": "Hi {name},",
+  "@hiName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finishProfile": "Let's finish setting up your profile",
+  "farmerDetails": "Farmer details",
+  "farmerDetailsHint": "These details help us tailor recommendations for your farm.",
+  "fullNameTitle": "Full Name",
+  "exampleName": "e.g. Ramesh Kumar",
+  "pleaseEnterName": "Please enter your name",
+  "dateOfBirthTitle": "Date of Birth",
+  "aadhaarTitle": "Aadhaar Number",
+  "aadhaarHint": "12-digit Aadhaar number",
+  "pleaseEnterAadhaar": "Please enter your Aadhaar number",
+  "aadhaarDigits": "Aadhaar number must be 12 digits",
+  "farmSizeTitle": "Farm Size (in acres)",
+  "exampleFarmSize": "e.g. 2.5",
+  "pleaseEnterFarmSize": "Please enter your farm size",
+  "validFarmSize": "Enter a valid farm size",
+  "pincodeHint": "6-digit pincode",
+  "pleaseEnterPincode": "Please enter your pincode",
+  "pincodeDigits": "Pincode must be 6 digits",
+  "location": "Location",
+  "selectDateOfBirth": "Select date of birth",
+  "selectGender": "Select gender",
+  "needDateOfBirth": "Please select your date of birth",
+  "needGender": "Please select your gender",
+  "needVillage": "Please select your village",
+  "saveAndContinue": "Save & Continue",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "state": "State",
+  "district": "District",
+  "subDistrict": "Sub-District",
+  "village": "Village",
+  "selectState": "Select state",
+  "selectDistrict": "Select district",
+  "selectSubDistrict": "Select sub-district",
+  "selectVillage": "Select village",
+  "selectStateFirst": "Select state first",
+  "selectDistrictFirst": "Select district first",
+  "selectSubDistrictFirst": "Select sub-district first",
+  "couldNotLoadRetry": "Could not load · Tap to retry",
+  "noOptions": "No options available",
+  "myLand": "My land",
+  "addLand": "Add land",
+  "saveLand": "Save land",
+  "noLand": "No land added yet.",
+  "removeLand": "Remove land",
+  "removeLandTitle": "Remove this land?",
+  "removeLandText": "{land} will be removed from your land. Crops already recorded on it stay in your crop list.",
+  "@removeLandText": {
+    "placeholders": {
+      "land": {
+        "type": "String"
+      }
+    }
+  },
+  "landRemoved": "Land removed",
+  "pleaseSelectVillage": "Please select the village",
+  "area": "Area",
+  "enterArea": "Enter the area, at least 0.01",
+  "areaTooLarge": "This area is too large",
+  "unit": "Unit",
+  "surveyOptional": "Survey number (optional)",
+  "ownershipOptional": "Ownership (optional)",
+  "sizeUnknown": "Size in acres unknown",
+  "unknownVillage": "Unknown village",
+  "surveyTitle": "{village} · Survey {number}",
+  "@surveyTitle": {
+    "placeholders": {
+      "village": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "unitAcre": "Acres",
+  "unitHectare": "Hectares",
+  "unitGuntha": "Guntha",
+  "unitBigha": "Bigha",
+  "unitKanal": "Kanal",
+  "unitMarla": "Marla",
+  "unitCent": "Cents",
+  "unitSquareFeet": "Square feet",
+  "unitSquareMeter": "Square metres",
+  "ownOwned": "Owned",
+  "ownLeased": "Leased",
+  "ownSharecropped": "Sharecropped",
+  "ownSharedFamily": "Shared family land",
+  "ownGovernment": "Government allotted",
+  "ownDisputed": "Disputed",
+  "logOutTitle": "Log out?",
+  "logOutText": "Your records stay saved. You can log in again at any time.",
+  "logOut": "Log out",
+  "lockTurnOn": "Turn on the app lock",
+  "lockTurnOff": "Turn off the app lock",
+  "setScreenLock": "Set up a screen lock on your phone first",
+  "allowNotifications": "Allow notifications for FarmAbook in your phone settings",
+  "remindersFailed": "Reminders do not work here",
+  "openAppOn": "Open the app on",
+  "reportsAndRecords": "Reports and records",
+  "reports": "Reports",
+  "reportsHint": "Yearly statement to view and share",
+  "tractorClients": "Tractor clients",
+  "tractorClientsHint": "Work done and money due",
+  "interestCalculator": "Interest calculator",
+  "accountAndSecurity": "Account and security",
+  "personalDetails": "Personal details",
+  "personalDetailsFarmer": "Name, email, address and farm",
+  "personalDetailsOther": "Name and email",
+  "changePassword": "Change password",
+  "appLock": "App lock",
+  "appLockHint": "Open with fingerprint or phone PIN",
+  "reminders": "Reminders",
+  "loans": "Loans",
+  "loanRemindersHint": "A week before a loan matures, and on the day",
+  "tractorJobs": "Tractor jobs",
+  "jobRemindersHint": "One hour before a job starts",
+  "settings": "Settings",
+  "help": "Help",
+  "howAppWorks": "How FarmAbook works",
+  "about": "About",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "closeAccount": "Close account",
+  "yourParcels": "Your parcels of land",
+  "landSummary": "{count, plural, =1{1 parcel} other{{count} parcels}}, {acres} acres",
+  "@landSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "completeProfile": "Complete your profile",
+  "addYour": "Add your {details}",
+  "@addYour": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "missingDateOfBirth": "date of birth",
+  "missingGender": "gender",
+  "missingAadhaar": "Aadhaar",
+  "missingFarmSize": "farm size",
+  "missingVillage": "village",
+  "missingPincode": "pincode",
+  "theme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeAuto": "Auto",
+  "themeAutoHint": "Follows your phone's setting",
+  "profitInYear": "Profit in {year}",
+  "@profitInYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "showAmounts": "Show amounts",
+  "hideAmounts": "Hide amounts",
+  "income": "Income",
+  "spending": "Spending",
+  "youLent": "You lent",
+  "youOwe": "You owe",
+  "returns": "Returns",
+  "investment": "Investment",
+  "expenses": "Expenses",
+  "profit": "Profit",
+  "loss": "Loss",
+  "totalProfit": "Total profit",
+  "totalLoss": "Total loss",
+  "crops": "Crops",
+  "nothingRecorded": "Nothing recorded in {year}",
+  "@nothingRecorded": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeAndSpending": "{income} income, {spending} spending",
+  "@incomeAndSpending": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "spending": {
+        "type": "String"
+      }
+    }
+  },
+  "openLoansToday": "Open loans today",
+  "openLoansNote": "With interest up to today, whichever year is selected.",
+  "lastFiveYears": "Crops in the last five years",
+  "selectYear": "Select year",
+  "shareStatement": "Share statement",
+  "shareAsPdf": "Share as PDF",
+  "sendOnWhatsApp": "Send on WhatsApp",
+  "copyText": "Copy text",
+  "pdfFailed": "Could not make the PDF",
+  "statementCopied": "Statement copied",
+  "whatsAppFailed": "Could not open WhatsApp",
+  "statementTitle": "FarmAbook statement, {year}",
+  "@statementTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "statementPeriod": "Yearly statement, April to March",
+  "madeOn": "Made on {date}",
+  "@madeOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "summary": "Summary",
+  "openLoansOn": "Open loans on {date}, with interest",
+  "@openLoansOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "labelValue": "{label}: {value}",
+  "@labelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "account": "Account",
+  "name": "Name",
+  "dateOfBirth": "Date of birth",
+  "gender": "Gender",
+  "aadhaarNumber": "Aadhaar number",
+  "farmSize": "Farm size",
+  "address": "Address",
+  "pincode": "Pincode",
+  "notAdded": "Not added",
+  "detailsSaved": "Details saved",
+  "editDetails": "Edit details",
+  "pleaseEnterEmail": "Please enter a valid email",
+  "mobileIsLogin": "Your mobile number {phone} is your login and cannot be changed here.",
+  "@mobileIsLogin": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "newAadhaar": "New Aadhaar number (optional)",
+  "savedValue": "Saved: {value}",
+  "@savedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "farmSizeInAcres": "Farm size in acres",
+  "farmSizeNote": "Adding a parcel under My land sets the farm size to the total of your parcels.",
+  "mustBeDigits": "Must be {count} digits",
+  "@mustBeDigits": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "profilePhoto": "Profile photo",
+  "photoGallery": "Choose from gallery",
+  "photoCamera": "Take a photo",
+  "photoRemove": "Remove photo",
+  "photoOpenFailed": "Could not open the camera or gallery",
+  "photoChange": "Change photo",
+  "saving": "Saving…",
+  "passwordChanged": "Password changed",
+  "currentPassword": "Current password",
+  "enterCurrentPassword": "Enter your current password",
+  "newPassword": "New password",
+  "useAtLeast8": "Use at least 8 characters",
+  "useAtMost72": "Use at most 72 characters",
+  "passwordNotNew": "Choose a password you are not using now",
+  "repeatPassword": "Repeat new password",
+  "passwordsDiffer": "The passwords differ",
+  "showPasswords": "Show passwords",
+  "closeAccountTitle": "Close your account?",
+  "closeAccountText": "You will be logged out and cannot log in again.",
+  "whatHappens": "What happens",
+  "closeNoLogin": "You can no longer log in.",
+  "closeRecordsKept": "Your records are kept, not erased.",
+  "closeNumberKept": "Your mobile number and email stay in use, so you cannot register again with them.",
+  "closeNoReopen": "You cannot open the account again yourself.",
+  "confirmWithPassword": "Enter your password to confirm",
+  "yourPassword": "Your password",
+  "closing": "Closing…",
+  "unlockApp": "Unlock FarmAbook",
+  "noScreenLock": "This phone has no screen lock. Set one up, or log out and log in again.",
+  "appLocked": "FarmAbook is locked",
+  "unlock": "Unlock",
+  "loanInWeek": "Loan matures in a week",
+  "loanToday": "Loan matures today",
+  "lentMaturesOn": "The loan you gave {name} matures on {date}",
+  "@lentMaturesOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "owedMaturesOn": "Your loan from {name} matures on {date}",
+  "@owedMaturesOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lentMaturesToday": "The loan you gave {name} matures today",
+  "@lentMaturesToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "owedMaturesToday": "Your loan from {name} matures today",
+  "@owedMaturesToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobInHour": "Tractor job in an hour",
+  "jobAt": "{job} for {client} at {time}",
+  "@jobAt": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersChannelHint": "Loans that mature and tractor jobs",
+  "couldNotOpen": "Could not open this",
+  "contactUs": "Contact us",
+  "call": "Call",
+  "questions": "Questions",
+  "aboutText": "Crops, loans and tractor work in one account book.",
+  "licences": "Open-source licences",
+  "helpYearQ": "Which months does a year cover?",
+  "helpYearA": "A year runs from April to March. 2026-27 means April 2026 to March 2027. Crops, tractor and reports all use the same year.",
+  "helpProfitQ": "How is my profit worked out?",
+  "helpProfitA": "Crop returns and tractor returns, minus crop investments and tractor expenses. Loans are not part of the profit and are shown separately.",
+  "helpCropQ": "How do I record a crop?",
+  "helpCropA": "Add your land under Profile, My land. Then open Dashboard, Crops and add the crop on that land. Investments and returns are added to the crop.",
+  "helpClientQ": "How do I count tractor work in a client's balance?",
+  "helpClientA": "Choose the saved client when you add a return. A return with only a typed name appears in your returns, but not in a client’s balance.",
+  "helpJobQ": "What is a tractor job?",
+  "helpJobA": "Work planned for later. Open the clock button on the Tractor tab to add, start and end jobs. Add a return as well to record the money you earned.",
+  "helpShareQ": "How do I share my accounts?",
+  "helpShareA": "Open Profile, Reports, choose the year and tap Share statement. You can share a PDF, send it on WhatsApp or copy the text."
+}

@@ -14,7 +14,7 @@ String formatNumber(num value) {
 
 /// 123456 -> "₹1,23,456", -500 -> "-₹500"
 String formatMoney(num value) =>
-    '${value < 0 ? '-' : ''}₹${NumberFormat('#,##,##0.##').format(value.abs())}';
+    '${value < 0 ? '-' : ''}₹${NumberFormat('#,##,##0.##', 'en').format(value.abs())}';
 
 /// A number with at most two decimals, or null when [text] is not one, is
 /// below [min] or is unreasonably large.

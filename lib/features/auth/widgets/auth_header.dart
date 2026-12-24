@@ -1,5 +1,9 @@
+import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/widgets/app_logo.dart';
+import 'package:farmabook/core/widgets/language_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'auth_widgets.dart';
 
@@ -29,12 +33,17 @@ class AuthHeader extends StatelessWidget {
                   children: [
                     AppLogo(size: 56),
                     SizedBox(width: 14),
-                    Text('FarmAbook',
-                        style: TextStyle(
-                            fontSize: 22,
-                            letterSpacing: -0.2,
-                            fontWeight: FontWeight.w700,
-                            color: AuthColors.text)),
+                    Expanded(
+                      child: Text('FarmAbook',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 22,
+                              letterSpacing: -0.2,
+                              fontWeight: FontWeight.w700,
+                              color: AuthColors.text)),
+                    ),
+                    _LanguageButton(),
                   ],
                 ),
               ),
@@ -44,6 +53,29 @@ class AuthHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Lets people who cannot read the current language change it before login.
+class _LanguageButton extends ConsumerWidget {
+  const _LanguageButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Tooltip(
+        message: context.texts.chooseLanguage,
+        child: TextButton.icon(
+          onPressed: () => chooseLanguage(context, ref,
+              backgroundColor: AuthColors.field, textColor: AuthColors.text),
+          style: TextButton.styleFrom(
+            foregroundColor: AuthColors.text,
+            backgroundColor: AuthColors.background.withValues(alpha: 0.45),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+          ),
+          icon: const Icon(Icons.language, size: 18),
+          label: Text(
+              ref.watch(appSettingsProvider.select((s) => s.language)).nativeName,
+              style: const TextStyle(fontSize: 14)),
+        ),
+      );
 }
 
 class _FieldPainter extends CustomPainter {

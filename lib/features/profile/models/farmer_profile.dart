@@ -1,11 +1,17 @@
+import 'package:farmabook/core/l10n/texts.dart';
 enum Gender {
-  male('MALE', 'Male'),
-  female('FEMALE', 'Female'),
-  other('OTHER', 'Other');
+  male('MALE'),
+  female('FEMALE'),
+  other('OTHER');
 
-  const Gender(this.code, this.label);
+  const Gender(this.code);
   final String code;
-  final String label;
+
+  String label(AppTexts texts) => switch (this) {
+        male => texts.genderMale,
+        female => texts.genderFemale,
+        other => texts.genderOther,
+      };
 
   static Gender? fromCode(String? code) {
     for (final gender in values) {
@@ -56,13 +62,13 @@ class FarmerProfile {
   }
 
   /// Names of the details still missing.
-  List<String> get missing => [
-        if (dateOfBirth == null) 'date of birth',
-        if (gender == null) 'gender',
-        if (maskedAadhaar == null) 'Aadhaar',
-        if (farmSizeAcres == null) 'farm size',
-        if (villageName == null) 'village',
-        if (pincode == null || pincode!.isEmpty) 'pincode',
+  List<String> missing(AppTexts texts) => [
+        if (dateOfBirth == null) texts.missingDateOfBirth,
+        if (gender == null) texts.missingGender,
+        if (maskedAadhaar == null) texts.missingAadhaar,
+        if (farmSizeAcres == null) texts.missingFarmSize,
+        if (villageName == null) texts.missingVillage,
+        if (pincode == null || pincode!.isEmpty) texts.missingPincode,
       ];
 
   factory FarmerProfile.fromJson(Map<String, dynamic> json) => FarmerProfile(

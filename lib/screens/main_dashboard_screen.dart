@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/features/profile/providers/profile_providers.dart';
@@ -76,18 +77,18 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
         selectedItemColor: accent,
         unselectedItemColor: secondaryText,
         onTap: _onTabSelected,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_rounded),
-            label: "Dashboard",
+            icon: const Icon(Icons.dashboard_rounded),
+            label: context.texts.tabDashboard,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance),
-            label: "Loan Management",
+            icon: const Icon(Icons.account_balance),
+            label: context.texts.tabLoans,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.agriculture),
-            label: "Tractor",
+            icon: const Icon(Icons.agriculture),
+            label: context.texts.tabTractor,
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ class ThemePicker extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.all(14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Theme',
+        Text(context.texts.theme,
             style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
@@ -50,7 +51,7 @@ class ThemePicker extends ConsumerWidget {
                               ? colors.accent
                               : colors.secondaryText),
                       const SizedBox(height: 4),
-                      Text(choice.label,
+                      Text(choice.label(context.texts),
                           style: TextStyle(
                               fontSize: 13, color: colors.primaryText)),
                     ]),
@@ -62,7 +63,7 @@ class ThemePicker extends ConsumerWidget {
         ]),
         if (current == AppThemeChoice.system) ...[
           const SizedBox(height: 8),
-          Text("Follows your phone's setting",
+          Text(context.texts.themeAutoHint,
               style: TextStyle(fontSize: 13, color: colors.secondaryText)),
         ],
       ]),

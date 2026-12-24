@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -19,6 +20,8 @@ final pickPhotoProvider = Provider<PickPhoto>((_) => (source) async {
       return file?.readAsBytes();
     });
 
+enum _PhotoChoice { gallery, camera, remove }
+
 /// The profile photo with a button to change or remove it.
 class PhotoEditor extends ConsumerStatefulWidget {
   const PhotoEditor({super.key, required this.name});
@@ -30,38 +33,44 @@ class PhotoEditor extends ConsumerStatefulWidget {
 }
 
 class _PhotoEditorState extends ConsumerState<PhotoEditor> {
-  static const _gallery = 'Choose from gallery';
-  static const _camera = 'Take a photo';
-  static const _remove = 'Remove photo';
   bool _saving = false;
 
   Future<void> _change() async {
     final colors = appColorsOf(context);
+    final texts = context.texts;
     final hasPhoto = ref.read(profilePhotoProvider).valueOrNull != null;
-    final choice = await CommonBottomSheetSelector.show<String>(
+    final choice = await CommonBottomSheetSelector.show<_PhotoChoice>(
       context: context,
-      title: 'Profile photo',
-      items: [_gallery, _camera, if (hasPhoto) _remove],
-      displayText: (label) => label,
+      title: context.texts.profilePhoto,
+      items: [
+        _PhotoChoice.gallery,
+        _PhotoChoice.camera,
+        if (hasPhoto) _PhotoChoice.remove,
+      ],
+      displayText: (choice) => switch (choice) {
+        _PhotoChoice.gallery => texts.photoGallery,
+        _PhotoChoice.camera => texts.photoCamera,
+        _PhotoChoice.remove => texts.photoRemove,
+      },
       backgroundColor: colors.card,
       textColor: colors.primaryText,
     );
     if (choice == null || !mounted) return;
     final service = ref.read(profileServiceProvider);
     try {
-      if (choice == _remove) {
+      if (choice == _PhotoChoice.remove) {
         setState(() => _saving = true);
         await service.deletePhoto();
       } else {
         final photo = await ref.read(pickPhotoProvider)(
-            choice == _camera ? ImageSource.camera : ImageSource.gallery);
+            choice == _PhotoChoice.camera ? ImageSource.camera : ImageSource.gallery);
         if (photo == null || !mounted) return;
         setState(() => _saving = true);
         await service.savePhoto(photo);
       }
       ref.invalidate(profilePhotoProvider);
     } on PlatformException {
-      if (mounted) showMessage(context, 'Could not open the camera or gallery');
+      if (mounted) showMessage(context, context.texts.photoOpenFailed);
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
     } finally {
@@ -79,7 +88,7 @@ class _PhotoEditorState extends ConsumerState<PhotoEditor> {
           photo: ref.watch(profilePhotoProvider).valueOrNull),
       TextButton(
         onPressed: _saving ? null : _change,
-        child: Text(_saving ? 'Saving…' : 'Change photo',
+        child: Text(_saving ? context.texts.saving : context.texts.photoChange,
             style: TextStyle(fontSize: 14, color: colors.accent)),
       ),
     ]);

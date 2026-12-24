@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -40,7 +41,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
           .read(profileServiceProvider)
           .changePassword(_current.text, _next.text);
       if (!mounted) return;
-      showMessage(context, 'Password changed');
+      showMessage(context, context.texts.passwordChanged);
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
@@ -68,38 +69,38 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     final colors = appColorsOf(context);
     return ProfilePage(
-      title: 'Change password',
+      title: context.texts.changePassword,
       child: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: [
-          _field('Current password', _current,
-              (text) => text.isEmpty ? 'Enter your current password' : null),
+          _field(context.texts.currentPassword, _current,
+              (text) => text.isEmpty ? context.texts.enterCurrentPassword : null),
           const SizedBox(height: 14),
-          _field('New password', _next, (text) {
-            if (text.length < 8) return 'Use at least 8 characters';
-            if (text.length > 72) return 'Use at most 72 characters';
+          _field(context.texts.newPassword, _next, (text) {
+            if (text.length < 8) return context.texts.useAtLeast8;
+            if (text.length > 72) return context.texts.useAtMost72;
             return text == _current.text
-                ? 'Choose a password you are not using now'
+                ? context.texts.passwordNotNew
                 : null;
           }),
           PasswordStrength(controller: _next),
           const SizedBox(height: 14),
-          _field('Repeat new password', _repeat,
-              (text) => text == _next.text ? null : 'The passwords differ'),
+          _field(context.texts.repeatPassword, _repeat,
+              (text) => text == _next.text ? null : context.texts.passwordsDiffer),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
             activeColor: colors.accent,
             checkColor: Colors.black87,
             side: BorderSide(color: colors.secondaryText, width: 1.5),
-            title: Text('Show passwords',
+            title: Text(context.texts.showPasswords,
                 style: TextStyle(fontSize: 14, color: colors.primaryText)),
             value: _visible,
             onChanged: (value) => setState(() => _visible = value ?? false),
           ),
           const SizedBox(height: 12),
           AppSaveButton(
-              label: 'Change password', saving: _saving, onPressed: _save),
+              label: context.texts.changePassword, saving: _saving, onPressed: _save),
         ]),
       ),
     );

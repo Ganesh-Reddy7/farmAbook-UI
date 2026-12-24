@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -20,8 +21,8 @@ class PersonalDetailsScreen extends ConsumerWidget {
     final colors = appColorsOf(context);
     final user = ref.watch(currentUserProvider).valueOrNull;
     if (user == null) {
-      return const ProfilePage(
-          title: 'Personal details', child: SizedBox.shrink());
+      return ProfilePage(
+          title: context.texts.personalDetails, child: SizedBox.shrink());
     }
     final details = user.isFarmer ? ref.watch(farmerProfileProvider) : null;
     final profile = details?.valueOrNull;
@@ -29,13 +30,13 @@ class PersonalDetailsScreen extends ConsumerWidget {
     final canEdit = details == null || profile != null;
     final farmSize = profile?.farmSizeAcres;
     return ProfilePage(
-      title: 'Personal details',
+      title: context.texts.personalDetails,
       actions: [
         if (canEdit)
           TextButton(
             onPressed: () => Navigator.of(context).push(SlideFromRightRoute(
                 page: EditProfileScreen(user: user, profile: profile))),
-            child: Text('Edit',
+            child: Text(context.texts.edit,
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -48,31 +49,31 @@ class PersonalDetailsScreen extends ConsumerWidget {
         children: [
           PhotoEditor(name: user.username),
           const SizedBox(height: 8),
-          TileGroup(title: 'Account', children: [
-            _Detail('Name', user.username),
-            _Detail('Mobile number', user.phone),
-            _Detail('Email', user.email),
+          TileGroup(title: context.texts.account, children: [
+            _Detail(context.texts.name, user.username),
+            _Detail(context.texts.mobileNumber, user.phone),
+            _Detail(context.texts.email, user.email),
           ]),
           if (details != null)
             if (profile != null)
-              TileGroup(title: 'Farmer details', children: [
+              TileGroup(title: context.texts.farmerDetails, children: [
                 _Detail(
-                    'Date of birth',
+                    context.texts.dateOfBirth,
                     profile.dateOfBirth == null
                         ? null
                         : formatDate(profile.dateOfBirth!)),
-                _Detail('Gender', profile.gender?.label),
-                _Detail('Aadhaar number', profile.maskedAadhaar),
-                _Detail('Farm size',
-                    farmSize == null ? null : '${formatNumber(farmSize)} acres'),
-                _Detail('Address', profile.address),
-                _Detail('Pincode', profile.pincode),
+                _Detail(context.texts.gender, profile.gender?.label(context.texts)),
+                _Detail(context.texts.aadhaarNumber, profile.maskedAadhaar),
+                _Detail(context.texts.farmSize,
+                    farmSize == null ? null : context.texts.acresValue(formatNumber(farmSize))),
+                _Detail(context.texts.address, profile.address),
+                _Detail(context.texts.pincode, profile.pincode),
               ])
             else if (details.hasError && !details.isLoading)
               StateMessage(
                 icon: Icons.cloud_off_outlined,
                 message: apiErrorText(details.error!),
-                actionLabel: 'Try again',
+                actionLabel: context.texts.tryAgain,
                 onAction: () => ref.invalidate(farmerProfileProvider),
               )
             else
@@ -107,7 +108,7 @@ class _Detail extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           flex: 3,
-          child: Text(value.isEmpty ? 'Not added' : value,
+          child: Text(value.isEmpty ? context.texts.notAdded : value,
               textAlign: TextAlign.end,
               style: TextStyle(
                   fontSize: 14,

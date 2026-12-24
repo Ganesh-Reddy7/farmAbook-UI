@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 
 import 'auth_widgets.dart';
@@ -8,7 +9,6 @@ class PasswordStrength extends StatelessWidget {
 
   final TextEditingController controller;
 
-  static const _labels = ['Too short', 'Weak', 'Good', 'Strong'];
   static const _colors = [
     AuthColors.error,
     Color(0xFFE2A54A),
@@ -32,14 +32,21 @@ class PasswordStrength extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: controller,
-      builder: (_, value, __) {
+      builder: (context, value, __) {
         if (value.text.isEmpty) return const SizedBox.shrink();
         final level = score(value.text);
+        final texts = context.texts;
+        final label = [
+          texts.strengthTooShort,
+          texts.strengthWeak,
+          texts.strengthGood,
+          texts.strengthStrong,
+        ][level];
         return Padding(
           padding: const EdgeInsets.only(top: 10),
           child: Row(
             children: [
-              for (var i = 0; i < _labels.length; i++)
+              for (var i = 0; i < _colors.length; i++)
                 Expanded(
                   child: Container(
                     height: 4,
@@ -53,7 +60,7 @@ class PasswordStrength extends StatelessWidget {
               const SizedBox(width: 8),
               SizedBox(
                 width: 64,
-                child: Text(_labels[level],
+                child: Text(label,
                     textAlign: TextAlign.end,
                     style: TextStyle(fontSize: 13, color: _colors[level])),
               ),

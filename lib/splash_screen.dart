@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
@@ -157,10 +158,10 @@ class _SplashScreenState extends State<SplashScreen>
                 const SizedBox(height: 40),
                 FadeTransition(
                   opacity: _taglineFadeAnimation,
-                  child: const Text(
-                    "Smart farming.\nSmarter profits.",
+                  child: Text(
+                    context.texts.tagline,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,

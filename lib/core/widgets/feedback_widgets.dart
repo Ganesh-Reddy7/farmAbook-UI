@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 
 import 'form_widgets.dart';
@@ -65,7 +66,7 @@ Future<bool> confirm(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialog, false),
-          child: Text('Cancel', style: TextStyle(color: colors.secondaryText)),
+          child: Text(context.texts.cancel, style: TextStyle(color: colors.secondaryText)),
         ),
         TextButton(
           onPressed: () => Navigator.pop(dialog, true),

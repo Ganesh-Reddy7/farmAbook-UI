@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/notifications/reminder_service.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
@@ -14,23 +15,26 @@ List<Reminder> planReminders({
   Iterable<TractorJob> jobs = const [],
   required DateTime now,
 }) {
+  final texts = appTexts;
   final reminders = <Reminder>[];
   for (final loan in loans) {
     final date = loan.maturesOn;
     if (loan.closed || date == null) continue;
-    final whose = loan.lent
-        ? 'The loan you gave ${loan.name}'
-        : 'Your loan from ${loan.name}';
+    final on = formatDate(date);
     reminders
       ..add((
         at: DateTime(date.year, date.month, date.day - 7, 9),
-        title: 'Loan matures in a week',
-        body: '$whose matures on ${formatDate(date)}',
+        title: texts.loanInWeek,
+        body: loan.lent
+            ? texts.lentMaturesOn(loan.name, on)
+            : texts.owedMaturesOn(loan.name, on),
       ))
       ..add((
         at: DateTime(date.year, date.month, date.day, 9),
-        title: 'Loan matures today',
-        body: '$whose matures today',
+        title: texts.loanToday,
+        body: loan.lent
+            ? texts.lentMaturesToday(loan.name)
+            : texts.owedMaturesToday(loan.name),
       ));
   }
   for (final job in jobs) {
@@ -38,8 +42,8 @@ List<Reminder> planReminders({
     if (job.status != JobStatus.pending || when == null) continue;
     reminders.add((
       at: when.subtract(const Duration(hours: 1)),
-      title: 'Tractor job in an hour',
-      body: '${job.type} for ${job.client} at ${DateFormat.jm().format(when)}',
+      title: texts.jobInHour,
+      body: texts.jobAt(job.type, job.client, DateFormat.jm().format(when)),
     ));
   }
   return (reminders.where((r) => r.at.isAfter(now)).toList()

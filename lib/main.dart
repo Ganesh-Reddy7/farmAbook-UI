@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
@@ -36,6 +37,10 @@ class FarmAbookApp extends ConsumerWidget {
       navigatorKey: _navigator,
       debugShowCheckedModeBanner: false,
       title: 'FarmAbook',
+      locale:
+          ref.watch(appSettingsProvider.select((s) => s.language)).locale,
+      supportedLocales: AppTexts.supportedLocales,
+      localizationsDelegates: AppTexts.localizationsDelegates,
 
       // -------------------------------
       // 🔒 LOCK SYSTEM FONT SCALING

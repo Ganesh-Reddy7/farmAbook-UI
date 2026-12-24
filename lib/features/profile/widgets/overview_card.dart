@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
@@ -39,7 +40,7 @@ class OverviewCard extends ConsumerWidget {
           Icon(Icons.cloud_off_outlined, color: colors.secondaryText),
           const SizedBox(width: 12),
           Expanded(
-            child: Text('${apiErrorText(statement.error!)}. Tap to try again.',
+            child: Text(context.texts.errorTapToRetry(apiErrorText(statement.error!)),
                 style: TextStyle(fontSize: 14, color: colors.primaryText)),
           ),
         ]),
@@ -57,11 +58,11 @@ class OverviewCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
-            child: Text('Profit in ${financialYearLabel(year)}',
+            child: Text(context.texts.profitInYear(financialYearLabel(year)),
                 style: TextStyle(fontSize: 14, color: colors.secondaryText)),
           ),
           IconButton(
-            tooltip: hidden ? 'Show amounts' : 'Hide amounts',
+            tooltip: hidden ? context.texts.showAmounts : context.texts.hideAmounts,
             icon: Icon(
                 hidden
                     ? Icons.visibility_off_outlined
@@ -83,12 +84,12 @@ class OverviewCard extends ConsumerWidget {
         const SizedBox(height: 14),
         for (final row in [
           [
-            ('Income', money((s) => s.income)),
-            ('Spending', money((s) => s.spending)),
+            (context.texts.income, money((s) => s.income)),
+            (context.texts.spending, money((s) => s.spending)),
           ],
           [
-            ('You lent', money((s) => s.lent)),
-            ('You owe', money((s) => s.owed)),
+            (context.texts.youLent, money((s) => s.lent)),
+            (context.texts.youOwe, money((s) => s.owed)),
           ],
         ])
           Padding(

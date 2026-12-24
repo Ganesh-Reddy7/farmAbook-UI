@@ -1,11 +1,14 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../models/user.dart';
 import '../../services/profile_service.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/features/location/models/location_option.dart';
 import 'package:farmabook/features/location/widgets/village_picker.dart';
+import 'package:farmabook/features/profile/models/farmer_profile.dart';
 import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import '../main_dashboard_screen.dart';
 
@@ -92,9 +95,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     final formOk = _formKey.currentState?.validate() ?? false;
 
     String? extraError;
-    if (_dob == null) extraError = 'Please select your date of birth';
-    else if (_gender == null) extraError = 'Please select your gender';
-    else if (_selectedVillage == null) extraError = 'Please select your village';
+    if (_dob == null) extraError = context.texts.needDateOfBirth;
+    else if (_gender == null) extraError = context.texts.needGender;
+    else if (_selectedVillage == null) extraError = context.texts.needVillage;
 
     if (!formOk || extraError != null) {
       if (extraError != null) _toast(extraError, error: true);
@@ -124,9 +127,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         ),
       );
     } on ApiException catch (e) {
-      _toast(e.message, error: true);
+      _toast(apiErrorText(e), error: true);
     } catch (_) {
-      _toast('Something went wrong. Please try again.', error: true);
+      _toast(context.texts.errorUnknown, error: true);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -200,10 +203,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Hi ${widget.user.username.split(' ').first},',
+                          Text(context.texts.hiName(widget.user.username.split(' ').first),
                               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: _textPrimary)),
                           const SizedBox(height: 2),
-                          const Text('Let\'s finish setting up your profile',
+                          Text(context.texts.finishProfile,
                               style: TextStyle(fontSize: 12, color: _textSub)),
                         ],
                       ),
@@ -225,38 +228,38 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Text('Farmer details',
+                          Text(context.texts.farmerDetails,
                               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: _textPrimary)),
                           const SizedBox(height: 6),
-                          const Text('These details help us tailor recommendations for your farm.',
+                          Text(context.texts.farmerDetailsHint,
                               style: TextStyle(fontSize: 13, color: _textSub)),
                           const SizedBox(height: 28),
 
-                          _label('Full Name'),
+                          _label(context.texts.fullNameTitle),
                           const SizedBox(height: 8),
                           _textField(
                             controller: _nameCtrl,
-                            hint: 'e.g. Ramesh Kumar',
+                            hint: context.texts.exampleName,
                             icon: Icons.person_outline_rounded,
-                            validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter your name' : null,
+                            validator: (v) => (v == null || v.trim().isEmpty) ? context.texts.pleaseEnterName : null,
                           ),
                           const SizedBox(height: 20),
 
-                          _label('Date of Birth'),
+                          _label(context.texts.dateOfBirthTitle),
                           const SizedBox(height: 8),
                           _dobField(),
                           const SizedBox(height: 20),
 
-                          _label('Gender'),
+                          _label(context.texts.gender),
                           const SizedBox(height: 8),
                           _genderField(),
                           const SizedBox(height: 20),
 
-                          _label('Aadhaar Number'),
+                          _label(context.texts.aadhaarTitle),
                           const SizedBox(height: 8),
                           _textField(
                             controller: _aadhaarCtrl,
-                            hint: '12-digit Aadhaar number',
+                            hint: context.texts.aadhaarHint,
                             icon: Icons.badge_outlined,
                             keyboardType: TextInputType.number,
                             inputFormatters: [
@@ -264,37 +267,37 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               LengthLimitingTextInputFormatter(12),
                             ],
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty) return 'Please enter your Aadhaar number';
-                              if (v.trim().length != 12) return 'Aadhaar number must be 12 digits';
+                              if (v == null || v.trim().isEmpty) return context.texts.pleaseEnterAadhaar;
+                              if (v.trim().length != 12) return context.texts.aadhaarDigits;
                               return null;
                             },
                           ),
                           const SizedBox(height: 20),
 
-                          _label('Farm Size (in acres)'),
+                          _label(context.texts.farmSizeTitle),
                           const SizedBox(height: 8),
                           _textField(
                             controller: _farmSizeCtrl,
-                            hint: 'e.g. 2.5',
+                            hint: context.texts.exampleFarmSize,
                             icon: Icons.landscape_outlined,
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
                             inputFormatters: [
                               FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
                             ],
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty) return 'Please enter your farm size';
+                              if (v == null || v.trim().isEmpty) return context.texts.pleaseEnterFarmSize;
                               final n = double.tryParse(v.trim());
-                              if (n == null || n <= 0) return 'Enter a valid farm size';
+                              if (n == null || n <= 0) return context.texts.validFarmSize;
                               return null;
                             },
                           ),
                           const SizedBox(height: 20),
 
-                          _label('Pincode'),
+                          _label(context.texts.pincode),
                           const SizedBox(height: 8),
                           _textField(
                             controller: _pincodeCtrl,
-                            hint: '6-digit pincode',
+                            hint: context.texts.pincodeHint,
                             icon: Icons.local_post_office_outlined,
                             keyboardType: TextInputType.number,
                             inputFormatters: [
@@ -302,14 +305,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               LengthLimitingTextInputFormatter(6),
                             ],
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty) return 'Please enter your pincode';
-                              if (v.trim().length != 6) return 'Pincode must be 6 digits';
+                              if (v == null || v.trim().isEmpty) return context.texts.pleaseEnterPincode;
+                              if (v.trim().length != 6) return context.texts.pincodeDigits;
                               return null;
                             },
                           ),
                           const SizedBox(height: 28),
 
-                          const Text('Location',
+                          Text(context.texts.location,
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: _textPrimary)),
                           const SizedBox(height: 16),
 
@@ -386,7 +389,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             const Icon(Icons.calendar_today_outlined, size: 16, color: _textDim),
             const SizedBox(width: 10),
             Text(
-              _dob == null ? 'Select date of birth' : _formatDob(_dob!),
+              _dob == null ? context.texts.selectDateOfBirth : _formatDob(_dob!),
               style: TextStyle(fontSize: 15, color: _dob == null ? _textDim : _textPrimary),
             ),
           ],
@@ -396,13 +399,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   }
 
   String _genderLabel(String gender) =>
-      gender[0] + gender.substring(1).toLowerCase();
+      Gender.fromCode(gender)!.label(context.texts);
 
   Future<void> _pickGender() async {
     FocusScope.of(context).unfocus();
     final picked = await CommonBottomSheetSelector.show<String>(
       context: context,
-      title: 'Select gender',
+      title: context.texts.selectGender,
       items: _genders,
       displayText: _genderLabel,
       backgroundColor: _inputBg,
@@ -427,7 +430,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           children: [
             Expanded(
               child: Text(
-                _gender == null ? 'Select gender' : _genderLabel(_gender!),
+                _gender == null ? context.texts.selectGender : _genderLabel(_gender!),
                 style: TextStyle(fontSize: 15, color: _gender == null ? _textDim : _textPrimary),
               ),
             ),
@@ -463,7 +466,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               width: 20, height: 20,
               child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(_onGreen)),
             )
-                : const Text('Save & Continue',
+                : Text(context.texts.saveAndContinue,
                 style: TextStyle(color: _onGreen, fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: 0.2)),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -10,13 +11,6 @@ class AuthService {
 
   final ApiClient api;
 
-  /// The backend sends these codes as the message of a failed login.
-  static const _loginErrors = {
-    'INVALID_CREDENTIALS': 'Wrong mobile number or password',
-    'ACCOUNT_DISABLED': 'This account has been disabled',
-    'ACCOUNT_LOCKED': 'Too many failed attempts. Please try again later.',
-  };
-
   /// ---------------- LOGIN ----------------
   /// Never log this response: it contains the login token.
   Future<User> login(String phone, String password) async {
@@ -25,10 +19,11 @@ class AuthService {
       data = await api.post('/users/login',
           authenticated: false, body: {'phone': phone, 'password': password});
     } on ApiException catch (e) {
-      throw ApiException(_loginErrors[e.message] ?? e.message,
-          statusCode: e.statusCode);
+      // Elsewhere this code means a wrong current password
+      if (e.message != 'INVALID_CREDENTIALS') rethrow;
+      throw ApiException(appTexts.errorWrongLogin, statusCode: e.statusCode);
     }
-    if (data == null) throw ApiException('Invalid server response');
+    if (data == null) throw ApiException(appTexts.errorInvalidResponse);
 
     final user = User.fromJson(data['user']);
 
@@ -67,7 +62,7 @@ class AuthService {
   /// Public endpoint: GET /api/roles (the backend leaves out ADMIN).
   Future<List<RoleType>> fetchRoleTypes() async {
     final data = await api.get('/roles', authenticated: false);
-    if (data is! List) throw ApiException('Invalid server response');
+    if (data is! List) throw ApiException(appTexts.errorInvalidResponse);
     return data
         .map((e) => RoleType.fromJson(e as Map<String, dynamic>))
         .toList();

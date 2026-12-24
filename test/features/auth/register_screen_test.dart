@@ -5,6 +5,7 @@ import 'package:farmabook/features/auth/screens/register_screen.dart';
 import 'package:farmabook/features/auth/widgets/password_strength.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -26,7 +27,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     return http.runWithClient(() async {
-      await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
+      await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: LoginScreen())));
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
       await body();

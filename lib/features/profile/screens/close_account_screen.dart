@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -31,9 +32,9 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
     if (!_form.currentState!.validate()) return;
     final sure = await confirm(
       context,
-      title: 'Close your account?',
-      message: 'You will be logged out and cannot log in again.',
-      confirmLabel: 'Close account',
+      title: context.texts.closeAccountTitle,
+      message: context.texts.closeAccountText,
+      confirmLabel: context.texts.closeAccount,
     );
     if (!sure || !mounted) return;
     setState(() => _closing = true);
@@ -54,22 +55,21 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
   Widget build(BuildContext context) {
     final colors = appColorsOf(context);
     return ProfilePage(
-      title: 'Close account',
+      title: context.texts.closeAccount,
       child: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: [
-          Text('What happens',
+          Text(context.texts.whatHappens,
               style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: colors.primaryText)),
           const SizedBox(height: 10),
-          for (final text in const [
-            'You can no longer log in.',
-            'Your records are kept, not erased.',
-            'Your mobile number and email stay in use, so you cannot register '
-                'again with them.',
-            'You cannot open the account again yourself.',
+          for (final text in [
+            context.texts.closeNoLogin,
+            context.texts.closeRecordsKept,
+            context.texts.closeNumberKept,
+            context.texts.closeNoReopen,
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -90,11 +90,11 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
             autocorrect: false,
             enableSuggestions: false,
             validator: (text) =>
-                text!.isEmpty ? 'Enter your password to confirm' : null,
+                text!.isEmpty ? context.texts.confirmWithPassword : null,
             style: TextStyle(color: colors.primaryText, fontSize: 15),
             cursorColor: colors.accent,
             decoration: appInputDecoration(
-                colors, 'Your password', Icons.lock_outline),
+                colors, context.texts.yourPassword, Icons.lock_outline),
           ),
           const SizedBox(height: 20),
           OutlinedButton(
@@ -106,7 +106,7 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
-            child: Text(_closing ? 'Closing…' : 'Close account'),
+            child: Text(_closing ? context.texts.closing : context.texts.closeAccount),
           ),
         ]),
       ),

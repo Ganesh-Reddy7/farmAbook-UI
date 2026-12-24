@@ -1,0 +1,1030 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_texts.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppTextsHi extends AppTexts {
+  AppTextsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get close => 'बंद करें';
+
+  @override
+  String get clear => 'हटाएँ';
+
+  @override
+  String get edit => 'बदलें';
+
+  @override
+  String get save => 'सेव करें';
+
+  @override
+  String get remove => 'हटाएँ';
+
+  @override
+  String get search => 'खोजें';
+
+  @override
+  String get nothingFound => 'कुछ नहीं मिला';
+
+  @override
+  String get tryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get loading => 'लोड हो रहा है…';
+
+  @override
+  String get pleaseWait => 'कृपया रुकें';
+
+  @override
+  String acresValue(String value) {
+    return '$value एकड़';
+  }
+
+  @override
+  String get errorUnknown => 'कुछ गड़बड़ हो गई। फिर कोशिश करें।';
+
+  @override
+  String errorStatus(Object code) {
+    return 'कुछ गड़बड़ हो गई ($code)';
+  }
+
+  @override
+  String errorTapToRetry(String error) {
+    return '$error. फिर कोशिश करने के लिए दबाएँ।';
+  }
+
+  @override
+  String get errorSessionExpired =>
+      'आपका लॉगिन समय खत्म हो गया। फिर से लॉगिन करें।';
+
+  @override
+  String get errorTimeout => 'सर्वर से जवाब आने में बहुत देर लगी';
+
+  @override
+  String get errorNoConnection => 'सर्वर से कनेक्ट नहीं हो सका';
+
+  @override
+  String get errorInvalidResponse => 'सर्वर से सही जवाब नहीं मिला';
+
+  @override
+  String get errorProfileIncomplete => 'पहले अपनी किसान प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get errorAccessDenied => 'आपको इसे देखने की अनुमति नहीं है';
+
+  @override
+  String get errorWrongLogin => 'मोबाइल नंबर या पासवर्ड गलत है';
+
+  @override
+  String get errorAccountDisabled => 'यह खाता बंद कर दिया गया है';
+
+  @override
+  String get errorAccountLocked =>
+      'कई बार गलत कोशिश हुई। कुछ देर बाद फिर कोशिश करें।';
+
+  @override
+  String get errorTooManyWrong =>
+      'कई बार गलत कोशिश हुई। कुछ देर बाद फिर कोशिश करें।';
+
+  @override
+  String get errorWrongPassword => 'यह आपका मौजूदा पासवर्ड नहीं है';
+
+  @override
+  String get errorPhoneTaken => 'यह मोबाइल नंबर पहले से दर्ज है';
+
+  @override
+  String get errorEmailTaken => 'यह ईमेल पहले से दर्ज है';
+
+  @override
+  String get errorAadhaarTaken => 'यह आधार नंबर पहले से दर्ज है';
+
+  @override
+  String get errorPhotoType => 'JPEG या PNG फ़ोटो चुनें';
+
+  @override
+  String get errorPhotoTooLarge => 'फ़ोटो का साइज़ बहुत बड़ा है';
+
+  @override
+  String get errorSaveDetails => 'आपका विवरण सेव नहीं हो सका';
+
+  @override
+  String get tagline => 'समझदारी से खेती।\nज़्यादा मुनाफ़ा।';
+
+  @override
+  String get tabDashboard => 'डैशबोर्ड';
+
+  @override
+  String get tabLoans => 'कर्ज़';
+
+  @override
+  String get tabTractor => 'ट्रैक्टर';
+
+  @override
+  String get profile => 'प्रोफ़ाइल';
+
+  @override
+  String get language => 'भाषा';
+
+  @override
+  String get chooseLanguage => 'भाषा चुनें';
+
+  @override
+  String get welcomeBack => 'आपका स्वागत है';
+
+  @override
+  String get signInSubtitle => 'अपनी खेती का हिसाब रखने के लिए लॉगिन करें।';
+
+  @override
+  String get signIn => 'लॉगिन करें';
+
+  @override
+  String get password => 'पासवर्ड';
+
+  @override
+  String get enterPassword => 'अपना पासवर्ड डालें';
+
+  @override
+  String get showPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get hidePassword => 'पासवर्ड छिपाएँ';
+
+  @override
+  String get forgotPassword => 'पासवर्ड भूल गए?';
+
+  @override
+  String get forgotPasswordTitle => 'पासवर्ड भूल गए?';
+
+  @override
+  String get forgotPasswordText =>
+      'ऐप में पासवर्ड रीसेट करने की सुविधा अभी नहीं है।';
+
+  @override
+  String get newToApp => 'FarmAbook पर नए हैं?';
+
+  @override
+  String get createAccount => 'खाता बनाएँ';
+
+  @override
+  String get accountCreated =>
+      'खाता बन गया। लॉगिन करने के लिए अपना पासवर्ड डालें।';
+
+  @override
+  String get mobileNumber => 'मोबाइल नंबर';
+
+  @override
+  String get enterMobile => 'अपना मोबाइल नंबर डालें';
+
+  @override
+  String get enterTenDigits => 'पूरे 10 अंक डालें';
+
+  @override
+  String get enterIndianMobile => 'सही भारतीय मोबाइल नंबर डालें';
+
+  @override
+  String get strengthTooShort => 'छोटा';
+
+  @override
+  String get strengthWeak => 'कमज़ोर';
+
+  @override
+  String get strengthGood => 'ठीक';
+
+  @override
+  String get strengthStrong => 'मज़बूत';
+
+  @override
+  String get createYourAccount => 'अपना खाता बनाएँ';
+
+  @override
+  String get registerSubtitle => 'आप अपने मोबाइल नंबर से लॉगिन करेंगे।';
+
+  @override
+  String get fullName => 'पूरा नाम';
+
+  @override
+  String get enterFullName => 'अपना पूरा नाम डालें';
+
+  @override
+  String get email => 'ईमेल';
+
+  @override
+  String get enterEmail => 'सही ईमेल डालें';
+
+  @override
+  String get continueLabel => 'आगे बढ़ें';
+
+  @override
+  String get haveAccount => 'पहले से खाता है?';
+
+  @override
+  String get role => 'भूमिका';
+
+  @override
+  String get roleFarmer => 'किसान';
+
+  @override
+  String get selectRole => 'भूमिका चुनें';
+
+  @override
+  String get loadingRoles => 'भूमिकाएँ लोड हो रही हैं…';
+
+  @override
+  String get tapToTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get rolesFailed => 'भूमिकाएँ लोड नहीं हो सकीं';
+
+  @override
+  String get setPassword => 'पासवर्ड बनाएँ';
+
+  @override
+  String setPasswordFor(String phone) {
+    return '+91 $phone वाले खाते के लिए।';
+  }
+
+  @override
+  String get passwordMin => 'पासवर्ड में कम से कम 8 अक्षर होने चाहिए';
+
+  @override
+  String get confirmPassword => 'पासवर्ड दोबारा डालें';
+
+  @override
+  String get passwordsDoNotMatch => 'पासवर्ड एक जैसे नहीं हैं';
+
+  @override
+  String get acceptTerms => 'मैं सेवा की शर्तों और गोपनीयता नीति से सहमत हूँ';
+
+  @override
+  String get acceptTermsFirst => 'आगे बढ़ने के लिए शर्तें स्वीकार करें';
+
+  @override
+  String stepOf(Object step, Object total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String hiName(String name) {
+    return 'नमस्ते $name,';
+  }
+
+  @override
+  String get finishProfile => 'आइए आपकी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get farmerDetails => 'किसान का विवरण';
+
+  @override
+  String get farmerDetailsHint =>
+      'इस जानकारी से हम आपके खेत के लिए सही सुझाव दे सकते हैं।';
+
+  @override
+  String get fullNameTitle => 'पूरा नाम';
+
+  @override
+  String get exampleName => 'जैसे रमेश कुमार';
+
+  @override
+  String get pleaseEnterName => 'अपना नाम डालें';
+
+  @override
+  String get dateOfBirthTitle => 'जन्म तारीख';
+
+  @override
+  String get aadhaarTitle => 'आधार नंबर';
+
+  @override
+  String get aadhaarHint => '12 अंकों का आधार नंबर';
+
+  @override
+  String get pleaseEnterAadhaar => 'अपना आधार नंबर डालें';
+
+  @override
+  String get aadhaarDigits => 'आधार नंबर में 12 अंक होने चाहिए';
+
+  @override
+  String get farmSizeTitle => 'खेत का आकार (एकड़ में)';
+
+  @override
+  String get exampleFarmSize => 'जैसे 2.5';
+
+  @override
+  String get pleaseEnterFarmSize => 'अपने खेत का आकार डालें';
+
+  @override
+  String get validFarmSize => 'सही आकार डालें';
+
+  @override
+  String get pincodeHint => '6 अंकों का पिनकोड';
+
+  @override
+  String get pleaseEnterPincode => 'अपना पिनकोड डालें';
+
+  @override
+  String get pincodeDigits => 'पिनकोड में 6 अंक होने चाहिए';
+
+  @override
+  String get location => 'स्थान';
+
+  @override
+  String get selectDateOfBirth => 'जन्म तारीख चुनें';
+
+  @override
+  String get selectGender => 'लिंग चुनें';
+
+  @override
+  String get needDateOfBirth => 'अपनी जन्म तारीख चुनें';
+
+  @override
+  String get needGender => 'अपना लिंग चुनें';
+
+  @override
+  String get needVillage => 'अपना गाँव चुनें';
+
+  @override
+  String get saveAndContinue => 'सेव करके आगे बढ़ें';
+
+  @override
+  String get genderMale => 'पुरुष';
+
+  @override
+  String get genderFemale => 'महिला';
+
+  @override
+  String get genderOther => 'अन्य';
+
+  @override
+  String get state => 'राज्य';
+
+  @override
+  String get district => 'ज़िला';
+
+  @override
+  String get subDistrict => 'तहसील';
+
+  @override
+  String get village => 'गाँव';
+
+  @override
+  String get selectState => 'राज्य चुनें';
+
+  @override
+  String get selectDistrict => 'ज़िला चुनें';
+
+  @override
+  String get selectSubDistrict => 'तहसील चुनें';
+
+  @override
+  String get selectVillage => 'गाँव चुनें';
+
+  @override
+  String get selectStateFirst => 'पहले राज्य चुनें';
+
+  @override
+  String get selectDistrictFirst => 'पहले ज़िला चुनें';
+
+  @override
+  String get selectSubDistrictFirst => 'पहले तहसील चुनें';
+
+  @override
+  String get couldNotLoadRetry => 'लोड नहीं हुआ · फिर कोशिश के लिए दबाएँ';
+
+  @override
+  String get noOptions => 'कोई विकल्प नहीं है';
+
+  @override
+  String get myLand => 'मेरी ज़मीन';
+
+  @override
+  String get addLand => 'ज़मीन जोड़ें';
+
+  @override
+  String get saveLand => 'ज़मीन सेव करें';
+
+  @override
+  String get noLand => 'अभी कोई ज़मीन नहीं जोड़ी गई।';
+
+  @override
+  String get removeLand => 'ज़मीन हटाएँ';
+
+  @override
+  String get removeLandTitle => 'यह ज़मीन हटाएँ?';
+
+  @override
+  String removeLandText(String land) {
+    return '$land आपकी ज़मीन की सूची से हट जाएगी। इस पर दर्ज फसलें आपकी फसल सूची में बनी रहेंगी।';
+  }
+
+  @override
+  String get landRemoved => 'ज़मीन हटा दी गई';
+
+  @override
+  String get pleaseSelectVillage => 'गाँव चुनें';
+
+  @override
+  String get area => 'क्षेत्रफल';
+
+  @override
+  String get enterArea => 'क्षेत्रफल डालें, कम से कम 0.01';
+
+  @override
+  String get areaTooLarge => 'यह क्षेत्रफल बहुत ज़्यादा है';
+
+  @override
+  String get unit => 'माप';
+
+  @override
+  String get surveyOptional => 'सर्वे नंबर (वैकल्पिक)';
+
+  @override
+  String get ownershipOptional => 'मालिकाना हक (वैकल्पिक)';
+
+  @override
+  String get sizeUnknown => 'एकड़ में आकार पता नहीं';
+
+  @override
+  String get unknownVillage => 'अज्ञात गाँव';
+
+  @override
+  String surveyTitle(String village, String number) {
+    return '$village · सर्वे $number';
+  }
+
+  @override
+  String get unitAcre => 'एकड़';
+
+  @override
+  String get unitHectare => 'हेक्टेयर';
+
+  @override
+  String get unitGuntha => 'गुंठा';
+
+  @override
+  String get unitBigha => 'बीघा';
+
+  @override
+  String get unitKanal => 'कनाल';
+
+  @override
+  String get unitMarla => 'मरला';
+
+  @override
+  String get unitCent => 'सेंट';
+
+  @override
+  String get unitSquareFeet => 'वर्ग फ़ुट';
+
+  @override
+  String get unitSquareMeter => 'वर्ग मीटर';
+
+  @override
+  String get ownOwned => 'अपनी';
+
+  @override
+  String get ownLeased => 'पट्टे पर';
+
+  @override
+  String get ownSharecropped => 'बटाई पर';
+
+  @override
+  String get ownSharedFamily => 'साझा पारिवारिक ज़मीन';
+
+  @override
+  String get ownGovernment => 'सरकार से मिली';
+
+  @override
+  String get ownDisputed => 'विवादित';
+
+  @override
+  String get logOutTitle => 'लॉगआउट करें?';
+
+  @override
+  String get logOutText =>
+      'आपके रिकॉर्ड सुरक्षित रहेंगे। आप कभी भी फिर लॉगिन कर सकते हैं।';
+
+  @override
+  String get logOut => 'लॉगआउट करें';
+
+  @override
+  String get lockTurnOn => 'ऐप लॉक चालू करें';
+
+  @override
+  String get lockTurnOff => 'ऐप लॉक बंद करें';
+
+  @override
+  String get setScreenLock => 'पहले अपने फ़ोन में स्क्रीन लॉक लगाएँ';
+
+  @override
+  String get allowNotifications =>
+      'फ़ोन की सेटिंग में FarmAbook को नोटिफ़िकेशन की अनुमति दें';
+
+  @override
+  String get remindersFailed => 'यहाँ रिमाइंडर काम नहीं करते';
+
+  @override
+  String get openAppOn => 'ऐप इस पेज पर खुले';
+
+  @override
+  String get reportsAndRecords => 'रिपोर्ट और रिकॉर्ड';
+
+  @override
+  String get reports => 'रिपोर्ट';
+
+  @override
+  String get reportsHint => 'साल का हिसाब देखें और भेजें';
+
+  @override
+  String get tractorClients => 'ट्रैक्टर के ग्राहक';
+
+  @override
+  String get tractorClientsHint => 'किया गया काम और बकाया पैसा';
+
+  @override
+  String get interestCalculator => 'ब्याज का हिसाब';
+
+  @override
+  String get accountAndSecurity => 'खाता और सुरक्षा';
+
+  @override
+  String get personalDetails => 'निजी विवरण';
+
+  @override
+  String get personalDetailsFarmer => 'नाम, ईमेल, पता और खेत';
+
+  @override
+  String get personalDetailsOther => 'नाम और ईमेल';
+
+  @override
+  String get changePassword => 'पासवर्ड बदलें';
+
+  @override
+  String get appLock => 'ऐप लॉक';
+
+  @override
+  String get appLockHint => 'फ़िंगरप्रिंट या फ़ोन के पिन से खोलें';
+
+  @override
+  String get reminders => 'रिमाइंडर';
+
+  @override
+  String get loans => 'कर्ज़';
+
+  @override
+  String get loanRemindersHint => 'कर्ज़ की तारीख से एक हफ़्ता पहले और उसी दिन';
+
+  @override
+  String get tractorJobs => 'ट्रैक्टर के काम';
+
+  @override
+  String get jobRemindersHint => 'काम शुरू होने से एक घंटा पहले';
+
+  @override
+  String get settings => 'सेटिंग';
+
+  @override
+  String get help => 'मदद';
+
+  @override
+  String get howAppWorks => 'ऐप कैसे काम करता है';
+
+  @override
+  String get about => 'ऐप के बारे में';
+
+  @override
+  String versionLabel(String version) {
+    return 'वर्शन $version';
+  }
+
+  @override
+  String get closeAccount => 'खाता बंद करें';
+
+  @override
+  String get yourParcels => 'आपकी ज़मीन';
+
+  @override
+  String landSummary(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ज़मीन के $count टुकड़े',
+    );
+    return '$_temp0, $acres एकड़';
+  }
+
+  @override
+  String get completeProfile => 'अपनी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String addYour(String details) {
+    return 'ये जोड़ें: $details';
+  }
+
+  @override
+  String get missingDateOfBirth => 'जन्म तारीख';
+
+  @override
+  String get missingGender => 'लिंग';
+
+  @override
+  String get missingAadhaar => 'आधार';
+
+  @override
+  String get missingFarmSize => 'खेत का आकार';
+
+  @override
+  String get missingVillage => 'गाँव';
+
+  @override
+  String get missingPincode => 'पिनकोड';
+
+  @override
+  String get theme => 'थीम';
+
+  @override
+  String get themeDark => 'डार्क';
+
+  @override
+  String get themeLight => 'लाइट';
+
+  @override
+  String get themeAuto => 'ऑटो';
+
+  @override
+  String get themeAutoHint => 'फ़ोन की सेटिंग के अनुसार बदलती है';
+
+  @override
+  String profitInYear(String year) {
+    return '$year का मुनाफ़ा';
+  }
+
+  @override
+  String get showAmounts => 'रकम दिखाएँ';
+
+  @override
+  String get hideAmounts => 'रकम छिपाएँ';
+
+  @override
+  String get income => 'कुल आमदनी';
+
+  @override
+  String get spending => 'कुल खर्च';
+
+  @override
+  String get youLent => 'आपने दिया';
+
+  @override
+  String get youOwe => 'आपको देना है';
+
+  @override
+  String get returns => 'आमदनी';
+
+  @override
+  String get investment => 'लागत';
+
+  @override
+  String get expenses => 'खर्चे';
+
+  @override
+  String get profit => 'मुनाफ़ा';
+
+  @override
+  String get loss => 'घाटा';
+
+  @override
+  String get totalProfit => 'कुल मुनाफ़ा';
+
+  @override
+  String get totalLoss => 'कुल घाटा';
+
+  @override
+  String get crops => 'फसलें';
+
+  @override
+  String nothingRecorded(String year) {
+    return '$year में कुछ दर्ज नहीं है';
+  }
+
+  @override
+  String incomeAndSpending(String income, String spending) {
+    return 'आमदनी $income, खर्च $spending';
+  }
+
+  @override
+  String get openLoansToday => 'आज तक के बाकी कर्ज़';
+
+  @override
+  String get openLoansNote => 'चुना हुआ साल कोई भी हो, आज तक के ब्याज के साथ।';
+
+  @override
+  String get lastFiveYears => 'पिछले पाँच साल की फसलें';
+
+  @override
+  String get selectYear => 'साल चुनें';
+
+  @override
+  String get shareStatement => 'हिसाब भेजें';
+
+  @override
+  String get shareAsPdf => 'PDF भेजें';
+
+  @override
+  String get sendOnWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String get copyText => 'टेक्स्ट कॉपी करें';
+
+  @override
+  String get pdfFailed => 'PDF नहीं बन सका';
+
+  @override
+  String get statementCopied => 'हिसाब कॉपी हो गया';
+
+  @override
+  String get whatsAppFailed => 'WhatsApp नहीं खुल सका';
+
+  @override
+  String statementTitle(String year) {
+    return 'FarmAbook हिसाब, $year';
+  }
+
+  @override
+  String get statementPeriod => 'साल का हिसाब, अप्रैल से मार्च';
+
+  @override
+  String madeOn(String date) {
+    return 'बनाने की तारीख $date';
+  }
+
+  @override
+  String get summary => 'सारांश';
+
+  @override
+  String openLoansOn(String date) {
+    return '$date तक के बाकी कर्ज़, ब्याज के साथ';
+  }
+
+  @override
+  String labelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get account => 'खाता';
+
+  @override
+  String get name => 'नाम';
+
+  @override
+  String get dateOfBirth => 'जन्म तारीख';
+
+  @override
+  String get gender => 'लिंग';
+
+  @override
+  String get aadhaarNumber => 'आधार नंबर';
+
+  @override
+  String get farmSize => 'खेत का आकार';
+
+  @override
+  String get address => 'पता';
+
+  @override
+  String get pincode => 'पिनकोड';
+
+  @override
+  String get notAdded => 'नहीं जोड़ा गया';
+
+  @override
+  String get detailsSaved => 'विवरण सेव हो गया';
+
+  @override
+  String get editDetails => 'विवरण बदलें';
+
+  @override
+  String get pleaseEnterEmail => 'सही ईमेल डालें';
+
+  @override
+  String mobileIsLogin(String phone) {
+    return 'आप मोबाइल नंबर $phone से लॉगिन करते हैं। इसे यहाँ नहीं बदला जा सकता।';
+  }
+
+  @override
+  String get newAadhaar => 'नया आधार नंबर (वैकल्पिक)';
+
+  @override
+  String savedValue(String value) {
+    return 'सेव किया हुआ: $value';
+  }
+
+  @override
+  String get farmSizeInAcres => 'खेत का आकार (एकड़ में)';
+
+  @override
+  String get farmSizeNote =>
+      'मेरी ज़मीन में नई ज़मीन जोड़ने पर खेत का आकार आपकी कुल ज़मीन के बराबर हो जाता है।';
+
+  @override
+  String mustBeDigits(Object count) {
+    return '$count अंक होने चाहिए';
+  }
+
+  @override
+  String get profilePhoto => 'प्रोफ़ाइल फ़ोटो';
+
+  @override
+  String get photoGallery => 'गैलरी से चुनें';
+
+  @override
+  String get photoCamera => 'फ़ोटो खींचें';
+
+  @override
+  String get photoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get photoOpenFailed => 'कैमरा या गैलरी नहीं खुल सकी';
+
+  @override
+  String get photoChange => 'फ़ोटो बदलें';
+
+  @override
+  String get saving => 'सेव हो रहा है…';
+
+  @override
+  String get passwordChanged => 'पासवर्ड बदल गया';
+
+  @override
+  String get currentPassword => 'मौजूदा पासवर्ड';
+
+  @override
+  String get enterCurrentPassword => 'अपना मौजूदा पासवर्ड डालें';
+
+  @override
+  String get newPassword => 'नया पासवर्ड';
+
+  @override
+  String get useAtLeast8 => 'कम से कम 8 अक्षर डालें';
+
+  @override
+  String get useAtMost72 => '72 से ज़्यादा अक्षर न डालें';
+
+  @override
+  String get passwordNotNew => 'ऐसा पासवर्ड चुनें जो अभी इस्तेमाल में न हो';
+
+  @override
+  String get repeatPassword => 'नया पासवर्ड दोबारा डालें';
+
+  @override
+  String get passwordsDiffer => 'पासवर्ड एक जैसे नहीं हैं';
+
+  @override
+  String get showPasswords => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get closeAccountTitle => 'अपना खाता बंद करें?';
+
+  @override
+  String get closeAccountText =>
+      'आप लॉगआउट हो जाएँगे और फिर लॉगिन नहीं कर सकेंगे।';
+
+  @override
+  String get whatHappens => 'क्या होगा';
+
+  @override
+  String get closeNoLogin => 'आप फिर लॉगिन नहीं कर सकेंगे।';
+
+  @override
+  String get closeRecordsKept => 'आपके रिकॉर्ड रखे जाएँगे, मिटाए नहीं जाएँगे।';
+
+  @override
+  String get closeNumberKept =>
+      'आपका मोबाइल नंबर और ईमेल दर्ज रहेंगे, इसलिए उनसे दोबारा खाता नहीं बना सकेंगे।';
+
+  @override
+  String get closeNoReopen => 'आप खुद खाता दोबारा चालू नहीं कर सकेंगे।';
+
+  @override
+  String get confirmWithPassword => 'पक्का करने के लिए अपना पासवर्ड डालें';
+
+  @override
+  String get yourPassword => 'आपका पासवर्ड';
+
+  @override
+  String get closing => 'बंद हो रहा है…';
+
+  @override
+  String get unlockApp => 'FarmAbook अनलॉक करें';
+
+  @override
+  String get noScreenLock =>
+      'इस फ़ोन में स्क्रीन लॉक नहीं है। लॉक लगाएँ, या लॉगआउट करके फिर लॉगिन करें।';
+
+  @override
+  String get appLocked => 'FarmAbook लॉक है';
+
+  @override
+  String get unlock => 'अनलॉक करें';
+
+  @override
+  String get loanInWeek => 'कर्ज़ की तारीख में एक हफ़्ता बाकी';
+
+  @override
+  String get loanToday => 'आज कर्ज़ की तारीख है';
+
+  @override
+  String lentMaturesOn(String name, String date) {
+    return '$name को दिए कर्ज़ की तारीख $date है';
+  }
+
+  @override
+  String owedMaturesOn(String name, String date) {
+    return '$name से लिए कर्ज़ की तारीख $date है';
+  }
+
+  @override
+  String lentMaturesToday(String name) {
+    return '$name को दिए कर्ज़ की तारीख आज है';
+  }
+
+  @override
+  String owedMaturesToday(String name) {
+    return '$name से लिए कर्ज़ की तारीख आज है';
+  }
+
+  @override
+  String get jobInHour => 'एक घंटे में ट्रैक्टर का काम';
+
+  @override
+  String jobAt(String job, String client, String time) {
+    return '$client के लिए $job, $time बजे';
+  }
+
+  @override
+  String get remindersChannelHint => 'कर्ज़ की तारीखें और ट्रैक्टर के काम';
+
+  @override
+  String get couldNotOpen => 'यह नहीं खुल सका';
+
+  @override
+  String get contactUs => 'हमसे संपर्क करें';
+
+  @override
+  String get call => 'कॉल करें';
+
+  @override
+  String get questions => 'सवाल';
+
+  @override
+  String get aboutText => 'फसल, कर्ज़ और ट्रैक्टर के काम का एक ही बहीखाता।';
+
+  @override
+  String get licences => 'ओपन सोर्स लाइसेंस';
+
+  @override
+  String get helpYearQ => 'साल में कौन से महीने गिने जाते हैं?';
+
+  @override
+  String get helpYearA =>
+      'साल अप्रैल से मार्च तक चलता है। 2026-27 यानी अप्रैल 2026 से मार्च 2027। फसल, ट्रैक्टर और रिपोर्ट, सब में यही साल चलता है।';
+
+  @override
+  String get helpProfitQ => 'मेरा मुनाफ़ा कैसे निकाला जाता है?';
+
+  @override
+  String get helpProfitA =>
+      'फसल और ट्रैक्टर की आमदनी जोड़कर उसमें से फसल की लागत और ट्रैक्टर के खर्चे घटाए जाते हैं। कर्ज़ मुनाफ़े में नहीं जुड़ता, अलग दिखाया जाता है।';
+
+  @override
+  String get helpCropQ => 'फसल कैसे दर्ज करें?';
+
+  @override
+  String get helpCropA =>
+      'प्रोफ़ाइल, मेरी ज़मीन में अपनी ज़मीन जोड़ें। फिर डैशबोर्ड, फसलें खोलकर उस ज़मीन पर फसल जोड़ें। लागत और आमदनी उसी फसल में जोड़ी जाती है।';
+
+  @override
+  String get helpClientQ => 'ट्रैक्टर का काम ग्राहक के हिसाब में कैसे जोड़ें?';
+
+  @override
+  String get helpClientA =>
+      'आमदनी जोड़ते समय सेव किया हुआ ग्राहक चुनें। सिर्फ़ नाम लिखने पर वह आपकी आमदनी में दिखेगी, लेकिन ग्राहक के हिसाब में नहीं जुड़ेगी।';
+
+  @override
+  String get helpJobQ => 'ट्रैक्टर का काम क्या है?';
+
+  @override
+  String get helpJobA =>
+      'बाद में करने के लिए तय किया गया काम। ट्रैक्टर पेज पर घड़ी का बटन दबाकर काम जोड़ें, शुरू करें और खत्म करें। कमाया हुआ पैसा दर्ज करने के लिए आमदनी भी जोड़ें।';
+
+  @override
+  String get helpShareQ => 'अपना हिसाब कैसे भेजें?';
+
+  @override
+  String get helpShareA =>
+      'प्रोफ़ाइल, रिपोर्ट खोलें, साल चुनें और हिसाब भेजें दबाएँ। आप PDF या WhatsApp पर भेज सकते हैं, या टेक्स्ट कॉपी कर सकते हैं।';
+}

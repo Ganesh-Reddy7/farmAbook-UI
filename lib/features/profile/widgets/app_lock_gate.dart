@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/security/device_auth.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/widgets/app_logo.dart';
@@ -70,14 +71,13 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
     if (_asking || !mounted) return;
     _asking = true;
     final result =
-        await ref.read(deviceAuthProvider).ask('Unlock FarmAbook');
+        await ref.read(deviceAuthProvider).ask(context.texts.unlockApp);
     _asking = false;
     if (!mounted) return;
     setState(() {
       _locked = result != DeviceAuthResult.confirmed;
       _problem = result == DeviceAuthResult.unavailable
-          ? 'This phone has no screen lock. Set one up, or log out and log in '
-              'again.'
+          ? context.texts.noScreenLock
           : null;
     });
   }
@@ -118,7 +118,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
               const AppLogo(size: 72),
               if (locked) ...[
                 const SizedBox(height: 16),
-                Text('FarmAbook is locked',
+                Text(context.texts.appLocked,
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w600,
@@ -131,11 +131,11 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
                           TextStyle(fontSize: 14, color: colors.secondaryText)),
                 ],
                 const SizedBox(height: 28),
-                AppSaveButton(label: 'Unlock', saving: false, onPressed: _ask),
+                AppSaveButton(label: context.texts.unlock, saving: false, onPressed: _ask),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: _signOut,
-                  child: Text('Log out',
+                  child: Text(context.texts.logOut,
                       style: TextStyle(color: colors.secondaryText)),
                 ),
               ],

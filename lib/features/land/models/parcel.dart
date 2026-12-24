@@ -1,35 +1,55 @@
+import 'package:farmabook/core/l10n/texts.dart';
 /// Bigha, kanal and marla differ by state, so ask the backend which units it
 /// can convert to acres (`ParcelService.getAreaUnits`) before offering them.
 enum AreaUnit {
-  acre('ACRE', 'Acres'),
-  hectare('HECTARE', 'Hectares'),
-  guntha('GUNTHA', 'Guntha'),
-  bigha('BIGHA', 'Bigha'),
-  kanal('KANAL', 'Kanal'),
-  marla('MARLA', 'Marla'),
-  cent('CENT', 'Cents'),
-  squareFeet('SQUARE_FEET', 'Square feet'),
-  squareMeter('SQUARE_METER', 'Square metres');
+  acre('ACRE'),
+  hectare('HECTARE'),
+  guntha('GUNTHA'),
+  bigha('BIGHA'),
+  kanal('KANAL'),
+  marla('MARLA'),
+  cent('CENT'),
+  squareFeet('SQUARE_FEET'),
+  squareMeter('SQUARE_METER');
 
-  const AreaUnit(this.code, this.label);
+  const AreaUnit(this.code);
   final String code;
-  final String label;
+
+  String label(AppTexts texts) => switch (this) {
+        acre => texts.unitAcre,
+        hectare => texts.unitHectare,
+        guntha => texts.unitGuntha,
+        bigha => texts.unitBigha,
+        kanal => texts.unitKanal,
+        marla => texts.unitMarla,
+        cent => texts.unitCent,
+        squareFeet => texts.unitSquareFeet,
+        squareMeter => texts.unitSquareMeter,
+      };
 
   /// The same size in every state, so always safe to offer.
   static const everywhere = [acre, hectare, cent, squareFeet, squareMeter];
 }
 
 enum OwnershipType {
-  owned('OWNED', 'Owned'),
-  leased('LEASED', 'Leased'),
-  sharecropped('SHARECROPPED', 'Sharecropped'),
-  sharedFamily('SHARED_FAMILY', 'Shared family land'),
-  governmentAllotted('GOVERNMENT_ALLOTTED', 'Government allotted'),
-  disputed('DISPUTED', 'Disputed');
+  owned('OWNED'),
+  leased('LEASED'),
+  sharecropped('SHARECROPPED'),
+  sharedFamily('SHARED_FAMILY'),
+  governmentAllotted('GOVERNMENT_ALLOTTED'),
+  disputed('DISPUTED');
 
-  const OwnershipType(this.code, this.label);
+  const OwnershipType(this.code);
   final String code;
-  final String label;
+
+  String label(AppTexts texts) => switch (this) {
+        owned => texts.ownOwned,
+        leased => texts.ownLeased,
+        sharecropped => texts.ownSharecropped,
+        sharedFamily => texts.ownSharedFamily,
+        governmentAllotted => texts.ownGovernment,
+        disputed => texts.ownDisputed,
+      };
 
   static OwnershipType? fromCode(String? code) {
     for (final type in values) {
@@ -62,11 +82,11 @@ class Parcel {
   /// "Kothur · Survey 12/A"
   String get title => surveyNumber == null || surveyNumber!.isEmpty
       ? villageName
-      : '$villageName · Survey $surveyNumber';
+      : appTexts.surveyTitle(villageName, surveyNumber!);
 
   factory Parcel.fromJson(Map<String, dynamic> json) => Parcel(
         id: json['parcelId'],
-        villageName: json['villageName'] ?? 'Unknown village',
+        villageName: json['villageName'] ?? appTexts.unknownVillage,
         districtName: json['districtName'],
         surveyNumber: json['surveyNumber'],
         areaInAcres: (json['areaInAcres'] as num?)?.toDouble(),

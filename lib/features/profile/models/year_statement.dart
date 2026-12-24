@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/cultivation/models/profit_report.dart';
@@ -37,25 +38,27 @@ class YearStatement {
   /// Plain text for sharing.
   String toText({required String name, required DateTime today}) {
     String money(double value) => formatMoney(value.round());
+    final t = appTexts;
+    String line(String label, double value) => t.labelValue(label, money(value));
     return [
-      'FarmAbook statement, ${financialYearLabel(year)}',
+      t.statementTitle(financialYearLabel(year)),
       if (name.isNotEmpty) name,
       '',
-      'Income: ${money(income)}',
-      'Spending: ${money(spending)}',
-      '${profit < 0 ? 'Loss' : 'Profit'}: ${money(profit.abs())}',
+      line(t.income, income),
+      line(t.spending, spending),
+      line(profit < 0 ? t.loss : t.profit, profit.abs()),
       '',
-      'Crops',
-      'Returns: ${money(cropReturns)}',
-      'Investment: ${money(cropInvestment)}',
+      t.crops,
+      line(t.returns, cropReturns),
+      line(t.investment, cropInvestment),
       '',
-      'Tractor',
-      'Returns: ${money(tractor.totalReturns)}',
-      'Expenses: ${money(tractor.totalExpenses)}',
+      t.tabTractor,
+      line(t.returns, tractor.totalReturns),
+      line(t.expenses, tractor.totalExpenses),
       '',
-      'Open loans on ${formatDate(today)}, with interest',
-      'You lent: ${money(lent)}',
-      'You owe: ${money(owed)}',
+      t.openLoansOn(formatDate(today)),
+      line(t.youLent, lent),
+      line(t.youOwe, owed),
     ].join('\n');
   }
 }

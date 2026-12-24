@@ -1,3 +1,5 @@
+import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/models/user.dart';
 import 'package:farmabook/screens/main_dashboard_screen.dart';
@@ -75,10 +77,10 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       );
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = apiErrorText(e));
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Something went wrong. Please try again.');
+        setState(() => _error = context.texts.errorUnknown);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -95,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _password.clear();
       _submitted = false;
       _error = null;
-      _success = 'Account created. Enter your password to sign in.';
+      _success = context.texts.accountCreated;
     });
   }
 
@@ -105,17 +107,17 @@ class _LoginScreenState extends State<LoginScreen> {
       context: context,
       builder: (dialog) => AlertDialog(
         backgroundColor: AuthColors.field,
-        title: const Text('Forgot your password?',
+        title: Text(context.texts.forgotPasswordTitle,
             style: TextStyle(fontSize: 20, color: AuthColors.text)),
-        content: const Text(
-            'Password reset is not available in the app yet.',
+        content: Text(
+            context.texts.forgotPasswordText,
             style: TextStyle(
                 fontSize: 15, height: 1.4, color: AuthColors.secondaryText)),
         actions: [
           TextButton(
             style: TextButton.styleFrom(foregroundColor: AuthColors.accent),
             onPressed: () => Navigator.pop(dialog),
-            child: const Text('Close'),
+            child: Text(context.texts.close),
           ),
         ],
       ),
@@ -136,9 +138,9 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AuthHeading(
-                title: 'Welcome back',
-                subtitle: 'Sign in to manage your farm.',
+              AuthHeading(
+                title: context.texts.welcomeBack,
+                subtitle: context.texts.signInSubtitle,
               ),
               const SizedBox(height: 28),
               if (notice != null) ...[
@@ -148,10 +150,10 @@ class _LoginScreenState extends State<LoginScreen> {
               AuthPhoneField(controller: _phone),
               const SizedBox(height: 16),
               AuthPasswordField(
-                label: 'Password',
+                label: context.texts.password,
                 controller: _password,
                 validator: (value) => value == null || value.isEmpty
-                    ? 'Enter your password'
+                    ? context.texts.enterPassword
                     : null,
                 onDone: _signIn,
               ),
@@ -162,16 +164,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextButton.styleFrom(
                       foregroundColor: AuthColors.secondaryText,
                       padding: const EdgeInsets.symmetric(horizontal: 4)),
-                  child: const Text('Forgot password?'),
+                  child: Text(context.texts.forgotPassword),
                 ),
               ),
               const SizedBox(height: 12),
               AuthButton(
-                  label: 'Sign in', loading: _loading, onPressed: _signIn),
+                  label: context.texts.signIn, loading: _loading, onPressed: _signIn),
               const SizedBox(height: 16),
               AuthSwitchLink(
-                question: 'New to FarmAbook?',
-                action: 'Create account',
+                question: context.texts.newToApp,
+                action: context.texts.createAccount,
                 onPressed: _loading ? null : _register,
               ),
             ],
