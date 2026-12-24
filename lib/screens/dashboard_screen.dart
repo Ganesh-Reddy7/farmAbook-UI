@@ -6,6 +6,7 @@ import 'package:farmabook/features/cultivation/screens/crop_returns_screen.dart'
 import 'package:farmabook/features/cultivation/screens/investments_screen.dart';
 import 'package:farmabook/features/cultivation/screens/summary_screen.dart';
 import 'package:farmabook/features/cultivation/widgets/total_cards.dart';
+import 'package:farmabook/features/cultivation/widgets/year_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -37,11 +38,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
     final year = ref.watch(dashboardYearProvider);
     return Column(
       children: [
-        TotalCards(
-          report: ref.watch(yearReportsProvider).valueOrNull?[year],
-          onOpenInvestments: () => _tabController.animateTo(_investments),
-          onOpenReturns: () => _tabController.animateTo(_returns),
-        ),
+        Row(children: [
+          const SizedBox(width: 16),
+          // Stays in place while the cards of that year scroll
+          const DashboardYearButton(),
+          Expanded(
+            child: TotalCards(
+              report: ref.watch(yearReportsProvider).valueOrNull?[year],
+              onOpenInvestments: () => _tabController.animateTo(_investments),
+              onOpenReturns: () => _tabController.animateTo(_returns),
+            ),
+          ),
+        ]),
         TabBar(
           controller: _tabController,
           labelColor: colors.accent,

@@ -1,6 +1,5 @@
 import 'package:farmabook/screens/userProfile/profile_screen.dart';
 import 'package:farmabook/core/widgets/app_header.dart';
-import 'package:farmabook/features/cultivation/widgets/year_button.dart';
 import 'package:flutter/material.dart';
 import '../models/user.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -77,7 +76,6 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
               userName: _user?.username,
               onToggleTheme: widget.onToggleTheme,
               onOpenProfile: _navigateToProfile,
-              actions: [if (_selectedIndex == 0) const DashboardYearButton()],
             ),
             Expanded(
               child: _screens.isNotEmpty

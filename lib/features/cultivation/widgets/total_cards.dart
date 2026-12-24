@@ -19,6 +19,9 @@ class TotalCards extends StatelessWidget {
     this.onOpenReturns,
   });
 
+  /// Space before the first card.
+  static const _gap = 12.0;
+
   final YearReport? report;
   final VoidCallback? onOpenInvestments;
   final VoidCallback? onOpenReturns;
@@ -58,15 +61,22 @@ class TotalCards extends StatelessWidget {
         color: profit,
       ),
     ];
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(children: [
-        for (final (index, card) in cards.indexed) ...[
-          if (index > 0) const SizedBox(width: 10),
-          card,
-        ],
-      ]),
+    return ShaderMask(
+      // Cards fade out while they scroll through the gap on the left
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => const LinearGradient(
+        colors: [Colors.transparent, Colors.black],
+      ).createShader(Rect.fromLTWH(0, 0, _gap, bounds.height)),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(left: _gap, right: 16),
+        child: Row(children: [
+          for (final (index, card) in cards.indexed) ...[
+            if (index > 0) const SizedBox(width: 10),
+            card,
+          ],
+        ]),
+      ),
     );
   }
 }

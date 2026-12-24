@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/dashboard_year_provider.dart';
+import 'surface_card.dart';
 
 /// Next year and the last five, newest first.
 List<int> cropYears() {
@@ -13,7 +14,7 @@ List<int> cropYears() {
 }
 
 /// Shows the year of the dashboard tabs as "2026-27" and lets the user pick
-/// another. Sits in the app's top bar while the Dashboard is open.
+/// another. Looks like the total cards, which it stands next to.
 class DashboardYearButton extends ConsumerWidget {
   const DashboardYearButton({super.key});
 
@@ -21,32 +22,35 @@ class DashboardYearButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = appColorsOf(context);
     final year = ref.watch(dashboardYearProvider);
-    return OutlinedButton(
-      onPressed: () async {
-        final picked = await CommonBottomSheetSelector.show<int>(
-          context: context,
-          title: 'Select year',
-          items: cropYears(),
-          displayText: financialYearLabel,
-          backgroundColor: colors.card,
-          textColor: colors.primaryText,
-          selected: year,
-        );
-        if (picked != null && context.mounted) {
-          ref.read(dashboardYearProvider.notifier).state = picked;
-        }
-      },
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.primaryText,
-        side: BorderSide(color: colors.border),
-        padding: const EdgeInsets.only(left: 12, right: 6),
-        minimumSize: const Size(0, 36),
-        shape: const StadiumBorder(),
+    return Semantics(
+      button: true,
+      label: 'Year',
+      child: SurfaceCard(
+        padding: const EdgeInsets.fromLTRB(12, 11, 6, 11),
+        gap: 8,
+        onTap: () async {
+          final picked = await CommonBottomSheetSelector.show<int>(
+            context: context,
+            title: 'Select year',
+            items: cropYears(),
+            displayText: financialYearLabel,
+            backgroundColor: colors.card,
+            textColor: colors.primaryText,
+            selected: year,
+          );
+          if (picked != null && context.mounted) {
+            ref.read(dashboardYearProvider.notifier).state = picked;
+          }
+        },
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(financialYearLabel(year),
+              style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: colors.primaryText)),
+          Icon(Icons.arrow_drop_down, size: 18, color: colors.secondaryText),
+        ]),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(financialYearLabel(year), style: const TextStyle(fontSize: 14)),
-        const Icon(Icons.arrow_drop_down, size: 20),
-      ]),
     );
   }
 }
