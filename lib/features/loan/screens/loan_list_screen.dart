@@ -1,6 +1,5 @@
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
-import 'package:farmabook/core/widgets/money_figures.dart';
 import 'package:farmabook/utils/slide_route.dart';
 import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../models/lent_loan_dto.dart';
 import '../providers/loan_providers.dart';
 import '../widgets/loan_card.dart';
+import '../widgets/loan_stat_cards.dart';
 import '../widgets/loan_style.dart';
 import '../widgets/loans_view.dart';
 import 'add_loan_screen.dart';
@@ -137,7 +137,6 @@ class _LoanListScreenState extends State<LoanListScreen>
   List<Widget> _content(List<LentLoanDTO> loans) {
     if (loans.isEmpty) return [_empty()];
     final colors = appColorsOf(context);
-    final open = loans.where((loan) => !loan.closed);
     final query = _search.text.trim().toLowerCase();
     final shown =
         loans
@@ -146,18 +145,7 @@ class _LoanListScreenState extends State<LoanListScreen>
             .toList()
           ..sort(_sort.compare);
     return [
-      if (!_maturity)
-        MoneyFigures(
-          figures: [
-            ('Principal', loanMoney(open.amountLeft), loanColor(lent: _lent)),
-            ('Interest', loanMoney(open.interestDue), Colors.orange),
-            (
-              'Total',
-              loanMoney(open.amountLeft + open.interestDue),
-              colors.primaryText,
-            ),
-          ],
-        ),
+      LoanStatCards(stats: _maturity ? _maturityStats(loans) : _stats(loans)),
       const SizedBox(height: 4),
       Row(
         children: [
@@ -211,6 +199,60 @@ class _LoanListScreenState extends State<LoanListScreen>
               : 'No loans match "${_search.text.trim()}".',
         ),
       for (final loan in shown) LoanCard(loan: loan, showKind: _maturity),
+    ];
+  }
+
+  List<LoanStat> _stats(List<LentLoanDTO> loans) {
+    final open = loans.where((loan) => !loan.closed);
+    return [
+      (
+        title: _lent ? 'Total lent' : 'Total debt',
+        value: loanMoney(open.amountLeft),
+        icon: Icons.currency_rupee,
+        color: loanColor(lent: _lent),
+      ),
+      (
+        title: 'Interest',
+        value: loanMoney(open.interestDue),
+        icon: Icons.percent,
+        color: Colors.orange,
+      ),
+      (
+        title: 'Active loans',
+        value: '${open.length}',
+        icon: Icons.play_arrow,
+        color: Colors.blue,
+      ),
+      (
+        title: 'Closed loans',
+        value: '${loans.length - open.length}',
+        icon: Icons.done_all,
+        color: Colors.grey,
+      ),
+    ];
+  }
+
+  List<LoanStat> _maturityStats(List<LentLoanDTO> loans) {
+    final lent = loans.where((loan) => loan.lent).length;
+    return [
+      (
+        title: 'Loans near maturity',
+        value: '${loans.length}',
+        icon: Icons.bar_chart,
+        color: Colors.blue,
+      ),
+      (
+        title: 'Lent',
+        value: '$lent',
+        icon: Icons.upload,
+        color: Colors.green,
+      ),
+      (
+        title: 'Debt',
+        value: '${loans.length - lent}',
+        icon: Icons.download,
+        color: Colors.redAccent,
+      ),
     ];
   }
 

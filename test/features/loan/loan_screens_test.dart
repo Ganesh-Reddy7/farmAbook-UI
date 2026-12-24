@@ -1,6 +1,8 @@
 import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/figure_cards.dart';
 import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
 import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
+import 'package:farmabook/features/loan/widgets/loan_pie_card.dart';
 import 'package:farmabook/features/loan/widgets/loan_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +23,7 @@ void main() {
         lent: false, interest: 1500, soon: true, matures: '2020-01-01', years: 1)
     ..addLoan(3, 'Mahesh', 7000, lent: true, interest: 9999, closed: true);
 
-  Future<void> open(WidgetTester tester, {Size size = const Size(420, 1600)}) =>
+  Future<void> open(WidgetTester tester, {Size size = const Size(420, 2200)}) =>
       api.open(tester, const Material(child: LoanManagementScreen()),
           size: size);
 
@@ -38,16 +40,23 @@ void main() {
     addSampleLoans();
     await api.run(() async {
       await open(tester);
-      // Card above the tabs, and the breakdown
-      expect(find.text('₹20,000'), findsOneWidget);
-      expect(find.text('₹50,000'), findsNWidgets(2)); // card, maturing loan
-      expect(find.text('₹800'), findsOneWidget);
-      expect(find.text('₹1,500'), findsOneWidget);
-      expect(find.text('You lent · 1 loan'), findsOneWidget);
-      expect(find.text('₹20,800'), findsOneWidget);
-      expect(find.text('₹51,500'), findsOneWidget);
+      Finder inCharts(String text) => find.descendant(
+          of: find.byType(LoanPieCard), matching: find.text(text));
+      Finder inCards(String text) => find.descendant(
+          of: find.byType(FigureCards), matching: find.text(text));
+      for (final amount in ['₹20,000', '₹50,000', '₹800', '₹1,500']) {
+        expect(inCards(amount), findsOneWidget, reason: amount);
+        expect(inCharts(amount), findsOneWidget, reason: amount);
+      }
+      expect(inCharts('2'), findsOneWidget); // open loans
+      expect(inCharts('₹20,800'), findsOneWidget);
+      expect(inCharts('₹51,500'), findsOneWidget);
       expect(find.textContaining('you would pay ₹30,700 more'), findsOneWidget);
-      expect(find.text('Matured 1 Jan 2020'), findsOneWidget);
+      // Under debt and under near maturity
+      expect(find.text('Matured 1 Jan 2020'), findsNWidgets(2));
+      expect(find.text('Mahesh'), findsNothing);
+      await tap(tester, find.text('See all').first);
+      expect(find.text('Total lent'), findsOneWidget);
     });
   });
 
@@ -128,6 +137,13 @@ void main() {
       await tap(tester, find.text('Suresh'));
       expect(find.text('₹20,800'), findsOneWidget);
       expect(find.text('No payments yet.'), findsOneWidget);
+      // The panel follows the chosen amount; the same amounts are listed below
+      expect(find.text('₹800'), findsOneWidget);
+      await tap(tester, find.text('RETURNS'));
+      expect(find.text('₹800'), findsNWidgets(2));
+      await tap(tester, find.text('TOTAL'));
+      expect(find.text('₹20,800'), findsNWidgets(2));
+      await tap(tester, find.text('ACTUAL'));
 
       await tap(tester, find.text('Add payment'));
       await tester.enterText(field('Amount (₹)'), '20802');
@@ -137,8 +153,8 @@ void main() {
       await tester.enterText(field('Amount (₹)'), '5800.40');
       await tap(tester, find.text('Save payment'));
       expect(find.text('Payment saved'), findsOneWidget);
-      expect(find.text('₹15,000'), findsNWidgets(2)); // due, principal
-      expect(find.text('Interest ₹800 · Principal ₹5,000'), findsOneWidget);
+      expect(find.text('₹15,000'), findsNWidgets(2)); // principal left, total
+      expect(find.text('Principal ₹5,000 | Interest ₹800'), findsOneWidget);
 
       await tap(tester, find.text('Add payment'));
       await tap(tester, find.text('Full amount, ₹15,000'));
@@ -182,7 +198,7 @@ void main() {
       await tap(tester, find.text('Close loan'));
       await tap(tester, find.text('Close loan').last);
       expect(api.sent('PUT').single.url.path, '/api/loans/1/close');
-      expect(find.text('Money you lent · Closed'), findsOneWidget);
+      expect(find.text('Closed'), findsOneWidget);
       expect(find.text('Add payment'), findsNothing);
     });
   });
@@ -196,7 +212,7 @@ void main() {
       expect(find.text('–'), findsNWidgets(4));
       api.failures.clear();
       await tap(tester, find.text('Try again'));
-      expect(find.text('You lent · 1 loan'), findsOneWidget);
+      expect(find.byType(LoanPieCard), findsNWidgets(3));
     });
   });
 

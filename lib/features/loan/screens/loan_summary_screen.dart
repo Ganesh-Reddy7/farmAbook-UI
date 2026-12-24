@@ -7,11 +7,12 @@ import 'package:flutter/material.dart';
 import '../models/lent_loan_dto.dart';
 import '../providers/loan_providers.dart';
 import '../widgets/loan_card.dart';
+import '../widgets/loan_pie_card.dart';
 import '../widgets/loan_style.dart';
 import '../widgets/loans_view.dart';
 import 'interest_calculator_screen.dart';
 
-/// First tab of Loan Management: what needs attention, then the totals.
+/// First tab of Loan Management: charts of the open loans, then the loans.
 class LoanSummaryScreen extends StatelessWidget {
   const LoanSummaryScreen({
     super.key,
@@ -19,9 +20,6 @@ class LoanSummaryScreen extends StatelessWidget {
     required this.onOpenDebt,
     required this.onOpenMaturity,
   });
-
-  /// Loans listed here before "See all".
-  static const _shownSoon = 3;
 
   final VoidCallback onOpenLent;
   final VoidCallback onOpenDebt;
@@ -63,29 +61,52 @@ class LoanSummaryScreen extends StatelessWidget {
         debts.amountLeft -
         debts.interestDue;
     return [
-      if (soon.isNotEmpty) ...[
-        Row(children: [
-          const Expanded(child: SectionTitle('Maturing soon')),
-          if (soon.length > _shownSoon)
-            TextButton(
-              onPressed: onOpenMaturity,
-              child: Text('See all ${soon.length}',
-                  style: TextStyle(color: colors.accent)),
-            ),
-        ]),
-        for (final loan in soon.take(_shownSoon))
-          LoanCard(loan: loan, showKind: true),
-      ],
-      const SectionTitle('Open loans'),
-      if (lent.isNotEmpty)
-        _LoanTotalsCard(
-            title: 'You lent', loans: lent, lent: true, onTap: onOpenLent),
-      if (debts.isNotEmpty)
-        _LoanTotalsCard(
-            title: 'You owe', loans: debts, lent: false, onTap: onOpenDebt),
+      LoanPieCard(
+        title: 'Loan distribution',
+        totalLabel: 'Total loans',
+        format: (count) => '${count.round()}',
+        slices: [
+          (
+            label: 'Lent',
+            value: lent.length.toDouble(),
+            color: Colors.greenAccent.shade400,
+          ),
+          (
+            label: 'Debt',
+            value: debts.length.toDouble(),
+            color: Colors.redAccent,
+          ),
+        ],
+      ),
+      LoanPieCard(
+        title: 'Lent breakdown',
+        totalLabel: 'Total',
+        format: loanMoney,
+        slices: [
+          (label: 'Principal', value: lent.amountLeft, color: Colors.blueAccent),
+          (
+            label: 'Interest',
+            value: lent.interestDue,
+            color: Colors.orangeAccent,
+          ),
+        ],
+      ),
+      LoanPieCard(
+        title: 'Debt breakdown',
+        totalLabel: 'Total',
+        format: loanMoney,
+        slices: [
+          (label: 'Principal', value: debts.amountLeft, color: Colors.redAccent),
+          (
+            label: 'Interest',
+            value: debts.interestDue,
+            color: Colors.purpleAccent,
+          ),
+        ],
+      ),
       if (lent.isNotEmpty && debts.isNotEmpty)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.only(bottom: 8),
           child: Text(
               net < 0
                   ? 'If every loan were settled today, you would pay '
@@ -94,6 +115,10 @@ class LoanSummaryScreen extends StatelessWidget {
                       '${loanMoney(net)} more than you pay.',
               style: TextStyle(fontSize: 14, color: colors.secondaryText)),
         ),
+      _LoanRow(title: 'Lent loans', loans: lent, onSeeAll: onOpenLent),
+      _LoanRow(title: 'Debt loans', loans: debts, onSeeAll: onOpenDebt),
+      _LoanRow(
+          title: 'Near maturity loans', loans: soon, onSeeAll: onOpenMaturity),
     ];
   }
 }
@@ -102,71 +127,46 @@ class LoanSummaryScreen extends StatelessWidget {
 int byMaturity(LentLoanDTO a, LentLoanDTO b) =>
     (a.maturesOn ?? DateTime(9999)).compareTo(b.maturesOn ?? DateTime(9999));
 
-/// Principal and interest of all open loans of one kind.
-class _LoanTotalsCard extends StatelessWidget {
-  const _LoanTotalsCard({
+/// The first loans of a kind in a row that scrolls sideways.
+class _LoanRow extends StatelessWidget {
+  const _LoanRow({
     required this.title,
     required this.loans,
-    required this.lent,
-    required this.onTap,
+    required this.onSeeAll,
   });
+
+  static const _shown = 5;
 
   final String title;
   final List<LentLoanDTO> loans;
-  final bool lent;
-  final VoidCallback onTap;
+  final VoidCallback onSeeAll;
 
   @override
   Widget build(BuildContext context) {
-    final colors = appColorsOf(context);
-    final color = loanColor(lent: lent);
-    final principal = loans.amountLeft;
-    final interest = loans.interestDue;
-    final total = principal + interest;
-    return SurfaceCard(
-      onTap: onTap,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(
-            child: Text(
-                '$title · ${loans.length} ${loans.length == 1 ? 'loan' : 'loans'}',
-                style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: colors.primaryText)),
-          ),
-          const SizedBox(width: 8),
-          Text(loanMoney(total),
-              style: TextStyle(
-                  fontSize: 17, fontWeight: FontWeight.bold, color: color)),
-        ]),
-        const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            minHeight: 8,
-            value: total == 0 ? 0 : principal / total,
-            color: color,
-            backgroundColor: total == 0 ? colors.border : Colors.orange,
+    if (loans.isEmpty) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Expanded(child: SectionTitle(title)),
+        TextButton(
+          onPressed: onSeeAll,
+          child: Text('See all',
+              style: TextStyle(color: appColorsOf(context).accent)),
+        ),
+      ]),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        // The same height for all cards of the row
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              for (final loan in loans.take(_shown)) WideLoanCard(loan: loan),
+            ],
           ),
         ),
-        const SizedBox(height: 10),
-        Wrap(spacing: 20, runSpacing: 6, children: [
-          _legend(context, color, 'Principal', principal),
-          _legend(context, Colors.orange, 'Interest', interest),
-        ]),
-      ]),
-    );
-  }
-
-  Widget _legend(
-      BuildContext context, Color color, String label, double value) {
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(Icons.circle, size: 9, color: color),
-      const SizedBox(width: 6),
-      Text('$label ${loanMoney(value)}',
-          style: TextStyle(
-              fontSize: 13, color: appColorsOf(context).secondaryText)),
+      ),
+      const SizedBox(height: 10),
     ]);
   }
 }
