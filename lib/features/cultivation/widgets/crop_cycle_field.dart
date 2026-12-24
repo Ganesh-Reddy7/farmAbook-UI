@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -53,7 +54,7 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppSelectField<int>(
-          label: 'Crop year',
+          label: context.texts.cropYear,
           icon: Icons.date_range,
           items: cropYears(),
           itemLabel: financialYearLabel,
@@ -65,7 +66,7 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => TextButton(
                 onPressed: () => ref.invalidate(cropCyclesProvider(_year)),
-                child: Text('${apiErrorText(error)} · Tap to retry',
+                child: Text(context.texts.errorWithRetry(apiErrorText(error)),
                     style: const TextStyle(color: Colors.redAccent)),
               ),
               data: (cycles) => cycles.isEmpty ? _noCrops() : _crops(cycles),
@@ -78,12 +79,12 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
     final colors = appColorsOf(context);
     return Row(children: [
       Expanded(
-        child: Text('No crops recorded for ${financialYearLabel(_year)}.',
+        child: Text(context.texts.noCropsInYear(financialYearLabel(_year)),
             style: TextStyle(color: colors.secondaryText)),
       ),
       TextButton(
         onPressed: _addCrop,
-        child: Text('Add crop', style: TextStyle(color: colors.accent)),
+        child: Text(context.texts.addCrop, style: TextStyle(color: colors.accent)),
       ),
     ]);
   }
@@ -96,12 +97,12 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
     };
     final selected = cycles.where((cycle) => cycle.id == _cycleId).firstOrNull;
     return AppSelectField<CropCycle>(
-      label: 'Crop',
+      label: context.texts.crop,
       icon: Icons.grass,
       items: cycles,
       itemLabel: (cycle) => [
         cycle.cropName,
-        cycle.season.label,
+        cycle.season.label(context.texts),
         if (lands[cycle.parcelId] != null) lands[cycle.parcelId]!,
       ].join(' · '),
       value: selected,

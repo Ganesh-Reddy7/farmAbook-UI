@@ -1988,6 +1988,780 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Open Profile, Reports, choose the year and tap Share statement. You can share a PDF, send it on WhatsApp or copy the text.'**
   String get helpShareA;
+
+  /// No description provided for @errorWithRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'{error} · Tap to retry'**
+  String errorWithRetry(String error);
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data to display'**
+  String get noData;
+
+  /// No description provided for @noDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Data will appear once available.'**
+  String get noDataHint;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get year;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paid;
+
+  /// No description provided for @unpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get unpaid;
+
+  /// No description provided for @amountUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} unpaid'**
+  String amountUnpaid(String amount);
+
+  /// No description provided for @investments.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get investments;
+
+  /// No description provided for @profitOrLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit/Loss'**
+  String get profitOrLoss;
+
+  /// No description provided for @profitOrLossPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit/Loss %'**
+  String get profitOrLossPercent;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @quantityValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {value}'**
+  String quantityValue(String value);
+
+  /// No description provided for @investedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested {amount}'**
+  String investedAmount(String amount);
+
+  /// No description provided for @returnsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns {amount}'**
+  String returnsAmount(String amount);
+
+  /// No description provided for @seasonKharif.
+  ///
+  /// In en, this message translates to:
+  /// **'Kharif'**
+  String get seasonKharif;
+
+  /// No description provided for @seasonRabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi'**
+  String get seasonRabi;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Year-round'**
+  String get seasonYearly;
+
+  /// No description provided for @crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get crop;
+
+  /// No description provided for @cropYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop year'**
+  String get cropYear;
+
+  /// No description provided for @unknownCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown crop'**
+  String get unknownCrop;
+
+  /// No description provided for @noCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop'**
+  String get noCrop;
+
+  /// No description provided for @addCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add crop'**
+  String get addCrop;
+
+  /// No description provided for @saveCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Save crop'**
+  String get saveCrop;
+
+  /// No description provided for @removeCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove crop'**
+  String get removeCrop;
+
+  /// No description provided for @cropRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop removed'**
+  String get cropRemoved;
+
+  /// No description provided for @cropSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop saved'**
+  String get cropSaved;
+
+  /// No description provided for @cropSavedTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop saved. The crops on this land now add up to more than its size.'**
+  String get cropSavedTooLarge;
+
+  /// No description provided for @removeCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {crop}?'**
+  String removeCropTitle(String crop);
+
+  /// No description provided for @removeCropText.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from {season} {year}. Money already recorded for it stays in your investments and returns.'**
+  String removeCropText(String season, String year);
+
+  /// No description provided for @noCropsInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'No crops recorded for {year}.'**
+  String noCropsInYear(String year);
+
+  /// No description provided for @noSeasonCropsInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'No {season} crops recorded for {year}.'**
+  String noSeasonCropsInYear(String season, String year);
+
+  /// No description provided for @cropCountAndArea.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 crop} other{{count} crops}} · {acres} acres'**
+  String cropCountAndArea(int count, String acres);
+
+  /// No description provided for @landNotInList.
+  ///
+  /// In en, this message translates to:
+  /// **'Land no longer in your list'**
+  String get landNotInList;
+
+  /// No description provided for @sownOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sown {date}'**
+  String sownOn(String date);
+
+  /// No description provided for @alreadyRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} is already recorded here for {season} {year}. Saving replaces its area and dates.'**
+  String alreadyRecorded(String crop, String season, String year);
+
+  /// No description provided for @onlyAcresFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {acres} acres are free on this land. Continue if you grow crops together.'**
+  String onlyAcresFree(String acres);
+
+  /// No description provided for @replaceCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this crop?'**
+  String get replaceCropTitle;
+
+  /// No description provided for @notEnoughLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free land'**
+  String get notEnoughLand;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replace;
+
+  /// No description provided for @saveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get saveAnyway;
+
+  /// No description provided for @selectLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the land'**
+  String get selectLand;
+
+  /// No description provided for @chooseCropFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a crop'**
+  String get chooseCropFirst;
+
+  /// No description provided for @harvestAfterSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest date must be after the sowing date'**
+  String get harvestAfterSowing;
+
+  /// No description provided for @addLandFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your land first, then record crops on it.'**
+  String get addLandFirst;
+
+  /// No description provided for @land.
+  ///
+  /// In en, this message translates to:
+  /// **'Land'**
+  String get land;
+
+  /// No description provided for @season.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get season;
+
+  /// No description provided for @areaInAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'Area in acres'**
+  String get areaInAcres;
+
+  /// No description provided for @sowingDateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Sowing date (optional)'**
+  String get sowingDateOptional;
+
+  /// No description provided for @harvestDateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected harvest (optional)'**
+  String get harvestDateOptional;
+
+  /// No description provided for @freeLandFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check how much land is free'**
+  String get freeLandFailed;
+
+  /// No description provided for @freeLandChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking free land…'**
+  String get freeLandChecking;
+
+  /// No description provided for @landSizeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The size of this land in acres is unknown'**
+  String get landSizeUnknown;
+
+  /// No description provided for @freeLand.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} of {total} acres free this season'**
+  String freeLand(String free, String total);
+
+  /// No description provided for @chooseCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose crop'**
+  String get chooseCrop;
+
+  /// No description provided for @searchCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Search crops'**
+  String get searchCrops;
+
+  /// No description provided for @noCropsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No crops found.'**
+  String get noCropsFound;
+
+  /// No description provided for @addReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add return'**
+  String get addReturn;
+
+  /// No description provided for @saveReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save return'**
+  String get saveReturn;
+
+  /// No description provided for @returnSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Return saved'**
+  String get returnSaved;
+
+  /// No description provided for @removeReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove return'**
+  String get removeReturn;
+
+  /// No description provided for @removeReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this return?'**
+  String get removeReturnTitle;
+
+  /// No description provided for @removeReturnText.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}, {amount} on {date}, will be removed from your records.'**
+  String removeReturnText(String crop, String amount, String date);
+
+  /// No description provided for @returnRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Return removed'**
+  String get returnRemoved;
+
+  /// No description provided for @noReturnsInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'No returns recorded for {year}.'**
+  String noReturnsInYear(String year);
+
+  /// No description provided for @received.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get received;
+
+  /// No description provided for @returnsByCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns by crop'**
+  String get returnsByCrop;
+
+  /// No description provided for @allReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'All returns'**
+  String get allReturns;
+
+  /// No description provided for @pleaseSelectCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the crop'**
+  String get pleaseSelectCrop;
+
+  /// No description provided for @amountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received (₹)'**
+  String get amountReceived;
+
+  /// No description provided for @enterValidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get enterValidAmount;
+
+  /// No description provided for @quantityOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (optional)'**
+  String get quantityOptional;
+
+  /// No description provided for @enterValidQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity'**
+  String get enterValidQuantity;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get noteOptional;
+
+  /// No description provided for @addInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add investment'**
+  String get addInvestment;
+
+  /// No description provided for @saveInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Save investment'**
+  String get saveInvestment;
+
+  /// No description provided for @investmentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment saved'**
+  String get investmentSaved;
+
+  /// No description provided for @removeInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove investment'**
+  String get removeInvestment;
+
+  /// No description provided for @removeInvestmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this investment?'**
+  String get removeInvestmentTitle;
+
+  /// No description provided for @removeInvestmentText.
+  ///
+  /// In en, this message translates to:
+  /// **'{description}, {amount}, will be removed from your records.'**
+  String removeInvestmentText(String description, String amount);
+
+  /// No description provided for @savedNotReloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the latest details could not be loaded'**
+  String get savedNotReloaded;
+
+  /// No description provided for @markAsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get markAsPaid;
+
+  /// No description provided for @markAsUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unpaid'**
+  String get markAsUnpaid;
+
+  /// No description provided for @nothingInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded for {year}.'**
+  String nothingInYear(String year);
+
+  /// No description provided for @spendingByCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by crop'**
+  String get spendingByCrop;
+
+  /// No description provided for @allInvestments.
+  ///
+  /// In en, this message translates to:
+  /// **'All investments'**
+  String get allInvestments;
+
+  /// No description provided for @noDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get noDescription;
+
+  /// No description provided for @whatFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for?'**
+  String get whatFor;
+
+  /// No description provided for @enterWhatFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what it was for'**
+  String get enterWhatFor;
+
+  /// No description provided for @enterTheName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name'**
+  String get enterTheName;
+
+  /// No description provided for @expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expense;
+
+  /// No description provided for @worker.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker'**
+  String get worker;
+
+  /// No description provided for @workers.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers'**
+  String get workers;
+
+  /// No description provided for @workersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers ({count})'**
+  String workersCount(int count);
+
+  /// No description provided for @workerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker {number}'**
+  String workerNumber(int number);
+
+  /// No description provided for @removeWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove worker {number}'**
+  String removeWorker(int number);
+
+  /// No description provided for @addWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add worker'**
+  String get addWorker;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get amountLabel;
+
+  /// No description provided for @alreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get alreadyPaid;
+
+  /// No description provided for @wage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage (₹)'**
+  String get wage;
+
+  /// No description provided for @work.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get work;
+
+  /// No description provided for @totalWages.
+  ///
+  /// In en, this message translates to:
+  /// **'Total wages {amount}'**
+  String totalWages(String amount);
+
+  /// No description provided for @nothingInYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded for {year}. Add investments and returns to see your profit.'**
+  String nothingInYearHint(String year);
+
+  /// No description provided for @stillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still to pay'**
+  String stillToPay(String amount);
+
+  /// No description provided for @betterThan.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} better than {year}'**
+  String betterThan(String amount, String year);
+
+  /// No description provided for @worseThan.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} worse than {year}'**
+  String worseThan(String amount, String year);
+
+  /// No description provided for @allYears.
+  ///
+  /// In en, this message translates to:
+  /// **'all years'**
+  String get allYears;
+
+  /// No description provided for @cropsByProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops by profit, {period}'**
+  String cropsByProfit(String period);
+
+  /// No description provided for @bestCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Best crops, {period}'**
+  String bestCrops(String period);
+
+  /// No description provided for @lowestCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest crops, {period}'**
+  String lowestCrops(String period);
+
+  /// No description provided for @categoryAnnualVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Vegetables'**
+  String get categoryAnnualVegetables;
+
+  /// No description provided for @categoryCereals.
+  ///
+  /// In en, this message translates to:
+  /// **'Cereals'**
+  String get categoryCereals;
+
+  /// No description provided for @categoryFibre.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre Crops'**
+  String get categoryFibre;
+
+  /// No description provided for @categoryFlowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Floriculture Crops'**
+  String get categoryFlowers;
+
+  /// No description provided for @categoryFodder.
+  ///
+  /// In en, this message translates to:
+  /// **'Fodder, Forage & Green Manures'**
+  String get categoryFodder;
+
+  /// No description provided for @categoryForestry.
+  ///
+  /// In en, this message translates to:
+  /// **'Forestry and Agro-forestry'**
+  String get categoryForestry;
+
+  /// No description provided for @categoryFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits'**
+  String get categoryFruits;
+
+  /// No description provided for @categoryMedicinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicinal and Aromatic Plants'**
+  String get categoryMedicinal;
+
+  /// No description provided for @categoryOilSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil Seeds'**
+  String get categoryOilSeeds;
+
+  /// No description provided for @categoryCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Commercial Crops'**
+  String get categoryCommercial;
+
+  /// No description provided for @categoryOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get categoryOthers;
+
+  /// No description provided for @categoryPerennialVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Perennial Vegetables'**
+  String get categoryPerennialVegetables;
+
+  /// No description provided for @categoryPlantation.
+  ///
+  /// In en, this message translates to:
+  /// **'Plantation Crops other than fruits and vegetables'**
+  String get categoryPlantation;
+
+  /// No description provided for @categoryPulses.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulses'**
+  String get categoryPulses;
+
+  /// No description provided for @categorySpices.
+  ///
+  /// In en, this message translates to:
+  /// **'Spices & Condiments'**
+  String get categorySpices;
+
+  /// No description provided for @categorySugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar Crops'**
+  String get categorySugar;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -60,7 +61,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
                   StateMessage(
                     icon: Icons.cloud_off,
                     message: apiErrorText(error),
-                    actionLabel: 'Try again',
+                    actionLabel: context.texts.tryAgain,
                     onAction: _refresh,
                   ),
                 ],
@@ -81,8 +82,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
     if (report == null || (report.investment == 0 && report.returns == 0)) {
       return StateMessage(
         icon: Icons.insights,
-        message: 'Nothing recorded for ${financialYearLabel(_year)}. Add '
-            'investments and returns to see your profit.',
+        message: context.texts.nothingInYearHint(financialYearLabel(_year)),
       );
     }
     final change = report.profit - (previous?.profit ?? 0);
@@ -92,10 +92,13 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final line in [
-          if (report.unpaid > 0) '${formatMoney(report.unpaid)} still to pay',
+          if (report.unpaid > 0) context.texts.stillToPay(formatMoney(report.unpaid)),
           if (hasPrevious && change != 0)
-            '${formatMoney(change.abs())} ${change < 0 ? 'worse' : 'better'} '
-                'than ${financialYearLabel(_year - 1)}',
+            change < 0
+                ? context.texts.worseThan(formatMoney(change.abs()),
+                    financialYearLabel(_year - 1))
+                : context.texts.betterThan(formatMoney(change.abs()),
+                    financialYearLabel(_year - 1)),
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
@@ -116,7 +119,7 @@ class _CropProfits extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final period = year == null ? 'all years' : financialYearLabel(year!);
+    final period = year == null ? context.texts.allYears : financialYearLabel(year!);
     return ref.watch(cropProfitsProvider(year)).when(
           loading: () => const Padding(
             padding: EdgeInsets.all(24),
@@ -124,17 +127,17 @@ class _CropProfits extends ConsumerWidget {
           ),
           error: (error, _) => TextButton(
             onPressed: () => ref.invalidate(cropProfitsProvider(year)),
-            child: Text('${apiErrorText(error)} · Tap to retry',
+            child: Text(context.texts.errorWithRetry(apiErrorText(error)),
                 style: const TextStyle(color: Colors.redAccent)),
           ),
           data: (report) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (report.lowest.isEmpty)
-                ..._list(context, 'Crops by profit, $period', report.best)
+                ..._list(context, context.texts.cropsByProfit(period), report.best)
               else ...[
-                ..._list(context, 'Best crops, $period', report.best),
-                ..._list(context, 'Lowest crops, $period', report.lowest),
+                ..._list(context, context.texts.bestCrops(period), report.best),
+                ..._list(context, context.texts.lowestCrops(period), report.lowest),
               ],
             ],
           ),
@@ -161,10 +164,12 @@ class _CropProfits extends ConsumerWidget {
                           TextStyle(fontSize: 15, color: colors.primaryText)),
                   Text(
                       [
-                        'Invested ${formatMoney(crop.investment)}',
-                        'Returns ${formatMoney(crop.returns)}',
+                        context.texts
+                            .investedAmount(formatMoney(crop.investment)),
+                        context.texts.returnsAmount(formatMoney(crop.returns)),
                         if (crop.quantity > 0)
-                          'Quantity ${formatNumber(crop.quantity)}',
+                          context.texts
+                              .quantityValue(formatNumber(crop.quantity)),
                       ].join(' · '),
                       style:
                           TextStyle(fontSize: 12, color: colors.secondaryText)),

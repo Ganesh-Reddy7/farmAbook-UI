@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -10,7 +11,7 @@ import '../models/investment.dart';
 import '../providers/investment_providers.dart';
 import '../providers/report_providers.dart';
 
-/// "Paid" or "₹500 unpaid"
+/// context.texts.paid or "₹500 unpaid"
 class PaymentLabel extends StatelessWidget {
   const PaymentLabel({super.key, required this.investment, this.textAlign});
 
@@ -19,7 +20,7 @@ class PaymentLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    investment.isPaid ? 'Paid' : '${formatMoney(investment.unpaid)} unpaid',
+    investment.isPaid ? context.texts.paid : context.texts.amountUnpaid(formatMoney(investment.unpaid)),
     textAlign: textAlign,
     style: TextStyle(
       fontSize: 13,
@@ -85,7 +86,7 @@ class _InvestmentDetailScreenState
       if (mounted) {
         showMessage(
           context,
-          'Saved, but the latest details could not be loaded',
+          context.texts.savedNotReloaded,
         );
       }
     } catch (e) {
@@ -98,11 +99,11 @@ class _InvestmentDetailScreenState
   Future<void> _delete() async {
     final agreed = await confirm(
       context,
-      title: 'Remove this investment?',
+      title: context.texts.removeInvestmentTitle,
       message:
-          '${_investment.description}, ${formatMoney(_investment.amount)}, '
-          'will be removed from your records.',
-      confirmLabel: 'Remove',
+          context.texts.removeInvestmentText(
+              _investment.description, formatMoney(_investment.amount)),
+      confirmLabel: context.texts.remove,
     );
     if (!agreed || !mounted) return;
     setState(() => _busy = true);
@@ -128,7 +129,7 @@ class _InvestmentDetailScreenState
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
         title: Text(
-          'Investment',
+          context.texts.investment,
           style: TextStyle(
             color: colors.primaryText,
             fontWeight: FontWeight.bold,
@@ -137,7 +138,7 @@ class _InvestmentDetailScreenState
         ),
         actions: [
           IconButton(
-            tooltip: 'Remove investment',
+            tooltip: context.texts.removeInvestment,
             icon: const Icon(Icons.delete_outline),
             onPressed: _busy ? null : _delete,
           ),
@@ -171,7 +172,7 @@ class _InvestmentDetailScreenState
           PaymentLabel(investment: _investment),
           const SizedBox(height: 16),
           AppSaveButton(
-            label: _investment.isPaid ? 'Mark as unpaid' : 'Mark as paid',
+            label: _investment.isPaid ? context.texts.markAsUnpaid : context.texts.markAsPaid,
             saving: _busy,
             onPressed: () => _update(
               () => service.setPaid(_investment.id, !_investment.isPaid),
@@ -187,7 +188,7 @@ class _InvestmentDetailScreenState
   String _details() => [
     if (_investment.cropName != null) _investment.cropName!,
     if (_investment.season != null && _investment.cropYear != null)
-      '${_investment.season!.label} '
+      '${_investment.season!.label(context.texts)} '
           '${financialYearLabel(_investment.cropYear!)}',
     if (_investment.date != null) formatDate(_investment.date!),
   ].join(' · ');
@@ -203,7 +204,7 @@ class _InvestmentDetailScreenState
           StateMessage(
             icon: Icons.cloud_off,
             message: apiErrorText(_error!),
-            actionLabel: 'Try again',
+            actionLabel: context.texts.tryAgain,
             onAction: () {
               setState(() => _error = null);
               _loadWorkers();
@@ -214,7 +215,7 @@ class _InvestmentDetailScreenState
     if (workers.isEmpty) return const [];
     return [
       Text(
-        'Workers (${workers.length})',
+        context.texts.workersCount(workers.length),
         style: TextStyle(fontSize: 14, color: colors.secondaryText),
       ),
       for (final worker in workers)
@@ -229,7 +230,7 @@ class _InvestmentDetailScreenState
             [
               if (worker.role?.isNotEmpty ?? false) worker.role!,
               formatMoney(worker.wage),
-              worker.isPaid ? 'Paid' : 'Unpaid',
+              worker.isPaid ? context.texts.paid : context.texts.unpaid,
             ].join(' · '),
             style: TextStyle(fontSize: 13, color: colors.secondaryText),
           ),

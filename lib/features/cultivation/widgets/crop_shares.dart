@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
@@ -24,7 +25,7 @@ class CropShares extends StatelessWidget {
     final colors = appColorsOf(context);
     final byCrop = <String, double>{};
     for (final (name, amount) in amounts) {
-      final crop = name ?? 'No crop';
+      final crop = name ?? context.texts.noCrop;
       byCrop[crop] = (byCrop[crop] ?? 0) + amount;
     }
     final total = byCrop.values.fold<double>(0, (sum, value) => sum + value);

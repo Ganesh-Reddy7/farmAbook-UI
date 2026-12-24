@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -50,24 +51,23 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     showMessage(
         context,
         saved.exceedsParcel
-            ? 'Crop saved. The crops on this land now add up to more than its size.'
-            : 'Crop saved');
+            ? context.texts.cropSavedTooLarge
+            : context.texts.cropSaved);
   }
 
   Future<void> _delete(CropCycle cycle) async {
     final agreed = await confirm(
       context,
-      title: 'Remove ${cycle.cropName}?',
-      message: 'It will be removed from ${cycle.season.label} '
-          '${financialYearLabel(cycle.year)}. Money already recorded for it '
-          'stays in your investments and returns.',
-      confirmLabel: 'Remove',
+      title: context.texts.removeCropTitle(cycle.cropName),
+      message: context.texts.removeCropText(
+          cycle.season.label(context.texts), financialYearLabel(cycle.year)),
+      confirmLabel: context.texts.remove,
     );
     if (!agreed) return;
     try {
       await ref.read(cropCycleServiceProvider).delete(cycle.id);
       ref.invalidate(cropCyclesProvider);
-      if (mounted) showMessage(context, 'Crop removed');
+      if (mounted) showMessage(context, context.texts.cropRemoved);
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
     }
@@ -83,7 +83,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
       backgroundColor: colors.card,
       floatingActionButton: FloatingActionButton(
         heroTag: 'add-crop-cycle',
-        tooltip: 'Add crop',
+        tooltip: context.texts.addCrop,
         backgroundColor: colors.accent,
         onPressed: _add,
         child: const Icon(Icons.add, color: Colors.black87),
@@ -106,7 +106,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
                 StateMessage(
                   icon: Icons.cloud_off,
                   message: apiErrorText(error),
-                  actionLabel: 'Try again',
+                  actionLabel: context.texts.tryAgain,
                   onAction: _refresh,
                 ),
               ],
@@ -128,7 +128,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
           children: [
             for (final season in [null, ...Season.values])
               ChoiceChip(
-                label: Text(season?.label ?? 'All'),
+                label: Text(season?.label(context.texts) ?? context.texts.all),
                 selected: _season == season,
                 showCheckmark: false,
                 backgroundColor: colors.card,
@@ -147,7 +147,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
           style: TextButton.styleFrom(
               foregroundColor: colors.accent, padding: EdgeInsets.zero),
           icon: const Icon(Icons.landscape),
-          label: const Text('My land'),
+          label: Text(context.texts.myLand),
         ),
       ]),
     );
@@ -162,9 +162,11 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
       return [
         StateMessage(
           icon: Icons.grass,
-          message: 'No ${_season == null ? '' : '${_season!.label} '}crops '
-              'recorded for ${financialYearLabel(_year)}.',
-          actionLabel: 'Add crop',
+          message: _season == null
+              ? context.texts.noCropsInYear(financialYearLabel(_year))
+              : context.texts.noSeasonCropsInYear(
+                  _season!.label(context.texts), financialYearLabel(_year)),
+          actionLabel: context.texts.addCrop,
           onAction: _add,
         ),
       ];
@@ -178,8 +180,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
       Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Text(
-          '${shown.length} ${shown.length == 1 ? 'crop' : 'crops'} · '
-          '${formatNumber(area)} acres',
+          context.texts.cropCountAndArea(shown.length, formatNumber(area)),
           style: TextStyle(fontSize: 14, color: colors.secondaryText),
         ),
       ),
@@ -188,7 +189,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
           cycle: cycle,
           landName: parcels == null
               ? null
-              : names[cycle.parcelId] ?? 'Land no longer in your list',
+              : names[cycle.parcelId] ?? context.texts.landNotInList,
           onDelete: () => _delete(cycle),
         ),
     ];
@@ -211,10 +212,10 @@ class _CycleCard extends StatelessWidget {
     final colors = appColorsOf(context);
     final small = TextStyle(fontSize: 13, color: colors.secondaryText);
     final details = [
-      cycle.season.label,
-      if (cycle.area != null) '${formatNumber(cycle.area!)} acres',
+      cycle.season.label(context.texts),
+      if (cycle.area != null) context.texts.acresValue(formatNumber(cycle.area!)),
       if (cycle.sowingDate != null)
-        'Sown ${formatDate(cycle.sowingDate!)}',
+        context.texts.sownOn(formatDate(cycle.sowingDate!)),
     ];
     return SurfaceCard(
       padding: const EdgeInsets.only(left: 16, top: 6, bottom: 14),
@@ -235,7 +236,7 @@ class _CycleCard extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Remove crop',
+                tooltip: context.texts.removeCrop,
                 icon: Icon(Icons.delete_outline, color: colors.secondaryText),
                 onPressed: onDelete,
               ),
@@ -250,9 +251,9 @@ class _CycleCard extends StatelessWidget {
           Wrap(
             spacing: 16,
             children: [
-              Text('Invested ${formatMoney(cycle.totalInvestment)}',
+              Text(context.texts.investedAmount(formatMoney(cycle.totalInvestment)),
                   style: const TextStyle(fontSize: 13, color: Colors.orange)),
-              Text('Returns ${formatMoney(cycle.totalReturns)}',
+              Text(context.texts.returnsAmount(formatMoney(cycle.totalReturns)),
                   style: const TextStyle(fontSize: 13, color: Colors.green)),
             ],
           ),

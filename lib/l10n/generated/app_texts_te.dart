@@ -1031,4 +1031,457 @@ class AppTextsTe extends AppTexts {
   @override
   String get helpShareA =>
       'ప్రొఫైల్, రిపోర్టులు తెరిచి, సంవత్సరం ఎంచుకుని, లెక్క పంపండి నొక్కండి. PDF గా లేదా WhatsApp లో పంపవచ్చు, టెక్స్ట్ కాపీ కూడా చేయవచ్చు.';
+
+  @override
+  String errorWithRetry(String error) {
+    return '$error · మళ్లీ ప్రయత్నించడానికి నొక్కండి';
+  }
+
+  @override
+  String get noData => 'చూపించడానికి ఏమీ లేదు';
+
+  @override
+  String get noDataHint => 'వివరాలు వచ్చాక ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get year => 'సంవత్సరం';
+
+  @override
+  String get date => 'తేదీ';
+
+  @override
+  String get all => 'అన్నీ';
+
+  @override
+  String get total => 'మొత్తం';
+
+  @override
+  String get paid => 'చెల్లించారు';
+
+  @override
+  String get unpaid => 'చెల్లించాలి';
+
+  @override
+  String amountUnpaid(String amount) {
+    return '$amount చెల్లించాలి';
+  }
+
+  @override
+  String get investments => 'పెట్టుబడులు';
+
+  @override
+  String get profitOrLoss => 'లాభం/నష్టం';
+
+  @override
+  String get profitOrLossPercent => 'లాభం/నష్టం %';
+
+  @override
+  String get quantity => 'పరిమాణం';
+
+  @override
+  String quantityValue(String value) {
+    return 'పరిమాణం $value';
+  }
+
+  @override
+  String investedAmount(String amount) {
+    return 'పెట్టుబడి $amount';
+  }
+
+  @override
+  String returnsAmount(String amount) {
+    return 'రాబడి $amount';
+  }
+
+  @override
+  String get seasonKharif => 'ఖరీఫ్';
+
+  @override
+  String get seasonRabi => 'రబీ';
+
+  @override
+  String get seasonSummer => 'వేసవి';
+
+  @override
+  String get seasonYearly => 'ఏడాది పొడవునా';
+
+  @override
+  String get crop => 'పంట';
+
+  @override
+  String get cropYear => 'పంట సంవత్సరం';
+
+  @override
+  String get unknownCrop => 'పంట తెలియదు';
+
+  @override
+  String get noCrop => 'పంట లేదు';
+
+  @override
+  String get addCrop => 'పంట జోడించండి';
+
+  @override
+  String get saveCrop => 'పంటను సేవ్ చేయండి';
+
+  @override
+  String get removeCrop => 'పంటను తీసివేయండి';
+
+  @override
+  String get cropRemoved => 'పంట తీసివేయబడింది';
+
+  @override
+  String get cropSaved => 'పంట సేవ్ అయింది';
+
+  @override
+  String get cropSavedTooLarge =>
+      'పంట సేవ్ అయింది. ఈ భూమిపై ఉన్న పంటల మొత్తం ఇప్పుడు భూమి విస్తీర్ణం కంటే ఎక్కువ.';
+
+  @override
+  String removeCropTitle(String crop) {
+    return '$crop తీసివేయాలా?';
+  }
+
+  @override
+  String removeCropText(String season, String year) {
+    return 'ఇది $season $year నుండి తీసివేయబడుతుంది. దీనికి నమోదు చేసిన డబ్బు మీ పెట్టుబడులు, రాబడిలో అలాగే ఉంటుంది.';
+  }
+
+  @override
+  String noCropsInYear(String year) {
+    return '$yearకు పంటలు నమోదు కాలేదు.';
+  }
+
+  @override
+  String noSeasonCropsInYear(String season, String year) {
+    return '$yearకు $season పంటలు నమోదు కాలేదు.';
+  }
+
+  @override
+  String cropCountAndArea(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count పంటలు',
+      one: '1 పంట',
+    );
+    return '$_temp0 · $acres ఎకరాలు';
+  }
+
+  @override
+  String get landNotInList => 'ఈ భూమి ఇప్పుడు మీ జాబితాలో లేదు';
+
+  @override
+  String sownOn(String date) {
+    return 'విత్తినది $date';
+  }
+
+  @override
+  String alreadyRecorded(String crop, String season, String year) {
+    return '$season $yearకు ఇక్కడ $crop ఇప్పటికే నమోదైంది. సేవ్ చేస్తే దాని విస్తీర్ణం, తేదీలు మారిపోతాయి.';
+  }
+
+  @override
+  String onlyAcresFree(String acres) {
+    return 'ఈ భూమిపై $acres ఎకరాలు మాత్రమే ఖాళీగా ఉంది. పంటలను కలిపి సాగు చేస్తుంటే కొనసాగించండి.';
+  }
+
+  @override
+  String get replaceCropTitle => 'ఈ పంటను మార్చాలా?';
+
+  @override
+  String get notEnoughLand => 'సరిపడా ఖాళీ భూమి లేదు';
+
+  @override
+  String get replace => 'మార్చండి';
+
+  @override
+  String get saveAnyway => 'అయినా సేవ్ చేయండి';
+
+  @override
+  String get selectLand => 'భూమిని ఎంచుకోండి';
+
+  @override
+  String get chooseCropFirst => 'పంటను ఎంచుకోండి';
+
+  @override
+  String get harvestAfterSowing => 'కోత తేదీ విత్తిన తేదీ తర్వాత ఉండాలి';
+
+  @override
+  String get addLandFirst =>
+      'ముందుగా మీ భూమిని జోడించి, తర్వాత దానిపై పంటలు నమోదు చేయండి.';
+
+  @override
+  String get land => 'భూమి';
+
+  @override
+  String get season => 'సీజన్';
+
+  @override
+  String get areaInAcres => 'విస్తీర్ణం (ఎకరాల్లో)';
+
+  @override
+  String get sowingDateOptional => 'విత్తిన తేదీ (ఐచ్ఛికం)';
+
+  @override
+  String get harvestDateOptional => 'కోత అంచనా తేదీ (ఐచ్ఛికం)';
+
+  @override
+  String get freeLandFailed => 'ఎంత భూమి ఖాళీగా ఉందో తెలుసుకోలేకపోయాం';
+
+  @override
+  String get freeLandChecking => 'ఖాళీ భూమి చూస్తున్నాం…';
+
+  @override
+  String get landSizeUnknown => 'ఈ భూమి ఎన్ని ఎకరాలో తెలియదు';
+
+  @override
+  String freeLand(String free, String total) {
+    return 'ఈ సీజన్‌లో $total ఎకరాల్లో $free ఖాళీ';
+  }
+
+  @override
+  String get chooseCrop => 'పంటను ఎంచుకోండి';
+
+  @override
+  String get searchCrops => 'పంటను వెతకండి';
+
+  @override
+  String get noCropsFound => 'పంటలు దొరకలేదు.';
+
+  @override
+  String get addReturn => 'రాబడి జోడించండి';
+
+  @override
+  String get saveReturn => 'రాబడి సేవ్ చేయండి';
+
+  @override
+  String get returnSaved => 'రాబడి సేవ్ అయింది';
+
+  @override
+  String get removeReturn => 'రాబడిని తీసివేయండి';
+
+  @override
+  String get removeReturnTitle => 'ఈ రాబడిని తీసివేయాలా?';
+
+  @override
+  String removeReturnText(String crop, String amount, String date) {
+    return '$crop, $amount, $date: ఇది మీ రికార్డుల నుండి తీసివేయబడుతుంది.';
+  }
+
+  @override
+  String get returnRemoved => 'రాబడి తీసివేయబడింది';
+
+  @override
+  String noReturnsInYear(String year) {
+    return '$yearకు రాబడి నమోదు కాలేదు.';
+  }
+
+  @override
+  String get received => 'అందింది';
+
+  @override
+  String get returnsByCrop => 'పంటల వారీగా రాబడి';
+
+  @override
+  String get allReturns => 'మొత్తం రాబడి జాబితా';
+
+  @override
+  String get pleaseSelectCrop => 'పంటను ఎంచుకోండి';
+
+  @override
+  String get amountReceived => 'అందిన మొత్తం (₹)';
+
+  @override
+  String get enterValidAmount => 'సరైన మొత్తం ఇవ్వండి';
+
+  @override
+  String get quantityOptional => 'పరిమాణం (ఐచ్ఛికం)';
+
+  @override
+  String get enterValidQuantity => 'సరైన పరిమాణం ఇవ్వండి';
+
+  @override
+  String get noteOptional => 'గమనిక (ఐచ్ఛికం)';
+
+  @override
+  String get addInvestment => 'పెట్టుబడి జోడించండి';
+
+  @override
+  String get saveInvestment => 'పెట్టుబడి సేవ్ చేయండి';
+
+  @override
+  String get investmentSaved => 'పెట్టుబడి సేవ్ అయింది';
+
+  @override
+  String get removeInvestment => 'పెట్టుబడిని తీసివేయండి';
+
+  @override
+  String get removeInvestmentTitle => 'ఈ పెట్టుబడిని తీసివేయాలా?';
+
+  @override
+  String removeInvestmentText(String description, String amount) {
+    return '$description, $amount: ఇది మీ రికార్డుల నుండి తీసివేయబడుతుంది.';
+  }
+
+  @override
+  String get savedNotReloaded => 'సేవ్ అయింది, కానీ తాజా వివరాలు లోడ్ కాలేదు';
+
+  @override
+  String get markAsPaid => 'చెల్లించినట్లు గుర్తించండి';
+
+  @override
+  String get markAsUnpaid => 'చెల్లించలేదని గుర్తించండి';
+
+  @override
+  String nothingInYear(String year) {
+    return '$yearకు ఏమీ నమోదు కాలేదు.';
+  }
+
+  @override
+  String get spendingByCrop => 'పంటల వారీగా ఖర్చు';
+
+  @override
+  String get allInvestments => 'అన్ని పెట్టుబడులు';
+
+  @override
+  String get noDescription => 'వివరణ లేదు';
+
+  @override
+  String get whatFor => 'దేని కోసం?';
+
+  @override
+  String get enterWhatFor => 'దేని కోసమో ఇవ్వండి';
+
+  @override
+  String get enterTheName => 'పేరు ఇవ్వండి';
+
+  @override
+  String get expense => 'ఖర్చు';
+
+  @override
+  String get worker => 'కూలీ';
+
+  @override
+  String get workers => 'కూలీలు';
+
+  @override
+  String workersCount(int count) {
+    return 'కూలీలు ($count)';
+  }
+
+  @override
+  String workerNumber(int number) {
+    return 'కూలీ $number';
+  }
+
+  @override
+  String removeWorker(int number) {
+    return 'కూలీ $number ను తీసివేయండి';
+  }
+
+  @override
+  String get addWorker => 'కూలీని జోడించండి';
+
+  @override
+  String get amountLabel => 'మొత్తం (₹)';
+
+  @override
+  String get alreadyPaid => 'ఇప్పటికే చెల్లించారు';
+
+  @override
+  String get wage => 'కూలి (₹)';
+
+  @override
+  String get work => 'పని';
+
+  @override
+  String totalWages(String amount) {
+    return 'మొత్తం కూలి $amount';
+  }
+
+  @override
+  String nothingInYearHint(String year) {
+    return '$yearకు ఏమీ నమోదు కాలేదు. మీ లాభం చూడటానికి పెట్టుబడులు, రాబడి జోడించండి.';
+  }
+
+  @override
+  String stillToPay(String amount) {
+    return 'ఇంకా $amount చెల్లించాలి';
+  }
+
+  @override
+  String betterThan(String amount, String year) {
+    return '$year కంటే $amount ఎక్కువ';
+  }
+
+  @override
+  String worseThan(String amount, String year) {
+    return '$year కంటే $amount తక్కువ';
+  }
+
+  @override
+  String get allYears => 'అన్ని సంవత్సరాలు';
+
+  @override
+  String cropsByProfit(String period) {
+    return 'లాభం ప్రకారం పంటలు, $period';
+  }
+
+  @override
+  String bestCrops(String period) {
+    return 'ఎక్కువ లాభం వచ్చిన పంటలు, $period';
+  }
+
+  @override
+  String lowestCrops(String period) {
+    return 'తక్కువ లాభం వచ్చిన పంటలు, $period';
+  }
+
+  @override
+  String get categoryAnnualVegetables => 'ఏడాది కూరగాయలు';
+
+  @override
+  String get categoryCereals => 'ధాన్యాలు';
+
+  @override
+  String get categoryFibre => 'నార పంటలు';
+
+  @override
+  String get categoryFlowers => 'పూల పంటలు';
+
+  @override
+  String get categoryFodder => 'పశుగ్రాసం, పచ్చిరొట్ట';
+
+  @override
+  String get categoryForestry => 'అటవీ, చెట్ల పెంపకం';
+
+  @override
+  String get categoryFruits => 'పండ్లు';
+
+  @override
+  String get categoryMedicinal => 'ఔషధ, సుగంధ మొక్కలు';
+
+  @override
+  String get categoryOilSeeds => 'నూనె గింజలు';
+
+  @override
+  String get categoryCommercial => 'ఇతర వాణిజ్య పంటలు';
+
+  @override
+  String get categoryOthers => 'ఇతరాలు';
+
+  @override
+  String get categoryPerennialVegetables => 'బహువార్షిక కూరగాయలు';
+
+  @override
+  String get categoryPlantation => 'తోట పంటలు (పండ్లు, కూరగాయలు కాకుండా)';
+
+  @override
+  String get categoryPulses => 'పప్పు ధాన్యాలు';
+
+  @override
+  String get categorySpices => 'సుగంధ ద్రవ్యాలు';
+
+  @override
+  String get categorySugar => 'చక్కెర పంటలు';
 }

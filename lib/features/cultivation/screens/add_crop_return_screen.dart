@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -55,7 +56,7 @@ class _AddCropReturnScreenState extends ConsumerState<AddCropReturnScreen> {
     if (!_formKey.currentState!.validate()) return;
     final cycleId = _cycleId;
     if (cycleId == null) {
-      showMessage(context, 'Please select the crop');
+      showMessage(context, context.texts.pleaseSelectCrop);
       return;
     }
 
@@ -87,7 +88,7 @@ class _AddCropReturnScreenState extends ConsumerState<AddCropReturnScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Add return',
+        title: Text(context.texts.addReturn,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -107,18 +108,18 @@ class _AddCropReturnScreenState extends ConsumerState<AddCropReturnScreen> {
                 ),
                 gap,
                 AppTextField(
-                  label: 'Amount received (₹)',
+                  label: context.texts.amountReceived,
                   icon: Icons.currency_rupee,
                   controller: _amount,
                   decimal: true,
                   // Zero is allowed: a harvest can be kept instead of sold
                   validator: (text) => parseAmount(text, min: 0) == null
-                      ? 'Enter a valid amount'
+                      ? context.texts.enterValidAmount
                       : null,
                 ),
                 gap,
                 AppTextField(
-                  label: 'Quantity (optional)',
+                  label: context.texts.quantityOptional,
                   icon: Icons.scale_outlined,
                   controller: _quantity,
                   decimal: true,
@@ -126,24 +127,24 @@ class _AddCropReturnScreenState extends ConsumerState<AddCropReturnScreen> {
                           text.trim().isEmpty ||
                           parseAmount(text, min: 0) != null
                       ? null
-                      : 'Enter a valid quantity',
+                      : context.texts.enterValidQuantity,
                 ),
                 gap,
                 AppTapField(
-                  label: 'Date',
+                  label: context.texts.date,
                   icon: Icons.calendar_today,
                   value: formatDate(_date),
                   onTap: _pickDate,
                 ),
                 gap,
                 AppTextField(
-                  label: 'Note (optional)',
+                  label: context.texts.noteOptional,
                   icon: Icons.notes,
                   controller: _description,
                 ),
                 const SizedBox(height: 24),
                 AppSaveButton(
-                    label: 'Save return', saving: _saving, onPressed: _save),
+                    label: context.texts.saveReturn, saving: _saving, onPressed: _save),
               ],
             ),
           ),

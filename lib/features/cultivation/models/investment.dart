@@ -1,4 +1,6 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'crop_cycle.dart';
+import 'crop_name.dart';
 
 /// Money spent on a crop cycle: a single expense, or the wages of workers.
 class Investment {
@@ -33,10 +35,12 @@ class Investment {
       amount: (json['amount'] as num?)?.toDouble() ?? 0,
       unpaid: (json['remainingAmount'] as num?)?.toDouble() ?? 0,
       description: description == null || description.trim().isEmpty
-          ? 'No description'
+          ? appTexts.noDescription
           : description.trim(),
       date: DateTime.tryParse(json['date'] ?? ''),
-      cropName: json['cropName'],
+      cropName: json['cropName'] == null
+          ? null
+          : cropNameFrom(json['cropName'], json['cropDisplayName']),
       season: json['season'] == null ? null : Season.fromCode(json['season']),
       cropYear: json['year'],
     );
@@ -60,7 +64,7 @@ class Worker {
 
   factory Worker.fromJson(Map<String, dynamic> json) => Worker(
         id: json['workerId'],
-        name: json['name'] ?? 'Worker',
+        name: json['name'] ?? appTexts.worker,
         role: json['role'],
         wage: (json['wage'] as num?)?.toDouble() ?? 0,
         isPaid: json['paymentDone'] ?? false,

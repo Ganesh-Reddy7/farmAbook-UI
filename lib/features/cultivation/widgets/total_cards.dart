@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/figure_cards.dart';
 import 'package:flutter/material.dart';
@@ -29,28 +30,28 @@ class TotalCards extends StatelessWidget {
     final profit = profitColor(report?.profit ?? 0);
     return FigureCards(startGap: 12, figures: [
       (
-        title: 'Profit/Loss',
+        title: context.texts.profitOrLoss,
         value: money(report?.profit),
         icon: Icons.trending_up,
         color: profit,
         onTap: null,
       ),
       (
-        title: 'Investments',
+        title: context.texts.investments,
         value: money(report?.investment),
         icon: Icons.account_balance_wallet,
         color: Colors.orange,
         onTap: onOpenInvestments,
       ),
       (
-        title: 'Returns',
+        title: context.texts.returns,
         value: money(report?.returns),
         icon: Icons.attach_money,
         color: Colors.blue,
         onTap: onOpenReturns,
       ),
       (
-        title: 'Profit/Loss %',
+        title: context.texts.profitOrLossPercent,
         value: report == null
             ? '–'
             : '${report.profitPercentage.toStringAsFixed(1)}%',

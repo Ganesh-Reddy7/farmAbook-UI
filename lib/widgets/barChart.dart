@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
@@ -111,7 +112,7 @@ class _CommonBarChartState extends State<CommonBarChart>
               ),
               const SizedBox(height: 14),
               Text(
-                "No data to display",
+                context.texts.noData,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -122,7 +123,7 @@ class _CommonBarChartState extends State<CommonBarChart>
               ),
               const SizedBox(height: 6),
               Text(
-                "Data will appear once available.",
+                context.texts.noDataHint,
                 style: TextStyle(
                   fontSize: 12,
                   color: isDark

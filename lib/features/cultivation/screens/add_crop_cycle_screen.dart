@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -92,8 +93,8 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
 
   String? _validateArea(String? text) {
     final area = double.tryParse(text?.trim() ?? '');
-    if (area == null || area < 0.01) return 'Enter the area, at least 0.01';
-    if (area >= 1000000) return 'This area is too large';
+    if (area == null || area < 0.01) return context.texts.enterArea;
+    if (area >= 1000000) return context.texts.areaTooLarge;
     return null;
   }
 
@@ -115,24 +116,22 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
     final availability = _availability;
     final warnings = <String>[];
     if (duplicate != null) {
-      warnings.add('${duplicate.cropName} is already recorded here for '
-          '${_season.label} ${financialYearLabel(_year)}. '
-          'Saving replaces its area and dates.');
+      warnings.add(context.texts.alreadyRecorded(duplicate.cropName,
+          _season.label(context.texts), financialYearLabel(_year)));
     }
     if (availability != null && availability.total > 0) {
       final free = availability.available + (duplicate?.area ?? 0);
       // Ignore differences too small to matter, such as rounding
       if (area > free + 0.0001) {
-        warnings.add('Only ${formatNumber(free < 0 ? 0 : free)} acres are '
-            'free on this land. Continue if you grow crops together.');
+        warnings.add(context.texts.onlyAcresFree(formatNumber(free < 0 ? 0 : free)));
       }
     }
     if (warnings.isEmpty) return true;
     return confirm(
       context,
-      title: duplicate != null ? 'Replace this crop?' : 'Not enough free land',
+      title: duplicate != null ? context.texts.replaceCropTitle : context.texts.notEnoughLand,
       message: warnings.join('\n\n'),
-      confirmLabel: duplicate != null ? 'Replace' : 'Save anyway',
+      confirmLabel: duplicate != null ? context.texts.replace : context.texts.saveAnyway,
     );
   }
 
@@ -142,11 +141,11 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
     final parcel = _parcel, crop = _crop, sowing = _sowing, harvest = _harvest;
     if (parcel == null || crop == null) {
       showMessage(context,
-          parcel == null ? 'Please select the land' : 'Please choose a crop');
+          parcel == null ? context.texts.selectLand : context.texts.chooseCropFirst);
       return;
     }
     if (sowing != null && harvest != null && harvest.isBefore(sowing)) {
-      showMessage(context, 'Harvest date must be after the sowing date');
+      showMessage(context, context.texts.harvestAfterSowing);
       return;
     }
 
@@ -197,7 +196,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Add crop',
+        title: Text(context.texts.addCrop,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -210,7 +209,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             child: StateMessage(
               icon: Icons.cloud_off,
               message: apiErrorText(error),
-              actionLabel: 'Try again',
+              actionLabel: context.texts.tryAgain,
               onAction: () => ref.invalidate(parcelsProvider),
             ),
           ),
@@ -218,8 +217,8 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
               ? SingleChildScrollView(
                   child: StateMessage(
                     icon: Icons.landscape_outlined,
-                    message: 'Add your land first, then record crops on it.',
-                    actionLabel: 'Add land',
+                    message: context.texts.addLandFirst,
+                    actionLabel: context.texts.addLand,
                     onAction: _addLand,
                   ),
                 )
@@ -241,7 +240,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppSelectField<Parcel>(
-              label: 'Land',
+              label: context.texts.land,
               icon: Icons.landscape_outlined,
               items: parcels,
               itemLabel: (parcel) => parcel.title,
@@ -253,7 +252,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             ),
             gap,
             AppTapField(
-              label: 'Crop',
+              label: context.texts.crop,
               icon: Icons.grass,
               value: _crop?.name,
               onTap: _chooseCrop,
@@ -263,7 +262,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
               children: [
                 Expanded(
                   child: AppSelectField<int>(
-                    label: 'Year',
+                    label: context.texts.year,
                     icon: Icons.date_range,
                     items: cropYears(),
                     itemLabel: financialYearLabel,
@@ -277,10 +276,10 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: AppSelectField<Season>(
-                    label: 'Season',
+                    label: context.texts.season,
                     icon: Icons.wb_sunny_outlined,
                     items: Season.values,
-                    itemLabel: (season) => season.label,
+                    itemLabel: (season) => season.label(context.texts),
                     value: _season,
                     onChanged: (season) {
                       _season = season;
@@ -292,7 +291,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             ),
             gap,
             AppTextField(
-              label: 'Area in acres',
+              label: context.texts.areaInAcres,
               icon: Icons.square_foot,
               controller: _area,
               decimal: true,
@@ -301,7 +300,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             _freeLand(),
             gap,
             AppTapField(
-              label: 'Sowing date (optional)',
+              label: context.texts.sowingDateOptional,
               icon: Icons.calendar_today,
               value: _sowing == null ? null : apiDate(_sowing!),
               onTap: () => _pickDate(sowing: true),
@@ -309,7 +308,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             ),
             gap,
             AppTapField(
-              label: 'Expected harvest (optional)',
+              label: context.texts.harvestDateOptional,
               icon: Icons.event_available,
               value: _harvest == null ? null : apiDate(_harvest!),
               onTap: () => _pickDate(sowing: false),
@@ -317,7 +316,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             ),
             const SizedBox(height: 24),
             AppSaveButton(
-                label: 'Save crop', saving: _saving, onPressed: _save),
+                label: context.texts.saveCrop, saving: _saving, onPressed: _save),
           ],
         ),
       ),
@@ -329,15 +328,15 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
     final String text;
     if (_parcel == null) return const SizedBox.shrink();
     if (_availabilityFailed) {
-      text = 'Could not check how much land is free';
+      text = context.texts.freeLandFailed;
     } else if (availability == null) {
-      text = 'Checking free land…';
+      text = context.texts.freeLandChecking;
     } else if (availability.total <= 0) {
-      text = 'The size of this land in acres is unknown';
+      text = context.texts.landSizeUnknown;
     } else {
       final free = availability.available < 0 ? 0 : availability.available;
-      text = '${formatNumber(free)} of ${formatNumber(availability.total)} '
-          'acres free this season';
+      text = context.texts.freeLand(
+          formatNumber(free), formatNumber(availability.total));
     }
     return Padding(
       padding: const EdgeInsets.only(top: 6, left: 12),

@@ -95,6 +95,10 @@ final sharedPreferencesProvider = Provider<SharedPreferences?>((_) => null);
 final phoneLanguagesProvider =
     Provider<List<Locale>>((_) => PlatformDispatcher.instance.locales);
 
+/// Watched by whatever loads data whose names depend on the language.
+final languageProvider = Provider(
+    (ref) => ref.watch(appSettingsProvider.select((s) => s.language)));
+
 final appSettingsProvider =
     NotifierProvider<AppSettingsNotifier, AppSettings>(AppSettingsNotifier.new);
 

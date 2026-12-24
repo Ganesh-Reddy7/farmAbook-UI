@@ -1027,4 +1027,457 @@ class AppTextsHi extends AppTexts {
   @override
   String get helpShareA =>
       'प्रोफ़ाइल, रिपोर्ट खोलें, साल चुनें और हिसाब भेजें दबाएँ। आप PDF या WhatsApp पर भेज सकते हैं, या टेक्स्ट कॉपी कर सकते हैं।';
+
+  @override
+  String errorWithRetry(String error) {
+    return '$error · फिर कोशिश के लिए दबाएँ';
+  }
+
+  @override
+  String get noData => 'दिखाने के लिए कुछ नहीं है';
+
+  @override
+  String get noDataHint => 'जानकारी आने पर यहाँ दिखेगी।';
+
+  @override
+  String get year => 'साल';
+
+  @override
+  String get date => 'तारीख';
+
+  @override
+  String get all => 'सभी';
+
+  @override
+  String get total => 'कुल';
+
+  @override
+  String get paid => 'चुकाया';
+
+  @override
+  String get unpaid => 'बाकी';
+
+  @override
+  String amountUnpaid(String amount) {
+    return '$amount बाकी';
+  }
+
+  @override
+  String get investments => 'लागत';
+
+  @override
+  String get profitOrLoss => 'मुनाफ़ा/घाटा';
+
+  @override
+  String get profitOrLossPercent => 'मुनाफ़ा/घाटा %';
+
+  @override
+  String get quantity => 'मात्रा';
+
+  @override
+  String quantityValue(String value) {
+    return 'मात्रा $value';
+  }
+
+  @override
+  String investedAmount(String amount) {
+    return 'लागत $amount';
+  }
+
+  @override
+  String returnsAmount(String amount) {
+    return 'आमदनी $amount';
+  }
+
+  @override
+  String get seasonKharif => 'खरीफ';
+
+  @override
+  String get seasonRabi => 'रबी';
+
+  @override
+  String get seasonSummer => 'ज़ायद';
+
+  @override
+  String get seasonYearly => 'साल भर';
+
+  @override
+  String get crop => 'फसल';
+
+  @override
+  String get cropYear => 'फसल का साल';
+
+  @override
+  String get unknownCrop => 'अज्ञात फसल';
+
+  @override
+  String get noCrop => 'कोई फसल नहीं';
+
+  @override
+  String get addCrop => 'फसल जोड़ें';
+
+  @override
+  String get saveCrop => 'फसल सेव करें';
+
+  @override
+  String get removeCrop => 'फसल हटाएँ';
+
+  @override
+  String get cropRemoved => 'फसल हटा दी गई';
+
+  @override
+  String get cropSaved => 'फसल सेव हो गई';
+
+  @override
+  String get cropSavedTooLarge =>
+      'फसल सेव हो गई। इस ज़मीन की फसलें अब मिलकर ज़मीन के आकार से ज़्यादा हैं।';
+
+  @override
+  String removeCropTitle(String crop) {
+    return '$crop हटाएँ?';
+  }
+
+  @override
+  String removeCropText(String season, String year) {
+    return 'यह $season $year से हट जाएगी। इसके लिए दर्ज पैसा आपकी लागत और आमदनी में बना रहेगा।';
+  }
+
+  @override
+  String noCropsInYear(String year) {
+    return '$year में कोई फसल दर्ज नहीं है।';
+  }
+
+  @override
+  String noSeasonCropsInYear(String season, String year) {
+    return '$year में $season की कोई फसल दर्ज नहीं है।';
+  }
+
+  @override
+  String cropCountAndArea(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फसलें',
+      one: '1 फसल',
+    );
+    return '$_temp0 · $acres एकड़';
+  }
+
+  @override
+  String get landNotInList => 'यह ज़मीन अब आपकी सूची में नहीं है';
+
+  @override
+  String sownOn(String date) {
+    return 'बुआई $date';
+  }
+
+  @override
+  String alreadyRecorded(String crop, String season, String year) {
+    return '$season $year के लिए यहाँ $crop पहले से दर्ज है। सेव करने पर उसका क्षेत्रफल और तारीखें बदल जाएँगी।';
+  }
+
+  @override
+  String onlyAcresFree(String acres) {
+    return 'इस ज़मीन पर सिर्फ़ $acres एकड़ खाली है। अगर आप मिश्रित खेती करते हैं तो आगे बढ़ें।';
+  }
+
+  @override
+  String get replaceCropTitle => 'इस फसल को बदलें?';
+
+  @override
+  String get notEnoughLand => 'पर्याप्त खाली ज़मीन नहीं है';
+
+  @override
+  String get replace => 'बदलें';
+
+  @override
+  String get saveAnyway => 'फिर भी सेव करें';
+
+  @override
+  String get selectLand => 'ज़मीन चुनें';
+
+  @override
+  String get chooseCropFirst => 'फसल चुनें';
+
+  @override
+  String get harvestAfterSowing => 'कटाई की तारीख बुआई के बाद की होनी चाहिए';
+
+  @override
+  String get addLandFirst =>
+      'पहले अपनी ज़मीन जोड़ें, फिर उस पर फसलें दर्ज करें।';
+
+  @override
+  String get land => 'ज़मीन';
+
+  @override
+  String get season => 'मौसम';
+
+  @override
+  String get areaInAcres => 'क्षेत्रफल (एकड़ में)';
+
+  @override
+  String get sowingDateOptional => 'बुआई की तारीख (वैकल्पिक)';
+
+  @override
+  String get harvestDateOptional => 'कटाई, अनुमान (वैकल्पिक)';
+
+  @override
+  String get freeLandFailed => 'कितनी ज़मीन खाली है, यह पता नहीं चल सका';
+
+  @override
+  String get freeLandChecking => 'खाली ज़मीन देखी जा रही है…';
+
+  @override
+  String get landSizeUnknown => 'यह ज़मीन कितने एकड़ है, पता नहीं';
+
+  @override
+  String freeLand(String free, String total) {
+    return 'इस मौसम में $total में से $free एकड़ खाली';
+  }
+
+  @override
+  String get chooseCrop => 'फसल चुनें';
+
+  @override
+  String get searchCrops => 'फसल खोजें';
+
+  @override
+  String get noCropsFound => 'कोई फसल नहीं मिली।';
+
+  @override
+  String get addReturn => 'आमदनी जोड़ें';
+
+  @override
+  String get saveReturn => 'आमदनी सेव करें';
+
+  @override
+  String get returnSaved => 'आमदनी सेव हो गई';
+
+  @override
+  String get removeReturn => 'आमदनी हटाएँ';
+
+  @override
+  String get removeReturnTitle => 'यह आमदनी हटाएँ?';
+
+  @override
+  String removeReturnText(String crop, String amount, String date) {
+    return '$crop, $amount, $date: यह आपके रिकॉर्ड से हट जाएगी।';
+  }
+
+  @override
+  String get returnRemoved => 'आमदनी हटा दी गई';
+
+  @override
+  String noReturnsInYear(String year) {
+    return '$year में कोई आमदनी दर्ज नहीं है।';
+  }
+
+  @override
+  String get received => 'मिला';
+
+  @override
+  String get returnsByCrop => 'फसल के हिसाब से आमदनी';
+
+  @override
+  String get allReturns => 'सारी आमदनी';
+
+  @override
+  String get pleaseSelectCrop => 'फसल चुनें';
+
+  @override
+  String get amountReceived => 'मिली रकम (₹)';
+
+  @override
+  String get enterValidAmount => 'सही रकम डालें';
+
+  @override
+  String get quantityOptional => 'मात्रा (वैकल्पिक)';
+
+  @override
+  String get enterValidQuantity => 'सही मात्रा डालें';
+
+  @override
+  String get noteOptional => 'नोट (वैकल्पिक)';
+
+  @override
+  String get addInvestment => 'लागत जोड़ें';
+
+  @override
+  String get saveInvestment => 'लागत सेव करें';
+
+  @override
+  String get investmentSaved => 'लागत सेव हो गई';
+
+  @override
+  String get removeInvestment => 'लागत हटाएँ';
+
+  @override
+  String get removeInvestmentTitle => 'यह लागत हटाएँ?';
+
+  @override
+  String removeInvestmentText(String description, String amount) {
+    return '$description, $amount: यह आपके रिकॉर्ड से हट जाएगी।';
+  }
+
+  @override
+  String get savedNotReloaded => 'सेव हो गया, लेकिन नई जानकारी लोड नहीं हो सकी';
+
+  @override
+  String get markAsPaid => 'चुकाया हुआ मानें';
+
+  @override
+  String get markAsUnpaid => 'बाकी मानें';
+
+  @override
+  String nothingInYear(String year) {
+    return '$year में कुछ दर्ज नहीं है।';
+  }
+
+  @override
+  String get spendingByCrop => 'फसल के हिसाब से खर्च';
+
+  @override
+  String get allInvestments => 'सारी लागत';
+
+  @override
+  String get noDescription => 'कोई विवरण नहीं';
+
+  @override
+  String get whatFor => 'किस लिए?';
+
+  @override
+  String get enterWhatFor => 'किस लिए था, यह लिखें';
+
+  @override
+  String get enterTheName => 'नाम डालें';
+
+  @override
+  String get expense => 'खर्च';
+
+  @override
+  String get worker => 'मज़दूर';
+
+  @override
+  String get workers => 'मज़दूर';
+
+  @override
+  String workersCount(int count) {
+    return 'मज़दूर ($count)';
+  }
+
+  @override
+  String workerNumber(int number) {
+    return 'मज़दूर $number';
+  }
+
+  @override
+  String removeWorker(int number) {
+    return 'मज़दूर $number हटाएँ';
+  }
+
+  @override
+  String get addWorker => 'मज़दूर जोड़ें';
+
+  @override
+  String get amountLabel => 'रकम (₹)';
+
+  @override
+  String get alreadyPaid => 'पहले ही चुका दिया';
+
+  @override
+  String get wage => 'मज़दूरी ₹';
+
+  @override
+  String get work => 'काम';
+
+  @override
+  String totalWages(String amount) {
+    return 'कुल मज़दूरी $amount';
+  }
+
+  @override
+  String nothingInYearHint(String year) {
+    return '$year में कुछ दर्ज नहीं है। अपना मुनाफ़ा देखने के लिए लागत और आमदनी जोड़ें।';
+  }
+
+  @override
+  String stillToPay(String amount) {
+    return '$amount चुकाना बाकी है';
+  }
+
+  @override
+  String betterThan(String amount, String year) {
+    return '$year से $amount बेहतर';
+  }
+
+  @override
+  String worseThan(String amount, String year) {
+    return '$year से $amount कम';
+  }
+
+  @override
+  String get allYears => 'सभी साल';
+
+  @override
+  String cropsByProfit(String period) {
+    return 'मुनाफ़े के हिसाब से फसलें, $period';
+  }
+
+  @override
+  String bestCrops(String period) {
+    return 'सबसे अच्छी फसलें, $period';
+  }
+
+  @override
+  String lowestCrops(String period) {
+    return 'सबसे कम मुनाफ़े वाली फसलें, $period';
+  }
+
+  @override
+  String get categoryAnnualVegetables => 'एक साल वाली सब्ज़ियाँ';
+
+  @override
+  String get categoryCereals => 'अनाज';
+
+  @override
+  String get categoryFibre => 'रेशे वाली फसलें';
+
+  @override
+  String get categoryFlowers => 'फूलों की फसलें';
+
+  @override
+  String get categoryFodder => 'चारा और हरी खाद';
+
+  @override
+  String get categoryForestry => 'वन और कृषि वानिकी';
+
+  @override
+  String get categoryFruits => 'फल';
+
+  @override
+  String get categoryMedicinal => 'औषधीय और सुगंधित पौधे';
+
+  @override
+  String get categoryOilSeeds => 'तिलहन';
+
+  @override
+  String get categoryCommercial => 'अन्य नकदी फसलें';
+
+  @override
+  String get categoryOthers => 'अन्य';
+
+  @override
+  String get categoryPerennialVegetables => 'बारहमासी सब्ज़ियाँ';
+
+  @override
+  String get categoryPlantation => 'बागान फसलें (फल और सब्ज़ी छोड़कर)';
+
+  @override
+  String get categoryPulses => 'दालें';
+
+  @override
+  String get categorySpices => 'मसाले';
+
+  @override
+  String get categorySugar => 'चीनी वाली फसलें';
 }

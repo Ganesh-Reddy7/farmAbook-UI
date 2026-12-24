@@ -217,6 +217,8 @@ class FakeFarmApi {
           return {
             'cropId': 'crop-$name',
             'cropName': name,
+            'cropDisplayName': cycles.firstWhere(
+                (c) => c['cropName'] == name)['cropDisplayName'],
             'totalInvestment': invested,
             'totalReturns': sum(mine, 'amount'),
             'totalProduction': sum(mine, 'quantity'),
@@ -374,8 +376,12 @@ class FakeFarmApi {
         return _json([{'id': 'cat1', 'name': 'Cereals'}]);
       case '/cropMetaData/crops':
         return _json([
-          {'id': 'crop-Rice', 'cropName': 'Rice'},
-          {'id': 'crop-Maize', 'cropName': 'Maize'},
+          for (final (name, telugu) in [('Rice', 'వరి'), ('Maize', 'మొక్కజొన్న')])
+            {
+              'id': 'crop-$name',
+              'cropName': name,
+              'vernacularName': query['stateCode'] == '36' ? telugu : name,
+            },
         ].where((c) => c['cropName']!
             .toLowerCase()
             .contains((query['search'] ?? '').toLowerCase())).toList());

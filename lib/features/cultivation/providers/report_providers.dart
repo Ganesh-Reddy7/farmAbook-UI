@@ -1,3 +1,4 @@
+import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,7 +8,10 @@ import 'crop_cycle_providers.dart';
 import 'crop_return_providers.dart';
 import 'investment_providers.dart';
 
-final reportServiceProvider = Provider((ref) => ReportService());
+final reportServiceProvider = Provider((ref) {
+  ref.watch(languageProvider); // crop names
+  return ReportService();
+});
 
 /// Every year the app lets the user pick, plus the one before for comparison.
 /// Shared by the dashboard cards and the charts.

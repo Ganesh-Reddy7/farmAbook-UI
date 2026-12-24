@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -60,10 +61,10 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
       0, (sum, worker) => sum + (parseAmount(worker.wage.text) ?? 0));
 
   String? _validateMoney(String? text) =>
-      parseAmount(text) == null ? 'Enter a valid amount' : null;
+      parseAmount(text) == null ? context.texts.enterValidAmount : null;
 
   String? _validateName(String? text) =>
-      text == null || text.trim().isEmpty ? 'Enter the name' : null;
+      text == null || text.trim().isEmpty ? context.texts.enterTheName : null;
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
@@ -81,7 +82,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
     if (!_formKey.currentState!.validate()) return;
     final cycleId = _cycleId;
     if (cycleId == null) {
-      showMessage(context, 'Please select the crop');
+      showMessage(context, context.texts.pleaseSelectCrop);
       return;
     }
 
@@ -131,7 +132,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Add investment',
+        title: Text(context.texts.addInvestment,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -153,16 +154,16 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
                 ),
                 gap,
                 AppTextField(
-                  label: 'What was it for?',
+                  label: context.texts.whatFor,
                   icon: Icons.notes,
                   controller: _description,
                   validator: (text) => text == null || text.trim().isEmpty
-                      ? 'Enter what it was for'
+                      ? context.texts.enterWhatFor
                       : null,
                 ),
                 gap,
                 AppTapField(
-                  label: 'Date',
+                  label: context.texts.date,
                   icon: Icons.calendar_today,
                   value: formatDate(_date),
                   onTap: _pickDate,
@@ -171,7 +172,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
                 if (_forWorkers) ..._workerFields() else ..._expenseFields(),
                 const SizedBox(height: 24),
                 AppSaveButton(
-                    label: 'Save investment',
+                    label: context.texts.saveInvestment,
                     saving: _saving,
                     onPressed: _save),
               ],
@@ -192,9 +193,9 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
         selectedForegroundColor: Colors.black87,
         side: BorderSide(color: colors.border),
       ),
-      segments: const [
-        ButtonSegment(value: false, label: Text('Expense')),
-        ButtonSegment(value: true, label: Text('Workers')),
+      segments: [
+        ButtonSegment(value: false, label: Text(context.texts.expense)),
+        ButtonSegment(value: true, label: Text(context.texts.workers)),
       ],
       selected: {_forWorkers},
       onSelectionChanged: (choice) =>
@@ -204,7 +205,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
 
   List<Widget> _expenseFields() => [
         AppTextField(
-          label: 'Amount (₹)',
+          label: context.texts.amountLabel,
           icon: Icons.currency_rupee,
           controller: _amount,
           decimal: true,
@@ -213,7 +214,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           activeThumbColor: Colors.green,
-          title: Text('Already paid',
+          title: Text(context.texts.alreadyPaid,
               style: TextStyle(
                   fontSize: 15, color: appColorsOf(context).primaryText)),
           value: _paid,
@@ -232,13 +233,13 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
             children: [
               Row(children: [
                 Expanded(
-                  child: Text('Worker ${index + 1}',
+                  child: Text(context.texts.workerNumber(index + 1),
                       style: TextStyle(
                           fontSize: 13, color: colors.secondaryText)),
                 ),
                 if (_workers.length > 1)
                   IconButton(
-                    tooltip: 'Remove worker ${index + 1}',
+                    tooltip: context.texts.removeWorker(index + 1),
                     icon: Icon(Icons.close,
                         size: 18, color: colors.secondaryText),
                     onPressed: () => _removeWorker(worker),
@@ -246,7 +247,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
               ]),
               const SizedBox(height: 8),
               AppTextField(
-                label: 'Name',
+                label: context.texts.name,
                 icon: Icons.person_outline,
                 controller: worker.name,
                 validator: _validateName,
@@ -255,7 +256,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Wage (₹)',
+                    label: context.texts.wage,
                     icon: Icons.currency_rupee,
                     controller: worker.wage,
                     decimal: true,
@@ -265,7 +266,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: AppTextField(
-                    label: 'Work',
+                    label: context.texts.work,
                     icon: Icons.work_outline,
                     controller: worker.role,
                   ),
@@ -280,7 +281,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
             listenable:
                 Listenable.merge([for (final worker in _workers) worker.wage]),
             builder: (context, _) => Text(
-                'Total wages ${formatMoney(_totalWages)}',
+                context.texts.totalWages(formatMoney(_totalWages)),
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -290,7 +291,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
         TextButton.icon(
           onPressed: () => setState(() => _workers.add(_WorkerFields())),
           icon: Icon(Icons.add, color: colors.accent),
-          label: Text('Add worker', style: TextStyle(color: colors.accent)),
+          label: Text(context.texts.addWorker, style: TextStyle(color: colors.accent)),
         ),
       ]),
     ];

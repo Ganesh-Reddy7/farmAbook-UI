@@ -1,3 +1,5 @@
+import 'crop_name.dart';
+
 /// Totals of one year (April to March).
 class YearReport {
   const YearReport({
@@ -54,7 +56,7 @@ class CropProfit {
     double number(String key) => (json[key] as num).toDouble();
     return CropProfit(
       cropId: json['cropId'],
-      cropName: json['cropName'],
+      cropName: cropNameFrom(json['cropName'], json['cropDisplayName']),
       investment: number('totalInvestment'),
       returns: number('totalReturns'),
       quantity: number('totalProduction'),

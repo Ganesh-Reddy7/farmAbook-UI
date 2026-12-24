@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/cultivation/providers/dashboard_year_provider.dart';
 import 'package:farmabook/features/cultivation/providers/report_providers.dart';
@@ -57,11 +58,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
           indicatorColor: colors.accent,
           dividerColor: colors.border,
           labelPadding: EdgeInsets.zero,
-          tabs: const [
-            Tab(text: 'Summary'),
-            Tab(text: 'Investments'),
-            Tab(text: 'Returns'),
-            Tab(text: 'Crops'),
+          tabs: [
+            Tab(text: context.texts.summary),
+            Tab(text: context.texts.investments),
+            Tab(text: context.texts.returns),
+            Tab(text: context.texts.crops),
           ],
         ),
         Expanded(

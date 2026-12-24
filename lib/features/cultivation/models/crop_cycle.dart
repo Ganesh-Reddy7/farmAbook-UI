@@ -1,12 +1,22 @@
-enum Season {
-  kharif('KHARIF', 'Kharif'),
-  rabi('RABI', 'Rabi'),
-  summer('SUMMER', 'Summer'),
-  yearly('YEARLY', 'Year-round');
+import 'package:farmabook/core/l10n/texts.dart';
 
-  const Season(this.code, this.label);
+import 'crop_name.dart';
+
+enum Season {
+  kharif('KHARIF'),
+  rabi('RABI'),
+  summer('SUMMER'),
+  yearly('YEARLY');
+
+  const Season(this.code);
   final String code;
-  final String label;
+
+  String label(AppTexts texts) => switch (this) {
+        kharif => texts.seasonKharif,
+        rabi => texts.seasonRabi,
+        summer => texts.seasonSummer,
+        yearly => texts.seasonYearly,
+      };
 
   static Season fromCode(String code) =>
       values.firstWhere((season) => season.code == code);
@@ -57,7 +67,7 @@ class CropCycle {
 
   factory CropCycle.fromJson(Map<String, dynamic> json) {
     double? number(String key) => (json[key] as num?)?.toDouble();
-    final String name = json['cropName'] ?? 'Unknown crop';
+    final name = cropNameFrom(json['cropName'], json['cropDisplayName']);
     final String? local = json['cropDisplayName'];
     return CropCycle(
       id: json['cycleId'],

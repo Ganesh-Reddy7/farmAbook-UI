@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -47,7 +48,7 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
         SlideFromRightRoute(page: AddInvestmentScreen(year: _year)));
     if (date == null || !mounted) return;
     ref.read(dashboardYearProvider.notifier).state = financialYearOf(date);
-    showMessage(context, 'Investment saved');
+    showMessage(context, context.texts.investmentSaved);
   }
 
   void _open(Investment investment) => Navigator.of(context).push(
@@ -63,7 +64,7 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
       backgroundColor: colors.card,
       floatingActionButton: FloatingActionButton(
         heroTag: 'add-investment',
-        tooltip: 'Add investment',
+        tooltip: context.texts.addInvestment,
         backgroundColor: colors.accent,
         onPressed: _add,
         child: const Icon(Icons.add, color: Colors.black87),
@@ -85,7 +86,7 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
                 StateMessage(
                   icon: Icons.cloud_off,
                   message: apiErrorText(error),
-                  actionLabel: 'Try again',
+                  actionLabel: context.texts.tryAgain,
                   onAction: _refresh,
                 ),
               ],
@@ -102,8 +103,8 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
       return [
         StateMessage(
           icon: Icons.account_balance_wallet_outlined,
-          message: 'Nothing recorded for ${financialYearLabel(_year)}.',
-          actionLabel: 'Add investment',
+          message: context.texts.nothingInYear(financialYearLabel(_year)),
+          actionLabel: context.texts.addInvestment,
           onAction: _add,
         ),
       ];
@@ -114,17 +115,17 @@ class _InvestmentsScreenState extends ConsumerState<InvestmentsScreen>
     final unpaid = investments.fold<double>(0, (sum, i) => sum + i.unpaid);
     return [
       MoneyFigures(figures: [
-        ('Total', formatMoney(total), Colors.orange),
-        ('Paid', formatMoney(total - unpaid), Colors.green),
-        ('Unpaid', formatMoney(unpaid), Colors.redAccent),
+        (context.texts.total, formatMoney(total), Colors.orange),
+        (context.texts.paid, formatMoney(total - unpaid), Colors.green),
+        (context.texts.unpaid, formatMoney(unpaid), Colors.redAccent),
       ]),
       const YearlyChart(showReturns: false),
       CropShares(
-        title: 'Spending by crop',
+        title: context.texts.spendingByCrop,
         color: Colors.orange,
         amounts: [for (final i in investments) (i.cropName, i.amount)],
       ),
-      const SectionTitle('All investments'),
+      SectionTitle(context.texts.allInvestments),
       for (final investment in newestFirst)
         _InvestmentCard(
           investment: investment,

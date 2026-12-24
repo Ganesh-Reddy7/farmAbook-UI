@@ -27,7 +27,7 @@ The app is moving to a feature-first layout. `features/loan` and `features/tract
 - `features/cultivation` (crop cycles, investments, workers, returns, summary) replaces `lib/screens/dashboard/` and its services and models. Those are unused; do not extend them.
 - After any change to investments, payments or returns call `refreshMoney(ref)`, which updates every tab and the dashboard cards.
 - The year runs April to March. Use `financialYearOf`; do not hardcode the months.
-- Texts the user sees go into `lib/l10n/app_en.arb`, `app_te.arb` and `app_hi.arb`; then run `flutter gen-l10n`. Use `context.texts` in widgets and `appTexts` elsewhere. Values sent to the backend stay in English. Dashboard, Loan and Tractor tabs are not translated yet.
+- Texts the user sees go into `lib/l10n/app_en.arb`, `app_te.arb` and `app_hi.arb`; then run `flutter gen-l10n`. Use `context.texts` in widgets and `appTexts` elsewhere. Values sent to the backend stay in English. Loan and Tractor tabs are not translated yet. Read crop names with `cropNameFrom`.
 - Not moved yet: `lib/screens/`, `lib/services/`, `lib/models/`. Move one feature at a time, with tests.
 - New services call `ApiClient`. Do not use `http`, `dotenv` or the login keys in SharedPreferences directly.
 - Use snake_case file names and `package:farmabook/...` imports across folders.

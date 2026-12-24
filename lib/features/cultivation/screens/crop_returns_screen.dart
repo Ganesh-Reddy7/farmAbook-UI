@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -46,22 +47,22 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
         SlideFromRightRoute(page: AddCropReturnScreen(year: _year)));
     if (date == null || !mounted) return;
     ref.read(dashboardYearProvider.notifier).state = financialYearOf(date);
-    showMessage(context, 'Return saved');
+    showMessage(context, context.texts.returnSaved);
   }
 
   Future<void> _delete(CropReturn entry) async {
     final agreed = await confirm(
       context,
-      title: 'Remove this return?',
-      message: '${entry.cropName}, ${formatMoney(entry.amount)} on '
-          '${formatDate(entry.date)}, will be removed from your records.',
-      confirmLabel: 'Remove',
+      title: context.texts.removeReturnTitle,
+      message: context.texts.removeReturnText(entry.cropName,
+          formatMoney(entry.amount), formatDate(entry.date)),
+      confirmLabel: context.texts.remove,
     );
     if (!agreed) return;
     try {
       await ref.read(cropReturnServiceProvider).delete(entry.id);
       refreshMoney(ref);
-      if (mounted) showMessage(context, 'Return removed');
+      if (mounted) showMessage(context, context.texts.returnRemoved);
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
     }
@@ -76,7 +77,7 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
       backgroundColor: colors.card,
       floatingActionButton: FloatingActionButton(
         heroTag: 'add-crop-return',
-        tooltip: 'Add return',
+        tooltip: context.texts.addReturn,
         backgroundColor: colors.accent,
         onPressed: _add,
         child: const Icon(Icons.add, color: Colors.black87),
@@ -98,7 +99,7 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
                     StateMessage(
                       icon: Icons.cloud_off,
                       message: apiErrorText(error),
-                      actionLabel: 'Try again',
+                      actionLabel: context.texts.tryAgain,
                       onAction: _refresh,
                     ),
                   ],
@@ -115,8 +116,8 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
       return [
         StateMessage(
           icon: Icons.payments_outlined,
-          message: 'No returns recorded for ${financialYearLabel(_year)}.',
-          actionLabel: 'Add return',
+          message: context.texts.noReturnsInYear(financialYearLabel(_year)),
+          actionLabel: context.texts.addReturn,
           onAction: _add,
         ),
       ];
@@ -125,16 +126,16 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
     final quantity = returns.fold<double>(0, (sum, r) => sum + r.quantity);
     return [
       MoneyFigures(figures: [
-        ('Received', formatMoney(amount), Colors.green),
-        ('Quantity', formatNumber(quantity), appColorsOf(context).primaryText),
+        (context.texts.received, formatMoney(amount), Colors.green),
+        (context.texts.quantity, formatNumber(quantity), appColorsOf(context).primaryText),
       ]),
       const YearlyChart(showInvestment: false),
       CropShares(
-        title: 'Returns by crop',
+        title: context.texts.returnsByCrop,
         color: Colors.green,
         amounts: [for (final entry in returns) (entry.cropName, entry.amount)],
       ),
-      const SectionTitle('All returns'),
+      SectionTitle(context.texts.allReturns),
       for (final entry in [...returns]..sort((a, b) => b.date.compareTo(a.date)))
         _ReturnCard(entry: entry, onDelete: () => _delete(entry)),
     ];
@@ -168,10 +169,10 @@ class _ReturnCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                   [
-                    entry.season.label,
+                    entry.season.label(context.texts),
                     formatDate(entry.date),
                     if (entry.quantity > 0)
-                      'Quantity ${formatNumber(entry.quantity)}',
+                      context.texts.quantityValue(formatNumber(entry.quantity)),
                   ].join(' · '),
                   style: small),
               if (note != null && note.isNotEmpty) Text(note, style: small),
@@ -188,7 +189,7 @@ class _ReturnCard extends StatelessWidget {
                   color: Colors.green)),
         ),
         IconButton(
-          tooltip: 'Remove return',
+          tooltip: context.texts.removeReturn,
           icon: Icon(Icons.delete_outline, color: colors.secondaryText),
           onPressed: onDelete,
         ),

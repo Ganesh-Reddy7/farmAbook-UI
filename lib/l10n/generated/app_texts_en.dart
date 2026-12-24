@@ -1032,4 +1032,458 @@ class AppTextsEn extends AppTexts {
   @override
   String get helpShareA =>
       'Open Profile, Reports, choose the year and tap Share statement. You can share a PDF, send it on WhatsApp or copy the text.';
+
+  @override
+  String errorWithRetry(String error) {
+    return '$error · Tap to retry';
+  }
+
+  @override
+  String get noData => 'No data to display';
+
+  @override
+  String get noDataHint => 'Data will appear once available.';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get unpaid => 'Unpaid';
+
+  @override
+  String amountUnpaid(String amount) {
+    return '$amount unpaid';
+  }
+
+  @override
+  String get investments => 'Investments';
+
+  @override
+  String get profitOrLoss => 'Profit/Loss';
+
+  @override
+  String get profitOrLossPercent => 'Profit/Loss %';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String quantityValue(String value) {
+    return 'Quantity $value';
+  }
+
+  @override
+  String investedAmount(String amount) {
+    return 'Invested $amount';
+  }
+
+  @override
+  String returnsAmount(String amount) {
+    return 'Returns $amount';
+  }
+
+  @override
+  String get seasonKharif => 'Kharif';
+
+  @override
+  String get seasonRabi => 'Rabi';
+
+  @override
+  String get seasonSummer => 'Summer';
+
+  @override
+  String get seasonYearly => 'Year-round';
+
+  @override
+  String get crop => 'Crop';
+
+  @override
+  String get cropYear => 'Crop year';
+
+  @override
+  String get unknownCrop => 'Unknown crop';
+
+  @override
+  String get noCrop => 'No crop';
+
+  @override
+  String get addCrop => 'Add crop';
+
+  @override
+  String get saveCrop => 'Save crop';
+
+  @override
+  String get removeCrop => 'Remove crop';
+
+  @override
+  String get cropRemoved => 'Crop removed';
+
+  @override
+  String get cropSaved => 'Crop saved';
+
+  @override
+  String get cropSavedTooLarge =>
+      'Crop saved. The crops on this land now add up to more than its size.';
+
+  @override
+  String removeCropTitle(String crop) {
+    return 'Remove $crop?';
+  }
+
+  @override
+  String removeCropText(String season, String year) {
+    return 'It will be removed from $season $year. Money already recorded for it stays in your investments and returns.';
+  }
+
+  @override
+  String noCropsInYear(String year) {
+    return 'No crops recorded for $year.';
+  }
+
+  @override
+  String noSeasonCropsInYear(String season, String year) {
+    return 'No $season crops recorded for $year.';
+  }
+
+  @override
+  String cropCountAndArea(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count crops',
+      one: '1 crop',
+    );
+    return '$_temp0 · $acres acres';
+  }
+
+  @override
+  String get landNotInList => 'Land no longer in your list';
+
+  @override
+  String sownOn(String date) {
+    return 'Sown $date';
+  }
+
+  @override
+  String alreadyRecorded(String crop, String season, String year) {
+    return '$crop is already recorded here for $season $year. Saving replaces its area and dates.';
+  }
+
+  @override
+  String onlyAcresFree(String acres) {
+    return 'Only $acres acres are free on this land. Continue if you grow crops together.';
+  }
+
+  @override
+  String get replaceCropTitle => 'Replace this crop?';
+
+  @override
+  String get notEnoughLand => 'Not enough free land';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get saveAnyway => 'Save anyway';
+
+  @override
+  String get selectLand => 'Please select the land';
+
+  @override
+  String get chooseCropFirst => 'Please choose a crop';
+
+  @override
+  String get harvestAfterSowing => 'Harvest date must be after the sowing date';
+
+  @override
+  String get addLandFirst => 'Add your land first, then record crops on it.';
+
+  @override
+  String get land => 'Land';
+
+  @override
+  String get season => 'Season';
+
+  @override
+  String get areaInAcres => 'Area in acres';
+
+  @override
+  String get sowingDateOptional => 'Sowing date (optional)';
+
+  @override
+  String get harvestDateOptional => 'Expected harvest (optional)';
+
+  @override
+  String get freeLandFailed => 'Could not check how much land is free';
+
+  @override
+  String get freeLandChecking => 'Checking free land…';
+
+  @override
+  String get landSizeUnknown => 'The size of this land in acres is unknown';
+
+  @override
+  String freeLand(String free, String total) {
+    return '$free of $total acres free this season';
+  }
+
+  @override
+  String get chooseCrop => 'Choose crop';
+
+  @override
+  String get searchCrops => 'Search crops';
+
+  @override
+  String get noCropsFound => 'No crops found.';
+
+  @override
+  String get addReturn => 'Add return';
+
+  @override
+  String get saveReturn => 'Save return';
+
+  @override
+  String get returnSaved => 'Return saved';
+
+  @override
+  String get removeReturn => 'Remove return';
+
+  @override
+  String get removeReturnTitle => 'Remove this return?';
+
+  @override
+  String removeReturnText(String crop, String amount, String date) {
+    return '$crop, $amount on $date, will be removed from your records.';
+  }
+
+  @override
+  String get returnRemoved => 'Return removed';
+
+  @override
+  String noReturnsInYear(String year) {
+    return 'No returns recorded for $year.';
+  }
+
+  @override
+  String get received => 'Received';
+
+  @override
+  String get returnsByCrop => 'Returns by crop';
+
+  @override
+  String get allReturns => 'All returns';
+
+  @override
+  String get pleaseSelectCrop => 'Please select the crop';
+
+  @override
+  String get amountReceived => 'Amount received (₹)';
+
+  @override
+  String get enterValidAmount => 'Enter a valid amount';
+
+  @override
+  String get quantityOptional => 'Quantity (optional)';
+
+  @override
+  String get enterValidQuantity => 'Enter a valid quantity';
+
+  @override
+  String get noteOptional => 'Note (optional)';
+
+  @override
+  String get addInvestment => 'Add investment';
+
+  @override
+  String get saveInvestment => 'Save investment';
+
+  @override
+  String get investmentSaved => 'Investment saved';
+
+  @override
+  String get removeInvestment => 'Remove investment';
+
+  @override
+  String get removeInvestmentTitle => 'Remove this investment?';
+
+  @override
+  String removeInvestmentText(String description, String amount) {
+    return '$description, $amount, will be removed from your records.';
+  }
+
+  @override
+  String get savedNotReloaded =>
+      'Saved, but the latest details could not be loaded';
+
+  @override
+  String get markAsPaid => 'Mark as paid';
+
+  @override
+  String get markAsUnpaid => 'Mark as unpaid';
+
+  @override
+  String nothingInYear(String year) {
+    return 'Nothing recorded for $year.';
+  }
+
+  @override
+  String get spendingByCrop => 'Spending by crop';
+
+  @override
+  String get allInvestments => 'All investments';
+
+  @override
+  String get noDescription => 'No description';
+
+  @override
+  String get whatFor => 'What was it for?';
+
+  @override
+  String get enterWhatFor => 'Enter what it was for';
+
+  @override
+  String get enterTheName => 'Enter the name';
+
+  @override
+  String get expense => 'Expense';
+
+  @override
+  String get worker => 'Worker';
+
+  @override
+  String get workers => 'Workers';
+
+  @override
+  String workersCount(int count) {
+    return 'Workers ($count)';
+  }
+
+  @override
+  String workerNumber(int number) {
+    return 'Worker $number';
+  }
+
+  @override
+  String removeWorker(int number) {
+    return 'Remove worker $number';
+  }
+
+  @override
+  String get addWorker => 'Add worker';
+
+  @override
+  String get amountLabel => 'Amount (₹)';
+
+  @override
+  String get alreadyPaid => 'Already paid';
+
+  @override
+  String get wage => 'Wage (₹)';
+
+  @override
+  String get work => 'Work';
+
+  @override
+  String totalWages(String amount) {
+    return 'Total wages $amount';
+  }
+
+  @override
+  String nothingInYearHint(String year) {
+    return 'Nothing recorded for $year. Add investments and returns to see your profit.';
+  }
+
+  @override
+  String stillToPay(String amount) {
+    return '$amount still to pay';
+  }
+
+  @override
+  String betterThan(String amount, String year) {
+    return '$amount better than $year';
+  }
+
+  @override
+  String worseThan(String amount, String year) {
+    return '$amount worse than $year';
+  }
+
+  @override
+  String get allYears => 'all years';
+
+  @override
+  String cropsByProfit(String period) {
+    return 'Crops by profit, $period';
+  }
+
+  @override
+  String bestCrops(String period) {
+    return 'Best crops, $period';
+  }
+
+  @override
+  String lowestCrops(String period) {
+    return 'Lowest crops, $period';
+  }
+
+  @override
+  String get categoryAnnualVegetables => 'Annual Vegetables';
+
+  @override
+  String get categoryCereals => 'Cereals';
+
+  @override
+  String get categoryFibre => 'Fibre Crops';
+
+  @override
+  String get categoryFlowers => 'Floriculture Crops';
+
+  @override
+  String get categoryFodder => 'Fodder, Forage & Green Manures';
+
+  @override
+  String get categoryForestry => 'Forestry and Agro-forestry';
+
+  @override
+  String get categoryFruits => 'Fruits';
+
+  @override
+  String get categoryMedicinal => 'Medicinal and Aromatic Plants';
+
+  @override
+  String get categoryOilSeeds => 'Oil Seeds';
+
+  @override
+  String get categoryCommercial => 'Other Commercial Crops';
+
+  @override
+  String get categoryOthers => 'Others';
+
+  @override
+  String get categoryPerennialVegetables => 'Perennial Vegetables';
+
+  @override
+  String get categoryPlantation =>
+      'Plantation Crops other than fruits and vegetables';
+
+  @override
+  String get categoryPulses => 'Pulses';
+
+  @override
+  String get categorySpices => 'Spices & Condiments';
+
+  @override
+  String get categorySugar => 'Sugar Crops';
 }

@@ -1,4 +1,5 @@
 import 'crop_cycle.dart';
+import 'crop_name.dart';
 
 /// Money earned from a crop cycle, with the quantity sold.
 class CropReturn {
@@ -28,7 +29,7 @@ class CropReturn {
         amount: (json['amount'] as num).toDouble(),
         quantity: (json['quantity'] as num?)?.toDouble() ?? 0,
         description: json['description'],
-        cropName: json['cropName'] ?? 'Unknown crop',
+        cropName: cropNameFrom(json['cropName'], json['cropDisplayName']),
         season: Season.fromCode(json['season']),
       );
 }

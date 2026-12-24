@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
@@ -24,14 +25,14 @@ class DashboardYearButton extends ConsumerWidget {
     final year = ref.watch(dashboardYearProvider);
     return Semantics(
       button: true,
-      label: 'Year',
+      label: context.texts.year,
       child: SurfaceCard(
         padding: const EdgeInsets.fromLTRB(12, 11, 6, 11),
         gap: 8,
         onTap: () async {
           final picked = await CommonBottomSheetSelector.show<int>(
             context: context,
-            title: 'Select year',
+            title: context.texts.selectYear,
             items: cropYears(),
             displayText: financialYearLabel,
             backgroundColor: colors.card,

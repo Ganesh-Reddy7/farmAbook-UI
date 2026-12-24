@@ -523,5 +523,370 @@
   "helpJobQ": "What is a tractor job?",
   "helpJobA": "Work planned for later. Open the clock button on the Tractor tab to add, start and end jobs. Add a return as well to record the money you earned.",
   "helpShareQ": "How do I share my accounts?",
-  "helpShareA": "Open Profile, Reports, choose the year and tap Share statement. You can share a PDF, send it on WhatsApp or copy the text."
+  "helpShareA": "Open Profile, Reports, choose the year and tap Share statement. You can share a PDF, send it on WhatsApp or copy the text.",
+  "errorWithRetry": "{error} · Tap to retry",
+  "@errorWithRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noData": "No data to display",
+  "noDataHint": "Data will appear once available.",
+  "year": "Year",
+  "date": "Date",
+  "all": "All",
+  "total": "Total",
+  "paid": "Paid",
+  "unpaid": "Unpaid",
+  "amountUnpaid": "{amount} unpaid",
+  "@amountUnpaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investments": "Investments",
+  "profitOrLoss": "Profit/Loss",
+  "profitOrLossPercent": "Profit/Loss %",
+  "quantity": "Quantity",
+  "quantityValue": "Quantity {value}",
+  "@quantityValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "investedAmount": "Invested {amount}",
+  "@investedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "returnsAmount": "Returns {amount}",
+  "@returnsAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonKharif": "Kharif",
+  "seasonRabi": "Rabi",
+  "seasonSummer": "Summer",
+  "seasonYearly": "Year-round",
+  "crop": "Crop",
+  "cropYear": "Crop year",
+  "unknownCrop": "Unknown crop",
+  "noCrop": "No crop",
+  "addCrop": "Add crop",
+  "saveCrop": "Save crop",
+  "removeCrop": "Remove crop",
+  "cropRemoved": "Crop removed",
+  "cropSaved": "Crop saved",
+  "cropSavedTooLarge": "Crop saved. The crops on this land now add up to more than its size.",
+  "removeCropTitle": "Remove {crop}?",
+  "@removeCropTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "removeCropText": "It will be removed from {season} {year}. Money already recorded for it stays in your investments and returns.",
+  "@removeCropText": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "noCropsInYear": "No crops recorded for {year}.",
+  "@noCropsInYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "noSeasonCropsInYear": "No {season} crops recorded for {year}.",
+  "@noSeasonCropsInYear": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "cropCountAndArea": "{count, plural, =1{1 crop} other{{count} crops}} · {acres} acres",
+  "@cropCountAndArea": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "landNotInList": "Land no longer in your list",
+  "sownOn": "Sown {date}",
+  "@sownOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyRecorded": "{crop} is already recorded here for {season} {year}. Saving replaces its area and dates.",
+  "@alreadyRecorded": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "season": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "onlyAcresFree": "Only {acres} acres are free on this land. Continue if you grow crops together.",
+  "@onlyAcresFree": {
+    "placeholders": {
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceCropTitle": "Replace this crop?",
+  "notEnoughLand": "Not enough free land",
+  "replace": "Replace",
+  "saveAnyway": "Save anyway",
+  "selectLand": "Please select the land",
+  "chooseCropFirst": "Please choose a crop",
+  "harvestAfterSowing": "Harvest date must be after the sowing date",
+  "addLandFirst": "Add your land first, then record crops on it.",
+  "land": "Land",
+  "season": "Season",
+  "areaInAcres": "Area in acres",
+  "sowingDateOptional": "Sowing date (optional)",
+  "harvestDateOptional": "Expected harvest (optional)",
+  "freeLandFailed": "Could not check how much land is free",
+  "freeLandChecking": "Checking free land…",
+  "landSizeUnknown": "The size of this land in acres is unknown",
+  "freeLand": "{free} of {total} acres free this season",
+  "@freeLand": {
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseCrop": "Choose crop",
+  "searchCrops": "Search crops",
+  "noCropsFound": "No crops found.",
+  "addReturn": "Add return",
+  "saveReturn": "Save return",
+  "returnSaved": "Return saved",
+  "removeReturn": "Remove return",
+  "removeReturnTitle": "Remove this return?",
+  "removeReturnText": "{crop}, {amount} on {date}, will be removed from your records.",
+  "@removeReturnText": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnRemoved": "Return removed",
+  "noReturnsInYear": "No returns recorded for {year}.",
+  "@noReturnsInYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "received": "Received",
+  "returnsByCrop": "Returns by crop",
+  "allReturns": "All returns",
+  "pleaseSelectCrop": "Please select the crop",
+  "amountReceived": "Amount received (₹)",
+  "enterValidAmount": "Enter a valid amount",
+  "quantityOptional": "Quantity (optional)",
+  "enterValidQuantity": "Enter a valid quantity",
+  "noteOptional": "Note (optional)",
+  "addInvestment": "Add investment",
+  "saveInvestment": "Save investment",
+  "investmentSaved": "Investment saved",
+  "removeInvestment": "Remove investment",
+  "removeInvestmentTitle": "Remove this investment?",
+  "removeInvestmentText": "{description}, {amount}, will be removed from your records.",
+  "@removeInvestmentText": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savedNotReloaded": "Saved, but the latest details could not be loaded",
+  "markAsPaid": "Mark as paid",
+  "markAsUnpaid": "Mark as unpaid",
+  "nothingInYear": "Nothing recorded for {year}.",
+  "@nothingInYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingByCrop": "Spending by crop",
+  "allInvestments": "All investments",
+  "noDescription": "No description",
+  "whatFor": "What was it for?",
+  "enterWhatFor": "Enter what it was for",
+  "enterTheName": "Enter the name",
+  "expense": "Expense",
+  "worker": "Worker",
+  "workers": "Workers",
+  "workersCount": "Workers ({count})",
+  "@workersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workerNumber": "Worker {number}",
+  "@workerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "removeWorker": "Remove worker {number}",
+  "@removeWorker": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addWorker": "Add worker",
+  "amountLabel": "Amount (₹)",
+  "alreadyPaid": "Already paid",
+  "wage": "Wage (₹)",
+  "work": "Work",
+  "totalWages": "Total wages {amount}",
+  "@totalWages": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingInYearHint": "Nothing recorded for {year}. Add investments and returns to see your profit.",
+  "@nothingInYearHint": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "stillToPay": "{amount} still to pay",
+  "@stillToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "betterThan": "{amount} better than {year}",
+  "@betterThan": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "worseThan": "{amount} worse than {year}",
+  "@worseThan": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "allYears": "all years",
+  "cropsByProfit": "Crops by profit, {period}",
+  "@cropsByProfit": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "bestCrops": "Best crops, {period}",
+  "@bestCrops": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "lowestCrops": "Lowest crops, {period}",
+  "@lowestCrops": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryAnnualVegetables": "Annual Vegetables",
+  "categoryCereals": "Cereals",
+  "categoryFibre": "Fibre Crops",
+  "categoryFlowers": "Floriculture Crops",
+  "categoryFodder": "Fodder, Forage & Green Manures",
+  "categoryForestry": "Forestry and Agro-forestry",
+  "categoryFruits": "Fruits",
+  "categoryMedicinal": "Medicinal and Aromatic Plants",
+  "categoryOilSeeds": "Oil Seeds",
+  "categoryCommercial": "Other Commercial Crops",
+  "categoryOthers": "Others",
+  "categoryPerennialVegetables": "Perennial Vegetables",
+  "categoryPlantation": "Plantation Crops other than fruits and vegetables",
+  "categoryPulses": "Pulses",
+  "categorySpices": "Spices & Condiments",
+  "categorySugar": "Sugar Crops"
 }

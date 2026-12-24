@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -78,7 +79,7 @@ class _SelectCropScreenState extends ConsumerState<SelectCropScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           iconTheme: IconThemeData(color: colors.primaryText),
-          title: Text(browsing ? _category!.name : 'Choose crop',
+          title: Text(browsing ? _category!.label(context.texts) : context.texts.chooseCrop,
               style: TextStyle(
                   color: colors.primaryText,
                   fontWeight: FontWeight.bold,
@@ -93,7 +94,7 @@ class _SelectCropScreenState extends ConsumerState<SelectCropScreen> {
                 onChanged: _onSearchChanged,
                 style: TextStyle(color: colors.primaryText, fontSize: 15),
                 decoration:
-                    appInputDecoration(colors, 'Search crops', Icons.search),
+                    appInputDecoration(colors, context.texts.searchCrops, Icons.search),
               ),
             ),
             Expanded(
@@ -108,16 +109,16 @@ class _SelectCropScreenState extends ConsumerState<SelectCropScreen> {
                       child: StateMessage(
                         icon: Icons.cloud_off,
                         message: apiErrorText(snapshot.error!),
-                        actionLabel: 'Try again',
+                        actionLabel: context.texts.tryAgain,
                         onAction: _reload,
                       ),
                     );
                   }
                   final items = snapshot.data!;
                   if (items.isEmpty) {
-                    return const SingleChildScrollView(
+                    return SingleChildScrollView(
                       child: StateMessage(
-                          icon: Icons.search_off, message: 'No crops found.'),
+                          icon: Icons.search_off, message: context.texts.noCropsFound),
                     );
                   }
                   return ListView.builder(
@@ -138,7 +139,7 @@ class _SelectCropScreenState extends ConsumerState<SelectCropScreen> {
     final style = TextStyle(color: colors.primaryText, fontSize: 15);
     if (item is CropCategory) {
       return ListTile(
-        title: Text(item.name, style: style),
+        title: Text(item.label(context.texts), style: style),
         trailing: Icon(Icons.chevron_right, color: colors.secondaryText),
         onTap: () => _open(item),
       );
