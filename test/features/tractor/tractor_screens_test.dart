@@ -64,6 +64,10 @@ void main() {
       await open(tester, 'Summary');
       expect(find.text('₹1,38,000'), findsOneWidget);
       expect(find.text('₹3,800'), findsOneWidget);
+      // The cards open their tab
+      await tap(tester, find.text('Total Expenses').first);
+      expect(find.text('All-Time Expenses'), findsOneWidget);
+      await tap(tester, find.widgetWithText(Tab, 'Summary'));
       final years = api.requests
           .where((r) => r.url.path.endsWith('yearly-stats'))
           .map((r) => r.url.queryParameters['endYear']);
