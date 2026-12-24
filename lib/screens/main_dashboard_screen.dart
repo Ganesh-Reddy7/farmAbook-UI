@@ -1,4 +1,5 @@
 import 'package:farmabook/screens/userProfile/profile_screen.dart';
+import 'package:farmabook/core/widgets/app_header.dart';
 import 'package:flutter/material.dart';
 import '../models/user.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -28,6 +29,7 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
 
   void _loadUser() async {
     User? user = await SessionManager.getUser();
+    if (!mounted) return;
     setState(() {
       _user = user;
       _screens = [
@@ -59,7 +61,6 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
-    final Color primaryText = isDark ? Colors.white : Colors.black87;
     final Color secondaryText = isDark ? Colors.grey.shade300 : Colors.grey.shade700;
     final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
 
@@ -69,66 +70,10 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: accent,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          padding: const EdgeInsets.all(6),
-                          child: Icon(Icons.eco, color: scaffoldBg, size: 22),
-                        ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "FarmAbook",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: primaryText,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                "Welcome back${_user != null ? ', ${_user!.username}' : ''}!",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: secondaryText,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(Icons.brightness_6, color: primaryText.withOpacity(0.9)),
-                        onPressed: widget.onToggleTheme,
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.person, color: primaryText.withOpacity(0.9)),
-                        onPressed: _navigateToProfile,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+            AppHeader(
+              userName: _user?.username,
+              onToggleTheme: widget.onToggleTheme,
+              onOpenProfile: _navigateToProfile,
             ),
             Expanded(
               child: _screens.isNotEmpty ? _screens[_selectedIndex] : const Center(child: CircularProgressIndicator()),
