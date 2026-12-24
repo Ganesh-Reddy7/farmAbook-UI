@@ -24,7 +24,7 @@ class CompleteProfileScreen extends StatefulWidget {
 }
 
 class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
-  // ─── Theme (matches AuthScreen) ─────────────────────────────────────────────
+  // ─── Theme (matches AuthColors) ─────────────────────────────────────────────
   static const _bg          = Color(0xFF081712);
   static const _surface     = Color(0xFF0D1F16);
   static const _green       = Color(0xFF7CB950);

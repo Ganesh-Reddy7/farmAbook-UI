@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:farmabook/screens/auth_screen.dart';
+import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -79,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
     bool isValid = await checkTokenValidity();
     _nextScreen = isValid
         ? MainDashboardScreen(onToggleTheme: widget.toggleTheme)
-        : AuthScreen(toggleTheme: widget.toggleTheme);
+        : LoginScreen(toggleTheme: widget.toggleTheme);
 
     Timer(const Duration(milliseconds: 3000), () {
       if (!mounted) return;

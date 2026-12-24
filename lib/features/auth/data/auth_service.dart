@@ -2,8 +2,8 @@ import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/core/session/session_manager.dart';
 
-import '../models/RoleType.dart';
-import '../models/user.dart';
+import 'package:farmabook/features/auth/models/role_type.dart';
+import 'package:farmabook/models/user.dart';
 
 class AuthService {
   AuthService({this.api = const ApiClient()});

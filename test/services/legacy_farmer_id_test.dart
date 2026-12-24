@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:farmabook/features/loan/data/interest_service.dart';
 import 'package:farmabook/features/tractor/data/tractor_repository.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
-import 'package:farmabook/services/auth_service.dart';
+import 'package:farmabook/features/auth/data/auth_service.dart';
 import 'package:farmabook/features/loan/data/loan_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';

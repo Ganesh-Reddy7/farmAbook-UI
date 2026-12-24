@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/user.dart';
 import 'package:farmabook/core/session/session_manager.dart';
-import '../auth_screen.dart';
+import 'package:farmabook/features/auth/screens/login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final User? user;
@@ -19,7 +19,7 @@ class ProfileScreen extends StatelessWidget {
 
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
-        builder: (_) => AuthScreen(toggleTheme: onToggleTheme),
+        builder: (_) => LoginScreen(toggleTheme: onToggleTheme),
       ),
           (_) => false,
     );

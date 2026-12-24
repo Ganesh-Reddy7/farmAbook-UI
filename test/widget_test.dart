@@ -1,5 +1,5 @@
 import 'package:farmabook/main.dart';
-import 'package:farmabook/screens/auth_screen.dart';
+import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -17,6 +17,6 @@ void main() {
       await tester.pump(const Duration(seconds: 3)); // splash screen
       await tester.pumpAndSettle();
     }, () => MockClient((_) async => http.Response('[]', 200)));
-    expect(find.byType(AuthScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 }
