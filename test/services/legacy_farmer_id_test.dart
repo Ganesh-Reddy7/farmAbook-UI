@@ -71,18 +71,17 @@ void main() {
             return http.Response(jsonEncode({'result': true, 'response': []}), 200);
           }));
 
-  Future<bool> addLoan() => LoanService().addLentLoan(
+  Future<void> addLoan() => LoanService().addLoan(
         source: 'Test', amount: 100, interest: 2, startDate: DateTime(2026),
         maturityYears: 1, description: '', isGiven: true);
 
   test('loan requests use the numeric farmer id from login', () async {
     await withApi(42, () async {
       await LoanService().getLoansForFarmer();
-      await LoanService().getLentLoansForFarmer(isGiven: true);
-      expect(await addLoan(), isTrue);
+      await addLoan();
     });
     expect(requests.map((r) => r.url.path),
-        ['/api/loans/farmer/42', '/api/loans/farmer/42/type', '/api/loans']);
+        ['/api/loans/farmer/42', '/api/loans']);
     expect(jsonDecode(requests.last.body)['farmerId'], 42);
   });
 
@@ -108,8 +107,8 @@ void main() {
 
   test('a user without a farmer id sends no farmer requests', () async {
     await withApi(null, () async {
-      expect(await LoanService().getLoansForFarmer(), isEmpty);
-      expect(await addLoan(), isFalse);
+      await expectLater(LoanService().getLoansForFarmer(), throwsException);
+      await expectLater(addLoan(), throwsException);
       await expectLater(InterestService().clearHistory(), throwsException);
     });
     expect(requests, isEmpty);

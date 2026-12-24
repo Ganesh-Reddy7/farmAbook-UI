@@ -256,7 +256,11 @@ class _InterestCalculatorScreenState
             child: Text(
               label,
               style: TextStyle(
-                color: isSelected ? Colors.white : Colors.white70,
+                color: isSelected
+                    ? Colors.white
+                    : AppColors.fromTheme(
+                            Theme.of(context).brightness != Brightness.dark)
+                        .secondaryText,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -17,6 +17,8 @@ class FakeFarmApi {
   final investments = <Map<String, dynamic>>[];
   final workers = <Map<String, dynamic>>[];
   final returns = <Map<String, dynamic>>[];
+  final loans = <Map<String, dynamic>>[];
+  final loanPayments = <Map<String, dynamic>>[];
 
   /// Paths that currently fail, with the status and message to reply with.
   final failures = <String, (int, String)>{};
@@ -26,6 +28,12 @@ class FakeFarmApi {
     SharedPreferences.setMockInitialValues({
       'auth_token': 'abc',
       'token_expiry': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600,
+      'user_data': jsonEncode({
+        'id': 'uuid',
+        'username': 'Ramesh Kumar',
+        'phone': '9000000000',
+        'legacyFarmerId': 42,
+      }),
     });
   }
 
@@ -222,6 +230,77 @@ class FakeFarmApi {
     });
   }
 
+  /// [matures] is a date such as 2027-07-05.
+  void addLoan(int id, String name, num principal,
+          {required bool lent,
+          num interest = 0,
+          num rate = 2,
+          String started = '2026-04-10',
+          String? matures,
+          int? years,
+          bool soon = false,
+          bool closed = false}) =>
+      loans.add({
+        'id': id,
+        'farmerId': 42,
+        'source': name,
+        'principal': principal,
+        'updatedPrincipal': principal,
+        'remainingPrincipal': closed ? 0.0 : principal,
+        'amountPaid': 0.0,
+        'interestRate': rate,
+        'startDate': started,
+        'endDate': closed ? '2026-06-30' : null,
+        'isClosed': closed,
+        'isGiven': lent,
+        'description': '',
+        'currentInterest': interest,
+        'maturityPeriodYears': years,
+        'nextMaturityDate': matures,
+        'nearMaturity': soon,
+        'lastCompoundedDate': started,
+        'payments': [],
+      });
+
+  /// These endpoints reply without the result/message wrapper.
+  http.Response _loanReply(http.Request request, List<String> parts) {
+    if (request.method == 'GET') {
+      return _json(parts.last == 'raw-payments'
+          ? loanPayments.where((p) => '${p['loan']}' == parts[2]).toList()
+          : loans);
+    }
+    if (request.method == 'PUT') {
+      final loan = loans.firstWhere((l) => '${l['id']}' == parts[2]);
+      loan.addAll({'isClosed': true, 'remainingPrincipal': 0.0});
+      return _json(loan);
+    }
+    final body = jsonDecode(request.body);
+    if (parts.last != 'payment') {
+      addLoan(99, body['source'], body['principal'], lent: body['isGiven']);
+      return _json(loans.last);
+    }
+    final loan = loans.firstWhere((l) => l['id'] == body['id']);
+    final num amount = body['amount'];
+    final num due = loan['currentInterest'];
+    final interest = amount < due ? amount : due;
+    final num left = loan['remainingPrincipal'] - (amount - interest);
+    loan.addAll({
+      'amountPaid': loan['amountPaid'] + amount,
+      'remainingPrincipal': left < 0 ? 0 : left,
+      'currentInterest': 0,
+      'isClosed': left <= 0,
+    });
+    loanPayments.add({
+      'id': loanPayments.length + 1,
+      'loan': loan['id'],
+      'amount': amount,
+      'interestPaid': interest,
+      'principalPaid': amount - interest,
+      'paymentDate': body['paymentDate'],
+    });
+    return _json(loan);
+  }
+
   Iterable<Map<String, dynamic>> _inYear(
           List<Map<String, dynamic>> rows, int year) =>
       rows.where((row) =>
@@ -321,6 +400,7 @@ class FakeFarmApi {
     if (parts[1] == 'investments' || parts[1] == 'workers') {
       return _investmentReply(request, parts);
     }
+    if (parts[1] == 'loans') return _loanReply(request, parts);
     if (parts[1] == 'crop-returns') return _returnReply(request, parts);
     if (parts[1] == 'cultivation-reports') return _reportReply(request, parts);
     if (request.method == 'DELETE') {
