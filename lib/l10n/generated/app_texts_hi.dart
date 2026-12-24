@@ -1480,4 +1480,472 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get categorySugar => 'चीनी वाली फसलें';
+
+  @override
+  String get lent => 'दिया';
+
+  @override
+  String get debt => 'लिया';
+
+  @override
+  String get maturity => 'मियाद';
+
+  @override
+  String get addLent => 'दिया हुआ कर्ज़ जोड़ें';
+
+  @override
+  String get addOwed => 'लिया हुआ कर्ज़ जोड़ें';
+
+  @override
+  String get lentTo => 'किसे दिया';
+
+  @override
+  String get borrowedFrom => 'किससे लिया';
+
+  @override
+  String get enterRate => '0 से 100 के बीच ब्याज दर डालें';
+
+  @override
+  String enterYears(String max) {
+    return '1 से $max तक पूरे साल डालें';
+  }
+
+  @override
+  String get interestPerMonth => 'ब्याज (% हर महीने)';
+
+  @override
+  String get startDate => 'शुरू की तारीख';
+
+  @override
+  String get endDate => 'खत्म होने की तारीख';
+
+  @override
+  String get maturityYearsOptional => 'मियाद, सालों में (वैकल्पिक)';
+
+  @override
+  String get maturityYearsHint =>
+      'यह मियाद पूरी होने पर बाकी ब्याज मूलधन में जुड़ जाता है।';
+
+  @override
+  String get descriptionOptional => 'विवरण (वैकल्पिक)';
+
+  @override
+  String get description => 'विवरण';
+
+  @override
+  String get saveLoan => 'कर्ज़ सेव करें';
+
+  @override
+  String get loanSaved => 'कर्ज़ सेव हो गया';
+
+  @override
+  String get loanActive => 'चालू';
+
+  @override
+  String get loanClosed => 'बंद';
+
+  @override
+  String get maturingSoon => 'मियाद पास है';
+
+  @override
+  String get sortMaturity => 'मियाद की तारीख';
+
+  @override
+  String get sortNewest => 'नए पहले';
+
+  @override
+  String get sortAmount => 'सबसे ज़्यादा रकम';
+
+  @override
+  String get sortInterest => 'सबसे ज़्यादा ब्याज';
+
+  @override
+  String get sortBy => 'क्रम चुनें';
+
+  @override
+  String sortByValue(String value) {
+    return 'क्रम: $value';
+  }
+
+  @override
+  String get noLoansHere => 'यहाँ कोई कर्ज़ नहीं है।';
+
+  @override
+  String noLoansMatch(String text) {
+    return '\"$text\" नाम का कोई कर्ज़ नहीं मिला।';
+  }
+
+  @override
+  String get totalLent => 'कुल दिया';
+
+  @override
+  String get totalDebt => 'कुल लिया';
+
+  @override
+  String get interest => 'ब्याज';
+
+  @override
+  String get principal => 'मूलधन';
+
+  @override
+  String get activeLoans => 'चालू कर्ज़';
+
+  @override
+  String get closedLoans => 'बंद कर्ज़';
+
+  @override
+  String get loansNearMaturity => 'मियाद के पास वाले कर्ज़';
+
+  @override
+  String get noLentYet => 'आपने अभी कोई दिया हुआ कर्ज़ नहीं जोड़ा है।';
+
+  @override
+  String get noDebtYet => 'आपने अभी कोई लिया हुआ कर्ज़ नहीं जोड़ा है।';
+
+  @override
+  String get addLoan => 'कर्ज़ जोड़ें';
+
+  @override
+  String get addDebt => 'कर्ज़ जोड़ें';
+
+  @override
+  String get noneMature =>
+      'अगले 30 दिनों में किसी कर्ज़ की मियाद पूरी नहीं हो रही।';
+
+  @override
+  String get searchByName => 'नाम से खोजें';
+
+  @override
+  String get noOpenLoans =>
+      'कोई चालू कर्ज़ नहीं है। दिया हुआ कर्ज़ \"दिया\" पेज में और लिया हुआ \"लिया\" पेज में जोड़ें।';
+
+  @override
+  String get loanDistribution => 'कर्ज़ का बँटवारा';
+
+  @override
+  String get totalLoans => 'कुल कर्ज़';
+
+  @override
+  String get lentBreakdown => 'दिए कर्ज़ का ब्योरा';
+
+  @override
+  String get debtBreakdown => 'लिए कर्ज़ का ब्योरा';
+
+  @override
+  String settleYouPay(String amount) {
+    return 'अगर आज सभी कर्ज़ चुकाए जाएँ, तो आपको मिलने वाली रकम से $amount ज़्यादा देना होगा।';
+  }
+
+  @override
+  String settleYouGet(String amount) {
+    return 'अगर आज सभी कर्ज़ चुकाए जाएँ, तो आपको दी जाने वाली रकम से $amount ज़्यादा मिलेगा।';
+  }
+
+  @override
+  String get lentLoans => 'दिए हुए कर्ज़';
+
+  @override
+  String get debtLoans => 'लिए हुए कर्ज़';
+
+  @override
+  String get nearMaturityLoans => 'मियाद के पास';
+
+  @override
+  String get seeAll => 'सभी देखें';
+
+  @override
+  String get interestToReceive => 'मिलने वाला ब्याज';
+
+  @override
+  String get interestToPay => 'देने वाला ब्याज';
+
+  @override
+  String onlyAmountDue(String amount) {
+    return 'सिर्फ़ $amount बाकी है';
+  }
+
+  @override
+  String get addPayment => 'भुगतान जोड़ें';
+
+  @override
+  String get savePayment => 'भुगतान सेव करें';
+
+  @override
+  String get paymentSaved => 'भुगतान सेव हो गया';
+
+  @override
+  String get paymentSavedClosed =>
+      'भुगतान सेव हो गया। कर्ज़ पूरा चुक गया और बंद हो गया।';
+
+  @override
+  String paymentDue(String interest, String principal) {
+    return '$interest ब्याज और $principal मूलधन बाकी है। पहले ब्याज चुकता होता है।';
+  }
+
+  @override
+  String fullAmount(String amount) {
+    return 'पूरी रकम, $amount';
+  }
+
+  @override
+  String closedOnDate(String date) {
+    return 'बंद हुआ $date';
+  }
+
+  @override
+  String ratePerMonth(String rate) {
+    return '$rate% महीना';
+  }
+
+  @override
+  String plusInterest(String amount) {
+    return '+ $amount ब्याज';
+  }
+
+  @override
+  String interestAmount(String amount) {
+    return 'ब्याज $amount';
+  }
+
+  @override
+  String maturesOn(String date) {
+    return 'मियाद $date';
+  }
+
+  @override
+  String maturedOn(String date) {
+    return 'मियाद पूरी हुई $date';
+  }
+
+  @override
+  String get maturesToday => 'मियाद आज पूरी';
+
+  @override
+  String get maturesTomorrow => 'मियाद कल पूरी';
+
+  @override
+  String maturesInDays(String days) {
+    return 'मियाद में $days दिन बाकी';
+  }
+
+  @override
+  String get noName => 'नाम नहीं है';
+
+  @override
+  String get closeLoanTitle => 'यह कर्ज़ बंद करें?';
+
+  @override
+  String closeLoanText(String amount) {
+    return '$amount अभी बाकी है। बंद करने पर भुगतान दर्ज किए बिना ही कर्ज़ चुकता माना जाएगा। इसे दोबारा खोला नहीं जा सकता।';
+  }
+
+  @override
+  String get closeLoan => 'कर्ज़ बंद करें';
+
+  @override
+  String get loanClosedMessage => 'कर्ज़ बंद हो गया';
+
+  @override
+  String get loanDetails => 'कर्ज़ की जानकारी';
+
+  @override
+  String get paymentHistory => 'भुगतान का इतिहास';
+
+  @override
+  String get updatedPrincipal => 'ब्याज जुड़ा मूलधन';
+
+  @override
+  String get principalLeft => 'बाकी मूलधन';
+
+  @override
+  String get interestOrReturns => 'ब्याज';
+
+  @override
+  String get totalAmount => 'कुल रकम';
+
+  @override
+  String get interestAtClosing => 'बंद होते समय ब्याज';
+
+  @override
+  String get maturityYears => 'मियाद (साल)';
+
+  @override
+  String get noPayments => 'अभी कोई भुगतान नहीं है।';
+
+  @override
+  String get amountActual => 'मूल रकम';
+
+  @override
+  String get amountUpdated => 'नया मूलधन';
+
+  @override
+  String get amountReturns => 'ब्याज';
+
+  @override
+  String get amountTotal => 'कुल';
+
+  @override
+  String get amountActualHint => 'शुरू में दी या ली गई रकम';
+
+  @override
+  String get amountUpdatedHint => 'मियाद पूरी होने पर ब्याज जोड़कर मूलधन';
+
+  @override
+  String get amountReturnsHint => 'आज तक का बाकी ब्याज';
+
+  @override
+  String get amountTotalHint => 'बाकी मूलधन और आज तक का ब्याज';
+
+  @override
+  String get statusActive => 'चालू';
+
+  @override
+  String get statusClosed => 'बंद';
+
+  @override
+  String get statusNearMaturity => 'मियाद पास है';
+
+  @override
+  String get maturityProgress => 'मियाद कितनी पूरी हुई';
+
+  @override
+  String paymentSplit(String principal, String interest) {
+    return 'मूलधन $principal | ब्याज $interest';
+  }
+
+  @override
+  String get validValues => 'सही जानकारी डालें';
+
+  @override
+  String get selectStartDate => 'शुरू की तारीख चुनें';
+
+  @override
+  String get selectEndDate => 'आखिरी तारीख चुनें';
+
+  @override
+  String get interestCalculatorTitle => 'ब्याज का हिसाब';
+
+  @override
+  String get history => 'पुराने हिसाब';
+
+  @override
+  String get principalAmount => 'मूलधन';
+
+  @override
+  String get interestRate => 'ब्याज दर (%)';
+
+  @override
+  String get calculate => 'हिसाब करें';
+
+  @override
+  String get simpleInterest => 'साधारण ब्याज';
+
+  @override
+  String get compoundInterest => 'चक्रवृद्धि ब्याज';
+
+  @override
+  String get calcStartDate => 'शुरू की तारीख';
+
+  @override
+  String get calcEndDate => 'आखिरी तारीख';
+
+  @override
+  String get select => 'चुनें';
+
+  @override
+  String get compoundingFrequency => 'ब्याज मूलधन में कब जुड़े';
+
+  @override
+  String get selectFrequency => 'कब जुड़े, चुनें';
+
+  @override
+  String get yearly => 'हर साल';
+
+  @override
+  String get halfYearly => 'हर छह महीने';
+
+  @override
+  String get quarterly => 'हर तीन महीने';
+
+  @override
+  String get monthly => 'हर महीने';
+
+  @override
+  String get interestEarned => 'ब्याज';
+
+  @override
+  String get calcTotalAmount => 'कुल रकम';
+
+  @override
+  String get clearHistoryTitle => 'पुराने हिसाब मिटाएँ?';
+
+  @override
+  String get clearHistoryText =>
+      'ब्याज के सभी हिसाब हमेशा के लिए मिट जाएँगे। इन्हें वापस नहीं लाया जा सकता।';
+
+  @override
+  String get clearHistory => 'पुराने हिसाब मिटाएँ';
+
+  @override
+  String get calculationHistory => 'पुराने हिसाब';
+
+  @override
+  String get historyTips => 'सुझाव';
+
+  @override
+  String get swipeToDelete => 'खिसकाकर मिटाएँ';
+
+  @override
+  String get swipeToDeleteText =>
+      'किसी हिसाब को मिटाने के लिए उसे बाईं ओर खिसकाएँ।';
+
+  @override
+  String get keepHistoryClean => 'बेकार हिसाब मिटाएँ';
+
+  @override
+  String get keepHistoryCleanText => 'पुराने हिसाब मिटाने से ऐप तेज़ चलता है।';
+
+  @override
+  String get gotIt => 'ठीक है';
+
+  @override
+  String get confirmButton => 'ठीक है';
+
+  @override
+  String get noCalculations => 'अभी कोई हिसाब नहीं है';
+
+  @override
+  String get noCalculationsHint => 'आपके ब्याज के हिसाब यहाँ दिखेंगे';
+
+  @override
+  String get simple => 'साधारण';
+
+  @override
+  String get compound => 'चक्रवृद्धि';
+
+  @override
+  String get historyDeleted => 'हिसाब मिटा दिया गया';
+
+  @override
+  String get undo => 'वापस लाएँ';
+
+  @override
+  String get errorLoanNotFound => 'कर्ज़ नहीं मिला';
+
+  @override
+  String get errorLoanClosed => 'यह कर्ज़ पहले ही बंद है';
+
+  @override
+  String get errorPaymentBeforeLoan =>
+      'भुगतान की तारीख कर्ज़ शुरू होने से पहले की नहीं हो सकती';
+
+  @override
+  String get errorPaymentInFuture => 'भुगतान की तारीख आगे की नहीं हो सकती';
+
+  @override
+  String get errorPaymentTooHigh => 'भुगतान बाकी रकम से ज़्यादा है';
+
+  @override
+  String get errorEndBeforeStart =>
+      'आखिरी तारीख शुरू की तारीख के बाद की होनी चाहिए';
 }

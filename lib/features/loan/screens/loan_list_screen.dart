@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/utils/slide_route.dart';
@@ -16,16 +17,21 @@ import 'loan_summary_screen.dart' show byMaturity;
 enum LoanListKind { lent, debt, maturity }
 
 enum _Filter {
-  active('Active'),
-  closed('Closed'),
-  soon('Maturing soon'),
-  all('All'),
-  lent('Lent'),
-  debt('Debt');
+  active,
+  closed,
+  soon,
+  all,
+  lent,
+  debt;
 
-  const _Filter(this.label);
-
-  final String label;
+  String label(AppTexts texts) => switch (this) {
+    active => texts.loanActive,
+    closed => texts.loanClosed,
+    soon => texts.maturingSoon,
+    all => texts.all,
+    lent => texts.lent,
+    debt => texts.debt,
+  };
 
   bool matches(LentLoanDTO loan) => switch (this) {
     active => !loan.closed,
@@ -38,14 +44,17 @@ enum _Filter {
 }
 
 enum _Sort {
-  maturity('Maturity date'),
-  newest('Newest first'),
-  amount('Highest amount'),
-  interest('Highest interest');
+  maturity,
+  newest,
+  amount,
+  interest;
 
-  const _Sort(this.label);
-
-  final String label;
+  String label(AppTexts texts) => switch (this) {
+    maturity => texts.sortMaturity,
+    newest => texts.sortNewest,
+    amount => texts.sortAmount,
+    interest => texts.sortInterest,
+  };
 
   int compare(LentLoanDTO a, LentLoanDTO b) => switch (this) {
     maturity => byMaturity(a, b),
@@ -99,7 +108,7 @@ class _LoanListScreenState extends State<LoanListScreen>
     final saved = await Navigator.of(
       context,
     ).push<bool>(SlideFromRightRoute(page: AddLoanScreen(isGiven: _lent)));
-    if (saved == true && mounted) showMessage(context, 'Loan saved');
+    if (saved == true && mounted) showMessage(context, context.texts.loanSaved);
   }
 
   Future<void> _chooseSort() async {
@@ -107,9 +116,9 @@ class _LoanListScreenState extends State<LoanListScreen>
     final colors = appColorsOf(context);
     final picked = await CommonBottomSheetSelector.show<_Sort>(
       context: context,
-      title: 'Sort by',
+      title: context.texts.sortBy,
       items: _Sort.values,
-      displayText: (sort) => sort.label,
+      displayText: (sort) => sort.label(context.texts),
       backgroundColor: colors.card,
       textColor: colors.primaryText,
       selected: _sort,
@@ -125,7 +134,7 @@ class _LoanListScreenState extends State<LoanListScreen>
           ? null
           : FloatingActionButton(
               heroTag: 'add-loan-${widget.kind.name}',
-              tooltip: _lent ? 'Add money you lent' : 'Add money you owe',
+              tooltip: _lent ? context.texts.addLent : context.texts.addOwed,
               backgroundColor: appColorsOf(context).accent,
               onPressed: _add,
               child: const Icon(Icons.add, color: Colors.black87),
@@ -152,7 +161,7 @@ class _LoanListScreenState extends State<LoanListScreen>
           Expanded(child: _searchField()),
           const SizedBox(width: 4),
           IconButton(
-            tooltip: 'Sort by: ${_sort.label}',
+            tooltip: context.texts.sortByValue(_sort.label(context.texts)),
             icon: Icon(Icons.sort, color: colors.primaryText),
             onPressed: _chooseSort,
           ),
@@ -168,7 +177,7 @@ class _LoanListScreenState extends State<LoanListScreen>
               ChoiceChip(
                 showCheckmark: false,
                 label: Text(
-                  '${filter.label} (${loans.where(filter.matches).length})',
+                  '${filter.label(context.texts)} (${loans.where(filter.matches).length})',
                 ),
                 labelStyle: TextStyle(
                   fontSize: 13,
@@ -195,8 +204,8 @@ class _LoanListScreenState extends State<LoanListScreen>
         StateMessage(
           icon: Icons.search_off,
           message: query.isEmpty
-              ? 'No loans here.'
-              : 'No loans match "${_search.text.trim()}".',
+              ? context.texts.noLoansHere
+              : context.texts.noLoansMatch(_search.text.trim()),
         ),
       for (final loan in shown) LoanCard(loan: loan, showKind: _maturity),
     ];
@@ -206,25 +215,25 @@ class _LoanListScreenState extends State<LoanListScreen>
     final open = loans.where((loan) => !loan.closed);
     return [
       (
-        title: _lent ? 'Total lent' : 'Total debt',
+        title: _lent ? context.texts.totalLent : context.texts.totalDebt,
         value: loanMoney(open.amountLeft),
         icon: Icons.currency_rupee,
         color: loanColor(lent: _lent),
       ),
       (
-        title: 'Interest',
+        title: context.texts.interest,
         value: loanMoney(open.interestDue),
         icon: Icons.percent,
         color: Colors.orange,
       ),
       (
-        title: 'Active loans',
+        title: context.texts.activeLoans,
         value: '${open.length}',
         icon: Icons.play_arrow,
         color: Colors.blue,
       ),
       (
-        title: 'Closed loans',
+        title: context.texts.closedLoans,
         value: '${loans.length - open.length}',
         icon: Icons.done_all,
         color: Colors.grey,
@@ -236,19 +245,19 @@ class _LoanListScreenState extends State<LoanListScreen>
     final lent = loans.where((loan) => loan.lent).length;
     return [
       (
-        title: 'Loans near maturity',
+        title: context.texts.loansNearMaturity,
         value: '${loans.length}',
         icon: Icons.bar_chart,
         color: Colors.blue,
       ),
       (
-        title: 'Lent',
+        title: context.texts.lent,
         value: '$lent',
         icon: Icons.upload,
         color: Colors.green,
       ),
       (
-        title: 'Debt',
+        title: context.texts.debt,
         value: '${loans.length - lent}',
         icon: Icons.download,
         color: Colors.redAccent,
@@ -259,19 +268,19 @@ class _LoanListScreenState extends State<LoanListScreen>
   Widget _empty() => switch (widget.kind) {
     LoanListKind.lent => StateMessage(
       icon: Icons.savings_outlined,
-      message: 'You have not added any money you lent.',
-      actionLabel: 'Add loan',
+      message: context.texts.noLentYet,
+      actionLabel: context.texts.addLoan,
       onAction: _add,
     ),
     LoanListKind.debt => StateMessage(
       icon: Icons.account_balance_outlined,
-      message: 'You have not added any money you owe.',
-      actionLabel: 'Add debt',
+      message: context.texts.noDebtYet,
+      actionLabel: context.texts.addDebt,
       onAction: _add,
     ),
-    LoanListKind.maturity => const StateMessage(
+    LoanListKind.maturity => StateMessage(
       icon: Icons.event_available,
-      message: 'No loans mature in the next 30 days.',
+      message: context.texts.noneMature,
     ),
   };
 
@@ -284,12 +293,12 @@ class _LoanListScreenState extends State<LoanListScreen>
       cursorColor: colors.accent,
       decoration: appInputDecoration(
         colors,
-        'Search by name',
+        context.texts.searchByName,
         Icons.search,
         suffixIcon: _search.text.isEmpty
             ? null
             : IconButton(
-                tooltip: 'Clear',
+                tooltip: context.texts.clear,
                 icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
                 onPressed: () => setState(_search.clear),
               ),

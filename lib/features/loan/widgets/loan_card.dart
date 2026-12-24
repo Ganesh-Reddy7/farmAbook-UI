@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/utils/slide_route.dart';
@@ -23,7 +24,9 @@ class LoanCard extends StatelessWidget {
     final small = TextStyle(fontSize: 13, color: colors.secondaryText);
     final closedOn = loan.closedOn;
     final maturity = loan.closed
-        ? 'Closed${closedOn == null ? '' : ' ${formatDate(closedOn)}'}'
+        ? closedOn == null
+            ? context.texts.statusClosed
+            : context.texts.closedOnDate(formatDate(closedOn))
         : maturityText(loan);
     return _LoanBox(
       loan: loan,
@@ -48,8 +51,9 @@ class LoanCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                   [
-                    if (showKind) loan.lent ? 'You lent' : 'You owe',
-                    '${formatNumber(loan.interestRate ?? 0)}% a month',
+                    if (showKind) loan.lent ? context.texts.youLent : context.texts.youOwe,
+                    context.texts
+                        .ratePerMonth(formatNumber(loan.interestRate ?? 0)),
                   ].join(' · '),
                   style: small),
               if (maturity != null) ...[
@@ -72,7 +76,7 @@ class LoanCard extends StatelessWidget {
                     fontSize: 16, fontWeight: FontWeight.bold, color: color)),
             if (!loan.closed) ...[
               const SizedBox(height: 4),
-              _fitted('+ ${loanMoney(loan.interestDue)} interest', small),
+              _fitted(context.texts.plusInterest(loanMoney(loan.interestDue)), small),
             ],
           ]),
         ),
@@ -108,7 +112,8 @@ class WideLoanCard extends StatelessWidget {
                   style: small.copyWith(fontWeight: FontWeight.w500)),
             ),
             const SizedBox(width: 8),
-            Text('${formatNumber(loan.interestRate ?? 0)}% a month',
+            Text(context.texts
+                        .ratePerMonth(formatNumber(loan.interestRate ?? 0)),
                 style: small.copyWith(
                     color: colors.primaryText, fontWeight: FontWeight.w600)),
           ]),
@@ -122,7 +127,7 @@ class WideLoanCard extends StatelessWidget {
           Wrap(
             spacing: 12,
             children: [
-              Text('Interest ${loanMoney(loan.interestDue)}', style: small),
+              Text(context.texts.interestAmount(loanMoney(loan.interestDue)), style: small),
               if (maturityText(loan) case final maturity?)
                 Text(maturity, style: small.copyWith(color: Colors.orange)),
             ],

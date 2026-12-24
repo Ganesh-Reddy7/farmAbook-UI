@@ -46,6 +46,7 @@ void main() {
     });
     expect(requests[0].url.toString(), 'http://test/api/x?isGiven=true');
     expect(requests[0].headers['Authorization'], 'Bearer abc');
+    expect(requests[0].headers['Accept-Language'], 'en');
     expect(jsonDecode(requests[1].body), {'a': 1});
   });
 

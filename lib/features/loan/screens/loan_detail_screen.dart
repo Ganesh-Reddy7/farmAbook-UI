@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -31,19 +32,18 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
     showMessage(
       context,
       after.closed
-          ? 'Payment saved. The loan is paid back and closed.'
-          : 'Payment saved',
+          ? context.texts.paymentSavedClosed
+          : context.texts.paymentSaved,
     );
   }
 
   Future<void> _close(LentLoanDTO loan) async {
     final sure = await confirm(
       context,
-      title: 'Close this loan?',
+      title: context.texts.closeLoanTitle,
       message:
-          '${loanMoney(loan.totalDue)} is still due. Closing marks the '
-          'loan as settled without recording a payment. It cannot be reopened.',
-      confirmLabel: 'Close loan',
+          context.texts.closeLoanText(loanMoney(loan.totalDue)),
+      confirmLabel: context.texts.closeLoan,
     );
     if (!sure || !mounted) return;
     setState(() => _closing = true);
@@ -51,7 +51,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
       await ref.read(loanServiceProvider).closeLoan(loan.id!);
       refreshLoans(ref);
       if (!mounted) return;
-      showMessage(context, 'Loan closed');
+      showMessage(context, context.texts.loanClosedMessage);
     } catch (e) {
       if (mounted) showMessage(context, apiErrorText(e));
     }
@@ -73,7 +73,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Loan details',
+        title: Text(context.texts.loanDetails,
             style: TextStyle(color: colors.primaryText)),
       ),
       bottomNavigationBar: loan.closed ? null : _actions(loan),
@@ -92,7 +92,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
           ],
           ..._details(loan),
           const SizedBox(height: 28),
-          Text('Payment history',
+          Text(context.texts.paymentHistory,
               style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -131,7 +131,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(amount.label,
+                  child: Text(amount.label(context.texts),
                       style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -164,7 +164,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
                   fontSize: 32, fontWeight: FontWeight.bold, color: accent)),
         ),
         const SizedBox(height: 4),
-        Text(_amount.meaning,
+        Text(_amount.meaning(context.texts),
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: 12, color: appColorsOf(context).secondaryText)),
@@ -188,7 +188,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
               style: style.copyWith(
                   backgroundColor: const WidgetStatePropertyAll(Colors.white)),
               onPressed: _closing ? null : () => _close(loan),
-              child: const Text('Close loan', style: bold),
+              child: Text(context.texts.closeLoan, style: bold),
             ),
           ),
           Expanded(
@@ -196,7 +196,7 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
               style: style.copyWith(
                   backgroundColor: WidgetStatePropertyAll(_accentOf(context))),
               onPressed: _closing ? null : () => _addPayment(loan),
-              child: const Text('Add payment', style: bold),
+              child: Text(context.texts.addPayment, style: bold),
             ),
           ),
         ]),
@@ -210,20 +210,20 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
     final description = loan.description?.trim() ?? '';
     return [
       for (final (label, value) in [
-        ('Principal', loanMoney(loan.principal ?? 0)),
-        ('Updated principal', loanMoney(_Amount.updated.of(loan))),
-        ('Paid', loanMoney(loan.amountPaid ?? 0)),
+        (context.texts.principal, loanMoney(loan.principal ?? 0)),
+        (context.texts.updatedPrincipal, loanMoney(_Amount.updated.of(loan))),
+        (context.texts.paid, loanMoney(loan.amountPaid ?? 0)),
         if (!loan.closed) ...[
-          ('Principal left', loanMoney(loan.amountLeft)),
-          ('Interest / Returns', loanMoney(loan.interestDue)),
-          ('Total amount', loanMoney(loan.totalDue)),
+          (context.texts.principalLeft, loanMoney(loan.amountLeft)),
+          (context.texts.interestOrReturns, loanMoney(loan.interestDue)),
+          (context.texts.totalAmount, loanMoney(loan.totalDue)),
         ],
         if (loan.closed && loan.finalInterest != null)
-          ('Interest at closing', loanMoney(loan.finalInterest!)),
-        ('Start date', date(loan.startedOn)),
-        if (loan.closed) ('End date', date(loan.closedOn)),
-        if (years > 0) ('Maturity period (years)', '$years'),
-        if (description.isNotEmpty) ('Description', description),
+          (context.texts.interestAtClosing, loanMoney(loan.finalInterest!)),
+        (context.texts.startDate, date(loan.startedOn)),
+        if (loan.closed) (context.texts.endDate, date(loan.closedOn)),
+        if (years > 0) (context.texts.maturityYears, '$years'),
+        if (description.isNotEmpty) (context.texts.description, description),
       ])
         _DetailRow(label: label, value: value),
     ];
@@ -243,13 +243,13 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
             StateMessage(
               icon: Icons.cloud_off,
               message: apiErrorText(error),
-              actionLabel: 'Try again',
+              actionLabel: context.texts.tryAgain,
               onAction: () => ref.invalidate(loanPaymentsProvider(id)),
             ),
           ],
           data: (payments) => payments.isEmpty
               ? [
-                  Text('No payments yet.',
+                  Text(context.texts.noPayments,
                       style: TextStyle(
                           fontSize: 14,
                           color: appColorsOf(context).secondaryText)),
@@ -267,15 +267,24 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
 
 /// The amounts the user can switch between.
 enum _Amount {
-  actual('ACTUAL', 'Amount at the start'),
-  updated('UPDATED', 'Start amount with interest added at maturity'),
-  returns('RETURNS', 'Interest due today'),
-  total('TOTAL', 'Principal left and interest due today');
+  actual,
+  updated,
+  returns,
+  total;
 
-  const _Amount(this.label, this.meaning);
+  String label(AppTexts texts) => switch (this) {
+        actual => texts.amountActual,
+        updated => texts.amountUpdated,
+        returns => texts.amountReturns,
+        total => texts.amountTotal,
+      };
 
-  final String label;
-  final String meaning;
+  String meaning(AppTexts texts) => switch (this) {
+        actual => texts.amountActualHint,
+        updated => texts.amountUpdatedHint,
+        returns => texts.amountReturnsHint,
+        total => texts.amountTotalHint,
+      };
 
   double of(LentLoanDTO loan) => switch (this) {
         actual => loan.principal ?? 0,
@@ -304,10 +313,10 @@ class _Overview extends StatelessWidget {
     final colors = appColorsOf(context);
     final accent = _accentOf(context);
     final (status, statusColor) = loan.closed
-        ? ('Closed', Colors.grey)
+        ? (context.texts.statusClosed, Colors.grey)
         : loan.maturesSoon
-            ? ('Near maturity', Colors.orange)
-            : ('Active', accent);
+            ? (context.texts.statusNearMaturity, Colors.orange)
+            : (context.texts.statusActive, accent);
     final maturesOn = loan.maturesOn;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
@@ -331,7 +340,7 @@ class _Overview extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: colors.primaryText)),
         const SizedBox(height: 2),
-        Text(loan.lent ? 'You lent' : 'You owe',
+        Text(loan.lent ? context.texts.youLent : context.texts.youOwe,
             style: TextStyle(fontSize: 13, color: colors.secondaryText)),
         const SizedBox(height: 12),
         Wrap(
@@ -352,7 +361,8 @@ class _Overview extends StatelessWidget {
                       color: statusColor)),
             ),
             _fact(context, Icons.percent,
-                '${formatNumber(loan.interestRate ?? 0)}% a month'),
+                context.texts
+                    .ratePerMonth(formatNumber(loan.interestRate ?? 0))),
             if (maturesOn != null)
               _fact(context, Icons.calendar_today, formatDate(maturesOn)),
           ],
@@ -389,7 +399,7 @@ class _MaturityProgress extends StatelessWidget {
         .clamp(0.0, 1.0);
     final small = TextStyle(fontSize: 12, color: colors.secondaryText);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Maturity progress',
+      Text(context.texts.maturityProgress,
           style: TextStyle(
               color: colors.secondaryText, fontWeight: FontWeight.w500)),
       const SizedBox(height: 6),
@@ -518,8 +528,8 @@ class _PaymentCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-                'Principal ${loanMoney(payment.principalPaid)} | '
-                'Interest ${loanMoney(payment.interestPaid)}',
+                context.texts.paymentSplit(loanMoney(payment.principalPaid),
+                    loanMoney(payment.interestPaid)),
                 style: TextStyle(fontSize: 13, color: colors.secondaryText)),
           ]),
         ),

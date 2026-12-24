@@ -65,7 +65,9 @@ class ApiClient {
     }
 
     final request = http.Request(method, uri)
-      ..headers['Content-Type'] = 'application/json';
+      ..headers['Content-Type'] = 'application/json'
+      // Crop names come in this language
+      ..headers['Accept-Language'] = appTexts.localeName;
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
     if (body != null) request.body = jsonEncode(body);
 

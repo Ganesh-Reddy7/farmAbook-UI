@@ -18,6 +18,12 @@ String apiErrorText(Object error) {
       appTexts.passwordNotNew,
     'Please choose a JPEG or PNG picture' => appTexts.errorPhotoType,
     'Photo is too large' => appTexts.errorPhotoTooLarge,
+    'Loan not found' => appTexts.errorLoanNotFound,
+    'Loan already closed' => appTexts.errorLoanClosed,
+    'Payment date cannot be before the loan started' => appTexts.errorPaymentBeforeLoan,
+    'Payment date cannot be in the future' => appTexts.errorPaymentInFuture,
+    'Payment is more than the balance' => appTexts.errorPaymentTooHigh,
+    'End date must be after start date' => appTexts.errorEndBeforeStart,
     final other => other,
   };
 }

@@ -1486,4 +1486,473 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get categorySugar => 'Sugar Crops';
+
+  @override
+  String get lent => 'Lent';
+
+  @override
+  String get debt => 'Debt';
+
+  @override
+  String get maturity => 'Maturity';
+
+  @override
+  String get addLent => 'Add money you lent';
+
+  @override
+  String get addOwed => 'Add money you owe';
+
+  @override
+  String get lentTo => 'Lent to';
+
+  @override
+  String get borrowedFrom => 'Borrowed from';
+
+  @override
+  String get enterRate => 'Enter a rate from 0 to 100';
+
+  @override
+  String enterYears(String max) {
+    return 'Enter whole years, from 1 to $max';
+  }
+
+  @override
+  String get interestPerMonth => 'Interest (% per month)';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get maturityYearsOptional => 'Maturity period in years (optional)';
+
+  @override
+  String get maturityYearsHint =>
+      'When this period ends, unpaid interest is added to the principal.';
+
+  @override
+  String get descriptionOptional => 'Description (optional)';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get saveLoan => 'Save loan';
+
+  @override
+  String get loanSaved => 'Loan saved';
+
+  @override
+  String get loanActive => 'Active';
+
+  @override
+  String get loanClosed => 'Closed';
+
+  @override
+  String get maturingSoon => 'Maturing soon';
+
+  @override
+  String get sortMaturity => 'Maturity date';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortAmount => 'Highest amount';
+
+  @override
+  String get sortInterest => 'Highest interest';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String sortByValue(String value) {
+    return 'Sort by: $value';
+  }
+
+  @override
+  String get noLoansHere => 'No loans here.';
+
+  @override
+  String noLoansMatch(String text) {
+    return 'No loans match \"$text\".';
+  }
+
+  @override
+  String get totalLent => 'Total lent';
+
+  @override
+  String get totalDebt => 'Total debt';
+
+  @override
+  String get interest => 'Interest';
+
+  @override
+  String get principal => 'Principal';
+
+  @override
+  String get activeLoans => 'Active loans';
+
+  @override
+  String get closedLoans => 'Closed loans';
+
+  @override
+  String get loansNearMaturity => 'Loans near maturity';
+
+  @override
+  String get noLentYet => 'You have not added any money you lent.';
+
+  @override
+  String get noDebtYet => 'You have not added any money you owe.';
+
+  @override
+  String get addLoan => 'Add loan';
+
+  @override
+  String get addDebt => 'Add debt';
+
+  @override
+  String get noneMature => 'No loans mature in the next 30 days.';
+
+  @override
+  String get searchByName => 'Search by name';
+
+  @override
+  String get noOpenLoans =>
+      'No open loans. Add money you lent in the Lent tab, or money you borrowed in the Debt tab.';
+
+  @override
+  String get loanDistribution => 'Loan distribution';
+
+  @override
+  String get totalLoans => 'Total loans';
+
+  @override
+  String get lentBreakdown => 'Lent breakdown';
+
+  @override
+  String get debtBreakdown => 'Debt breakdown';
+
+  @override
+  String settleYouPay(String amount) {
+    return 'If every loan were settled today, you would pay $amount more than you get.';
+  }
+
+  @override
+  String settleYouGet(String amount) {
+    return 'If every loan were settled today, you would get $amount more than you pay.';
+  }
+
+  @override
+  String get lentLoans => 'Lent loans';
+
+  @override
+  String get debtLoans => 'Debt loans';
+
+  @override
+  String get nearMaturityLoans => 'Near maturity loans';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get interestToReceive => 'Interest to receive';
+
+  @override
+  String get interestToPay => 'Interest to pay';
+
+  @override
+  String onlyAmountDue(String amount) {
+    return 'Only $amount is due';
+  }
+
+  @override
+  String get addPayment => 'Add payment';
+
+  @override
+  String get savePayment => 'Save payment';
+
+  @override
+  String get paymentSaved => 'Payment saved';
+
+  @override
+  String get paymentSavedClosed =>
+      'Payment saved. The loan is paid back and closed.';
+
+  @override
+  String paymentDue(String interest, String principal) {
+    return '$interest interest and $principal principal are due. Interest is paid first.';
+  }
+
+  @override
+  String fullAmount(String amount) {
+    return 'Full amount, $amount';
+  }
+
+  @override
+  String closedOnDate(String date) {
+    return 'Closed $date';
+  }
+
+  @override
+  String ratePerMonth(String rate) {
+    return '$rate% a month';
+  }
+
+  @override
+  String plusInterest(String amount) {
+    return '+ $amount interest';
+  }
+
+  @override
+  String interestAmount(String amount) {
+    return 'Interest $amount';
+  }
+
+  @override
+  String maturesOn(String date) {
+    return 'Matures $date';
+  }
+
+  @override
+  String maturedOn(String date) {
+    return 'Matured $date';
+  }
+
+  @override
+  String get maturesToday => 'Matures today';
+
+  @override
+  String get maturesTomorrow => 'Matures tomorrow';
+
+  @override
+  String maturesInDays(String days) {
+    return 'Matures in $days days';
+  }
+
+  @override
+  String get noName => 'No name';
+
+  @override
+  String get closeLoanTitle => 'Close this loan?';
+
+  @override
+  String closeLoanText(String amount) {
+    return '$amount is still due. Closing marks the loan as settled without recording a payment. It cannot be reopened.';
+  }
+
+  @override
+  String get closeLoan => 'Close loan';
+
+  @override
+  String get loanClosedMessage => 'Loan closed';
+
+  @override
+  String get loanDetails => 'Loan details';
+
+  @override
+  String get paymentHistory => 'Payment history';
+
+  @override
+  String get updatedPrincipal => 'Updated principal';
+
+  @override
+  String get principalLeft => 'Principal left';
+
+  @override
+  String get interestOrReturns => 'Interest / Returns';
+
+  @override
+  String get totalAmount => 'Total amount';
+
+  @override
+  String get interestAtClosing => 'Interest at closing';
+
+  @override
+  String get maturityYears => 'Maturity period (years)';
+
+  @override
+  String get noPayments => 'No payments yet.';
+
+  @override
+  String get amountActual => 'ACTUAL';
+
+  @override
+  String get amountUpdated => 'UPDATED';
+
+  @override
+  String get amountReturns => 'RETURNS';
+
+  @override
+  String get amountTotal => 'TOTAL';
+
+  @override
+  String get amountActualHint => 'Amount at the start';
+
+  @override
+  String get amountUpdatedHint =>
+      'Start amount with interest added at maturity';
+
+  @override
+  String get amountReturnsHint => 'Interest due today';
+
+  @override
+  String get amountTotalHint => 'Principal left and interest due today';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusClosed => 'Closed';
+
+  @override
+  String get statusNearMaturity => 'Near maturity';
+
+  @override
+  String get maturityProgress => 'Maturity progress';
+
+  @override
+  String paymentSplit(String principal, String interest) {
+    return 'Principal $principal | Interest $interest';
+  }
+
+  @override
+  String get validValues => 'Please enter valid values';
+
+  @override
+  String get selectStartDate => 'Select Start Date';
+
+  @override
+  String get selectEndDate => 'Select End Date';
+
+  @override
+  String get interestCalculatorTitle => 'Interest Calculator';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get principalAmount => 'Principal Amount';
+
+  @override
+  String get interestRate => 'Interest Rate (%)';
+
+  @override
+  String get calculate => 'Calculate';
+
+  @override
+  String get simpleInterest => 'Simple Interest';
+
+  @override
+  String get compoundInterest => 'Compound Interest';
+
+  @override
+  String get calcStartDate => 'Start Date';
+
+  @override
+  String get calcEndDate => 'End Date';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get compoundingFrequency => 'Compounding Frequency';
+
+  @override
+  String get selectFrequency => 'Select Frequency';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get halfYearly => 'Half-Yearly';
+
+  @override
+  String get quarterly => 'Quarterly';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get interestEarned => 'Interest Earned';
+
+  @override
+  String get calcTotalAmount => 'Total Amount';
+
+  @override
+  String get clearHistoryTitle => 'Clear History?';
+
+  @override
+  String get clearHistoryText =>
+      'This will permanently delete all interest calculations. This action cannot be undone.';
+
+  @override
+  String get clearHistory => 'Clear history';
+
+  @override
+  String get calculationHistory => 'Calculation History';
+
+  @override
+  String get historyTips => 'History Tips';
+
+  @override
+  String get swipeToDelete => 'Swipe to Delete';
+
+  @override
+  String get swipeToDeleteText =>
+      'Swipe left on a calculation to delete it from history.';
+
+  @override
+  String get keepHistoryClean => 'Keep History Clean';
+
+  @override
+  String get keepHistoryCleanText =>
+      'Clearing old calculations helps improve performance and avoids overload.';
+
+  @override
+  String get gotIt => 'Got it';
+
+  @override
+  String get confirmButton => 'Confirm';
+
+  @override
+  String get noCalculations => 'No calculations yet';
+
+  @override
+  String get noCalculationsHint =>
+      'Your interest calculations will appear here';
+
+  @override
+  String get simple => 'Simple';
+
+  @override
+  String get compound => 'Compound';
+
+  @override
+  String get historyDeleted => 'History deleted';
+
+  @override
+  String get undo => 'UNDO';
+
+  @override
+  String get errorLoanNotFound => 'Loan not found';
+
+  @override
+  String get errorLoanClosed => 'Loan already closed';
+
+  @override
+  String get errorPaymentBeforeLoan =>
+      'Payment date cannot be before the loan started';
+
+  @override
+  String get errorPaymentInFuture => 'Payment date cannot be in the future';
+
+  @override
+  String get errorPaymentTooHigh => 'Payment is more than the balance';
+
+  @override
+  String get errorEndBeforeStart => 'End date must be after start date';
 }

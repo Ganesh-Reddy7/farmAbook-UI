@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 class LentLoanDTO {
   final int? id;
   final int? farmerId;
@@ -52,7 +53,7 @@ class LentLoanDTO {
 
   String get name {
     final text = source?.trim() ?? '';
-    return text.isEmpty ? 'No name' : text;
+    return text.isEmpty ? appTexts.noName : text;
   }
 
   /// Principal that is not paid back yet.

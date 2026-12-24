@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/widgets/figure_cards.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
@@ -43,28 +44,28 @@ class _LoanManagementScreenState extends ConsumerState<LoanManagementScreen>
       children: [
         FigureCards(figures: [
           (
-            title: 'You lent',
+            title: context.texts.youLent,
             value: money(loans?.openLent.amountLeft),
             icon: Icons.savings,
             color: Colors.green,
             onTap: openLent,
           ),
           (
-            title: 'You owe',
+            title: context.texts.youOwe,
             value: money(loans?.openDebts.amountLeft),
             icon: Icons.money_off,
             color: Colors.redAccent,
             onTap: openDebt,
           ),
           (
-            title: 'Interest to receive',
+            title: context.texts.interestToReceive,
             value: money(loans?.openLent.interestDue),
             icon: Icons.trending_up,
             color: Colors.green,
             onTap: openLent,
           ),
           (
-            title: 'Interest to pay',
+            title: context.texts.interestToPay,
             value: money(loans?.openDebts.interestDue),
             icon: Icons.payment,
             color: Colors.orange,
@@ -78,11 +79,11 @@ class _LoanManagementScreenState extends ConsumerState<LoanManagementScreen>
           indicatorColor: colors.accent,
           dividerColor: colors.border,
           labelPadding: EdgeInsets.zero,
-          tabs: const [
-            Tab(text: 'Summary'),
-            Tab(text: 'Lent'),
-            Tab(text: 'Debt'),
-            Tab(text: 'Maturity'),
+          tabs: [
+            Tab(text: context.texts.summary),
+            Tab(text: context.texts.lent),
+            Tab(text: context.texts.debt),
+            Tab(text: context.texts.maturity),
           ],
         ),
         Expanded(

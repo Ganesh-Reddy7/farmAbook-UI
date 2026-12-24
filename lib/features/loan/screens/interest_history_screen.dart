@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -40,14 +41,14 @@ class _InterestHistoryScreenState
           borderRadius: BorderRadius.circular(16),
         ),
         title: Text(
-          "Clear History?",
+          context.texts.clearHistoryTitle,
           style: TextStyle(
             color: colors.text,
             fontWeight: FontWeight.w700,
           ),
         ),
         content: Text(
-          "This will permanently delete all interest calculations. This action cannot be undone.",
+          context.texts.clearHistoryText,
           style: TextStyle(
             color: colors.secondaryText,
             fontSize: 14,
@@ -57,7 +58,7 @@ class _InterestHistoryScreenState
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
-              "Cancel",
+              context.texts.cancel,
               style: TextStyle(
                 color: colors.secondaryText,
                 fontWeight: FontWeight.w600,
@@ -74,8 +75,8 @@ class _InterestHistoryScreenState
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: const Text(
-              "Clear",
+            child: Text(
+              context.texts.clear,
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -102,7 +103,7 @@ class _InterestHistoryScreenState
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Calculation History",
+          context.texts.calculationHistory,
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -115,19 +116,19 @@ class _InterestHistoryScreenState
             onPressed: () {
               CommonInfoBottomSheet.show(
                 context: context,
-                title: "History Tips",
-                notes: const [
+                title: context.texts.historyTips,
+                notes: [
                   BottomSheetNote(
                     icon: Icons.swipe_left,
-                    title: "Swipe to Delete",
+                    title: context.texts.swipeToDelete,
                     description:
-                    "Swipe left on a calculation to delete it from history.",
+                    context.texts.swipeToDeleteText,
                   ),
                   BottomSheetNote(
                     icon: Icons.cleaning_services_outlined,
-                    title: "Keep History Clean",
+                    title: context.texts.keepHistoryClean,
                     description:
-                    "Clearing old calculations helps improve performance and avoids overload.",
+                    context.texts.keepHistoryCleanText,
                   ),
                 ],
               );
@@ -138,7 +139,7 @@ class _InterestHistoryScreenState
             IconButton(
               icon: const Icon(Icons.delete_sweep),
               color: Colors.redAccent,
-              tooltip: "Clear history",
+              tooltip: context.texts.clearHistory,
               onPressed: () => _confirmClearHistory(colors),
             ),
         ],
@@ -192,7 +193,7 @@ class _InterestHistoryScreenState
           Icon(Icons.history, size: 48, color: colors.secondaryText),
           const SizedBox(height: 12),
           Text(
-            "No calculations yet",
+            context.texts.noCalculations,
             style: TextStyle(
               color: colors.text,
               fontWeight: FontWeight.w600,
@@ -200,7 +201,7 @@ class _InterestHistoryScreenState
           ),
           const SizedBox(height: 6),
           Text(
-            "Your interest calculations will appear here",
+            context.texts.noCalculationsHint,
             style: TextStyle(
               color: colors.secondaryText,
               fontSize: 13,
@@ -236,12 +237,12 @@ class _InterestHistoryScreenState
             ],
           ),
           const SizedBox(height: 10),
-          _row("Principal", item.principal, colors),
+          _row(context.texts.principal, item.principal, colors),
           const SizedBox(height: 6),
-          _row("Interest", item.interestAmount, colors),
+          _row(context.texts.interest, item.interestAmount, colors),
           const Divider(height: 20),
           _row(
-            "Total Amount",
+            context.texts.calcTotalAmount,
             item.totalAmount,
             colors,
             highlight: true,
@@ -290,7 +291,7 @@ class _InterestHistoryScreenState
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        isSimple ? "Simple" : "Compound",
+        isSimple ? context.texts.simple : context.texts.compound,
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,

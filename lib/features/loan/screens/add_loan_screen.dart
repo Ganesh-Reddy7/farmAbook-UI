@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -40,14 +41,14 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
 
   String? _validateRate(String? text) {
     final rate = parseAmount(text, min: 0);
-    return rate == null || rate > 100 ? 'Enter a rate from 0 to 100' : null;
+    return rate == null || rate > 100 ? context.texts.enterRate : null;
   }
 
   String? _validateYears(String? text) {
     if (text == null || text.trim().isEmpty) return null;
     final years = int.tryParse(text.trim());
     return years == null || years < 1 || years > _maxYears
-        ? 'Enter whole years, from 1 to $_maxYears'
+        ? context.texts.enterYears('$_maxYears')
         : null;
   }
 
@@ -94,7 +95,7 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text(widget.isGiven ? 'Add money you lent' : 'Add money you owe',
+        title: Text(widget.isGiven ? context.texts.addLent : context.texts.addOwed,
             style: TextStyle(
                 color: colors.primaryText,
                 fontWeight: FontWeight.bold,
@@ -109,25 +110,25 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppTextField(
-                  label: widget.isGiven ? 'Lent to' : 'Borrowed from',
+                  label: widget.isGiven ? context.texts.lentTo : context.texts.borrowedFrom,
                   icon: Icons.person_outline,
                   controller: _name,
                   validator: (text) => text == null || text.trim().isEmpty
-                      ? 'Enter the name'
+                      ? context.texts.enterTheName
                       : null,
                 ),
                 gap,
                 AppTextField(
-                  label: 'Amount (₹)',
+                  label: context.texts.amountLabel,
                   icon: Icons.currency_rupee,
                   controller: _amount,
                   decimal: true,
                   validator: (text) =>
-                      parseAmount(text) == null ? 'Enter a valid amount' : null,
+                      parseAmount(text) == null ? context.texts.enterValidAmount : null,
                 ),
                 gap,
                 AppTextField(
-                  label: 'Interest (% per month)',
+                  label: context.texts.interestPerMonth,
                   icon: Icons.percent,
                   controller: _rate,
                   decimal: true,
@@ -135,14 +136,14 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
                 ),
                 gap,
                 AppTapField(
-                  label: 'Start date',
+                  label: context.texts.startDate,
                   icon: Icons.calendar_today,
                   value: formatDate(_startDate),
                   onTap: _pickDate,
                 ),
                 gap,
                 AppTextField(
-                  label: 'Maturity period in years (optional)',
+                  label: context.texts.maturityYearsOptional,
                   icon: Icons.event_repeat,
                   controller: _years,
                   decimal: true,
@@ -151,20 +152,19 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
                   child: Text(
-                      'When this period ends, unpaid interest is added to the '
-                      'principal.',
+                      context.texts.maturityYearsHint,
                       style:
                           TextStyle(fontSize: 12, color: colors.secondaryText)),
                 ),
                 gap,
                 AppTextField(
-                  label: 'Description (optional)',
+                  label: context.texts.descriptionOptional,
                   icon: Icons.notes,
                   controller: _description,
                 ),
                 const SizedBox(height: 24),
                 AppSaveButton(
-                    label: 'Save loan', saving: _saving, onPressed: _save),
+                    label: context.texts.saveLoan, saving: _saving, onPressed: _save),
               ],
             ),
           ),

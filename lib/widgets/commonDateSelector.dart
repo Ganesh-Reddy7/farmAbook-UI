@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -127,8 +128,8 @@ class _DatePickerSheetState extends State<_DatePickerSheet> {
               onPressed: () {
                 Navigator.pop(context, selectedDate);
               },
-              child: const Text(
-                "Confirm",
+              child: Text(
+                context.texts.confirmButton,
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
             ),

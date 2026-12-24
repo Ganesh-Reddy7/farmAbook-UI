@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -45,7 +46,7 @@ class LoansView extends ConsumerWidget {
                   StateMessage(
                     icon: Icons.cloud_off,
                     message: apiErrorText(error),
-                    actionLabel: 'Try again',
+                    actionLabel: context.texts.tryAgain,
                     onAction: refresh,
                   ),
                 ],

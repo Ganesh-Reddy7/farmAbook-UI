@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
@@ -98,7 +100,7 @@ class InterestCalculatorNotifier extends StateNotifier<InterestState> {
     } catch (e) {
       state = state.copyWith(
         loading: false,
-        error: e.toString(),
+        error: apiErrorText(e),
       );
     }
   }
@@ -114,7 +116,7 @@ class InterestCalculatorNotifier extends StateNotifier<InterestState> {
     } catch (e) {
       state = state.copyWith(
         loading: false,
-        error: e.toString(),
+        error: apiErrorText(e),
       );
     }
   }
@@ -127,9 +129,9 @@ class InterestCalculatorNotifier extends StateNotifier<InterestState> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text("History deleted"),
+        content: Text(context.texts.historyDeleted),
         action: SnackBarAction(
-          label: "UNDO",
+          label: context.texts.undo,
           onPressed: () => _undoDelete(item),
         ),
         duration: const Duration(seconds: 4),
@@ -149,7 +151,7 @@ class InterestCalculatorNotifier extends StateNotifier<InterestState> {
 
       await ref.read(interestServiceProvider).deleteHistory(item.id);
     } catch (e) {
-      state = state.copyWith(error: e.toString());
+      state = state.copyWith(error: apiErrorText(e));
     }
   }
 
@@ -178,7 +180,7 @@ class InterestCalculatorNotifier extends StateNotifier<InterestState> {
     } catch (e) {
       state = state.copyWith(
         loading: false,
-        error: e.toString(),
+        error: apiErrorText(e),
       );
     }
   }

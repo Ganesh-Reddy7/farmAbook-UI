@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,14 +61,14 @@ class _InterestCalculatorScreenState
 
   void _showError() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Please enter valid values")),
+      SnackBar(content: Text(context.texts.validValues)),
     );
   }
 
   Future<void> pickDate(bool isStart) async {
     final picked = await CommonDateSelector.show(
       context: context,
-      title: isStart ? "Select Start Date" : "Select End Date",
+      title: isStart ? context.texts.selectStartDate : context.texts.selectEndDate,
       initialDate: isStart
           ? (startDate ?? DateTime.now())
           : (endDate ?? startDate ?? DateTime.now()),
@@ -108,7 +109,7 @@ class _InterestCalculatorScreenState
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Interest Calculator",
+          context.texts.interestCalculatorTitle,
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 22,
@@ -117,7 +118,7 @@ class _InterestCalculatorScreenState
         ),
         actions: [
           IconButton(
-            tooltip: "History",
+            tooltip: context.texts.history,
             icon: Icon(
               Icons.history,
               color: colors.text,
@@ -138,9 +139,9 @@ class _InterestCalculatorScreenState
           _interestTypeSelector(),
           const SizedBox(height: 16),
 
-          _inputField("Principal Amount", amountCtrl , colors , indianFormat: true,),
+          _inputField(context.texts.principalAmount, amountCtrl , colors , indianFormat: true,),
           const SizedBox(height: 12),
-          _inputField("Interest Rate (%)", rateCtrl , colors),
+          _inputField(context.texts.interestRate, rateCtrl , colors),
           const SizedBox(height: 16),
           _dateRow(),
           const SizedBox(height: 16),
@@ -172,11 +173,11 @@ class _InterestCalculatorScreenState
             )
                 : Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 Icon(Icons.calculate, size: 20),
                 SizedBox(width: 8),
                 Text(
-                  "Calculate",
+                  context.texts.calculate,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -215,7 +216,7 @@ class _InterestCalculatorScreenState
       child: Row(
         children: [
           _segmentItem(
-            label: "Simple Interest",
+            label: context.texts.simpleInterest,
             isSelected: selectedType == InterestType.simple,
             onTap: () {
               setState(() {
@@ -224,7 +225,7 @@ class _InterestCalculatorScreenState
             },
           ),
           _segmentItem(
-            label: "Compound Interest",
+            label: context.texts.compoundInterest,
             isSelected: selectedType == InterestType.compound,
             onTap: () {
               setState(() {
@@ -358,20 +359,20 @@ class _InterestCalculatorScreenState
       children: [
         Expanded(
           child: _dateCard(
-            title: "Start Date",
+            title: context.texts.calcStartDate,
             value: startDate != null
                 ? dateFormat.format(startDate!)
-                : "Select",
+                : context.texts.select,
             onTap: () => pickDate(true),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: _dateCard(
-            title: "End Date",
+            title: context.texts.calcEndDate,
             value: endDate != null
                 ? dateFormat.format(endDate!)
-                : "Select",
+                : context.texts.select,
             onTap: () => pickDate(false),
           ),
         ),
@@ -444,19 +445,19 @@ class _InterestCalculatorScreenState
       onTap: () async {
         final selected = await CommonBottomSheetSelector.show<int>(
           context: context,
-          title: "Compounding Frequency",
+          title: context.texts.compoundingFrequency,
           items: const [1, 2, 4, 12],
           selected: compounding,
           displayText: (value) {
             switch (value) {
               case 1:
-                return "Yearly";
+                return context.texts.yearly;
               case 2:
-                return "Half-Yearly";
+                return context.texts.halfYearly;
               case 4:
-                return "Quarterly";
+                return context.texts.quarterly;
               case 12:
-                return "Monthly";
+                return context.texts.monthly;
               default:
                 return value.toString();
             }
@@ -504,15 +505,15 @@ class _InterestCalculatorScreenState
   String _compoundLabel(int value) {
     switch (value) {
       case 1:
-        return "Yearly";
+        return context.texts.yearly;
       case 2:
-        return "Half-Yearly";
+        return context.texts.halfYearly;
       case 4:
-        return "Quarterly";
+        return context.texts.quarterly;
       case 12:
-        return "Monthly";
+        return context.texts.monthly;
       default:
-        return "Select Frequency";
+        return context.texts.selectFrequency;
     }
   }
 
@@ -532,11 +533,11 @@ class _InterestCalculatorScreenState
       ),
       child: Column(
         children: [
-          _resultRow("Interest Earned", interest),
+          _resultRow(context.texts.interestEarned, interest),
           const SizedBox(height: 10),
           Divider(color: colors.divider),
           const SizedBox(height: 10),
-          _resultRow("Total Amount", totalAmount),
+          _resultRow(context.texts.calcTotalAmount, totalAmount),
         ],
       ),
     );

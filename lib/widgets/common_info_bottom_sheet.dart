@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import '../models/BottomSheetNote.dart';
 import '../theme/app_colors.dart';
@@ -7,7 +8,7 @@ class CommonInfoBottomSheet {
     required BuildContext context,
     required String title,
     required List<BottomSheetNote> notes,
-    String actionText = "Got it",
+    String? actionText,
   }) {
     final isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
@@ -74,7 +75,7 @@ class CommonInfoBottomSheet {
                     ),
                   ),
                   child: Text(
-                    actionText,
+                    actionText ?? context.texts.gotIt,
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),

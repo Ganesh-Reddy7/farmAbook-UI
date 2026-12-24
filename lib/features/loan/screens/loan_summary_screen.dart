@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
@@ -31,7 +32,7 @@ class LoanSummaryScreen extends StatelessWidget {
     return LoansView(
       floatingButton: FloatingActionButton(
         heroTag: 'interest-calculator',
-        tooltip: 'Interest calculator',
+        tooltip: context.texts.interestCalculator,
         backgroundColor: colors.accent,
         onPressed: () => Navigator.of(context)
             .push(SlideFromRightRoute(page: const InterestCalculatorScreen())),
@@ -46,11 +47,10 @@ class LoanSummaryScreen extends StatelessWidget {
     final lent = loans.openLent.toList();
     final debts = loans.openDebts.toList();
     if (lent.isEmpty && debts.isEmpty) {
-      return const [
+      return [
         StateMessage(
           icon: Icons.handshake_outlined,
-          message: 'No open loans. Add money you lent in the Lent tab, or '
-              'money you borrowed in the Debt tab.',
+          message: context.texts.noOpenLoans,
         ),
       ];
     }
@@ -62,43 +62,43 @@ class LoanSummaryScreen extends StatelessWidget {
         debts.interestDue;
     return [
       LoanPieCard(
-        title: 'Loan distribution',
-        totalLabel: 'Total loans',
+        title: context.texts.loanDistribution,
+        totalLabel: context.texts.totalLoans,
         format: (count) => '${count.round()}',
         slices: [
           (
-            label: 'Lent',
+            label: context.texts.lent,
             value: lent.length.toDouble(),
             color: Colors.greenAccent.shade400,
           ),
           (
-            label: 'Debt',
+            label: context.texts.debt,
             value: debts.length.toDouble(),
             color: Colors.redAccent,
           ),
         ],
       ),
       LoanPieCard(
-        title: 'Lent breakdown',
-        totalLabel: 'Total',
+        title: context.texts.lentBreakdown,
+        totalLabel: context.texts.total,
         format: loanMoney,
         slices: [
-          (label: 'Principal', value: lent.amountLeft, color: Colors.blueAccent),
+          (label: context.texts.principal, value: lent.amountLeft, color: Colors.blueAccent),
           (
-            label: 'Interest',
+            label: context.texts.interest,
             value: lent.interestDue,
             color: Colors.orangeAccent,
           ),
         ],
       ),
       LoanPieCard(
-        title: 'Debt breakdown',
-        totalLabel: 'Total',
+        title: context.texts.debtBreakdown,
+        totalLabel: context.texts.total,
         format: loanMoney,
         slices: [
-          (label: 'Principal', value: debts.amountLeft, color: Colors.redAccent),
+          (label: context.texts.principal, value: debts.amountLeft, color: Colors.redAccent),
           (
-            label: 'Interest',
+            label: context.texts.interest,
             value: debts.interestDue,
             color: Colors.purpleAccent,
           ),
@@ -109,16 +109,14 @@ class LoanSummaryScreen extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
               net < 0
-                  ? 'If every loan were settled today, you would pay '
-                      '${loanMoney(-net)} more than you get.'
-                  : 'If every loan were settled today, you would get '
-                      '${loanMoney(net)} more than you pay.',
+                  ? context.texts.settleYouPay(loanMoney(-net))
+                  : context.texts.settleYouGet(loanMoney(net)),
               style: TextStyle(fontSize: 14, color: colors.secondaryText)),
         ),
-      _LoanRow(title: 'Lent loans', loans: lent, onSeeAll: onOpenLent),
-      _LoanRow(title: 'Debt loans', loans: debts, onSeeAll: onOpenDebt),
+      _LoanRow(title: context.texts.lentLoans, loans: lent, onSeeAll: onOpenLent),
+      _LoanRow(title: context.texts.debtLoans, loans: debts, onSeeAll: onOpenDebt),
       _LoanRow(
-          title: 'Near maturity loans', loans: soon, onSeeAll: onOpenMaturity),
+          title: context.texts.nearMaturityLoans, loans: soon, onSeeAll: onOpenMaturity),
     ];
   }
 }
@@ -149,7 +147,7 @@ class _LoanRow extends StatelessWidget {
         Expanded(child: SectionTitle(title)),
         TextButton(
           onPressed: onSeeAll,
-          child: Text('See all',
+          child: Text(context.texts.seeAll,
               style: TextStyle(color: appColorsOf(context).accent)),
         ),
       ]),

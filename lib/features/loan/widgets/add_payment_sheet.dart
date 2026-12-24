@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -50,9 +51,9 @@ class _AddPaymentSheetState extends ConsumerState<_AddPaymentSheet> {
 
   String? _validateAmount(String? text) {
     final amount = parseAmount(text);
-    if (amount == null) return 'Enter a valid amount';
+    if (amount == null) return context.texts.enterValidAmount;
     return amount > _fullAmount
-        ? 'Only ${formatMoney(_fullAmount)} is due'
+        ? context.texts.onlyAmountDue(formatMoney(_fullAmount))
         : null;
   }
 
@@ -105,20 +106,19 @@ class _AddPaymentSheetState extends ConsumerState<_AddPaymentSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Add payment',
+            Text(context.texts.addPayment,
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: colors.primaryText)),
             const SizedBox(height: 4),
             Text(
-                '${loanMoney(widget.loan.interestDue)} interest and '
-                '${loanMoney(widget.loan.amountLeft)} principal are due. '
-                'Interest is paid first.',
+                context.texts.paymentDue(loanMoney(widget.loan.interestDue),
+                    loanMoney(widget.loan.amountLeft)),
                 style: TextStyle(fontSize: 13, color: colors.secondaryText)),
             const SizedBox(height: 16),
             AppTextField(
-              label: 'Amount (₹)',
+              label: context.texts.amountLabel,
               icon: Icons.currency_rupee,
               controller: _amount,
               decimal: true,
@@ -128,12 +128,12 @@ class _AddPaymentSheetState extends ConsumerState<_AddPaymentSheet> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: () => _amount.text = '$_fullAmount',
-                child: Text('Full amount, ${formatMoney(_fullAmount)}',
+                child: Text(context.texts.fullAmount(formatMoney(_fullAmount)),
                     style: TextStyle(color: colors.accent)),
               ),
             ),
             AppTapField(
-              label: 'Date',
+              label: context.texts.date,
               icon: Icons.calendar_today,
               value: formatDate(_date),
               onTap: _pickDate,
@@ -146,7 +146,7 @@ class _AddPaymentSheetState extends ConsumerState<_AddPaymentSheet> {
               ),
             const SizedBox(height: 20),
             AppSaveButton(
-                label: 'Save payment', saving: _saving, onPressed: _save),
+                label: context.texts.savePayment, saving: _saving, onPressed: _save),
           ],
         ),
       ),

@@ -2762,6 +2762,858 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Sugar Crops'**
   String get categorySugar;
+
+  /// No description provided for @lent.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get lent;
+
+  /// No description provided for @debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt'**
+  String get debt;
+
+  /// No description provided for @maturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity'**
+  String get maturity;
+
+  /// No description provided for @addLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money you lent'**
+  String get addLent;
+
+  /// No description provided for @addOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money you owe'**
+  String get addOwed;
+
+  /// No description provided for @lentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to'**
+  String get lentTo;
+
+  /// No description provided for @borrowedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed from'**
+  String get borrowedFrom;
+
+  /// No description provided for @enterRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate from 0 to 100'**
+  String get enterRate;
+
+  /// No description provided for @enterYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole years, from 1 to {max}'**
+  String enterYears(String max);
+
+  /// No description provided for @interestPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest (% per month)'**
+  String get interestPerMonth;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get endDate;
+
+  /// No description provided for @maturityYearsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity period in years (optional)'**
+  String get maturityYearsOptional;
+
+  /// No description provided for @maturityYearsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When this period ends, unpaid interest is added to the principal.'**
+  String get maturityYearsHint;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get descriptionOptional;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @saveLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save loan'**
+  String get saveLoan;
+
+  /// No description provided for @loanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan saved'**
+  String get loanSaved;
+
+  /// No description provided for @loanActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get loanActive;
+
+  /// No description provided for @loanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get loanClosed;
+
+  /// No description provided for @maturingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturing soon'**
+  String get maturingSoon;
+
+  /// No description provided for @sortMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity date'**
+  String get sortMaturity;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// No description provided for @sortAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest amount'**
+  String get sortAmount;
+
+  /// No description provided for @sortInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest interest'**
+  String get sortInterest;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @sortByValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by: {value}'**
+  String sortByValue(String value);
+
+  /// No description provided for @noLoansHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No loans here.'**
+  String get noLoansHere;
+
+  /// No description provided for @noLoansMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No loans match \"{text}\".'**
+  String noLoansMatch(String text);
+
+  /// No description provided for @totalLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total lent'**
+  String get totalLent;
+
+  /// No description provided for @totalDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Total debt'**
+  String get totalDebt;
+
+  /// No description provided for @interest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get interest;
+
+  /// No description provided for @principal.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal'**
+  String get principal;
+
+  /// No description provided for @activeLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Active loans'**
+  String get activeLoans;
+
+  /// No description provided for @closedLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed loans'**
+  String get closedLoans;
+
+  /// No description provided for @loansNearMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans near maturity'**
+  String get loansNearMaturity;
+
+  /// No description provided for @noLentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not added any money you lent.'**
+  String get noLentYet;
+
+  /// No description provided for @noDebtYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not added any money you owe.'**
+  String get noDebtYet;
+
+  /// No description provided for @addLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loan'**
+  String get addLoan;
+
+  /// No description provided for @addDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add debt'**
+  String get addDebt;
+
+  /// No description provided for @noneMature.
+  ///
+  /// In en, this message translates to:
+  /// **'No loans mature in the next 30 days.'**
+  String get noneMature;
+
+  /// No description provided for @searchByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get searchByName;
+
+  /// No description provided for @noOpenLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'No open loans. Add money you lent in the Lent tab, or money you borrowed in the Debt tab.'**
+  String get noOpenLoans;
+
+  /// No description provided for @loanDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan distribution'**
+  String get loanDistribution;
+
+  /// No description provided for @totalLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Total loans'**
+  String get totalLoans;
+
+  /// No description provided for @lentBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent breakdown'**
+  String get lentBreakdown;
+
+  /// No description provided for @debtBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt breakdown'**
+  String get debtBreakdown;
+
+  /// No description provided for @settleYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'If every loan were settled today, you would pay {amount} more than you get.'**
+  String settleYouPay(String amount);
+
+  /// No description provided for @settleYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **'If every loan were settled today, you would get {amount} more than you pay.'**
+  String settleYouGet(String amount);
+
+  /// No description provided for @lentLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent loans'**
+  String get lentLoans;
+
+  /// No description provided for @debtLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt loans'**
+  String get debtLoans;
+
+  /// No description provided for @nearMaturityLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Near maturity loans'**
+  String get nearMaturityLoans;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @interestToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest to receive'**
+  String get interestToReceive;
+
+  /// No description provided for @interestToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest to pay'**
+  String get interestToPay;
+
+  /// No description provided for @onlyAmountDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {amount} is due'**
+  String onlyAmountDue(String amount);
+
+  /// No description provided for @addPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add payment'**
+  String get addPayment;
+
+  /// No description provided for @savePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get savePayment;
+
+  /// No description provided for @paymentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved'**
+  String get paymentSaved;
+
+  /// No description provided for @paymentSavedClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved. The loan is paid back and closed.'**
+  String get paymentSavedClosed;
+
+  /// No description provided for @paymentDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{interest} interest and {principal} principal are due. Interest is paid first.'**
+  String paymentDue(String interest, String principal);
+
+  /// No description provided for @fullAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Full amount, {amount}'**
+  String fullAmount(String amount);
+
+  /// No description provided for @closedOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed {date}'**
+  String closedOnDate(String date);
+
+  /// No description provided for @ratePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% a month'**
+  String ratePerMonth(String rate);
+
+  /// No description provided for @plusInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} interest'**
+  String plusInterest(String amount);
+
+  /// No description provided for @interestAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest {amount}'**
+  String interestAmount(String amount);
+
+  /// No description provided for @maturesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures {date}'**
+  String maturesOn(String date);
+
+  /// No description provided for @maturedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Matured {date}'**
+  String maturedOn(String date);
+
+  /// No description provided for @maturesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures today'**
+  String get maturesToday;
+
+  /// No description provided for @maturesTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures tomorrow'**
+  String get maturesTomorrow;
+
+  /// No description provided for @maturesInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures in {days} days'**
+  String maturesInDays(String days);
+
+  /// No description provided for @noName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get noName;
+
+  /// No description provided for @closeLoanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this loan?'**
+  String get closeLoanTitle;
+
+  /// No description provided for @closeLoanText.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is still due. Closing marks the loan as settled without recording a payment. It cannot be reopened.'**
+  String closeLoanText(String amount);
+
+  /// No description provided for @closeLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Close loan'**
+  String get closeLoan;
+
+  /// No description provided for @loanClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan closed'**
+  String get loanClosedMessage;
+
+  /// No description provided for @loanDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan details'**
+  String get loanDetails;
+
+  /// No description provided for @paymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get paymentHistory;
+
+  /// No description provided for @updatedPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated principal'**
+  String get updatedPrincipal;
+
+  /// No description provided for @principalLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal left'**
+  String get principalLeft;
+
+  /// No description provided for @interestOrReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest / Returns'**
+  String get interestOrReturns;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get totalAmount;
+
+  /// No description provided for @interestAtClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest at closing'**
+  String get interestAtClosing;
+
+  /// No description provided for @maturityYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity period (years)'**
+  String get maturityYears;
+
+  /// No description provided for @noPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get noPayments;
+
+  /// No description provided for @amountActual.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTUAL'**
+  String get amountActual;
+
+  /// No description provided for @amountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'UPDATED'**
+  String get amountUpdated;
+
+  /// No description provided for @amountReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'RETURNS'**
+  String get amountReturns;
+
+  /// No description provided for @amountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL'**
+  String get amountTotal;
+
+  /// No description provided for @amountActualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount at the start'**
+  String get amountActualHint;
+
+  /// No description provided for @amountUpdatedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start amount with interest added at maturity'**
+  String get amountUpdatedHint;
+
+  /// No description provided for @amountReturnsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest due today'**
+  String get amountReturnsHint;
+
+  /// No description provided for @amountTotalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal left and interest due today'**
+  String get amountTotalHint;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get statusClosed;
+
+  /// No description provided for @statusNearMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Near maturity'**
+  String get statusNearMaturity;
+
+  /// No description provided for @maturityProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity progress'**
+  String get maturityProgress;
+
+  /// No description provided for @paymentSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal {principal} | Interest {interest}'**
+  String paymentSplit(String principal, String interest);
+
+  /// No description provided for @validValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid values'**
+  String get validValues;
+
+  /// No description provided for @selectStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Start Date'**
+  String get selectStartDate;
+
+  /// No description provided for @selectEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select End Date'**
+  String get selectEndDate;
+
+  /// No description provided for @interestCalculatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Calculator'**
+  String get interestCalculatorTitle;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @principalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal Amount'**
+  String get principalAmount;
+
+  /// No description provided for @interestRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Rate (%)'**
+  String get interestRate;
+
+  /// No description provided for @calculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get calculate;
+
+  /// No description provided for @simpleInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple Interest'**
+  String get simpleInterest;
+
+  /// No description provided for @compoundInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound Interest'**
+  String get compoundInterest;
+
+  /// No description provided for @calcStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get calcStartDate;
+
+  /// No description provided for @calcEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get calcEndDate;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @compoundingFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Compounding Frequency'**
+  String get compoundingFrequency;
+
+  /// No description provided for @selectFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Frequency'**
+  String get selectFrequency;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
+  /// No description provided for @halfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-Yearly'**
+  String get halfYearly;
+
+  /// No description provided for @quarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get quarterly;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @interestEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Earned'**
+  String get interestEarned;
+
+  /// No description provided for @calcTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get calcTotalAmount;
+
+  /// No description provided for @clearHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear History?'**
+  String get clearHistoryTitle;
+
+  /// No description provided for @clearHistoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all interest calculations. This action cannot be undone.'**
+  String get clearHistoryText;
+
+  /// No description provided for @clearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get clearHistory;
+
+  /// No description provided for @calculationHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation History'**
+  String get calculationHistory;
+
+  /// No description provided for @historyTips.
+  ///
+  /// In en, this message translates to:
+  /// **'History Tips'**
+  String get historyTips;
+
+  /// No description provided for @swipeToDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to Delete'**
+  String get swipeToDelete;
+
+  /// No description provided for @swipeToDeleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left on a calculation to delete it from history.'**
+  String get swipeToDeleteText;
+
+  /// No description provided for @keepHistoryClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep History Clean'**
+  String get keepHistoryClean;
+
+  /// No description provided for @keepHistoryCleanText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearing old calculations helps improve performance and avoids overload.'**
+  String get keepHistoryCleanText;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// No description provided for @confirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmButton;
+
+  /// No description provided for @noCalculations.
+  ///
+  /// In en, this message translates to:
+  /// **'No calculations yet'**
+  String get noCalculations;
+
+  /// No description provided for @noCalculationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interest calculations will appear here'**
+  String get noCalculationsHint;
+
+  /// No description provided for @simple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get simple;
+
+  /// No description provided for @compound.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound'**
+  String get compound;
+
+  /// No description provided for @historyDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'History deleted'**
+  String get historyDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'UNDO'**
+  String get undo;
+
+  /// No description provided for @errorLoanNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan not found'**
+  String get errorLoanNotFound;
+
+  /// No description provided for @errorLoanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan already closed'**
+  String get errorLoanClosed;
+
+  /// No description provided for @errorPaymentBeforeLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment date cannot be before the loan started'**
+  String get errorPaymentBeforeLoan;
+
+  /// No description provided for @errorPaymentInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment date cannot be in the future'**
+  String get errorPaymentInFuture;
+
+  /// No description provided for @errorPaymentTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is more than the balance'**
+  String get errorPaymentTooHigh;
+
+  /// No description provided for @errorEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be after start date'**
+  String get errorEndBeforeStart;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

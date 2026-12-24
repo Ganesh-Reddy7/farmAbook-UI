@@ -264,6 +264,24 @@ class FakeFarmApi {
         'payments': [],
       });
 
+  http.Response _interestReply(http.Request request) =>
+      _json(request.method == 'GET'
+          ? [
+              for (final (id, type) in ['SIMPLE', 'COMPOUND'].indexed)
+                {
+                  'id': id,
+                  'calculationType': type,
+                  'principal': 100000,
+                  'rate': 2,
+                  'startDate': '2025-04-01',
+                  'endDate': '2026-04-01',
+                  'interestAmount': 24000,
+                  'totalAmount': 124000,
+                  'calculationDate': '2026-04-0${id + 1}T10:00:00',
+                },
+            ]
+          : {'interest': 24000, 'totalAmount': 124000, 'type': 'SIMPLE'});
+
   /// These endpoints reply without the result/message wrapper.
   http.Response _loanReply(http.Request request, List<String> parts) {
     if (request.method == 'GET') {
@@ -406,6 +424,7 @@ class FakeFarmApi {
     if (parts[1] == 'investments' || parts[1] == 'workers') {
       return _investmentReply(request, parts);
     }
+    if (parts[1] == 'interest') return _interestReply(request);
     if (parts[1] == 'loans') return _loanReply(request, parts);
     if (parts[1] == 'crop-returns') return _returnReply(request, parts);
     if (parts[1] == 'cultivation-reports') return _reportReply(request, parts);

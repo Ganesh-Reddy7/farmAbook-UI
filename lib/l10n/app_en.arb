@@ -888,5 +888,272 @@
   "categoryPlantation": "Plantation Crops other than fruits and vegetables",
   "categoryPulses": "Pulses",
   "categorySpices": "Spices & Condiments",
-  "categorySugar": "Sugar Crops"
+  "categorySugar": "Sugar Crops",
+  "lent": "Lent",
+  "debt": "Debt",
+  "maturity": "Maturity",
+  "addLent": "Add money you lent",
+  "addOwed": "Add money you owe",
+  "lentTo": "Lent to",
+  "borrowedFrom": "Borrowed from",
+  "enterRate": "Enter a rate from 0 to 100",
+  "enterYears": "Enter whole years, from 1 to {max}",
+  "@enterYears": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "interestPerMonth": "Interest (% per month)",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "maturityYearsOptional": "Maturity period in years (optional)",
+  "maturityYearsHint": "When this period ends, unpaid interest is added to the principal.",
+  "descriptionOptional": "Description (optional)",
+  "description": "Description",
+  "saveLoan": "Save loan",
+  "loanSaved": "Loan saved",
+  "loanActive": "Active",
+  "loanClosed": "Closed",
+  "maturingSoon": "Maturing soon",
+  "sortMaturity": "Maturity date",
+  "sortNewest": "Newest first",
+  "sortAmount": "Highest amount",
+  "sortInterest": "Highest interest",
+  "sortBy": "Sort by",
+  "sortByValue": "Sort by: {value}",
+  "@sortByValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noLoansHere": "No loans here.",
+  "noLoansMatch": "No loans match \"{text}\".",
+  "@noLoansMatch": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "totalLent": "Total lent",
+  "totalDebt": "Total debt",
+  "interest": "Interest",
+  "principal": "Principal",
+  "activeLoans": "Active loans",
+  "closedLoans": "Closed loans",
+  "loansNearMaturity": "Loans near maturity",
+  "noLentYet": "You have not added any money you lent.",
+  "noDebtYet": "You have not added any money you owe.",
+  "addLoan": "Add loan",
+  "addDebt": "Add debt",
+  "noneMature": "No loans mature in the next 30 days.",
+  "searchByName": "Search by name",
+  "noOpenLoans": "No open loans. Add money you lent in the Lent tab, or money you borrowed in the Debt tab.",
+  "loanDistribution": "Loan distribution",
+  "totalLoans": "Total loans",
+  "lentBreakdown": "Lent breakdown",
+  "debtBreakdown": "Debt breakdown",
+  "settleYouPay": "If every loan were settled today, you would pay {amount} more than you get.",
+  "@settleYouPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settleYouGet": "If every loan were settled today, you would get {amount} more than you pay.",
+  "@settleYouGet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lentLoans": "Lent loans",
+  "debtLoans": "Debt loans",
+  "nearMaturityLoans": "Near maturity loans",
+  "seeAll": "See all",
+  "interestToReceive": "Interest to receive",
+  "interestToPay": "Interest to pay",
+  "onlyAmountDue": "Only {amount} is due",
+  "@onlyAmountDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addPayment": "Add payment",
+  "savePayment": "Save payment",
+  "paymentSaved": "Payment saved",
+  "paymentSavedClosed": "Payment saved. The loan is paid back and closed.",
+  "paymentDue": "{interest} interest and {principal} principal are due. Interest is paid first.",
+  "@paymentDue": {
+    "placeholders": {
+      "interest": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      }
+    }
+  },
+  "fullAmount": "Full amount, {amount}",
+  "@fullAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closedOnDate": "Closed {date}",
+  "@closedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePerMonth": "{rate}% a month",
+  "@ratePerMonth": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "plusInterest": "+ {amount} interest",
+  "@plusInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "interestAmount": "Interest {amount}",
+  "@interestAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "maturesOn": "Matures {date}",
+  "@maturesOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "maturedOn": "Matured {date}",
+  "@maturedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "maturesToday": "Matures today",
+  "maturesTomorrow": "Matures tomorrow",
+  "maturesInDays": "Matures in {days} days",
+  "@maturesInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "noName": "No name",
+  "closeLoanTitle": "Close this loan?",
+  "closeLoanText": "{amount} is still due. Closing marks the loan as settled without recording a payment. It cannot be reopened.",
+  "@closeLoanText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closeLoan": "Close loan",
+  "loanClosedMessage": "Loan closed",
+  "loanDetails": "Loan details",
+  "paymentHistory": "Payment history",
+  "updatedPrincipal": "Updated principal",
+  "principalLeft": "Principal left",
+  "interestOrReturns": "Interest / Returns",
+  "totalAmount": "Total amount",
+  "interestAtClosing": "Interest at closing",
+  "maturityYears": "Maturity period (years)",
+  "noPayments": "No payments yet.",
+  "amountActual": "ACTUAL",
+  "amountUpdated": "UPDATED",
+  "amountReturns": "RETURNS",
+  "amountTotal": "TOTAL",
+  "amountActualHint": "Amount at the start",
+  "amountUpdatedHint": "Start amount with interest added at maturity",
+  "amountReturnsHint": "Interest due today",
+  "amountTotalHint": "Principal left and interest due today",
+  "statusActive": "Active",
+  "statusClosed": "Closed",
+  "statusNearMaturity": "Near maturity",
+  "maturityProgress": "Maturity progress",
+  "paymentSplit": "Principal {principal} | Interest {interest}",
+  "@paymentSplit": {
+    "placeholders": {
+      "principal": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "validValues": "Please enter valid values",
+  "selectStartDate": "Select Start Date",
+  "selectEndDate": "Select End Date",
+  "interestCalculatorTitle": "Interest Calculator",
+  "history": "History",
+  "principalAmount": "Principal Amount",
+  "interestRate": "Interest Rate (%)",
+  "calculate": "Calculate",
+  "simpleInterest": "Simple Interest",
+  "compoundInterest": "Compound Interest",
+  "calcStartDate": "Start Date",
+  "calcEndDate": "End Date",
+  "select": "Select",
+  "compoundingFrequency": "Compounding Frequency",
+  "selectFrequency": "Select Frequency",
+  "yearly": "Yearly",
+  "halfYearly": "Half-Yearly",
+  "quarterly": "Quarterly",
+  "monthly": "Monthly",
+  "interestEarned": "Interest Earned",
+  "calcTotalAmount": "Total Amount",
+  "clearHistoryTitle": "Clear History?",
+  "clearHistoryText": "This will permanently delete all interest calculations. This action cannot be undone.",
+  "clearHistory": "Clear history",
+  "calculationHistory": "Calculation History",
+  "historyTips": "History Tips",
+  "swipeToDelete": "Swipe to Delete",
+  "swipeToDeleteText": "Swipe left on a calculation to delete it from history.",
+  "keepHistoryClean": "Keep History Clean",
+  "keepHistoryCleanText": "Clearing old calculations helps improve performance and avoids overload.",
+  "gotIt": "Got it",
+  "confirmButton": "Confirm",
+  "noCalculations": "No calculations yet",
+  "noCalculationsHint": "Your interest calculations will appear here",
+  "simple": "Simple",
+  "compound": "Compound",
+  "historyDeleted": "History deleted",
+  "undo": "UNDO",
+  "errorLoanNotFound": "Loan not found",
+  "errorLoanClosed": "Loan already closed",
+  "errorPaymentBeforeLoan": "Payment date cannot be before the loan started",
+  "errorPaymentInFuture": "Payment date cannot be in the future",
+  "errorPaymentTooHigh": "Payment is more than the balance",
+  "errorEndBeforeStart": "End date must be after start date"
 }

@@ -1484,4 +1484,472 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get categorySugar => 'చక్కెర పంటలు';
+
+  @override
+  String get lent => 'ఇచ్చినవి';
+
+  @override
+  String get debt => 'తీసుకున్నవి';
+
+  @override
+  String get maturity => 'గడువు';
+
+  @override
+  String get addLent => 'మీరు ఇచ్చిన అప్పు జోడించండి';
+
+  @override
+  String get addOwed => 'మీరు తీసుకున్న అప్పు జోడించండి';
+
+  @override
+  String get lentTo => 'ఎవరికి ఇచ్చారు';
+
+  @override
+  String get borrowedFrom => 'ఎవరి దగ్గర తీసుకున్నారు';
+
+  @override
+  String get enterRate => '0 నుండి 100 లోపు వడ్డీ రేటు ఇవ్వండి';
+
+  @override
+  String enterYears(String max) {
+    return '1 నుండి $max వరకు పూర్తి సంవత్సరాలు ఇవ్వండి';
+  }
+
+  @override
+  String get interestPerMonth => 'వడ్డీ (నెలకు %)';
+
+  @override
+  String get startDate => 'మొదలైన తేదీ';
+
+  @override
+  String get endDate => 'ముగిసిన తేదీ';
+
+  @override
+  String get maturityYearsOptional => 'గడువు, సంవత్సరాల్లో (ఐచ్ఛికం)';
+
+  @override
+  String get maturityYearsHint =>
+      'ఈ గడువు ముగిసినప్పుడు, కట్టని వడ్డీ అసలులో కలుస్తుంది.';
+
+  @override
+  String get descriptionOptional => 'వివరణ (ఐచ్ఛికం)';
+
+  @override
+  String get description => 'వివరణ';
+
+  @override
+  String get saveLoan => 'అప్పు సేవ్ చేయండి';
+
+  @override
+  String get loanSaved => 'అప్పు సేవ్ అయింది';
+
+  @override
+  String get loanActive => 'నడుస్తున్నవి';
+
+  @override
+  String get loanClosed => 'ముగిసినవి';
+
+  @override
+  String get maturingSoon => 'గడువు దగ్గరలో';
+
+  @override
+  String get sortMaturity => 'గడువు తేదీ';
+
+  @override
+  String get sortNewest => 'కొత్తవి ముందు';
+
+  @override
+  String get sortAmount => 'ఎక్కువ మొత్తం';
+
+  @override
+  String get sortInterest => 'ఎక్కువ వడ్డీ';
+
+  @override
+  String get sortBy => 'ఏ వరుసలో చూపించాలి';
+
+  @override
+  String sortByValue(String value) {
+    return 'వరుస: $value';
+  }
+
+  @override
+  String get noLoansHere => 'ఇక్కడ అప్పులు లేవు.';
+
+  @override
+  String noLoansMatch(String text) {
+    return '\"$text\" పేరుతో అప్పులు లేవు.';
+  }
+
+  @override
+  String get totalLent => 'మొత్తం ఇచ్చింది';
+
+  @override
+  String get totalDebt => 'మొత్తం తీసుకుంది';
+
+  @override
+  String get interest => 'వడ్డీ';
+
+  @override
+  String get principal => 'అసలు';
+
+  @override
+  String get activeLoans => 'నడుస్తున్న అప్పులు';
+
+  @override
+  String get closedLoans => 'ముగిసిన అప్పులు';
+
+  @override
+  String get loansNearMaturity => 'గడువు దగ్గరున్న అప్పులు';
+
+  @override
+  String get noLentYet => 'మీరు ఇచ్చిన అప్పులు ఇంకా జోడించలేదు.';
+
+  @override
+  String get noDebtYet => 'మీరు తీసుకున్న అప్పులు ఇంకా జోడించలేదు.';
+
+  @override
+  String get addLoan => 'అప్పు జోడించండి';
+
+  @override
+  String get addDebt => 'అప్పు జోడించండి';
+
+  @override
+  String get noneMature => 'రాబోయే 30 రోజుల్లో ఏ అప్పుకూ గడువు లేదు.';
+
+  @override
+  String get searchByName => 'పేరుతో వెతకండి';
+
+  @override
+  String get noOpenLoans =>
+      'అప్పులు ఏమీ లేవు. మీరు ఇచ్చినవి \"ఇచ్చినవి\" పేజీలో, తీసుకున్నవి \"తీసుకున్నవి\" పేజీలో జోడించండి.';
+
+  @override
+  String get loanDistribution => 'అప్పుల విభజన';
+
+  @override
+  String get totalLoans => 'మొత్తం అప్పులు';
+
+  @override
+  String get lentBreakdown => 'ఇచ్చిన అప్పుల వివరం';
+
+  @override
+  String get debtBreakdown => 'తీసుకున్న అప్పుల వివరం';
+
+  @override
+  String settleYouPay(String amount) {
+    return 'ఈరోజే అన్ని అప్పులు తీరిస్తే, మీకు వచ్చే దానికంటే $amount ఎక్కువ కట్టాలి.';
+  }
+
+  @override
+  String settleYouGet(String amount) {
+    return 'ఈరోజే అన్ని అప్పులు తీరిస్తే, మీరు కట్టే దానికంటే $amount ఎక్కువ వస్తుంది.';
+  }
+
+  @override
+  String get lentLoans => 'ఇచ్చిన అప్పులు';
+
+  @override
+  String get debtLoans => 'తీసుకున్న అప్పులు';
+
+  @override
+  String get nearMaturityLoans => 'గడువు దగ్గరున్నవి';
+
+  @override
+  String get seeAll => 'అన్నీ చూడండి';
+
+  @override
+  String get interestToReceive => 'రావాల్సిన వడ్డీ';
+
+  @override
+  String get interestToPay => 'కట్టాల్సిన వడ్డీ';
+
+  @override
+  String onlyAmountDue(String amount) {
+    return 'కట్టాల్సింది $amount మాత్రమే';
+  }
+
+  @override
+  String get addPayment => 'చెల్లింపు జోడించండి';
+
+  @override
+  String get savePayment => 'చెల్లింపు సేవ్ చేయండి';
+
+  @override
+  String get paymentSaved => 'చెల్లింపు సేవ్ అయింది';
+
+  @override
+  String get paymentSavedClosed =>
+      'చెల్లింపు సేవ్ అయింది. అప్పు పూర్తిగా తీరింది, ముగిసింది.';
+
+  @override
+  String paymentDue(String interest, String principal) {
+    return 'వడ్డీ $interest, అసలు $principal కట్టాలి. ముందుగా వడ్డీకి జమ అవుతుంది.';
+  }
+
+  @override
+  String fullAmount(String amount) {
+    return 'పూర్తి మొత్తం, $amount';
+  }
+
+  @override
+  String closedOnDate(String date) {
+    return 'ముగిసింది $date';
+  }
+
+  @override
+  String ratePerMonth(String rate) {
+    return 'నెలకు $rate%';
+  }
+
+  @override
+  String plusInterest(String amount) {
+    return '+ $amount వడ్డీ';
+  }
+
+  @override
+  String interestAmount(String amount) {
+    return 'వడ్డీ $amount';
+  }
+
+  @override
+  String maturesOn(String date) {
+    return 'గడువు $date';
+  }
+
+  @override
+  String maturedOn(String date) {
+    return 'గడువు ముగిసింది $date';
+  }
+
+  @override
+  String get maturesToday => 'ఈరోజే గడువు';
+
+  @override
+  String get maturesTomorrow => 'రేపు గడువు';
+
+  @override
+  String maturesInDays(String days) {
+    return 'గడువుకు ఇంకా $days రోజులు';
+  }
+
+  @override
+  String get noName => 'పేరు లేదు';
+
+  @override
+  String get closeLoanTitle => 'ఈ అప్పును ముగించాలా?';
+
+  @override
+  String closeLoanText(String amount) {
+    return 'ఇంకా $amount కట్టాల్సి ఉంది. ముగిస్తే చెల్లింపు నమోదు కాకుండానే అప్పు తీరినట్లు గుర్తిస్తాం. దీన్ని మళ్లీ తెరవలేరు.';
+  }
+
+  @override
+  String get closeLoan => 'అప్పు ముగించండి';
+
+  @override
+  String get loanClosedMessage => 'అప్పు ముగిసింది';
+
+  @override
+  String get loanDetails => 'అప్పు వివరాలు';
+
+  @override
+  String get paymentHistory => 'చెల్లింపుల వివరాలు';
+
+  @override
+  String get updatedPrincipal => 'వడ్డీ కలిసిన అసలు';
+
+  @override
+  String get principalLeft => 'మిగిలిన అసలు';
+
+  @override
+  String get interestOrReturns => 'వడ్డీ';
+
+  @override
+  String get totalAmount => 'మొత్తం';
+
+  @override
+  String get interestAtClosing => 'ముగిసినప్పటి వడ్డీ';
+
+  @override
+  String get maturityYears => 'గడువు (సంవత్సరాలు)';
+
+  @override
+  String get noPayments => 'ఇంకా చెల్లింపులు లేవు.';
+
+  @override
+  String get amountActual => 'అసలు';
+
+  @override
+  String get amountUpdated => 'కొత్త అసలు';
+
+  @override
+  String get amountReturns => 'వడ్డీ';
+
+  @override
+  String get amountTotal => 'మొత్తం';
+
+  @override
+  String get amountActualHint => 'మొదట ఇచ్చిన లేదా తీసుకున్న మొత్తం';
+
+  @override
+  String get amountUpdatedHint => 'గడువు ముగిసినప్పుడు వడ్డీ కలిపిన అసలు';
+
+  @override
+  String get amountReturnsHint => 'ఈరోజు వరకు వడ్డీ';
+
+  @override
+  String get amountTotalHint => 'మిగిలిన అసలు, ఈరోజు వరకు వడ్డీ';
+
+  @override
+  String get statusActive => 'నడుస్తోంది';
+
+  @override
+  String get statusClosed => 'ముగిసింది';
+
+  @override
+  String get statusNearMaturity => 'గడువు దగ్గరలో';
+
+  @override
+  String get maturityProgress => 'గడువు ఎంత పూర్తయింది';
+
+  @override
+  String paymentSplit(String principal, String interest) {
+    return 'అసలు $principal | వడ్డీ $interest';
+  }
+
+  @override
+  String get validValues => 'సరైన వివరాలు ఇవ్వండి';
+
+  @override
+  String get selectStartDate => 'మొదలైన తేదీని ఎంచుకోండి';
+
+  @override
+  String get selectEndDate => 'చివరి తేదీని ఎంచుకోండి';
+
+  @override
+  String get interestCalculatorTitle => 'వడ్డీ లెక్క';
+
+  @override
+  String get history => 'పాత లెక్కలు';
+
+  @override
+  String get principalAmount => 'అసలు మొత్తం';
+
+  @override
+  String get interestRate => 'వడ్డీ రేటు (%)';
+
+  @override
+  String get calculate => 'లెక్కించండి';
+
+  @override
+  String get simpleInterest => 'సాధారణ వడ్డీ';
+
+  @override
+  String get compoundInterest => 'చక్రవడ్డీ';
+
+  @override
+  String get calcStartDate => 'మొదటి తేదీ';
+
+  @override
+  String get calcEndDate => 'చివరి తేదీ';
+
+  @override
+  String get select => 'ఎంచుకోండి';
+
+  @override
+  String get compoundingFrequency => 'వడ్డీ అసలులో ఎప్పుడు కలుస్తుంది';
+
+  @override
+  String get selectFrequency => 'ఎప్పుడో ఎంచుకోండి';
+
+  @override
+  String get yearly => 'ప్రతి సంవత్సరం';
+
+  @override
+  String get halfYearly => 'ఆరు నెలలకోసారి';
+
+  @override
+  String get quarterly => 'మూడు నెలలకోసారి';
+
+  @override
+  String get monthly => 'ప్రతి నెల';
+
+  @override
+  String get interestEarned => 'వడ్డీ';
+
+  @override
+  String get calcTotalAmount => 'మొత్తం';
+
+  @override
+  String get clearHistoryTitle => 'పాత లెక్కలు తొలగించాలా?';
+
+  @override
+  String get clearHistoryText =>
+      'అన్ని వడ్డీ లెక్కలు శాశ్వతంగా తొలగిపోతాయి. వీటిని తిరిగి తీసుకురాలేరు.';
+
+  @override
+  String get clearHistory => 'పాత లెక్కలు తొలగించండి';
+
+  @override
+  String get calculationHistory => 'పాత లెక్కలు';
+
+  @override
+  String get historyTips => 'సూచనలు';
+
+  @override
+  String get swipeToDelete => 'జరిపి తొలగించండి';
+
+  @override
+  String get swipeToDeleteText =>
+      'లెక్కను తొలగించడానికి దాన్ని ఎడమవైపుకు జరపండి.';
+
+  @override
+  String get keepHistoryClean => 'అవసరం లేనివి తొలగించండి';
+
+  @override
+  String get keepHistoryCleanText =>
+      'పాత లెక్కలు తొలగిస్తే యాప్ వేగంగా పనిచేస్తుంది.';
+
+  @override
+  String get gotIt => 'సరే';
+
+  @override
+  String get confirmButton => 'సరే';
+
+  @override
+  String get noCalculations => 'ఇంకా లెక్కలు లేవు';
+
+  @override
+  String get noCalculationsHint => 'మీ వడ్డీ లెక్కలు ఇక్కడ కనిపిస్తాయి';
+
+  @override
+  String get simple => 'సాధారణ';
+
+  @override
+  String get compound => 'చక్రవడ్డీ';
+
+  @override
+  String get historyDeleted => 'లెక్క తొలగించబడింది';
+
+  @override
+  String get undo => 'రద్దు చేయండి';
+
+  @override
+  String get errorLoanNotFound => 'అప్పు దొరకలేదు';
+
+  @override
+  String get errorLoanClosed => 'ఈ అప్పు ఇప్పటికే ముగిసింది';
+
+  @override
+  String get errorPaymentBeforeLoan =>
+      'చెల్లింపు తేదీ అప్పు మొదలైన తేదీకి ముందు ఉండకూడదు';
+
+  @override
+  String get errorPaymentInFuture => 'చెల్లింపు తేదీ రాబోయే తేదీ కాకూడదు';
+
+  @override
+  String get errorPaymentTooHigh =>
+      'చెల్లింపు మిగిలిన మొత్తం కంటే ఎక్కువగా ఉంది';
+
+  @override
+  String get errorEndBeforeStart => 'చివరి తేదీ మొదటి తేదీ తర్వాత ఉండాలి';
 }
