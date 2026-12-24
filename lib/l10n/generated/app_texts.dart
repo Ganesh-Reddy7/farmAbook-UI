@@ -3614,6 +3614,1344 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'End date must be after start date'**
   String get errorEndBeforeStart;
+
+  /// No description provided for @monthlyReturnsExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Returns and Expenses (₹)'**
+  String get monthlyReturnsExpenses;
+
+  /// No description provided for @monthlyFuelAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Fuel and Acres'**
+  String get monthlyFuelAcres;
+
+  /// No description provided for @monthlyProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Profit (₹)'**
+  String get monthlyProfit;
+
+  /// No description provided for @fuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get fuel;
+
+  /// No description provided for @acresWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Acres Worked'**
+  String get acresWorked;
+
+  /// No description provided for @filterMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get filterMonthly;
+
+  /// No description provided for @filterYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get filterYearly;
+
+  /// No description provided for @filterAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All Time'**
+  String get filterAllTime;
+
+  /// No description provided for @selectYearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Year'**
+  String get selectYearTitle;
+
+  /// No description provided for @selectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month'**
+  String get selectMonth;
+
+  /// No description provided for @viewFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'View Filter'**
+  String get viewFilter;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// No description provided for @applyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Filter'**
+  String get applyFilter;
+
+  /// No description provided for @titleForPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} for {period}'**
+  String titleForPeriod(String what, String period);
+
+  /// No description provided for @titleAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All {what}'**
+  String titleAllTime(String what);
+
+  /// No description provided for @jobPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get jobPending;
+
+  /// No description provided for @jobRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get jobRunning;
+
+  /// No description provided for @jobCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get jobCompleted;
+
+  /// No description provided for @jobCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get jobCancelled;
+
+  /// No description provided for @unknownClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown client'**
+  String get unknownClient;
+
+  /// No description provided for @othersClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get othersClient;
+
+  /// No description provided for @othersTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Others (type a name)'**
+  String get othersTypeName;
+
+  /// No description provided for @tractorActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get tractorActive;
+
+  /// No description provided for @tractorInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get tractorInactive;
+
+  /// No description provided for @tractorMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get tractorMaintenance;
+
+  /// No description provided for @expenseRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get expenseRepair;
+
+  /// No description provided for @expenseMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get expenseMaintenance;
+
+  /// No description provided for @expenseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get expenseOther;
+
+  /// No description provided for @workPending.
+  ///
+  /// In en, this message translates to:
+  /// **'PENDING'**
+  String get workPending;
+
+  /// No description provided for @workPartlyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'PARTIALLY PAID'**
+  String get workPartlyPaid;
+
+  /// No description provided for @workPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'PAID'**
+  String get workPaid;
+
+  /// No description provided for @litresValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} L'**
+  String litresValue(String value);
+
+  /// No description provided for @unknownModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Model'**
+  String get unknownModel;
+
+  /// No description provided for @makeAndPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Make: {make} | Power: {hp} HP'**
+  String makeAndPower(String make, String hp);
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status:'**
+  String get statusLabel;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @totalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expenses'**
+  String get totalExpenses;
+
+  /// No description provided for @totalReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Returns'**
+  String get totalReturns;
+
+  /// No description provided for @fuelUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel Used'**
+  String get fuelUsed;
+
+  /// No description provided for @areaWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Area Worked'**
+  String get areaWorked;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Profit'**
+  String get netProfit;
+
+  /// No description provided for @tractorAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Tractor added successfully!'**
+  String get tractorAdded;
+
+  /// No description provided for @addTractorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tractor'**
+  String get addTractorTitle;
+
+  /// No description provided for @addTractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tractor'**
+  String get addTractor;
+
+  /// No description provided for @serialNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial Number'**
+  String get serialNumber;
+
+  /// No description provided for @enterSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter tractor serial number'**
+  String get enterSerial;
+
+  /// No description provided for @needSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter serial number'**
+  String get needSerial;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get model;
+
+  /// No description provided for @enterModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter tractor model'**
+  String get enterModel;
+
+  /// No description provided for @needModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter model'**
+  String get needModel;
+
+  /// No description provided for @capacityHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity (HP)'**
+  String get capacityHp;
+
+  /// No description provided for @enterHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter horsepower (HP)'**
+  String get enterHp;
+
+  /// No description provided for @needHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter capacity'**
+  String get needHp;
+
+  /// No description provided for @purchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date'**
+  String get purchaseDate;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @needDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a date'**
+  String get needDate;
+
+  /// No description provided for @purchaseCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Cost (₹)'**
+  String get purchaseCost;
+
+  /// No description provided for @enterPurchaseCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter purchase cost'**
+  String get enterPurchaseCost;
+
+  /// No description provided for @needCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter cost'**
+  String get needCost;
+
+  /// No description provided for @saveTractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Tractor'**
+  String get saveTractor;
+
+  /// No description provided for @callFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to make call'**
+  String get callFailed;
+
+  /// No description provided for @whatsAppNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open WhatsApp'**
+  String get whatsAppNotOpened;
+
+  /// No description provided for @appFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open app'**
+  String get appFailed;
+
+  /// No description provided for @helloClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name},'**
+  String helloClient(String name);
+
+  /// No description provided for @earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get earned;
+
+  /// No description provided for @balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balance;
+
+  /// No description provided for @acres.
+  ///
+  /// In en, this message translates to:
+  /// **'Acres'**
+  String get acres;
+
+  /// No description provided for @clientWorkActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get clientWorkActive;
+
+  /// No description provided for @partiallyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially Paid'**
+  String get partiallyPaid;
+
+  /// No description provided for @clientWorkCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get clientWorkCompleted;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No Records found'**
+  String get noRecords;
+
+  /// No description provided for @clientAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Client added successfully!'**
+  String get clientAdded;
+
+  /// No description provided for @addClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Client'**
+  String get addClient;
+
+  /// No description provided for @personName.
+  ///
+  /// In en, this message translates to:
+  /// **'Person’s Name'**
+  String get personName;
+
+  /// No description provided for @enterClientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter full name'**
+  String get enterClientName;
+
+  /// No description provided for @needName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get needName;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @enterPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get enterPhoneNumber;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number'**
+  String get invalidPhone;
+
+  /// No description provided for @addressOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (Optional)'**
+  String get addressOptional;
+
+  /// No description provided for @enterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter address'**
+  String get enterAddress;
+
+  /// No description provided for @descriptionOptionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Optional)'**
+  String get descriptionOptionalTitle;
+
+  /// No description provided for @writeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Write any notes or details'**
+  String get writeNotes;
+
+  /// No description provided for @saveClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Client'**
+  String get saveClient;
+
+  /// No description provided for @searchClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Search clients...'**
+  String get searchClients;
+
+  /// No description provided for @clients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get clients;
+
+  /// No description provided for @noClients.
+  ///
+  /// In en, this message translates to:
+  /// **'No Client Data found'**
+  String get noClients;
+
+  /// No description provided for @dueAndAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due • {acres} acres'**
+  String dueAndAcres(String amount, String acres);
+
+  /// No description provided for @activityDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Date'**
+  String get activityDate;
+
+  /// No description provided for @amountReceivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount Received'**
+  String get amountReceivedLabel;
+
+  /// No description provided for @remainingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining Amount'**
+  String get remainingAmount;
+
+  /// No description provided for @fullyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount fully received.'**
+  String get fullyReceived;
+
+  /// No description provided for @addPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Payment'**
+  String get addPaymentTitle;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter amount'**
+  String get enterAmount;
+
+  /// No description provided for @closePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Payment'**
+  String get closePaymentTitle;
+
+  /// No description provided for @validAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid amount'**
+  String get validAmount;
+
+  /// No description provided for @paymentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment added!'**
+  String get paymentAdded;
+
+  /// No description provided for @closePaymentQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Close payment?'**
+  String get closePaymentQ;
+
+  /// No description provided for @closePaymentText.
+  ///
+  /// In en, this message translates to:
+  /// **'This marks the remaining {amount} from {name} as received.'**
+  String closePaymentText(String amount, String name);
+
+  /// No description provided for @closePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Close payment'**
+  String get closePayment;
+
+  /// No description provided for @paymentClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment closed!'**
+  String get paymentClosed;
+
+  /// No description provided for @endJob.
+  ///
+  /// In en, this message translates to:
+  /// **'End job'**
+  String get endJob;
+
+  /// No description provided for @startJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Start job'**
+  String get startJob;
+
+  /// No description provided for @cancelJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel job'**
+  String get cancelJob;
+
+  /// No description provided for @endJobQ.
+  ///
+  /// In en, this message translates to:
+  /// **'End job?'**
+  String get endJobQ;
+
+  /// No description provided for @startJobQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Start job?'**
+  String get startJobQ;
+
+  /// No description provided for @cancelJobQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel job?'**
+  String get cancelJobQ;
+
+  /// No description provided for @jobFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} for {client}'**
+  String jobFor(String type, String client);
+
+  /// No description provided for @jobNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Job is now {status}'**
+  String jobNow(String status);
+
+  /// No description provided for @tractorDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Tractor Dashboard'**
+  String get tractorDashboard;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @activeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Task'**
+  String get activeTask;
+
+  /// No description provided for @todaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Summary'**
+  String get todaySummary;
+
+  /// No description provided for @upcomingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Tasks'**
+  String get upcomingTasks;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @tractorStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Tractor Status'**
+  String get tractorStatus;
+
+  /// No description provided for @noTractorsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tractors added yet'**
+  String get noTractorsYet;
+
+  /// No description provided for @performance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get performance;
+
+  /// No description provided for @earnedInWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in the last 7 days'**
+  String earnedInWeek(String amount);
+
+  /// No description provided for @perHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/hr'**
+  String perHour(String amount);
+
+  /// No description provided for @fuelToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{litres} L today'**
+  String fuelToday(String litres);
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recentActivity;
+
+  /// No description provided for @noWorkYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No work yet'**
+  String get noWorkYet;
+
+  /// No description provided for @noActiveTask.
+  ///
+  /// In en, this message translates to:
+  /// **'No active task'**
+  String get noActiveTask;
+
+  /// No description provided for @noUpcomingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming tasks'**
+  String get noUpcomingTasks;
+
+  /// No description provided for @noJobsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs yet'**
+  String get noJobsYet;
+
+  /// No description provided for @schedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get schedules;
+
+  /// No description provided for @clientValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Client: {name}'**
+  String clientValue(String name);
+
+  /// No description provided for @end.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get end;
+
+  /// No description provided for @hoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} h'**
+  String hoursValue(String value);
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get hours;
+
+  /// No description provided for @earnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get earnings;
+
+  /// No description provided for @acresAndCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{acres} acres • about {amount}'**
+  String acresAndCost(String acres, String amount);
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @noPlannedJob.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no planned job to start'**
+  String get noPlannedJob;
+
+  /// No description provided for @needActiveTractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add an active tractor first'**
+  String get needActiveTractor;
+
+  /// No description provided for @expenseAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense added successfully!'**
+  String get expenseAdded;
+
+  /// No description provided for @addExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense'**
+  String get addExpenseTitle;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get addExpense;
+
+  /// No description provided for @selectTractorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Tractor'**
+  String get selectTractorTitle;
+
+  /// No description provided for @selectTractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Select tractor'**
+  String get selectTractor;
+
+  /// No description provided for @expenseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Type'**
+  String get expenseType;
+
+  /// No description provided for @selectExpenseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Expense Type'**
+  String get selectExpenseType;
+
+  /// No description provided for @selectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select type'**
+  String get selectType;
+
+  /// No description provided for @litres.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of Litres'**
+  String get litres;
+
+  /// No description provided for @enterLitres.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter litres'**
+  String get enterLitres;
+
+  /// No description provided for @needLitres.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter litres'**
+  String get needLitres;
+
+  /// No description provided for @validNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid number'**
+  String get validNumber;
+
+  /// No description provided for @enterValidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get enterValidNumber;
+
+  /// No description provided for @enterExpenseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter expense amount'**
+  String get enterExpenseAmount;
+
+  /// No description provided for @needAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter amount'**
+  String get needAmount;
+
+  /// No description provided for @enterShortDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter short description'**
+  String get enterShortDescription;
+
+  /// No description provided for @saveExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Expense'**
+  String get saveExpense;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @filterReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Returns'**
+  String get filterReturns;
+
+  /// No description provided for @filterExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Expenses'**
+  String get filterExpenses;
+
+  /// No description provided for @sortByAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort By Amount'**
+  String get sortByAmount;
+
+  /// No description provided for @lowToHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Low to High'**
+  String get lowToHigh;
+
+  /// No description provided for @highToLow.
+  ///
+  /// In en, this message translates to:
+  /// **'High to Low'**
+  String get highToLow;
+
+  /// No description provided for @clearSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Sort'**
+  String get clearSort;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @yearlyReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Returns (₹)'**
+  String get yearlyReturns;
+
+  /// No description provided for @monthlyReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Returns (₹)'**
+  String get monthlyReturns;
+
+  /// No description provided for @returnsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns Summary, {year}'**
+  String returnsSummary(String year);
+
+  /// No description provided for @noReturnsForFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No returns found for selected filter'**
+  String get noReturnsForFilter;
+
+  /// No description provided for @yearlySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Summary (₹)'**
+  String get yearlySummary;
+
+  /// No description provided for @areaVsFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (Acre) Vs Fuel (L)'**
+  String get areaVsFuel;
+
+  /// No description provided for @yearlyProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Profit (₹)'**
+  String get yearlyProfit;
+
+  /// No description provided for @allTimeExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'All-Time Expenses'**
+  String get allTimeExpenses;
+
+  /// No description provided for @noExpensesForFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses found for selected filter'**
+  String get noExpensesForFilter;
+
+  /// No description provided for @yearlyInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Investment (₹)'**
+  String get yearlyInvestment;
+
+  /// No description provided for @totalYearlyInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Yearly Investment'**
+  String get totalYearlyInvestment;
+
+  /// No description provided for @monthlyInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Investment (₹)'**
+  String get monthlyInvestment;
+
+  /// No description provided for @totalMonthlyInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Monthly Investment'**
+  String get totalMonthlyInvestment;
+
+  /// No description provided for @noNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes'**
+  String get noNotes;
+
+  /// No description provided for @selectClientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Client'**
+  String get selectClientTitle;
+
+  /// No description provided for @selectClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Select client'**
+  String get selectClient;
+
+  /// No description provided for @needStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select start time'**
+  String get needStartTime;
+
+  /// No description provided for @needEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select end time'**
+  String get needEndTime;
+
+  /// No description provided for @needClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the client'**
+  String get needClient;
+
+  /// No description provided for @returnAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Return added successfully!'**
+  String get returnAdded;
+
+  /// No description provided for @addReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Return'**
+  String get addReturnTitle;
+
+  /// No description provided for @workedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked With / Name'**
+  String get workedWith;
+
+  /// No description provided for @enterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter name'**
+  String get enterName;
+
+  /// No description provided for @startTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Time'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End Time'**
+  String get endTime;
+
+  /// No description provided for @selectStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select start time'**
+  String get selectStartTime;
+
+  /// No description provided for @selectEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select end time'**
+  String get selectEndTime;
+
+  /// No description provided for @acresTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Acres/Trips'**
+  String get acresTrips;
+
+  /// No description provided for @enterAcresTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter acres or number of trips'**
+  String get enterAcresTrips;
+
+  /// No description provided for @earnedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned Amount (₹)'**
+  String get earnedAmount;
+
+  /// No description provided for @enterEarnedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter earned amount'**
+  String get enterEarnedAmount;
+
+  /// No description provided for @enterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter description'**
+  String get enterDescription;
+
+  /// No description provided for @saveReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Return'**
+  String get saveReturnTitle;
+
+  /// No description provided for @totalsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the totals. Tap to try again.'**
+  String get totalsFailed;
+
+  /// No description provided for @profitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit %'**
+  String get profitPercent;
+
+  /// No description provided for @unitGuntas.
+  ///
+  /// In en, this message translates to:
+  /// **'Guntas'**
+  String get unitGuntas;
+
+  /// No description provided for @unitBighas.
+  ///
+  /// In en, this message translates to:
+  /// **'Bighas'**
+  String get unitBighas;
+
+  /// No description provided for @needTractorClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the tractor and the client'**
+  String get needTractorClient;
+
+  /// No description provided for @jobAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Job added'**
+  String get jobAdded;
+
+  /// No description provided for @addJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Job'**
+  String get addJobTitle;
+
+  /// No description provided for @fillThisIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill this in'**
+  String get fillThisIn;
+
+  /// No description provided for @client.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get client;
+
+  /// No description provided for @clientNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s name'**
+  String get clientNameLabel;
+
+  /// No description provided for @typeOfWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of work, such as ploughing'**
+  String get typeOfWork;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @areaUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Area unit'**
+  String get areaUnit;
+
+  /// No description provided for @ratePerAcre.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per acre (₹)'**
+  String get ratePerAcre;
+
+  /// No description provided for @notesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesOptional;
+
+  /// No description provided for @saveJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Job'**
+  String get saveJob;
+
+  /// No description provided for @yourTractors.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Tractors'**
+  String get yourTractors;
+
+  /// No description provided for @noTractorsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'No tractors added yet.'**
+  String get noTractorsAdded;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// No description provided for @expensesAndReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses {expenses} | Returns {returns}'**
+  String expensesAndReturns(String expenses, String returns);
+
+  /// No description provided for @fuelAndArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel {litres} L | Area {acres} acres'**
+  String fuelAndArea(String litres, String acres);
+
+  /// No description provided for @netAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {amount}'**
+  String netAmount(String amount);
+
+  /// No description provided for @noChartData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get noChartData;
+
+  /// No description provided for @invalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid data'**
+  String get invalidData;
+
+  /// No description provided for @cancelRunningJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelRunningJob;
+
+  /// No description provided for @keepJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get keepJob;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

@@ -1952,4 +1952,712 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get errorEndBeforeStart => 'చివరి తేదీ మొదటి తేదీ తర్వాత ఉండాలి';
+
+  @override
+  String get monthlyReturnsExpenses => 'నెలవారీ రాబడి, ఖర్చులు (₹)';
+
+  @override
+  String get monthlyFuelAcres => 'నెలవారీ డీజిల్, ఎకరాలు';
+
+  @override
+  String get monthlyProfit => 'నెలవారీ లాభం (₹)';
+
+  @override
+  String get fuel => 'డీజిల్';
+
+  @override
+  String get acresWorked => 'పని చేసిన ఎకరాలు';
+
+  @override
+  String get filterMonthly => 'నెల';
+
+  @override
+  String get filterYearly => 'సంవత్సరం';
+
+  @override
+  String get filterAllTime => 'మొత్తం కాలం';
+
+  @override
+  String get selectYearTitle => 'సంవత్సరాన్ని ఎంచుకోండి';
+
+  @override
+  String get selectMonth => 'నెలను ఎంచుకోండి';
+
+  @override
+  String get viewFilter => 'ఏ కాలానికి చూపించాలి';
+
+  @override
+  String get month => 'నెల';
+
+  @override
+  String get applyFilter => 'చూపించండి';
+
+  @override
+  String titleForPeriod(String what, String period) {
+    return '$what, $period';
+  }
+
+  @override
+  String titleAllTime(String what) {
+    return '$what, ఇప్పటి వరకు';
+  }
+
+  @override
+  String get jobPending => 'చేయాల్సినది';
+
+  @override
+  String get jobRunning => 'జరుగుతోంది';
+
+  @override
+  String get jobCompleted => 'పూర్తయింది';
+
+  @override
+  String get jobCancelled => 'రద్దయింది';
+
+  @override
+  String get unknownClient => 'కస్టమర్ పేరు తెలియదు';
+
+  @override
+  String get othersClient => 'ఇతరులు';
+
+  @override
+  String get othersTypeName => 'ఇతరులు (పేరు రాయండి)';
+
+  @override
+  String get tractorActive => 'వాడుకలో ఉంది';
+
+  @override
+  String get tractorInactive => 'వాడుకలో లేదు';
+
+  @override
+  String get tractorMaintenance => 'రిపేర్‌లో ఉంది';
+
+  @override
+  String get expenseRepair => 'రిపేర్';
+
+  @override
+  String get expenseMaintenance => 'సర్వీసింగ్';
+
+  @override
+  String get expenseOther => 'ఇతర';
+
+  @override
+  String get workPending => 'బాకీ ఉంది';
+
+  @override
+  String get workPartlyPaid => 'కొంత చెల్లించారు';
+
+  @override
+  String get workPaid => 'చెల్లించారు';
+
+  @override
+  String litresValue(String value) {
+    return '$value లీ';
+  }
+
+  @override
+  String get unknownModel => 'మోడల్ తెలియదు';
+
+  @override
+  String makeAndPower(String make, String hp) {
+    return 'కంపెనీ: $make | పవర్: $hp HP';
+  }
+
+  @override
+  String get statusLabel => 'స్థితి:';
+
+  @override
+  String get status => 'స్థితి';
+
+  @override
+  String get totalExpenses => 'మొత్తం ఖర్చులు';
+
+  @override
+  String get totalReturns => 'మొత్తం రాబడి';
+
+  @override
+  String get fuelUsed => 'వాడిన డీజిల్';
+
+  @override
+  String get areaWorked => 'పని చేసిన విస్తీర్ణం';
+
+  @override
+  String get netProfit => 'నికర లాభం';
+
+  @override
+  String get tractorAdded => '✅ ట్రాక్టర్ జోడించబడింది!';
+
+  @override
+  String get addTractorTitle => 'ట్రాక్టర్ జోడించండి';
+
+  @override
+  String get addTractor => 'ట్రాక్టర్ జోడించండి';
+
+  @override
+  String get serialNumber => 'సీరియల్ నంబర్';
+
+  @override
+  String get enterSerial => 'ట్రాక్టర్ సీరియల్ నంబర్ రాయండి';
+
+  @override
+  String get needSerial => 'సీరియల్ నంబర్ ఇవ్వండి';
+
+  @override
+  String get model => 'మోడల్';
+
+  @override
+  String get enterModel => 'ట్రాక్టర్ మోడల్ రాయండి';
+
+  @override
+  String get needModel => 'మోడల్ ఇవ్వండి';
+
+  @override
+  String get capacityHp => 'పవర్ (HP)';
+
+  @override
+  String get enterHp => 'ఎన్ని HP అనేది రాయండి';
+
+  @override
+  String get needHp => 'పవర్ (HP) ఇవ్వండి';
+
+  @override
+  String get purchaseDate => 'కొన్న తేదీ';
+
+  @override
+  String get selectDate => 'తేదీని ఎంచుకోండి';
+
+  @override
+  String get needDate => 'తేదీని ఎంచుకోండి';
+
+  @override
+  String get purchaseCost => 'కొన్న ధర (₹)';
+
+  @override
+  String get enterPurchaseCost => 'కొన్న ధర రాయండి';
+
+  @override
+  String get needCost => 'ధర ఇవ్వండి';
+
+  @override
+  String get saveTractor => 'ట్రాక్టర్ సేవ్ చేయండి';
+
+  @override
+  String get callFailed => 'కాల్ చేయలేకపోయాం';
+
+  @override
+  String get whatsAppNotOpened => 'WhatsApp తెరవలేకపోయాం';
+
+  @override
+  String get appFailed => 'యాప్ తెరవలేకపోయాం';
+
+  @override
+  String helloClient(String name) {
+    return 'నమస్కారం $name,';
+  }
+
+  @override
+  String get earned => 'అందింది';
+
+  @override
+  String get balance => 'బాకీ';
+
+  @override
+  String get acres => 'ఎకరాలు';
+
+  @override
+  String get clientWorkActive => 'బాకీ ఉన్నవి';
+
+  @override
+  String get partiallyPaid => 'కొంత చెల్లించినవి';
+
+  @override
+  String get clientWorkCompleted => 'పూర్తయినవి';
+
+  @override
+  String get noRecords => 'వివరాలు ఏమీ లేవు';
+
+  @override
+  String get clientAdded => '✅ కస్టమర్ జోడించబడ్డారు!';
+
+  @override
+  String get addClient => 'కస్టమర్‌ను జోడించండి';
+
+  @override
+  String get personName => 'పేరు';
+
+  @override
+  String get enterClientName => 'పూర్తి పేరు రాయండి';
+
+  @override
+  String get needName => 'పేరు ఇవ్వండి';
+
+  @override
+  String get phoneNumber => 'ఫోన్ నంబర్';
+
+  @override
+  String get enterPhoneNumber => 'ఫోన్ నంబర్ రాయండి';
+
+  @override
+  String get invalidPhone => 'ఫోన్ నంబర్ సరిగ్గా లేదు';
+
+  @override
+  String get addressOptional => 'చిరునామా (ఐచ్ఛికం)';
+
+  @override
+  String get enterAddress => 'చిరునామా రాయండి';
+
+  @override
+  String get descriptionOptionalTitle => 'వివరణ (ఐచ్ఛికం)';
+
+  @override
+  String get writeNotes => 'వివరాలు ఏమైనా ఉంటే రాయండి';
+
+  @override
+  String get saveClient => 'కస్టమర్‌ను సేవ్ చేయండి';
+
+  @override
+  String get searchClients => 'కస్టమర్‌ను వెతకండి...';
+
+  @override
+  String get clients => 'కస్టమర్లు';
+
+  @override
+  String get noClients => 'కస్టమర్లు ఎవరూ లేరు';
+
+  @override
+  String dueAndAcres(String amount, String acres) {
+    return '$amount బాకీ • $acres ఎకరాలు';
+  }
+
+  @override
+  String get activityDate => 'పని చేసిన తేదీ';
+
+  @override
+  String get amountReceivedLabel => 'అందిన మొత్తం';
+
+  @override
+  String get remainingAmount => 'మిగిలిన మొత్తం';
+
+  @override
+  String get fullyReceived => 'మొత్తం డబ్బు అందింది.';
+
+  @override
+  String get addPaymentTitle => 'చెల్లింపు జోడించండి';
+
+  @override
+  String get enterAmount => 'మొత్తం రాయండి';
+
+  @override
+  String get closePaymentTitle => 'మొత్తం అందినట్లు గుర్తించండి';
+
+  @override
+  String get validAmount => 'సరైన మొత్తం ఇవ్వండి';
+
+  @override
+  String get paymentAdded => 'చెల్లింపు జోడించబడింది!';
+
+  @override
+  String get closePaymentQ => 'మొత్తం అందిందా?';
+
+  @override
+  String closePaymentText(String amount, String name) {
+    return '$name నుండి మిగిలిన $amount అందినట్లు నమోదవుతుంది.';
+  }
+
+  @override
+  String get closePayment => 'అందినట్లు గుర్తించండి';
+
+  @override
+  String get paymentClosed => 'మొత్తం అందినట్లు నమోదైంది!';
+
+  @override
+  String get endJob => 'పని ముగించండి';
+
+  @override
+  String get startJob => 'పని మొదలుపెట్టండి';
+
+  @override
+  String get cancelJob => 'పని రద్దు చేయండి';
+
+  @override
+  String get endJobQ => 'పని ముగించాలా?';
+
+  @override
+  String get startJobQ => 'పని మొదలుపెట్టాలా?';
+
+  @override
+  String get cancelJobQ => 'పని రద్దు చేయాలా?';
+
+  @override
+  String jobFor(String type, String client) {
+    return '$client కోసం $type';
+  }
+
+  @override
+  String jobNow(String status) {
+    return 'పని స్థితి: $status';
+  }
+
+  @override
+  String get tractorDashboard => 'ట్రాక్టర్ పనులు';
+
+  @override
+  String get refresh => 'రిఫ్రెష్ చేయండి';
+
+  @override
+  String get activeTask => 'ఇప్పుడు జరుగుతున్న పని';
+
+  @override
+  String get todaySummary => 'ఈరోజు సారాంశం';
+
+  @override
+  String get upcomingTasks => 'రాబోయే పనులు';
+
+  @override
+  String get quickActions => 'త్వరిత పనులు';
+
+  @override
+  String get tractorStatus => 'ట్రాక్టర్ల స్థితి';
+
+  @override
+  String get noTractorsYet => 'ఇంకా ట్రాక్టర్లు జోడించలేదు';
+
+  @override
+  String get performance => 'సంపాదన';
+
+  @override
+  String earnedInWeek(String amount) {
+    return 'గత 7 రోజుల్లో $amount';
+  }
+
+  @override
+  String perHour(String amount) {
+    return 'గంటకు $amount';
+  }
+
+  @override
+  String fuelToday(String litres) {
+    return 'ఈరోజు $litres లీ';
+  }
+
+  @override
+  String get recentActivity => 'ఇటీవలి పనులు';
+
+  @override
+  String get noWorkYet => 'ఇంకా పనులు లేవు';
+
+  @override
+  String get noActiveTask => 'ఇప్పుడు ఏ పనీ జరగడం లేదు';
+
+  @override
+  String get noUpcomingTasks => 'రాబోయే పనులు లేవు';
+
+  @override
+  String get noJobsYet => 'ఇంకా పనులు లేవు';
+
+  @override
+  String get schedules => 'పనుల జాబితా';
+
+  @override
+  String clientValue(String name) {
+    return 'కస్టమర్: $name';
+  }
+
+  @override
+  String get end => 'ముగించు';
+
+  @override
+  String hoursValue(String value) {
+    return '$value గం';
+  }
+
+  @override
+  String get hours => 'గంటలు';
+
+  @override
+  String get earnings => 'సంపాదన';
+
+  @override
+  String acresAndCost(String acres, String amount) {
+    return '$acres ఎకరాలు • సుమారు $amount';
+  }
+
+  @override
+  String get today => 'ఈరోజు';
+
+  @override
+  String get add => 'జోడించు';
+
+  @override
+  String get start => 'మొదలు';
+
+  @override
+  String get noPlannedJob => 'మొదలుపెట్టడానికి పని ఏదీ లేదు';
+
+  @override
+  String get needActiveTractor => 'ముందుగా వాడుకలో ఉన్న ట్రాక్టర్‌ను జోడించండి';
+
+  @override
+  String get expenseAdded => 'ఖర్చు జోడించబడింది!';
+
+  @override
+  String get addExpenseTitle => 'ఖర్చు జోడించండి';
+
+  @override
+  String get addExpense => 'ఖర్చు జోడించండి';
+
+  @override
+  String get selectTractorTitle => 'ట్రాక్టర్‌ను ఎంచుకోండి';
+
+  @override
+  String get selectTractor => 'ట్రాక్టర్‌ను ఎంచుకోండి';
+
+  @override
+  String get expenseType => 'ఖర్చు రకం';
+
+  @override
+  String get selectExpenseType => 'ఖర్చు రకాన్ని ఎంచుకోండి';
+
+  @override
+  String get selectType => 'రకాన్ని ఎంచుకోండి';
+
+  @override
+  String get litres => 'ఎన్ని లీటర్లు';
+
+  @override
+  String get enterLitres => 'లీటర్లు రాయండి';
+
+  @override
+  String get needLitres => 'లీటర్లు ఇవ్వండి';
+
+  @override
+  String get validNumber => 'సరైన సంఖ్య ఇవ్వండి';
+
+  @override
+  String get enterValidNumber => 'సరైన సంఖ్య ఇవ్వండి';
+
+  @override
+  String get enterExpenseAmount => 'ఖర్చు మొత్తం రాయండి';
+
+  @override
+  String get needAmount => 'మొత్తం ఇవ్వండి';
+
+  @override
+  String get enterShortDescription => 'చిన్న వివరణ రాయండి';
+
+  @override
+  String get saveExpense => 'ఖర్చు సేవ్ చేయండి';
+
+  @override
+  String get pending => 'బాకీ';
+
+  @override
+  String get filterReturns => 'రాబడి ఎంపిక';
+
+  @override
+  String get filterExpenses => 'ఖర్చుల ఎంపిక';
+
+  @override
+  String get sortByAmount => 'మొత్తం ప్రకారం వరుస';
+
+  @override
+  String get lowToHigh => 'తక్కువ నుండి ఎక్కువకు';
+
+  @override
+  String get highToLow => 'ఎక్కువ నుండి తక్కువకు';
+
+  @override
+  String get clearSort => 'వరుస తీసివేయండి';
+
+  @override
+  String get sort => 'వరుస';
+
+  @override
+  String get filter => 'ఎంపిక';
+
+  @override
+  String get yearlyReturns => 'సంవత్సరాల వారీగా రాబడి (₹)';
+
+  @override
+  String get monthlyReturns => 'నెలవారీ రాబడి (₹)';
+
+  @override
+  String returnsSummary(String year) {
+    return 'రాబడి సారాంశం, $year';
+  }
+
+  @override
+  String get noReturnsForFilter => 'ఈ ఎంపికకు రాబడి ఏమీ లేదు';
+
+  @override
+  String get yearlySummary => 'సంవత్సరాల వారీగా సారాంశం (₹)';
+
+  @override
+  String get areaVsFuel => 'ఎకరాలు, డీజిల్ (లీ)';
+
+  @override
+  String get yearlyProfit => 'సంవత్సరాల వారీగా లాభం (₹)';
+
+  @override
+  String get allTimeExpenses => 'ఇప్పటి వరకు ఖర్చులు';
+
+  @override
+  String get noExpensesForFilter => 'ఈ ఎంపికకు ఖర్చులు ఏమీ లేవు';
+
+  @override
+  String get yearlyInvestment => 'సంవత్సరాల వారీగా ఖర్చు (₹)';
+
+  @override
+  String get totalYearlyInvestment => 'సంవత్సరం మొత్తం ఖర్చు';
+
+  @override
+  String get monthlyInvestment => 'నెలవారీ ఖర్చు (₹)';
+
+  @override
+  String get totalMonthlyInvestment => 'నెల మొత్తం ఖర్చు';
+
+  @override
+  String get noNotes => 'వివరాలు లేవు';
+
+  @override
+  String get selectClientTitle => 'కస్టమర్‌ను ఎంచుకోండి';
+
+  @override
+  String get selectClient => 'కస్టమర్‌ను ఎంచుకోండి';
+
+  @override
+  String get needStartTime => 'మొదలైన సమయాన్ని ఎంచుకోండి';
+
+  @override
+  String get needEndTime => 'ముగిసిన సమయాన్ని ఎంచుకోండి';
+
+  @override
+  String get needClient => 'కస్టమర్‌ను ఎంచుకోండి';
+
+  @override
+  String get returnAdded => '✅ రాబడి జోడించబడింది!';
+
+  @override
+  String get addReturnTitle => 'రాబడి జోడించండి';
+
+  @override
+  String get workedWith => 'ఎవరి కోసం పని చేశారు';
+
+  @override
+  String get enterName => 'పేరు రాయండి';
+
+  @override
+  String get startTime => 'మొదలైన సమయం';
+
+  @override
+  String get endTime => 'ముగిసిన సమయం';
+
+  @override
+  String get selectStartTime => 'ఎంచుకోండి';
+
+  @override
+  String get selectEndTime => 'ఎంచుకోండి';
+
+  @override
+  String get acresTrips => 'ఎకరాలు/ట్రిప్పులు';
+
+  @override
+  String get enterAcresTrips => 'ఎకరాలు లేదా ట్రిప్పుల సంఖ్య రాయండి';
+
+  @override
+  String get earnedAmount => 'సంపాదించిన మొత్తం (₹)';
+
+  @override
+  String get enterEarnedAmount => 'సంపాదించిన మొత్తం రాయండి';
+
+  @override
+  String get enterDescription => 'వివరణ రాయండి';
+
+  @override
+  String get saveReturnTitle => 'రాబడి సేవ్ చేయండి';
+
+  @override
+  String get totalsFailed =>
+      'మొత్తాలు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి నొక్కండి.';
+
+  @override
+  String get profitPercent => 'లాభం %';
+
+  @override
+  String get unitGuntas => 'గుంటలు';
+
+  @override
+  String get unitBighas => 'బిఘాలు';
+
+  @override
+  String get needTractorClient => 'ట్రాక్టర్‌ను, కస్టమర్‌ను ఎంచుకోండి';
+
+  @override
+  String get jobAdded => 'పని జోడించబడింది';
+
+  @override
+  String get addJobTitle => 'పని జోడించండి';
+
+  @override
+  String get fillThisIn => 'ఇది నింపండి';
+
+  @override
+  String get client => 'కస్టమర్';
+
+  @override
+  String get clientNameLabel => 'కస్టమర్ పేరు';
+
+  @override
+  String get typeOfWork => 'పని రకం, ఉదా: దున్నడం';
+
+  @override
+  String get time => 'సమయం';
+
+  @override
+  String get areaUnit => 'కొలత';
+
+  @override
+  String get ratePerAcre => 'ఎకరానికి ధర (₹)';
+
+  @override
+  String get notesOptional => 'గమనికలు (ఐచ్ఛికం)';
+
+  @override
+  String get saveJob => 'పని సేవ్ చేయండి';
+
+  @override
+  String get yourTractors => 'మీ ట్రాక్టర్లు';
+
+  @override
+  String get noTractorsAdded => 'ఇంకా ట్రాక్టర్లు జోడించలేదు.';
+
+  @override
+  String get unknown => 'తెలియదు';
+
+  @override
+  String expensesAndReturns(String expenses, String returns) {
+    return 'ఖర్చులు $expenses | రాబడి $returns';
+  }
+
+  @override
+  String fuelAndArea(String litres, String acres) {
+    return 'డీజిల్ $litres లీ | $acres ఎకరాలు';
+  }
+
+  @override
+  String netAmount(String amount) {
+    return 'నికరం $amount';
+  }
+
+  @override
+  String get noChartData => 'చూపించడానికి ఏమీ లేదు';
+
+  @override
+  String get invalidData => 'వివరాలు సరిగ్గా లేవు';
+
+  @override
+  String get cancelRunningJob => 'రద్దు';
+
+  @override
+  String get keepJob => 'వద్దు';
 }

@@ -1,8 +1,10 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/tractor/widgets/monthly_tractor_charts.dart';
 import 'package:flutter/material.dart';
 
 import 'package:farmabook/theme/app_colors.dart';
+import '../models/tractor_labels.dart';
 
 class TractorDetailPage extends StatelessWidget {
   final Map<String, dynamic> tractor;
@@ -15,7 +17,7 @@ class TractorDetailPage extends StatelessWidget {
     final colors = AppColors.fromTheme(isDark);
     final double screenWidth = MediaQuery.of(context).size.width;
 
-    final String model = (tractor['model'] ?? 'Unknown Model').toString();
+    final String model = (tractor['model'] ?? context.texts.unknownModel).toString();
     final String serial = (tractor['serialNumber'] ?? '-').toString();
     final String make = (tractor['make'] ?? 'N/A').toString();
     final String status = (tractor['status'] ?? 'Inactive').toString();
@@ -96,17 +98,17 @@ class TractorDetailPage extends StatelessWidget {
                                 fontWeight: FontWeight.w700,
                                 color: colors.primaryText)),
                         const SizedBox(height: 6),
-                        Text("Make: $make | Power: ${hp.toStringAsFixed(0)} HP",
+                        Text(context.texts.makeAndPower(make, hp.toStringAsFixed(0)),
                             style:
                             TextStyle(color: colors.secondaryText, fontSize: 14)),
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            Text("Status: ",
+                            Text("${context.texts.statusLabel} ",
                                 style: TextStyle(
                                     color: colors.secondaryText, fontSize: 14)),
                             Text(
-                              status,
+                              tractorStatusLabel(status),
                               style: TextStyle(
                                   color: status == "Active"
                                       ? Colors.green
@@ -128,7 +130,7 @@ class TractorDetailPage extends StatelessWidget {
               runSpacing: 12,
               children: [
                 _metricCard(
-                    "Total Expenses",
+                    context.texts.totalExpenses,
                     formatMoney(expenses),
                     Icons.money_off,
                     Colors.red,
@@ -136,7 +138,7 @@ class TractorDetailPage extends StatelessWidget {
                     cardWidth,
                     colors.border),
                 _metricCard(
-                    "Total Returns",
+                    context.texts.totalReturns,
                     formatMoney(returns),
                     Icons.attach_money,
                     Colors.green,
@@ -144,23 +146,23 @@ class TractorDetailPage extends StatelessWidget {
                     cardWidth,
                     colors.border),
                 _metricCard(
-                    "Fuel Used",
-                    "${formatNumber(fuel)} L",
+                    context.texts.fuelUsed,
+                    context.texts.litresValue(formatNumber(fuel)),
                     Icons.local_gas_station,
                     Colors.orange,
                     isDark,
                     cardWidth,
                     colors.border),
                 _metricCard(
-                    "Area Worked",
-                    "${formatNumber(area)} acres",
+                    context.texts.areaWorked,
+                    context.texts.acresValue(formatNumber(area)),
                     Icons.terrain,
                     Colors.blue,
                     isDark,
                     cardWidth,
                     colors.border),
                 _metricCard(
-                    "Net Profit",
+                    context.texts.netProfit,
                     formatMoney(profit),
                     Icons.trending_up,
                     profit >= 0 ? Colors.green : Colors.red,

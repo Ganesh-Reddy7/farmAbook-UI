@@ -1,5 +1,5 @@
 import 'package:farmabook/core/widgets/form_widgets.dart';
-import 'package:farmabook/features/tractor/models/tractor_period.dart';
+import '../models/tractor_labels.dart';
 import 'package:flutter/material.dart';
 
 /// Lists [items] under a heading for each month, newest month first.
@@ -27,7 +27,7 @@ class MonthGroups<T> extends StatelessWidget {
       for (final month in months) ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 18, 12, 10),
-          child: Text('${monthNames[month.month - 1]} ${month.year}',
+          child: Text('${monthName(month.month)} ${month.year}',
               style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,

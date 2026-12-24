@@ -311,13 +311,15 @@ class _CommonBarChartState extends State<CommonBarChart>
                 _legendDot(
                     widget.barColor.withOpacity(show1 ? 1 : 0.25)),
                 const SizedBox(width: 6),
-                Text(
-                  widget.legend1!,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark
-                        ? (show1 ? Colors.white70 : Colors.white24)
-                        : (show1 ? Colors.black87 : Colors.black26),
+                Flexible(
+                  child: Text(
+                    widget.legend1!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark
+                          ? (show1 ? Colors.white70 : Colors.white24)
+                          : (show1 ? Colors.black87 : Colors.black26),
+                    ),
                   ),
                 ),
               ],
@@ -333,13 +335,15 @@ class _CommonBarChartState extends State<CommonBarChart>
                 _legendDot(widget.barColor2
                     .withOpacity(show2 ? 1 : 0.25)),
                 const SizedBox(width: 6),
-                Text(
-                  widget.legend2!,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark
-                        ? (show2 ? Colors.white70 : Colors.white)
-                        : (show2 ? Colors.black87 : Colors.black26),
+                Flexible(
+                  child: Text(
+                    widget.legend2!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark
+                          ? (show2 ? Colors.white70 : Colors.white)
+                          : (show2 ? Colors.black87 : Colors.black26),
+                    ),
                   ),
                 ),
               ],

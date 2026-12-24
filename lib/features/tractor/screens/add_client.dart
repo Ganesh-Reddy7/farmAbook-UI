@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,8 +50,8 @@ class _AddClientPageState extends ConsumerState<AddClientPage> {
         refreshTractor(ref);
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("✅ Client added successfully!"),
+          SnackBar(
+            content: Text(context.texts.clientAdded),
             backgroundColor: Colors.green,
           ),
         );
@@ -82,7 +83,7 @@ class _AddClientPageState extends ConsumerState<AddClientPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Add Client",
+          context.texts.addClient,
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 22,
@@ -97,44 +98,44 @@ class _AddClientPageState extends ConsumerState<AddClientPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _fieldLabel("Person’s Name", colors.text),
+              _fieldLabel(context.texts.personName, colors.text),
               _buildTextField(
                 controller: _nameController,
-                hint: "Enter full name",
+                hint: context.texts.enterClientName,
                 validator: (val) =>
-                val == null || val.isEmpty ? "Please enter a name" : null,
+                val == null || val.isEmpty ? context.texts.needName : null,
                 colors: colors,
               ),
               const SizedBox(height: 20),
 
-              _fieldLabel("Phone Number", colors.text),
+              _fieldLabel(context.texts.phoneNumber, colors.text),
               _buildTextField(
                 controller: _phoneController,
-                hint: "Enter phone number",
+                hint: context.texts.enterPhoneNumber,
                 keyboardType: TextInputType.phone,
                 validator: (val) {
-                  if (val == null || val.isEmpty) return "Enter phone number";
-                  if (val.length < 10) return "Invalid phone number";
+                  if (val == null || val.isEmpty) return context.texts.enterPhoneNumber;
+                  if (val.length < 10) return context.texts.invalidPhone;
                   return null;
                 },
                 colors: colors,
               ),
               const SizedBox(height: 20),
 
-              _fieldLabel("Address (Optional)", colors.text),
+              _fieldLabel(context.texts.addressOptional, colors.text),
               _buildTextField(
                 controller: _addressController,
-                hint: "Enter address",
+                hint: context.texts.enterAddress,
                 validator: (_) => null,
                 colors: colors,
               ),
               const SizedBox(height: 20),
 
-              _fieldLabel("Description (Optional)", colors.text),
+              _fieldLabel(context.texts.descriptionOptionalTitle, colors.text),
               TextFormField(
                 controller: _descriptionController,
                 maxLines: 3,
-                decoration: _inputDecoration("Write any notes or details", colors),
+                decoration: _inputDecoration(context.texts.writeNotes, colors),
                 style: TextStyle(color: colors.text),
               ),
               const SizedBox(height: 30),
@@ -144,8 +145,8 @@ class _AddClientPageState extends ConsumerState<AddClientPage> {
                 child: ElevatedButton.icon(
                   onPressed: _saving ? null : _saveClient,
                   icon: const Icon(Icons.save, color: Colors.white),
-                  label: const Text(
-                    "Save Client",
+                  label: Text(
+                    context.texts.saveClient,
                     style: TextStyle(
                         fontWeight: FontWeight.w600, color: Colors.white),
                   ),

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
@@ -22,7 +23,7 @@ class TractorAsync<T> extends ConsumerWidget {
         error: (error, _) => StateMessage(
           icon: Icons.cloud_off,
           message: apiErrorText(error),
-          actionLabel: 'Try again',
+          actionLabel: context.texts.tryAgain,
           onAction: () => refreshTractor(ref),
         ),
         data: builder,

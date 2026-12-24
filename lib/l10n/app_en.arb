@@ -1155,5 +1155,385 @@
   "errorPaymentBeforeLoan": "Payment date cannot be before the loan started",
   "errorPaymentInFuture": "Payment date cannot be in the future",
   "errorPaymentTooHigh": "Payment is more than the balance",
-  "errorEndBeforeStart": "End date must be after start date"
+  "errorEndBeforeStart": "End date must be after start date",
+  "monthlyReturnsExpenses": "Monthly Returns and Expenses (₹)",
+  "monthlyFuelAcres": "Monthly Fuel and Acres",
+  "monthlyProfit": "Monthly Profit (₹)",
+  "fuel": "Fuel",
+  "acresWorked": "Acres Worked",
+  "filterMonthly": "Monthly",
+  "filterYearly": "Yearly",
+  "filterAllTime": "All Time",
+  "selectYearTitle": "Select Year",
+  "selectMonth": "Select Month",
+  "viewFilter": "View Filter",
+  "month": "Month",
+  "applyFilter": "Apply Filter",
+  "titleForPeriod": "{what} for {period}",
+  "@titleForPeriod": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "titleAllTime": "All {what}",
+  "@titleAllTime": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "jobPending": "Planned",
+  "jobRunning": "In progress",
+  "jobCompleted": "Finished",
+  "jobCancelled": "Cancelled",
+  "unknownClient": "Unknown client",
+  "othersClient": "Others",
+  "othersTypeName": "Others (type a name)",
+  "tractorActive": "Active",
+  "tractorInactive": "Inactive",
+  "tractorMaintenance": "Maintenance",
+  "expenseRepair": "Repair",
+  "expenseMaintenance": "Maintenance",
+  "expenseOther": "Other",
+  "workPending": "PENDING",
+  "workPartlyPaid": "PARTIALLY PAID",
+  "workPaid": "PAID",
+  "litresValue": "{value} L",
+  "@litresValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownModel": "Unknown Model",
+  "makeAndPower": "Make: {make} | Power: {hp} HP",
+  "@makeAndPower": {
+    "placeholders": {
+      "make": {
+        "type": "String"
+      },
+      "hp": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "Status:",
+  "status": "Status",
+  "totalExpenses": "Total Expenses",
+  "totalReturns": "Total Returns",
+  "fuelUsed": "Fuel Used",
+  "areaWorked": "Area Worked",
+  "netProfit": "Net Profit",
+  "tractorAdded": "✅ Tractor added successfully!",
+  "addTractorTitle": "Add Tractor",
+  "addTractor": "Add tractor",
+  "serialNumber": "Serial Number",
+  "enterSerial": "Enter tractor serial number",
+  "needSerial": "Please enter serial number",
+  "model": "Model",
+  "enterModel": "Enter tractor model",
+  "needModel": "Please enter model",
+  "capacityHp": "Capacity (HP)",
+  "enterHp": "Enter horsepower (HP)",
+  "needHp": "Please enter capacity",
+  "purchaseDate": "Purchase Date",
+  "selectDate": "Select date",
+  "needDate": "Please select a date",
+  "purchaseCost": "Purchase Cost (₹)",
+  "enterPurchaseCost": "Enter purchase cost",
+  "needCost": "Please enter cost",
+  "saveTractor": "Save Tractor",
+  "callFailed": "Unable to make call",
+  "whatsAppNotOpened": "Unable to open WhatsApp",
+  "appFailed": "Unable to open app",
+  "helloClient": "Hello {name},",
+  "@helloClient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "earned": "Earned",
+  "balance": "Balance",
+  "acres": "Acres",
+  "clientWorkActive": "Active",
+  "partiallyPaid": "Partially Paid",
+  "clientWorkCompleted": "Completed",
+  "noRecords": "No Records found",
+  "clientAdded": "✅ Client added successfully!",
+  "addClient": "Add Client",
+  "personName": "Person’s Name",
+  "enterClientName": "Enter full name",
+  "needName": "Please enter a name",
+  "phoneNumber": "Phone Number",
+  "enterPhoneNumber": "Enter phone number",
+  "invalidPhone": "Invalid phone number",
+  "addressOptional": "Address (Optional)",
+  "enterAddress": "Enter address",
+  "descriptionOptionalTitle": "Description (Optional)",
+  "writeNotes": "Write any notes or details",
+  "saveClient": "Save Client",
+  "searchClients": "Search clients...",
+  "clients": "Clients",
+  "noClients": "No Client Data found",
+  "dueAndAcres": "{amount} due • {acres} acres",
+  "@dueAndAcres": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "activityDate": "Activity Date",
+  "amountReceivedLabel": "Amount Received",
+  "remainingAmount": "Remaining Amount",
+  "fullyReceived": "Amount fully received.",
+  "addPaymentTitle": "Add Payment",
+  "enterAmount": "Enter amount",
+  "closePaymentTitle": "Close Payment",
+  "validAmount": "Enter valid amount",
+  "paymentAdded": "Payment added!",
+  "closePaymentQ": "Close payment?",
+  "closePaymentText": "This marks the remaining {amount} from {name} as received.",
+  "@closePaymentText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "closePayment": "Close payment",
+  "paymentClosed": "Payment closed!",
+  "endJob": "End job",
+  "startJob": "Start job",
+  "cancelJob": "Cancel job",
+  "endJobQ": "End job?",
+  "startJobQ": "Start job?",
+  "cancelJobQ": "Cancel job?",
+  "jobFor": "{type} for {client}",
+  "@jobFor": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "jobNow": "Job is now {status}",
+  "@jobNow": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "tractorDashboard": "Tractor Dashboard",
+  "refresh": "Refresh",
+  "activeTask": "Active Task",
+  "todaySummary": "Today Summary",
+  "upcomingTasks": "Upcoming Tasks",
+  "quickActions": "Quick Actions",
+  "tractorStatus": "Tractor Status",
+  "noTractorsYet": "No tractors added yet",
+  "performance": "Performance",
+  "earnedInWeek": "{amount} in the last 7 days",
+  "@earnedInWeek": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "perHour": "{amount}/hr",
+  "@perHour": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelToday": "{litres} L today",
+  "@fuelToday": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "recentActivity": "Recent Activity",
+  "noWorkYet": "No work yet",
+  "noActiveTask": "No active task",
+  "noUpcomingTasks": "No upcoming tasks",
+  "noJobsYet": "No jobs yet",
+  "schedules": "Schedules",
+  "clientValue": "Client: {name}",
+  "@clientValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "end": "End",
+  "hoursValue": "{value} h",
+  "@hoursValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hours": "Hours",
+  "earnings": "Earnings",
+  "acresAndCost": "{acres} acres • about {amount}",
+  "@acresAndCost": {
+    "placeholders": {
+      "acres": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "add": "Add",
+  "start": "Start",
+  "noPlannedJob": "There is no planned job to start",
+  "needActiveTractor": "Please add an active tractor first",
+  "expenseAdded": "Expense added successfully!",
+  "addExpenseTitle": "Add Expense",
+  "addExpense": "Add expense",
+  "selectTractorTitle": "Select Tractor",
+  "selectTractor": "Select tractor",
+  "expenseType": "Expense Type",
+  "selectExpenseType": "Select Expense Type",
+  "selectType": "Select type",
+  "litres": "No. of Litres",
+  "enterLitres": "Enter litres",
+  "needLitres": "Please enter litres",
+  "validNumber": "Enter valid number",
+  "enterValidNumber": "Enter a valid number",
+  "enterExpenseAmount": "Enter expense amount",
+  "needAmount": "Please enter amount",
+  "enterShortDescription": "Enter short description",
+  "saveExpense": "Save Expense",
+  "pending": "Pending",
+  "filterReturns": "Filter Returns",
+  "filterExpenses": "Filter Expenses",
+  "sortByAmount": "Sort By Amount",
+  "lowToHigh": "Low to High",
+  "highToLow": "High to Low",
+  "clearSort": "Clear Sort",
+  "sort": "Sort",
+  "filter": "Filter",
+  "yearlyReturns": "Yearly Returns (₹)",
+  "monthlyReturns": "Monthly Returns (₹)",
+  "returnsSummary": "Returns Summary, {year}",
+  "@returnsSummary": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "noReturnsForFilter": "No returns found for selected filter",
+  "yearlySummary": "Yearly Summary (₹)",
+  "areaVsFuel": "Area (Acre) Vs Fuel (L)",
+  "yearlyProfit": "Yearly Profit (₹)",
+  "allTimeExpenses": "All-Time Expenses",
+  "noExpensesForFilter": "No expenses found for selected filter",
+  "yearlyInvestment": "Yearly Investment (₹)",
+  "totalYearlyInvestment": "Total Yearly Investment",
+  "monthlyInvestment": "Monthly Investment (₹)",
+  "totalMonthlyInvestment": "Total Monthly Investment",
+  "noNotes": "No notes",
+  "selectClientTitle": "Select Client",
+  "selectClient": "Select client",
+  "needStartTime": "Please select start time",
+  "needEndTime": "Please select end time",
+  "needClient": "Please select the client",
+  "returnAdded": "✅ Return added successfully!",
+  "addReturnTitle": "Add Return",
+  "workedWith": "Worked With / Name",
+  "enterName": "Enter name",
+  "startTime": "Start Time",
+  "endTime": "End Time",
+  "selectStartTime": "Select start time",
+  "selectEndTime": "Select end time",
+  "acresTrips": "Acres/Trips",
+  "enterAcresTrips": "Enter acres or number of trips",
+  "earnedAmount": "Earned Amount (₹)",
+  "enterEarnedAmount": "Enter earned amount",
+  "enterDescription": "Enter description",
+  "saveReturnTitle": "Save Return",
+  "totalsFailed": "Could not load the totals. Tap to try again.",
+  "profitPercent": "Profit %",
+  "unitGuntas": "Guntas",
+  "unitBighas": "Bighas",
+  "needTractorClient": "Please choose the tractor and the client",
+  "jobAdded": "Job added",
+  "addJobTitle": "Add Job",
+  "fillThisIn": "Please fill this in",
+  "client": "Client",
+  "clientNameLabel": "Client's name",
+  "typeOfWork": "Type of work, such as ploughing",
+  "time": "Time",
+  "areaUnit": "Area unit",
+  "ratePerAcre": "Rate per acre (₹)",
+  "notesOptional": "Notes (optional)",
+  "saveJob": "Save Job",
+  "yourTractors": "Your Tractors",
+  "noTractorsAdded": "No tractors added yet.",
+  "unknown": "Unknown",
+  "expensesAndReturns": "Expenses {expenses} | Returns {returns}",
+  "@expensesAndReturns": {
+    "placeholders": {
+      "expenses": {
+        "type": "String"
+      },
+      "returns": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelAndArea": "Fuel {litres} L | Area {acres} acres",
+  "@fuelAndArea": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "netAmount": "Net {amount}",
+  "@netAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noChartData": "No data available",
+  "invalidData": "Invalid data",
+  "cancelRunningJob": "Cancel",
+  "keepJob": "Cancel"
 }

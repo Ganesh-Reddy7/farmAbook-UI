@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/tractor/models/expense.dart';
@@ -15,6 +16,7 @@ import 'package:farmabook/widgets/no_data_widget.dart';
 import 'package:farmabook/widgets/sectionTitle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/tractor_labels.dart';
 
 class TractorExpensesScreen extends ConsumerStatefulWidget {
   const TractorExpensesScreen({super.key});
@@ -35,7 +37,7 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
 
   Future<void> _filter() async {
     final period = await showPeriodFilterSheet(context,
-        title: 'Filter Expenses', period: _period);
+        title: context.texts.filterExpenses, period: _period);
     if (period != null && mounted) setState(() => _period = period);
   }
 
@@ -62,7 +64,7 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
             const SizedBox(height: 24),
             Divider(color: colors.divider),
             const SizedBox(height: 12),
-            SectionTitle(title: 'All-Time Expenses', isDark: _isDark),
+            SectionTitle(title: context.texts.allTimeExpenses, isDark: _isDark),
             TractorAsync(
               value: ref.watch(tractorExpenseSummaryProvider),
               builder: _totals,
@@ -72,20 +74,20 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
             Row(children: [
               Expanded(
                 child: SectionTitle(
-                    title: periodTitle('Expenses', _period), isDark: _isDark),
+                    title: periodTitle(context.texts.expenses, _period), isDark: _isDark),
               ),
               IconButton(
                 onPressed: _filter,
                 icon: const Icon(Icons.filter_list),
                 color: colors.text,
-                tooltip: 'Filter',
+                tooltip: context.texts.filter,
               ),
             ]),
             TractorAsync(
               value: ref.watch(tractorExpensesProvider(_period)),
               builder: (expenses) => expenses.isEmpty
                   ? NoDataWidget(
-                      message: 'No expenses found for selected filter',
+                      message: context.texts.noExpensesForFilter,
                       isDark: _isDark)
                   : MonthGroups(
                       items: [...expenses]..sort(
@@ -99,7 +101,7 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: 'addExpense',
-        tooltip: 'Add expense',
+        tooltip: context.texts.addExpense,
         backgroundColor: Colors.green,
         child: const Icon(Icons.add, color: Colors.white),
         onPressed: () => Navigator.of(context)
@@ -112,38 +114,33 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
     final colors = appColorsOf(context);
     final List months = rows.isEmpty ? [] : rows.last['monthlyExpenses'];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionTitle(title: 'Yearly Investment (₹)', isDark: _isDark),
+      SectionTitle(title: context.texts.yearlyInvestment, isDark: _isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: _isDark,
         chartBg: colors.card,
         labels: [for (final r in rows) shortYearLabel(r['year'])],
         values: [for (final r in rows) r['totalYearExpense'] as double],
-        legend1: 'Total Yearly Investment',
+        legend1: context.texts.totalYearlyInvestment,
         barColor: Colors.blueAccent,
         barWidth: 20,
       ),
       const SizedBox(height: 24),
       Divider(color: colors.divider),
       const SizedBox(height: 12),
-      SectionTitle(title: 'Monthly Investment (₹)', isDark: _isDark),
+      SectionTitle(title: context.texts.monthlyInvestment, isDark: _isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: _isDark,
         chartBg: colors.card,
-        labels: [for (final m in months) _monthLabel('${m['month']}')],
+        labels: [for (final m in months) monthLabel('${m['month']}')],
         values: [for (final m in months) (m['total'] as num).toDouble()],
-        legend1: 'Total Monthly Investment',
+        legend1: context.texts.totalMonthlyInvestment,
         barColor: Colors.redAccent,
         barWidth: 14,
       ),
     ]);
   }
-
-  /// "APR" -> "Apr"
-  String _monthLabel(String month) => month.isEmpty
-      ? month
-      : month[0].toUpperCase() + month.substring(1).toLowerCase();
 
   Widget _totals(Map<String, int> totals) {
     return Padding(
@@ -151,14 +148,14 @@ class _TractorExpensesScreenState extends ConsumerState<TractorExpensesScreen>
       child: Row(spacing: 12, children: [
         for (final (label, key, icon, color) in [
           (
-            'Investment',
+            context.texts.investment,
             'totalExpense',
             Icons.account_balance_wallet_outlined,
             Colors.blueAccent
           ),
-          ('Fuel', 'fuelExpense', Icons.local_gas_station, Colors.orange),
-          ('Repair', 'repairExpense', Icons.build, Colors.redAccent),
-          ('Other', 'otherExpense', Icons.more_horiz, Colors.green),
+          (context.texts.fuel, 'fuelExpense', Icons.local_gas_station, Colors.orange),
+          (context.texts.expenseRepair, 'repairExpense', Icons.build, Colors.redAccent),
+          (context.texts.expenseOther, 'otherExpense', Icons.more_horiz, Colors.green),
         ])
           Expanded(
             child: InfoCard(
@@ -221,11 +218,11 @@ class _ExpenseListItem extends StatelessWidget {
               Text.rich(
                 TextSpan(children: [
                   TextSpan(
-                      text: '${expense.type}  ',
+                      text: '${expenseTypeLabel(expense.type)}  ',
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: _typeColor)),
                   TextSpan(
-                      text: expense.notes.isEmpty ? 'No notes' : expense.notes),
+                      text: expense.notes.isEmpty ? context.texts.noNotes : expense.notes),
                 ]),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -234,7 +231,8 @@ class _ExpenseListItem extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 expense.litres > 0
-                    ? '${formatDate(expense.expenseDate)} • ${formatNumber(expense.litres)} L'
+                    ? '${formatDate(expense.expenseDate)} • '
+                              '${context.texts.litresValue(formatNumber(expense.litres))}'
                     : formatDate(expense.expenseDate),
                 style: TextStyle(
                     fontSize: 11, color: colors.text.withValues(alpha: 0.6)),

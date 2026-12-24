@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/features/tractor/widgets/bottom_sheet_selector.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
@@ -9,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:farmabook/features/tractor/models/tractor.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
+import '../models/tractor_labels.dart';
 
 class AddReturnPage extends ConsumerStatefulWidget {
   final int? clientId;
@@ -94,14 +96,14 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
     bool isOthers(JsonRow c) => c['clientType'] == 'OTHERS';
     final selected = await showBottomSheetSelector<JsonRow>(
       context: context,
-      title: "Select Client",
+      title: context.texts.selectClientTitle,
       items: [
         ...clients.where((c) => !isOthers(c)),
         clients.firstWhere(isOthers,
             orElse: () => {'name': 'Others', 'clientType': 'OTHERS'}),
       ],
       displayText: (c) {
-        if (isOthers(c)) return "Others (type a name)";
+        if (isOthers(c)) return context.texts.othersTypeName;
         final phone = (c['phone'] ?? '').toString();
         return phone.isEmpty ? c['name'] : "${c['name']} • $phone";
       },
@@ -154,24 +156,24 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedTractor == null) {
-      showMessage(context, 'Please add an active tractor first');
+      showMessage(context, context.texts.needActiveTractor);
       return;
     }
     if (_startTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select start time')),
+        SnackBar(content: Text(context.texts.needStartTime)),
       );
       return;
     }
     if (_endTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select end time')),
+        SnackBar(content: Text(context.texts.needEndTime)),
       );
       return;
     }
 
     if (widget.clientId == null && _client == null) {
-      showMessage(context, 'Please select the client');
+      showMessage(context, context.texts.needClient);
       return;
     }
 
@@ -180,7 +182,7 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
       "tractorId": _selectedTractor?.id,
       "activityDate": _selectedDate == null
           ? null
-          : DateFormat('yyyy-MM-dd').format(_selectedDate!),
+          : apiDate(_selectedDate!),
       "startTime": _formatTimeOfDay(_startTime!),
       "endTime": _formatTimeOfDay(_endTime!),
       "clientName": widget.clientName ??
@@ -205,8 +207,8 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
       refreshTractor(ref);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("✅ Return added successfully!"),
+        SnackBar(
+          content: Text(context.texts.returnAdded),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
         ),
@@ -243,7 +245,7 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
           icon: Icon(Icons.arrow_back, color: colors.text),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text("Add Return",
+        title: Text(context.texts.addReturnTitle,
             style: TextStyle(
               color: colors.text,
               fontWeight: FontWeight.w700,
@@ -258,12 +260,12 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Tractor Picker
-              _fieldLabel("Tractor", colors.text),
+              _fieldLabel(context.texts.tabTractor, colors.text),
               GestureDetector(
                 onTap: () async {
                   final selected = await showBottomSheetSelector<Tractor>(
                     context: context,
-                    title: "Select Tractor",
+                    title: context.texts.selectTractorTitle,
                     items: tractorList,
                     displayText: (t) => t.displayName,
                     selected: _selectedTractor,
@@ -275,7 +277,8 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
                   }
                 },
                 child: _dropdownLikeField(
-                  value: _selectedTractor?.displayName ?? "Select tractor",
+                  isHint: _selectedTractor == null,
+                  value: _selectedTractor?.displayName ?? context.texts.selectTractor,
                   colors: colors,
                 ),
               ),
@@ -284,11 +287,12 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
 
               // Name / Worked With (hide if client passed in)
               if (widget.clientId == null) ...[
-                _fieldLabel("Worked With / Name", colors.text),
+                _fieldLabel(context.texts.workedWith, colors.text),
                 GestureDetector(
                   onTap: _pickClient,
                   child: _dropdownLikeField(
-                    value: _client?['name'] ?? "Select client",
+                    isHint: _client == null,
+                    value: _client == null ? context.texts.selectClient : clientLabel(_client!['name']),
                     colors: colors,
                   ),
                 ),
@@ -296,9 +300,9 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
                   const SizedBox(height: 10),
                   _buildTextField(
                     controller: _nameController,
-                    hint: "Enter name",
+                    hint: context.texts.enterName,
                     validator: (v) =>
-                        v == null || v.trim().isEmpty ? "Enter name" : null,
+                        v == null || v.trim().isEmpty ? context.texts.enterName : null,
                     colors: colors,
                   ),
                 ],
@@ -306,12 +310,13 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               ],
 
               // Date Picker (native)
-              _fieldLabel("Date", colors.text),
+              _fieldLabel(context.texts.date, colors.text),
               GestureDetector(
                 onTap: _pickDate,
                 child: _dropdownLikeField(
+                  isHint: _selectedDate == null,
                   value: _selectedDate == null
-                      ? "Select date"
+                      ? context.texts.selectDate
                       : DateFormat('dd MMM yyyy').format(_selectedDate!),
                   colors: colors,
                 ),
@@ -326,12 +331,13 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _fieldLabel("Start Time", colors.text),
+                        _fieldLabel(context.texts.startTime, colors.text),
                         GestureDetector(
                           onTap: _pickStartTime,
                           child: _dropdownLikeField(
+                            isHint: _startTime == null,
                             value: _startTime == null
-                                ? "Select start time"
+                                ? context.texts.selectStartTime
                                 : _startTime!.format(context),
                             colors: colors,
                           ),
@@ -344,12 +350,13 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _fieldLabel("End Time", colors.text),
+                        _fieldLabel(context.texts.endTime, colors.text),
                         GestureDetector(
                           onTap: _pickEndTime,
                           child: _dropdownLikeField(
+                            isHint: _endTime == null,
                             value: _endTime == null
-                                ? "Select end time"
+                                ? context.texts.selectEndTime
                                 : _endTime!.format(context),
                             colors: colors,
                           ),
@@ -363,12 +370,12 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               const SizedBox(height: 20),
 
               // Acres / Trips
-              _fieldLabel("Acres/Trips", colors.text),
+              _fieldLabel(context.texts.acresTrips, colors.text),
               _buildTextField(
                 controller: _areaTripsController,
-                hint: "Enter acres or number of trips",
+                hint: context.texts.enterAcresTrips,
                 validator: (v) =>
-                parseAmount(v) == null ? "Enter a valid number" : null,
+                parseAmount(v) == null ? context.texts.enterValidNumber : null,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 colors: colors,
               ),
@@ -376,11 +383,11 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               const SizedBox(height: 20),
 
               // Earned Amount
-              _fieldLabel("Earned Amount (₹)", colors.text),
+              _fieldLabel(context.texts.earnedAmount, colors.text),
               _buildTextField(
                 controller: _earnedController,
-                hint: "Enter earned amount",
-                validator: (v) => parseAmount(v) == null ? "Enter a valid amount" : null,
+                hint: context.texts.enterEarnedAmount,
+                validator: (v) => parseAmount(v) == null ? context.texts.enterValidAmount : null,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 colors: colors,
               ),
@@ -388,10 +395,10 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               const SizedBox(height: 20),
 
               // Description
-              _fieldLabel("Description (Optional)", colors.text),
+              _fieldLabel(context.texts.descriptionOptionalTitle, colors.text),
               _buildTextField(
                 controller: _descriptionController,
-                hint: "Enter description",
+                hint: context.texts.enterDescription,
                 colors: colors,
               ),
 
@@ -418,8 +425,8 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
                       color: Colors.white,
                     ),
                   )
-                      : const Text(
-                    "Save Return",
+                      : Text(
+                    context.texts.saveReturnTitle,
                     style: TextStyle(
                         fontSize: 16,
                         color: Colors.white,
@@ -436,6 +443,7 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
 
   Widget _dropdownLikeField({
     required String value,
+    required bool isHint,
     required AppColors colors,
   }) {
     return Container(
@@ -452,7 +460,7 @@ class _AddReturnPageState extends ConsumerState<AddReturnPage> {
               value,
               style: TextStyle(
                 fontSize: 16,
-                color: value.startsWith("Select")
+                color: isHint
                     ? colors.text.withOpacity(0.5)
                     : colors.text,
                 overflow: TextOverflow.ellipsis,

@@ -7,6 +7,7 @@ class CommonBottomSheet {
     required String selectedValue,
     required Color background,
     required Color textColor,
+    String Function(String option)? label,
   }) {
     return showModalBottomSheet<String>(
       context: context,
@@ -33,7 +34,7 @@ class CommonBottomSheet {
               final isSelected = item == selectedValue;
               return ListTile(
                 title: Text(
-                  item,
+                  label == null ? item : label(item),
                   style: TextStyle(
                     color: textColor,
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

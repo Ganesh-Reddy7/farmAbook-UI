@@ -1,9 +1,7 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 
-const monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June', 'July', //
-  'August', 'September', 'October', 'November', 'December',
-];
+import 'tractor_labels.dart';
 
 /// What a list shows: everything, one financial year or one month of it.
 /// [year] is the year the financial year starts in, also for a month.
@@ -19,10 +17,11 @@ int calendarYearOf(int financialYear, int month) =>
 /// "Returns for 2026-27", "Returns for January 2027" or "All Returns"
 String periodTitle(String what, TractorPeriod period) =>
     switch (period.filter) {
-      'monthly' => '$what for ${monthNames[period.month! - 1]} '
-          '${calendarYearOf(period.year!, period.month!)}',
-      'yearly' => '$what for ${financialYearLabel(period.year!)}',
-      _ => 'All $what',
+      'monthly' => appTexts.titleForPeriod(what,
+          '${monthName(period.month!)} ${calendarYearOf(period.year!, period.month!)}'),
+      'yearly' =>
+        appTexts.titleForPeriod(what, financialYearLabel(period.year!)),
+      _ => appTexts.titleAllTime(what),
     };
 
 /// Short label for chart axes: 2026 -> "26-27"

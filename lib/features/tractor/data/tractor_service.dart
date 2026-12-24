@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 
 import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -30,7 +31,7 @@ class TractorService {
         return {
           'tractorId': (t['tractorId'] ?? 0),
           'serialNumber': t['serialNumber'] ?? '-',
-          'model': t['model'] ?? 'Unknown Model',
+          'model': t['model'] ?? appTexts.unknownModel,
           'make': t['make'] ?? 'N/A',
           'capacityHp': (t['capacityHp'] ?? 0).toDouble(),
           'status': t['status'] ?? 'Inactive',
@@ -71,7 +72,7 @@ class TractorService {
       return data.map<Map<String, dynamic>>((c) {
         return {
           'id': c['id'] ?? 0,
-          'name': c['name'] ?? 'Unknown',
+          'name': c['name'] ?? appTexts.unknown,
           'totalAmount': (c['totalAmount'] ?? 0).toDouble(),
           'pendingAmount': (c['pendingAmount'] ?? 0).toDouble(),
           'totalAcresWorked': (c['totalAcresWorked'] ?? 0).toDouble(),

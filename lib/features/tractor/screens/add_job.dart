@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -6,6 +7,7 @@ import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/tractor_labels.dart';
 
 /// Plans a tractor job for later.
 class AddJobPage extends ConsumerStatefulWidget {
@@ -17,11 +19,11 @@ class AddJobPage extends ConsumerStatefulWidget {
 
 class _AddJobPageState extends ConsumerState<AddJobPage> {
   /// Units the backend accepts for a job.
-  static const _units = {
-    'ACRE': 'Acres',
-    'HECTARE': 'Hectares',
-    'GUNTA': 'Guntas',
-    'BIGHA': 'Bighas',
+  Map<String, String> get _units => {
+        'ACRE': context.texts.unitAcre,
+        'HECTARE': context.texts.unitHectare,
+        'GUNTA': context.texts.unitGuntas,
+        'BIGHA': context.texts.unitBighas,
   };
 
   final _form = GlobalKey<FormState>();
@@ -77,7 +79,7 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
 
   Future<void> _save() async {
     if (_tractor == null || _client == null) {
-      showMessage(context, 'Please choose the tractor and the client');
+      showMessage(context, context.texts.needTractorClient);
       return;
     }
     if (!_form.currentState!.validate()) return;
@@ -99,7 +101,7 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
       });
       if (!mounted) return;
       refreshTractor(ref);
-      showMessage(context, 'Job added');
+      showMessage(context, context.texts.jobAdded);
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
@@ -117,7 +119,7 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
         backgroundColor: colors.background,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.text),
-        title: Text('Add Job',
+        title: Text(context.texts.addJobTitle,
             style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
@@ -137,21 +139,21 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
 
   Widget _fields(List<JsonRow> tractors, List<JsonRow> clients) {
     if (tractors.isEmpty) {
-      return const StateMessage(
+      return StateMessage(
           icon: Icons.agriculture,
-          message: 'Please add an active tractor first');
+          message: context.texts.needActiveTractor);
     }
     _tractor ??= tractors.first;
     String? required(String? text) =>
-        text == null || text.trim().isEmpty ? 'Please fill this in' : null;
+        text == null || text.trim().isEmpty ? context.texts.fillThisIn : null;
     String? number(String? text) =>
-        parseAmount(text) == null ? 'Enter a valid number' : null;
+        parseAmount(text) == null ? context.texts.enterValidNumber : null;
     return Form(
       key: _form,
       child: ListView(padding: const EdgeInsets.all(20), children: [
         for (final field in [
           AppSelectField<JsonRow>(
-            label: 'Tractor',
+            label: context.texts.tabTractor,
             icon: Icons.agriculture,
             items: tractors,
             itemLabel: (t) => '${t['model']} (${t['serialNumber']})',
@@ -159,47 +161,47 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
             onChanged: (t) => setState(() => _tractor = t),
           ),
           AppSelectField<JsonRow>(
-            label: 'Client',
+            label: context.texts.client,
             icon: Icons.person_outline,
             items: clients,
-            itemLabel: (c) => c['name'],
+            itemLabel: (c) => clientLabel(c['name']),
             value: _client,
             onChanged: (c) => setState(() => _client = c),
           ),
           if (_needsName)
             AppTextField(
-              label: "Client's name",
+              label: context.texts.clientNameLabel,
               icon: Icons.badge_outlined,
               controller: _clientName,
               validator: required,
             ),
           AppTextField(
-            label: 'Type of work, such as ploughing',
+            label: context.texts.typeOfWork,
             icon: Icons.work_outline,
             controller: _type,
             validator: required,
           ),
           AppTapField(
-            label: 'Date',
+            label: context.texts.date,
             icon: Icons.calendar_today,
             value: formatDate(_when),
             onTap: _pickDate,
           ),
           AppTapField(
-            label: 'Time',
+            label: context.texts.time,
             icon: Icons.access_time,
             value: TimeOfDay.fromDateTime(_when).format(context),
             onTap: _pickTime,
           ),
           AppTextField(
-            label: 'Area',
+            label: context.texts.area,
             icon: Icons.landscape,
             controller: _area,
             decimal: true,
             validator: number,
           ),
           AppSelectField<String>(
-            label: 'Area unit',
+            label: context.texts.areaUnit,
             icon: Icons.straighten,
             items: _units.keys.toList(),
             itemLabel: (unit) => _units[unit]!,
@@ -207,20 +209,20 @@ class _AddJobPageState extends ConsumerState<AddJobPage> {
             onChanged: (unit) => setState(() => _unit = unit),
           ),
           AppTextField(
-            label: 'Rate per acre (₹)',
+            label: context.texts.ratePerAcre,
             icon: Icons.currency_rupee,
             controller: _rate,
             decimal: true,
             validator: number,
           ),
           AppTextField(
-            label: 'Notes (optional)',
+            label: context.texts.notesOptional,
             icon: Icons.notes,
             controller: _notes,
           ),
         ])
           Padding(padding: const EdgeInsets.only(bottom: 16), child: field),
-        AppSaveButton(label: 'Save Job', saving: _saving, onPressed: _save),
+        AppSaveButton(label: context.texts.saveJob, saving: _saving, onPressed: _save),
       ]),
     );
   }

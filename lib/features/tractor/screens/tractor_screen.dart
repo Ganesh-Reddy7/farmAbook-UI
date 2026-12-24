@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
           if (totals.hasError && !totals.isLoading)
             TextButton(
               onPressed: () => refreshTractor(ref),
-              child: Text('Could not load the totals. Tap to try again.',
+              child: Text(context.texts.totalsFailed,
                   style: TextStyle(color: colors.secondaryText)),
             )
           else
@@ -61,11 +62,11 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
             indicatorColor: colors.accent,
             dividerColor: colors.border,
             labelPadding: EdgeInsets.zero,
-            tabs: const [
-              Tab(text: 'Summary'),
-              Tab(text: 'Expenses'),
-              Tab(text: 'Returns'),
-              Tab(text: 'Tractor'),
+            tabs: [
+              Tab(text: context.texts.summary),
+              Tab(text: context.texts.expenses),
+              Tab(text: context.texts.returns),
+              Tab(text: context.texts.tabTractor),
             ],
           ),
           Expanded(
@@ -94,28 +95,28 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
         : Colors.green;
     return FigureCards(figures: [
       (
-        title: 'Total Expenses',
+        title: context.texts.totalExpenses,
         value: show((s) => formatMoney(s.totalExpenses.round())),
         icon: Icons.money_off,
         color: Colors.redAccent,
         onTap: () => _tabController.animateTo(_expenses),
       ),
       (
-        title: 'Total Returns',
+        title: context.texts.totalReturns,
         value: show((s) => formatMoney(s.totalReturns.round())),
         icon: Icons.attach_money,
         color: Colors.green,
         onTap: () => _tabController.animateTo(_returns),
       ),
       (
-        title: 'Profit',
+        title: context.texts.profit,
         value: show((s) => formatMoney(profit(s).round())),
         icon: Icons.trending_up,
         color: profitColor,
         onTap: null,
       ),
       (
-        title: 'Profit %',
+        title: context.texts.profitPercent,
         value: show((s) => s.totalExpenses > 0
             ? '${(profit(s) / s.totalExpenses * 100).toStringAsFixed(1)}%'
             : '0.0%'),
@@ -124,15 +125,15 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
         onTap: null,
       ),
       (
-        title: 'Fuel Used',
-        value: show((s) => '${formatNumber(s.fuelLitres)} L'),
+        title: context.texts.fuelUsed,
+        value: show((s) => context.texts.litresValue(formatNumber(s.fuelLitres))),
         icon: Icons.local_gas_station,
         color: Colors.orange,
         onTap: null,
       ),
       (
-        title: 'Acres Worked',
-        value: show((s) => '${formatNumber(s.acresWorked)} acres'),
+        title: context.texts.acresWorked,
+        value: show((s) => context.texts.acresValue(formatNumber(s.acresWorked))),
         icon: Icons.landscape,
         color: Colors.blue,
         onTap: null,

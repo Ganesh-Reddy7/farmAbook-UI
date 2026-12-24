@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
@@ -50,7 +51,7 @@ class _TractorDetailsScreenState extends ConsumerState<TractorDetailsScreen>
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: "add-tractor",
-        tooltip: 'Add tractor',
+        tooltip: context.texts.addTractor,
         backgroundColor: Colors.green.shade700,
         onPressed: () => Navigator.of(context)
             .push(SlideFromRightRoute(page: const AddTractorPage())),
@@ -72,7 +73,7 @@ class _TractorListSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Your Tractors",
+          context.texts.yourTractors,
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -83,7 +84,7 @@ class _TractorListSection extends StatelessWidget {
         if (tractors.isEmpty)
           Center(
             child: Text(
-              "No tractors added yet.",
+              context.texts.noTractorsAdded,
               style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
             ),
           )
@@ -169,7 +170,7 @@ class _TractorTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "${tractor['model'] ?? 'Unknown'} (${tractor['serialNumber'] ?? '-'})",
+                    "${tractor['model'] ?? context.texts.unknown} (${tractor['serialNumber'] ?? '-'})",
                     style: TextStyle(
                       color: colors.text,
                       fontWeight: FontWeight.w700,
@@ -178,17 +179,21 @@ class _TractorTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    "Expenses ${formatMoney(tractor['totalExpenses'] ?? 0)} | Returns ${formatMoney(tractor['totalReturns'] ?? 0)}",
+                    context.texts.expensesAndReturns(
+                        formatMoney(tractor['totalExpenses'] ?? 0),
+                        formatMoney(tractor['totalReturns'] ?? 0)),
                     style: TextStyle(color: colors.secondaryText, fontSize: 13),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    "Fuel ${formatNumber(tractor['totalFuelLitres'] ?? 0)} L | Area ${formatNumber(tractor['totalAreaWorked'] ?? 0)} acres",
+                    context.texts.fuelAndArea(
+                        formatNumber(tractor['totalFuelLitres'] ?? 0),
+                        formatNumber(tractor['totalAreaWorked'] ?? 0)),
                     style: TextStyle(color: colors.secondaryText, fontSize: 13),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    "Net ${formatMoney(tractor['netProfit'] ?? 0)}",
+                    context.texts.netAmount(formatMoney(tractor['netProfit'] ?? 0)),
                     style: TextStyle(
                       color: profitColor,
                       fontSize: 13,

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
@@ -8,6 +9,7 @@ import 'package:farmabook/utils/slide_route.dart';
 import 'package:farmabook/widgets/no_data_widget.dart';
 import 'package:farmabook/features/tractor/screens/add_client.dart';
 import 'package:farmabook/features/tractor/screens/client_details.dart';
+import '../models/tractor_labels.dart';
 
 class ViewClientsPage extends ConsumerStatefulWidget {
   const ViewClientsPage({Key? key}) : super(key: key);
@@ -51,8 +53,8 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: Colors.green,
         icon: const Icon(Icons.person_add_alt_1, color: Colors.white),
-        label: const Text(
-          "Add Client",
+        label: Text(
+          context.texts.addClient,
           style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
         ),
         onPressed: () => Navigator.of(context)
@@ -77,13 +79,13 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
         style: TextStyle(color: colors.text),
         cursorColor: Colors.green,
         decoration: InputDecoration(
-          hintText: "Search clients...",
+          hintText: context.texts.searchClients,
           hintStyle: TextStyle(color: colors.text.withOpacity(0.6)),
           border: InputBorder.none,
         ),
       )
           : Text(
-        "Clients",
+        context.texts.clients,
         style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w700,
@@ -113,10 +115,10 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
       List<JsonRow> clients, AppColors colors, bool isDark) {
     final query = searchController.text.trim().toLowerCase();
     final shown = clients
-        .where((c) => (c['name'] as String).toLowerCase().contains(query))
+        .where((c) => clientLabel(c['name']).toLowerCase().contains(query))
         .toList();
     if (shown.isEmpty) {
-      return NoDataWidget(message: "No Client Data found", isDark: isDark);
+      return NoDataWidget(message: context.texts.noClients, isDark: isDark);
     }
     return Column(children: [
       for (final (index, client) in shown.indexed) ...[
@@ -153,7 +155,7 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
             ),
             alignment: Alignment.center,
             child: Text(
-              "${client["name"]} "[0].toUpperCase(),
+              "${clientLabel(client["name"])} "[0].toUpperCase(),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -168,7 +170,7 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  client["name"],
+                  clientLabel(client["name"]),
                   style: TextStyle(
                     fontSize: 16.5,
                     fontWeight: FontWeight.w600,
@@ -177,8 +179,9 @@ class _ViewClientsPageState extends ConsumerState<ViewClientsPage> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  "${formatMoney(client["pendingAmount"])} due • "
-                  "${formatNumber(client["totalAcresWorked"])} acres",
+                  context.texts.dueAndAcres(
+                      formatMoney(client["pendingAmount"]),
+                      formatNumber(client["totalAcresWorked"])),
                   style: TextStyle(
                     fontSize: 14,
                     color: colors.text.withOpacity(0.6),

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
@@ -11,6 +12,7 @@ import 'package:farmabook/widgets/no_data_widget.dart';
 import 'package:farmabook/features/tractor/screens/add_close_payment.dart';
 import 'package:farmabook/features/tractor/screens/add_return.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../models/tractor_labels.dart';
 
 class ClientDetailsPage extends ConsumerStatefulWidget {
   final int clientId;
@@ -74,7 +76,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
       log("Call error: $e");
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Unable to make call"), backgroundColor: Colors.red),
+          SnackBar(content: Text(context.texts.callFailed), backgroundColor: Colors.red),
         );
       }
     }
@@ -100,7 +102,8 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
   }
 
   Future<void> _openWhatsApp() async {
-    final message = Uri.encodeComponent("Hello ${widget.clientName},");
+    final message = Uri.encodeComponent(
+        context.texts.helloClient(widget.clientName));
     final url = Uri.parse("https://wa.me/$_whatsAppNumber?text=$message");
 
     try {
@@ -110,7 +113,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
       log("WhatsApp error: $e");
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Unable to open WhatsApp"), backgroundColor: Colors.red),
+        SnackBar(content: Text(context.texts.whatsAppNotOpened), backgroundColor: Colors.red),
       );
     }
   }
@@ -118,8 +121,8 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
   void _showError() {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Unable to open app"),
+      SnackBar(
+        content: Text(context.texts.appFailed),
         backgroundColor: Colors.red,
       ),
     );
@@ -141,7 +144,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          widget.clientName,
+          clientLabel(widget.clientName),
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -263,10 +266,10 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildInfoCard("Total", formatMoney(totalEarned), Colors.orange.shade700, colors),
-                _buildInfoCard("Earned", formatMoney(totalReceived), Colors.green.shade700, colors),
-                _buildInfoCard("Balance", formatMoney(totalBalance), Colors.red.shade700, colors),
-                _buildInfoCard("Acres", formatNumber(totalAcres), Colors.blue.shade700, colors),
+                _buildInfoCard(context.texts.total, formatMoney(totalEarned), Colors.orange.shade700, colors),
+                _buildInfoCard(context.texts.earned, formatMoney(totalReceived), Colors.green.shade700, colors),
+                _buildInfoCard(context.texts.balance, formatMoney(totalBalance), Colors.red.shade700, colors),
+                _buildInfoCard(context.texts.acres, formatNumber(totalAcres), Colors.blue.shade700, colors),
               ],
             ),
           ),
@@ -277,10 +280,10 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
             indicatorColor: Colors.green.shade700,
             labelColor: Colors.green.shade700,
             unselectedLabelColor: colors.text.withOpacity(0.6),
-            tabs: const [
-              Tab(child: FittedBox(child: Text("Active"))),
-              Tab(child: FittedBox(child: Text("Partially Paid"))),
-              Tab(child: FittedBox(child: Text("Completed"))),
+            tabs: [
+              Tab(child: FittedBox(child: Text(context.texts.clientWorkActive))),
+              Tab(child: FittedBox(child: Text(context.texts.partiallyPaid))),
+              Tab(child: FittedBox(child: Text(context.texts.clientWorkCompleted))),
             ],
           ),
 
@@ -308,7 +311,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
-            NoDataWidget(message: "No Records found", isDark: isDark),
+            NoDataWidget(message: context.texts.noRecords, isDark: isDark),
           ],
         ),
       );
@@ -329,7 +332,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
               SlideFromRightRoute(
                 page: PaymentDetailsPage(
                   activityId: item["id"],
-                  title: item["notes"] ?? "Work",
+                  title: item["notes"] ?? context.texts.work,
                   totalAmount: (item["amountEarned"] ?? 0).toDouble(),
                   amountReceived: (item["amountPaid"] ?? 0).toDouble(),
                   date: formatDate(DateTime.parse(item["activityDate"])),
@@ -365,7 +368,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        item["notes"] ?? "Work",
+                        item["notes"] ?? context.texts.work,
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
@@ -375,7 +378,7 @@ class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
                       const SizedBox(height: 6),
                       Text(
                         "${formatDate(DateTime.parse(item["activityDate"]))} • "
-                        "${formatNumber(item["acresWorked"] ?? 0)} acres",
+                        "${context.texts.acresValue(formatNumber(item["acresWorked"] ?? 0))}",
                         style: TextStyle(
                           color: colors.text.withOpacity(0.6),
                           fontSize: 13,

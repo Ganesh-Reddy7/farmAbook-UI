@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -107,9 +108,9 @@ class SingleMetricChart extends StatelessWidget {
               color: isDark ? Colors.white12 : Colors.black12,
             ),
           ),
-          child: const Center(
+          child: Center(
             child: Text(
-              "No data available",
+              context.texts.noChartData,
               style: TextStyle(color: Colors.grey),
             ),
           ),
@@ -136,9 +137,9 @@ class SingleMetricChart extends StatelessWidget {
               color: isDark ? Colors.white12 : Colors.black12,
             ),
           ),
-          child: const Center(
+          child: Center(
             child: Text(
-              "Invalid data",
+              context.texts.invalidData,
               style: TextStyle(color: Colors.grey),
             ),
           ),

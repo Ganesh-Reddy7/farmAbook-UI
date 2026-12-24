@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/tractor/models/tractor_period.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
@@ -43,7 +44,7 @@ class _TractorSummaryScreenState extends ConsumerState<TractorSummaryScreen>
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: 'tractorJobs',
-        tooltip: 'Tractor jobs',
+        tooltip: context.texts.tractorJobs,
         backgroundColor: Colors.green,
         child: const Icon(Icons.schedule_outlined, color: Colors.white),
         onPressed: () => Navigator.of(context)
@@ -58,7 +59,7 @@ class _TractorSummaryScreenState extends ConsumerState<TractorSummaryScreen>
     final years = [for (final r in rows) shortYearLabel(r['year'])];
     List<double> values(String key) => [for (final r in rows) r[key] as double];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionTitle(title: 'Yearly Summary (₹)', isDark: isDark),
+      SectionTitle(title: context.texts.yearlySummary, isDark: isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: isDark,
@@ -66,14 +67,14 @@ class _TractorSummaryScreenState extends ConsumerState<TractorSummaryScreen>
         labels: years,
         values: values('totalReturns'),
         values2: values('totalExpenses'),
-        legend1: 'Total Returns',
-        legend2: 'Total Expenses',
+        legend1: context.texts.totalReturns,
+        legend2: context.texts.totalExpenses,
         barColor: Colors.green,
         barColor2: Colors.blue,
         barWidth: 16,
       ),
       const SizedBox(height: 12),
-      SectionTitle(title: 'Area (Acre) Vs Fuel (L)', isDark: isDark),
+      SectionTitle(title: context.texts.areaVsFuel, isDark: isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: isDark,
@@ -81,14 +82,14 @@ class _TractorSummaryScreenState extends ConsumerState<TractorSummaryScreen>
         labels: years,
         values: values('acresWorked'),
         values2: values('fuelLitres'),
-        legend1: 'Area',
-        legend2: 'Fuel',
+        legend1: context.texts.area,
+        legend2: context.texts.fuel,
         barColor: Colors.brown,
         barColor2: Colors.orangeAccent,
         barWidth: 16,
       ),
       const SizedBox(height: 12),
-      SectionTitle(title: 'Yearly Profit (₹)', isDark: isDark),
+      SectionTitle(title: context.texts.yearlyProfit, isDark: isDark),
       const SizedBox(height: 12),
       SingleMetricChart(
         height: 300,

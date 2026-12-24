@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:farmabook/theme/app_colors.dart';
+import '../models/tractor_labels.dart';
 
 class PaymentDetailsPage extends ConsumerStatefulWidget {
   final int activityId;
@@ -58,7 +60,7 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
           onPressed: () => Navigator.pop(context, true),
         ),
         title: Text(
-          widget.title,
+          clientLabel(widget.title),
           style: TextStyle(
             fontWeight: FontWeight.w700,
             color: colors.text,
@@ -107,13 +109,13 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
       ),
       child: Column(
         children: [
-          _buildRow("Acres Worked", "${formatNumber(widget.acres)} acres", colors),
-          _buildRow("Activity Date", widget.date, colors),
+          _buildRow(context.texts.acresWorked, context.texts.acresValue(formatNumber(widget.acres)), colors),
+          _buildRow(context.texts.activityDate, widget.date, colors),
           const Divider(height: 24),
-          _buildRow("Total Amount", formatMoney(widget.totalAmount), colors, bold: true),
-          _buildRow("Amount Received", formatMoney(widget.amountReceived), colors),
+          _buildRow(context.texts.calcTotalAmount, formatMoney(widget.totalAmount), colors, bold: true),
+          _buildRow(context.texts.amountReceivedLabel, formatMoney(widget.amountReceived), colors),
           _buildRow(
-            "Remaining Amount",
+            context.texts.remainingAmount,
             formatMoney(remaining),
             colors,
             color: remaining > 0 ? Colors.orange.shade700 : Colors.green.shade700,
@@ -130,13 +132,13 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
         color: Colors.green.shade100,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Icon(Icons.check_circle, color: Colors.green, size: 28),
           SizedBox(width: 12),
           Expanded(
             child: Text(
-              "Amount fully received.",
+              context.texts.fullyReceived,
               style: TextStyle(
                 fontSize: 16,
                 color: Colors.green,
@@ -159,7 +161,7 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Add Payment",
+          Text(context.texts.addPaymentTitle,
               style: TextStyle(
                   color: colors.text,
                   fontSize: 16,
@@ -178,7 +180,7 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
               _MaxAmountFormatter(remaining),
             ],
             decoration: InputDecoration(
-              hintText: "Enter amount",
+              hintText: context.texts.enterAmount,
               prefixIcon: const Icon(Icons.currency_rupee),
               filled: true,
               fillColor: isDark ? const Color(0xFF2A2A2A) : Colors.white,
@@ -195,7 +197,7 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
             width: double.infinity,
             child: ElevatedButton.icon(
               icon: const Icon(Icons.add, color: Colors.white),
-              label: const Text("Add Payment",
+              label: Text(context.texts.addPaymentTitle,
                   style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green.shade700,
@@ -214,7 +216,7 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
       width: double.infinity,
       child: ElevatedButton.icon(
         icon: const Icon(Icons.lock, color: Colors.white),
-        label: const Text("Close Payment",
+        label: Text(context.texts.closePaymentTitle,
             style: TextStyle(color: Colors.white)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.orange.shade700,
@@ -228,21 +230,21 @@ class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
   Future<void> _addPaymentAPI() async {
     final amount = parseAmount(_paymentController.text);
     if (amount == null) {
-      _showSnack("Enter valid amount", Colors.red);
+      _showSnack(context.texts.validAmount, Colors.red);
       return;
     }
-    await _pay(amount, "Payment added!");
+    await _pay(amount, context.texts.paymentAdded);
   }
 
   Future<void> _closePaymentAPI() async {
     final sure = await confirm(
       context,
-      title: 'Close payment?',
-      message: 'This marks the remaining ${formatMoney(remaining)} '
-          'from ${widget.title} as received.',
-      confirmLabel: 'Close payment',
+      title: context.texts.closePaymentQ,
+      message: context.texts
+          .closePaymentText(formatMoney(remaining), clientLabel(widget.title)),
+      confirmLabel: context.texts.closePayment,
     );
-    if (sure && mounted) await _pay(remaining, "Payment closed!");
+    if (sure && mounted) await _pay(remaining, context.texts.paymentClosed);
   }
 
   Future<void> _pay(double amount, String done) async {

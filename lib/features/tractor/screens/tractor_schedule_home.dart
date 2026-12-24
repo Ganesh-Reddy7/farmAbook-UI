@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -15,24 +16,32 @@ import 'package:farmabook/utils/slide_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../models/tractor_labels.dart';
 
 const TractorPeriod _allTime = (filter: 'all', year: null, month: null);
 
 /// Asks first, then moves [job] to [status].
 Future<void> _changeJob(BuildContext context, WidgetRef ref, TractorJob job,
-    JobStatus status, String action) async {
+    JobStatus status) async {
+  final texts = context.texts;
+  final (question, action) = switch (status) {
+    JobStatus.running => (texts.startJobQ, texts.startJob),
+    JobStatus.completed => (texts.endJobQ, texts.endJob),
+    _ => (texts.cancelJobQ, texts.cancelJob),
+  };
   final sure = await confirm(
     context,
-    title: '$action?',
-    message: '${job.type} for ${job.client}',
+    title: question,
+    message: texts.jobFor(job.type, job.client),
     confirmLabel: action,
+    cancelLabel: status == JobStatus.cancelled ? texts.keepJob : null,
   );
   if (!sure || !context.mounted) return;
   try {
     await ref.read(tractorServiceProvider).setJobStatus(job.id, status);
     if (!context.mounted) return;
     refreshTractor(ref);
-    showMessage(context, 'Job is now ${status.label.toLowerCase()}');
+    showMessage(context, texts.jobNow(status.label(texts).toLowerCase()));
   } catch (e) {
     if (context.mounted) showMessage(context, apiErrorText(e));
   }
@@ -53,11 +62,11 @@ class TractorDashboard extends ConsumerWidget {
         backgroundColor: colors.card,
         iconTheme: IconThemeData(color: colors.text),
         title:
-            Text('Tractor Dashboard', style: TextStyle(color: colors.text)),
+            Text(context.texts.tractorDashboard, style: TextStyle(color: colors.text)),
         centerTitle: true,
         actions: [
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: context.texts.refresh,
             icon: const Icon(Icons.refresh),
             onPressed: () => refreshTractor(ref),
           ),
@@ -75,21 +84,21 @@ class TractorDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const _Title('Active Task'),
+            _Title(context.texts.activeTask),
             TractorAsync(value: jobs, builder: (jobs) => _active(ref, jobs)),
-            const _Title('Today Summary'),
+            _Title(context.texts.todaySummary),
             _WorkFigures(builder: (work) => _SummaryRow(work: work)),
-            const _Title('Upcoming Tasks'),
+            _Title(context.texts.upcomingTasks),
             TractorAsync(value: jobs, builder: _upcoming),
-            const _Title('Quick Actions'),
+            _Title(context.texts.quickActions),
             _QuickActions(next: _pending(jobs.valueOrNull ?? []).firstOrNull),
-            const _Title('Tractor Status'),
+            _Title(context.texts.tractorStatus),
             TractorAsync(
               value: ref.watch(tractorListProvider),
               builder: (tractors) => Column(children: [
                 if (tractors.isEmpty)
-                  const _InfoCard(
-                      icon: Icons.agriculture, text: 'No tractors added yet'),
+                  _InfoCard(
+                      icon: Icons.agriculture, text: context.texts.noTractorsYet),
                 for (final t in tractors)
                   _InfoCard(
                     icon: t['status'] == 'Active'
@@ -98,36 +107,40 @@ class TractorDashboard extends ConsumerWidget {
                     color: t['status'] == 'Active'
                         ? Colors.green
                         : Colors.orange,
-                    text: '${t['model']} • ${t['status']}',
+                    text: '${t['model']} • ${tractorStatusLabel(t['status'])}',
                   ),
               ]),
             ),
-            const _Title('Performance'),
+            _Title(context.texts.performance),
             _WorkFigures(
               builder: (work) => _InfoCard(
                 icon: Icons.currency_rupee,
-                text: '${formatMoney(work.weekEarned)} in the last 7 days'
-                    '${work.weekHours > 0 ? ' • ${formatMoney((work.weekEarned / work.weekHours).round())}/hr' : ''}',
+                text: [
+                  context.texts.earnedInWeek(formatMoney(work.weekEarned)),
+                  if (work.weekHours > 0)
+                    context.texts.perHour(formatMoney(
+                        (work.weekEarned / work.weekHours).round())),
+                ].join(' • '),
               ),
             ),
-            const _Title('Fuel'),
+            _Title(context.texts.fuel),
             _WorkFigures(
               builder: (work) => _InfoCard(
                 icon: Icons.local_gas_station,
                 color: Colors.orange,
-                text: '${formatNumber(work.fuelLitres)} L today'
+                text: '${context.texts.fuelToday(formatNumber(work.fuelLitres))}'
                     ' • ${formatMoney(work.fuelCost)}',
               ),
             ),
-            const _Title('Recent Activity'),
+            _Title(context.texts.recentActivity),
             _WorkFigures(
               builder: (work) => Column(children: [
                 if (work.recent.isEmpty)
-                  const _InfoCard(icon: Icons.history, text: 'No work yet'),
+                  _InfoCard(icon: Icons.history, text: context.texts.noWorkYet),
                 for (final a in work.recent)
                   _InfoCard(
                     icon: Icons.history,
-                    text: '${a['clientName'] ?? 'Unknown client'}'
+                    text: '${clientLabel(a['clientName'] ?? context.texts.unknownClient)}'
                         ' • ${formatMoney(a['amountEarned'] ?? 0)}'
                         ' • ${formatDate(DateTime.parse(a['activityDate']))}',
                   ),
@@ -145,8 +158,8 @@ class TractorDashboard extends ConsumerWidget {
   Widget _active(WidgetRef ref, List<TractorJob> jobs) {
     final running = jobs.where((job) => job.status == JobStatus.running);
     if (running.isEmpty) {
-      return const _EmptyState(
-          icon: Icons.hourglass_empty, message: 'No active task');
+      return _EmptyState(
+          icon: Icons.hourglass_empty, message: appTexts.noActiveTask);
     }
     return Column(children: [
       for (final job in running) ActiveTaskCard(key: ValueKey(job.id), job: job),
@@ -156,8 +169,8 @@ class TractorDashboard extends ConsumerWidget {
   Widget _upcoming(List<TractorJob> jobs) {
     final pending = _pending(jobs);
     if (pending.isEmpty) {
-      return const _EmptyState(
-          icon: Icons.calendar_today, message: 'No upcoming tasks');
+      return _EmptyState(
+          icon: Icons.calendar_today, message: appTexts.noUpcomingTasks);
     }
     return Column(
         children: [for (final job in pending.take(5)) _TaskCard(job: job)]);
@@ -177,7 +190,7 @@ class AllJobsPage extends ConsumerWidget {
         elevation: 0,
         backgroundColor: colors.card,
         iconTheme: IconThemeData(color: colors.text),
-        title: Text('Schedules', style: TextStyle(color: colors.text)),
+        title: Text(context.texts.schedules, style: TextStyle(color: colors.text)),
         centerTitle: true,
       ),
       body: TractorRefresh(
@@ -189,8 +202,8 @@ class AllJobsPage extends ConsumerWidget {
             TractorAsync(
               value: ref.watch(tractorJobsProvider),
               builder: (jobs) => jobs.isEmpty
-                  ? const _EmptyState(
-                      icon: Icons.calendar_today, message: 'No jobs yet')
+                  ? _EmptyState(
+                      icon: Icons.calendar_today, message: context.texts.noJobsYet)
                   : Column(children: [
                       for (final job in jobs.reversed)
                         _TaskCard(job: job, showStatus: true),
@@ -349,7 +362,7 @@ class _ActiveTaskCardState extends ConsumerState<ActiveTaskCard> {
                 fontSize: 16,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Client: ${job.client}',
+        Text(context.texts.clientValue(job.client),
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.white, fontSize: 12)),
         if (startedAt != null) ...[
@@ -370,14 +383,14 @@ class _ActiveTaskCardState extends ConsumerState<ActiveTaskCard> {
         ],
         const SizedBox(height: 16),
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-          _button('End', Colors.white, Colors.green.shade800,
-              () => _changeJob(context, ref, job, JobStatus.completed, 'End job')),
+          _button(context.texts.end, Colors.white, Colors.green.shade800,
+              () => _changeJob(context, ref, job, JobStatus.completed)),
           _button(
-              'Cancel',
+              context.texts.cancelRunningJob,
               Colors.green.shade900,
               Colors.white,
               () => _changeJob(
-                  context, ref, job, JobStatus.cancelled, 'Cancel job')),
+                  context, ref, job, JobStatus.cancelled)),
         ]),
       ]),
     );
@@ -408,14 +421,14 @@ class _SummaryRow extends StatelessWidget {
     final colors = appColorsOf(context);
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       for (final (value, label, icon) in [
-        ('${formatNumber(work.hours)} h', 'Hours', Icons.access_time),
-        (formatMoney(work.earned), 'Earnings', Icons.currency_rupee),
+        (context.texts.hoursValue(formatNumber(work.hours)), context.texts.hours, Icons.access_time),
+        (formatMoney(work.earned), context.texts.earnings, Icons.currency_rupee),
         (
-          '${formatNumber(work.fuelLitres)} L',
-          'Fuel',
+          context.texts.litresValue(formatNumber(work.fuelLitres)),
+          context.texts.fuel,
           Icons.local_gas_station
         ),
-        (formatNumber(work.acres), 'Acres', Icons.agriculture),
+        (formatNumber(work.acres), context.texts.acres, Icons.agriculture),
       ])
         Expanded(
           child: Column(children: [
@@ -460,7 +473,7 @@ class _TaskCard extends ConsumerWidget {
       builder: (sheet) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const SizedBox(height: 16),
-          Text('${job.type} for ${job.client}',
+          Text(context.texts.jobFor(job.type, job.client),
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 18,
@@ -468,21 +481,21 @@ class _TaskCard extends ConsumerWidget {
                   color: colors.text)),
           const SizedBox(height: 4),
           Text(
-              '${formatNumber(job.acres)} acres'
-              ' • about ${formatMoney(job.expectedCost)}',
+              context.texts.acresAndCost(
+                  formatNumber(job.acres), formatMoney(job.expectedCost)),
               style: TextStyle(color: colors.secondaryText)),
           const SizedBox(height: 12),
           ListTile(
             leading: Icon(pending ? Icons.play_arrow : Icons.check,
                 color: Colors.green),
-            title: Text(pending ? 'Start job' : 'End job'),
+            title: Text(pending ? context.texts.startJob : context.texts.endJob),
             textColor: colors.text,
             onTap: () => Navigator.pop(
                 sheet, pending ? JobStatus.running : JobStatus.completed),
           ),
           ListTile(
             leading: const Icon(Icons.close, color: Colors.redAccent),
-            title: const Text('Cancel job'),
+            title: Text(context.texts.cancelJob),
             textColor: colors.text,
             onTap: () => Navigator.pop(sheet, JobStatus.cancelled),
           ),
@@ -490,16 +503,7 @@ class _TaskCard extends ConsumerWidget {
       ),
     );
     if (next == null || !context.mounted) return;
-    await _changeJob(
-        context,
-        ref,
-        job,
-        next,
-        switch (next) {
-          JobStatus.running => 'Start job',
-          JobStatus.completed => 'End job',
-          _ => 'Cancel job',
-        });
+    await _changeJob(context, ref, job, next);
   }
 
   @override
@@ -529,8 +533,8 @@ class _TaskCard extends ConsumerWidget {
         title: Text(job.type, style: TextStyle(color: colors.text)),
         subtitle: Text(
             showStatus
-                ? '${job.client} • ${job.status.label}'
-                : 'Client: ${job.client}',
+                ? '${job.client} • ${job.status.label(context.texts)}'
+                : context.texts.clientValue(job.client),
             style: TextStyle(color: colors.secondaryText)),
         trailing: when == null
             ? null
@@ -545,7 +549,7 @@ class _TaskCard extends ConsumerWidget {
                           color: colors.text)),
                   Text(
                       DateUtils.isSameDay(when, DateTime.now())
-                          ? 'Today'
+                          ? context.texts.today
                           : formatDate(when),
                       style: TextStyle(
                           fontSize: 11, color: colors.secondaryText)),
@@ -570,25 +574,25 @@ class _QuickActions extends ConsumerWidget {
       for (final (icon, label, onTap) in [
         (
           Icons.add,
-          'Add',
+          context.texts.add,
           () => Navigator.of(context)
               .push(SlideFromRightRoute(page: const AddJobPage()))
         ),
         (
           Icons.play_arrow,
-          'Start',
+          context.texts.start,
           () => job == null
-              ? showMessage(context, 'There is no planned job to start')
-              : _changeJob(context, ref, job, JobStatus.running, 'Start job')
+              ? showMessage(context, context.texts.noPlannedJob)
+              : _changeJob(context, ref, job, JobStatus.running)
         ),
         (
           Icons.calendar_today,
-          'Schedules',
+          context.texts.schedules,
           () => Navigator.of(context)
               .push(SlideFromRightRoute(page: const AllJobsPage()))
         ),
         // The charts are on the Tractor tab, just below this page
-        (Icons.analytics, 'Reports', () => Navigator.of(context).pop()),
+        (Icons.analytics, context.texts.reports, () => Navigator.of(context).pop()),
       ])
         Expanded(
           child: InkWell(

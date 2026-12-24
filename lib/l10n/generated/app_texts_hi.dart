@@ -1948,4 +1948,711 @@ class AppTextsHi extends AppTexts {
   @override
   String get errorEndBeforeStart =>
       'आखिरी तारीख शुरू की तारीख के बाद की होनी चाहिए';
+
+  @override
+  String get monthlyReturnsExpenses => 'हर महीने की आमदनी और खर्चे (₹)';
+
+  @override
+  String get monthlyFuelAcres => 'हर महीने का डीज़ल और एकड़';
+
+  @override
+  String get monthlyProfit => 'हर महीने का मुनाफ़ा (₹)';
+
+  @override
+  String get fuel => 'डीज़ल';
+
+  @override
+  String get acresWorked => 'कितने एकड़ काम';
+
+  @override
+  String get filterMonthly => 'महीना';
+
+  @override
+  String get filterYearly => 'साल';
+
+  @override
+  String get filterAllTime => 'अब तक';
+
+  @override
+  String get selectYearTitle => 'साल चुनें';
+
+  @override
+  String get selectMonth => 'महीना चुनें';
+
+  @override
+  String get viewFilter => 'किस समय का देखना है';
+
+  @override
+  String get month => 'महीना';
+
+  @override
+  String get applyFilter => 'दिखाएँ';
+
+  @override
+  String titleForPeriod(String what, String period) {
+    return '$what, $period';
+  }
+
+  @override
+  String titleAllTime(String what) {
+    return '$what, अब तक';
+  }
+
+  @override
+  String get jobPending => 'करना है';
+
+  @override
+  String get jobRunning => 'चल रहा है';
+
+  @override
+  String get jobCompleted => 'पूरा हुआ';
+
+  @override
+  String get jobCancelled => 'रद्द';
+
+  @override
+  String get unknownClient => 'ग्राहक का नाम नहीं';
+
+  @override
+  String get othersClient => 'अन्य लोग';
+
+  @override
+  String get othersTypeName => 'अन्य (नाम लिखें)';
+
+  @override
+  String get tractorActive => 'चालू है';
+
+  @override
+  String get tractorInactive => 'बंद है';
+
+  @override
+  String get tractorMaintenance => 'मरम्मत में है';
+
+  @override
+  String get expenseRepair => 'मरम्मत';
+
+  @override
+  String get expenseMaintenance => 'सर्विसिंग';
+
+  @override
+  String get expenseOther => 'अन्य';
+
+  @override
+  String get workPending => 'बाकी';
+
+  @override
+  String get workPartlyPaid => 'कुछ चुकाया';
+
+  @override
+  String get workPaid => 'चुकाया';
+
+  @override
+  String litresValue(String value) {
+    return '$value ली';
+  }
+
+  @override
+  String get unknownModel => 'मॉडल पता नहीं';
+
+  @override
+  String makeAndPower(String make, String hp) {
+    return 'कंपनी: $make | पावर: $hp HP';
+  }
+
+  @override
+  String get statusLabel => 'स्थिति:';
+
+  @override
+  String get status => 'स्थिति';
+
+  @override
+  String get totalExpenses => 'कुल खर्चे';
+
+  @override
+  String get totalReturns => 'कुल आमदनी';
+
+  @override
+  String get fuelUsed => 'डीज़ल लगा';
+
+  @override
+  String get areaWorked => 'कितनी ज़मीन पर काम';
+
+  @override
+  String get netProfit => 'शुद्ध मुनाफ़ा';
+
+  @override
+  String get tractorAdded => '✅ ट्रैक्टर जोड़ दिया गया!';
+
+  @override
+  String get addTractorTitle => 'ट्रैक्टर जोड़ें';
+
+  @override
+  String get addTractor => 'ट्रैक्टर जोड़ें';
+
+  @override
+  String get serialNumber => 'सीरियल नंबर';
+
+  @override
+  String get enterSerial => 'ट्रैक्टर का सीरियल नंबर लिखें';
+
+  @override
+  String get needSerial => 'सीरियल नंबर डालें';
+
+  @override
+  String get model => 'मॉडल';
+
+  @override
+  String get enterModel => 'ट्रैक्टर का मॉडल लिखें';
+
+  @override
+  String get needModel => 'मॉडल डालें';
+
+  @override
+  String get capacityHp => 'पावर (HP)';
+
+  @override
+  String get enterHp => 'कितने HP है, लिखें';
+
+  @override
+  String get needHp => 'पावर (HP) डालें';
+
+  @override
+  String get purchaseDate => 'खरीदने की तारीख';
+
+  @override
+  String get selectDate => 'तारीख चुनें';
+
+  @override
+  String get needDate => 'तारीख चुनें';
+
+  @override
+  String get purchaseCost => 'खरीद की कीमत (₹)';
+
+  @override
+  String get enterPurchaseCost => 'खरीद की कीमत लिखें';
+
+  @override
+  String get needCost => 'कीमत डालें';
+
+  @override
+  String get saveTractor => 'ट्रैक्टर सेव करें';
+
+  @override
+  String get callFailed => 'कॉल नहीं हो सकी';
+
+  @override
+  String get whatsAppNotOpened => 'WhatsApp नहीं खुल सका';
+
+  @override
+  String get appFailed => 'ऐप नहीं खुल सका';
+
+  @override
+  String helloClient(String name) {
+    return 'नमस्ते $name,';
+  }
+
+  @override
+  String get earned => 'मिला';
+
+  @override
+  String get balance => 'बाकी';
+
+  @override
+  String get acres => 'एकड़';
+
+  @override
+  String get clientWorkActive => 'बाकी';
+
+  @override
+  String get partiallyPaid => 'कुछ चुकाया';
+
+  @override
+  String get clientWorkCompleted => 'पूरा चुकाया';
+
+  @override
+  String get noRecords => 'कोई रिकॉर्ड नहीं मिला';
+
+  @override
+  String get clientAdded => '✅ ग्राहक जोड़ दिया गया!';
+
+  @override
+  String get addClient => 'ग्राहक जोड़ें';
+
+  @override
+  String get personName => 'नाम';
+
+  @override
+  String get enterClientName => 'पूरा नाम लिखें';
+
+  @override
+  String get needName => 'नाम डालें';
+
+  @override
+  String get phoneNumber => 'फ़ोन नंबर';
+
+  @override
+  String get enterPhoneNumber => 'फ़ोन नंबर लिखें';
+
+  @override
+  String get invalidPhone => 'फ़ोन नंबर सही नहीं है';
+
+  @override
+  String get addressOptional => 'पता (वैकल्पिक)';
+
+  @override
+  String get enterAddress => 'पता लिखें';
+
+  @override
+  String get descriptionOptionalTitle => 'विवरण (वैकल्पिक)';
+
+  @override
+  String get writeNotes => 'कोई नोट या जानकारी लिखें';
+
+  @override
+  String get saveClient => 'ग्राहक सेव करें';
+
+  @override
+  String get searchClients => 'ग्राहक खोजें...';
+
+  @override
+  String get clients => 'ग्राहक';
+
+  @override
+  String get noClients => 'कोई ग्राहक नहीं मिला';
+
+  @override
+  String dueAndAcres(String amount, String acres) {
+    return '$amount बाकी • $acres एकड़';
+  }
+
+  @override
+  String get activityDate => 'काम की तारीख';
+
+  @override
+  String get amountReceivedLabel => 'मिली रकम';
+
+  @override
+  String get remainingAmount => 'बाकी रकम';
+
+  @override
+  String get fullyReceived => 'पूरी रकम मिल गई।';
+
+  @override
+  String get addPaymentTitle => 'भुगतान जोड़ें';
+
+  @override
+  String get enterAmount => 'रकम लिखें';
+
+  @override
+  String get closePaymentTitle => 'पूरा भुगतान मिला मानें';
+
+  @override
+  String get validAmount => 'सही रकम डालें';
+
+  @override
+  String get paymentAdded => 'भुगतान जोड़ दिया गया!';
+
+  @override
+  String get closePaymentQ => 'पूरा भुगतान मिल गया?';
+
+  @override
+  String closePaymentText(String amount, String name) {
+    return '$name से बाकी $amount मिला हुआ दर्ज हो जाएगा।';
+  }
+
+  @override
+  String get closePayment => 'मिला हुआ मानें';
+
+  @override
+  String get paymentClosed => 'पूरा भुगतान दर्ज हो गया!';
+
+  @override
+  String get endJob => 'काम खत्म करें';
+
+  @override
+  String get startJob => 'काम शुरू करें';
+
+  @override
+  String get cancelJob => 'काम रद्द करें';
+
+  @override
+  String get endJobQ => 'काम खत्म करें?';
+
+  @override
+  String get startJobQ => 'काम शुरू करें?';
+
+  @override
+  String get cancelJobQ => 'काम रद्द करें?';
+
+  @override
+  String jobFor(String type, String client) {
+    return '$client के लिए $type';
+  }
+
+  @override
+  String jobNow(String status) {
+    return 'काम की स्थिति: $status';
+  }
+
+  @override
+  String get tractorDashboard => 'ट्रैक्टर के काम';
+
+  @override
+  String get refresh => 'फिर से लोड करें';
+
+  @override
+  String get activeTask => 'अभी चल रहा काम';
+
+  @override
+  String get todaySummary => 'आज का सारांश';
+
+  @override
+  String get upcomingTasks => 'आने वाले काम';
+
+  @override
+  String get quickActions => 'जल्दी करें';
+
+  @override
+  String get tractorStatus => 'ट्रैक्टरों की स्थिति';
+
+  @override
+  String get noTractorsYet => 'अभी कोई ट्रैक्टर नहीं जोड़ा है';
+
+  @override
+  String get performance => 'कमाई';
+
+  @override
+  String earnedInWeek(String amount) {
+    return 'पिछले 7 दिनों में $amount';
+  }
+
+  @override
+  String perHour(String amount) {
+    return '$amount/घंटा';
+  }
+
+  @override
+  String fuelToday(String litres) {
+    return 'आज $litres ली';
+  }
+
+  @override
+  String get recentActivity => 'हाल के काम';
+
+  @override
+  String get noWorkYet => 'अभी कोई काम नहीं';
+
+  @override
+  String get noActiveTask => 'अभी कोई काम नहीं चल रहा';
+
+  @override
+  String get noUpcomingTasks => 'कोई आने वाला काम नहीं';
+
+  @override
+  String get noJobsYet => 'अभी कोई काम नहीं है';
+
+  @override
+  String get schedules => 'कामों की सूची';
+
+  @override
+  String clientValue(String name) {
+    return 'ग्राहक: $name';
+  }
+
+  @override
+  String get end => 'खत्म';
+
+  @override
+  String hoursValue(String value) {
+    return '$value घं';
+  }
+
+  @override
+  String get hours => 'घंटे';
+
+  @override
+  String get earnings => 'कमाई';
+
+  @override
+  String acresAndCost(String acres, String amount) {
+    return '$acres एकड़ • लगभग $amount';
+  }
+
+  @override
+  String get today => 'आज';
+
+  @override
+  String get add => 'जोड़ें';
+
+  @override
+  String get start => 'शुरू';
+
+  @override
+  String get noPlannedJob => 'शुरू करने के लिए कोई काम नहीं है';
+
+  @override
+  String get needActiveTractor => 'पहले एक चालू ट्रैक्टर जोड़ें';
+
+  @override
+  String get expenseAdded => 'खर्च जोड़ दिया गया!';
+
+  @override
+  String get addExpenseTitle => 'खर्च जोड़ें';
+
+  @override
+  String get addExpense => 'खर्च जोड़ें';
+
+  @override
+  String get selectTractorTitle => 'ट्रैक्टर चुनें';
+
+  @override
+  String get selectTractor => 'ट्रैक्टर चुनें';
+
+  @override
+  String get expenseType => 'खर्च का प्रकार';
+
+  @override
+  String get selectExpenseType => 'खर्च का प्रकार चुनें';
+
+  @override
+  String get selectType => 'प्रकार चुनें';
+
+  @override
+  String get litres => 'कितने लीटर';
+
+  @override
+  String get enterLitres => 'लीटर लिखें';
+
+  @override
+  String get needLitres => 'लीटर डालें';
+
+  @override
+  String get validNumber => 'सही संख्या डालें';
+
+  @override
+  String get enterValidNumber => 'सही संख्या डालें';
+
+  @override
+  String get enterExpenseAmount => 'खर्च की रकम लिखें';
+
+  @override
+  String get needAmount => 'रकम डालें';
+
+  @override
+  String get enterShortDescription => 'छोटा सा विवरण लिखें';
+
+  @override
+  String get saveExpense => 'खर्च सेव करें';
+
+  @override
+  String get pending => 'बाकी';
+
+  @override
+  String get filterReturns => 'आमदनी चुनें';
+
+  @override
+  String get filterExpenses => 'खर्चे चुनें';
+
+  @override
+  String get sortByAmount => 'रकम के हिसाब से क्रम';
+
+  @override
+  String get lowToHigh => 'कम से ज़्यादा';
+
+  @override
+  String get highToLow => 'ज़्यादा से कम';
+
+  @override
+  String get clearSort => 'क्रम हटाएँ';
+
+  @override
+  String get sort => 'क्रम';
+
+  @override
+  String get filter => 'चुनाव';
+
+  @override
+  String get yearlyReturns => 'हर साल की आमदनी (₹)';
+
+  @override
+  String get monthlyReturns => 'हर महीने की आमदनी (₹)';
+
+  @override
+  String returnsSummary(String year) {
+    return 'आमदनी का सारांश, $year';
+  }
+
+  @override
+  String get noReturnsForFilter => 'इस चुनाव के लिए कोई आमदनी नहीं मिली';
+
+  @override
+  String get yearlySummary => 'हर साल का सारांश (₹)';
+
+  @override
+  String get areaVsFuel => 'एकड़ और डीज़ल (ली)';
+
+  @override
+  String get yearlyProfit => 'हर साल का मुनाफ़ा (₹)';
+
+  @override
+  String get allTimeExpenses => 'अब तक के खर्चे';
+
+  @override
+  String get noExpensesForFilter => 'इस चुनाव के लिए कोई खर्च नहीं मिला';
+
+  @override
+  String get yearlyInvestment => 'हर साल का खर्च (₹)';
+
+  @override
+  String get totalYearlyInvestment => 'साल का कुल खर्च';
+
+  @override
+  String get monthlyInvestment => 'हर महीने का खर्च (₹)';
+
+  @override
+  String get totalMonthlyInvestment => 'महीने का कुल खर्च';
+
+  @override
+  String get noNotes => 'कोई नोट नहीं';
+
+  @override
+  String get selectClientTitle => 'ग्राहक चुनें';
+
+  @override
+  String get selectClient => 'ग्राहक चुनें';
+
+  @override
+  String get needStartTime => 'शुरू का समय चुनें';
+
+  @override
+  String get needEndTime => 'खत्म होने का समय चुनें';
+
+  @override
+  String get needClient => 'ग्राहक चुनें';
+
+  @override
+  String get returnAdded => '✅ आमदनी जोड़ दी गई!';
+
+  @override
+  String get addReturnTitle => 'आमदनी जोड़ें';
+
+  @override
+  String get workedWith => 'किसके लिए काम किया';
+
+  @override
+  String get enterName => 'नाम लिखें';
+
+  @override
+  String get startTime => 'शुरू का समय';
+
+  @override
+  String get endTime => 'खत्म का समय';
+
+  @override
+  String get selectStartTime => 'समय चुनें';
+
+  @override
+  String get selectEndTime => 'समय चुनें';
+
+  @override
+  String get acresTrips => 'एकड़/ट्रिप';
+
+  @override
+  String get enterAcresTrips => 'एकड़ या ट्रिप की संख्या लिखें';
+
+  @override
+  String get earnedAmount => 'कमाई हुई रकम (₹)';
+
+  @override
+  String get enterEarnedAmount => 'कमाई हुई रकम लिखें';
+
+  @override
+  String get enterDescription => 'विवरण लिखें';
+
+  @override
+  String get saveReturnTitle => 'आमदनी सेव करें';
+
+  @override
+  String get totalsFailed => 'कुल रकम लोड नहीं हुई। फिर कोशिश के लिए दबाएँ।';
+
+  @override
+  String get profitPercent => 'मुनाफ़ा %';
+
+  @override
+  String get unitGuntas => 'गुंठा';
+
+  @override
+  String get unitBighas => 'बीघा';
+
+  @override
+  String get needTractorClient => 'ट्रैक्टर और ग्राहक चुनें';
+
+  @override
+  String get jobAdded => 'काम जोड़ दिया गया';
+
+  @override
+  String get addJobTitle => 'काम जोड़ें';
+
+  @override
+  String get fillThisIn => 'इसे भरें';
+
+  @override
+  String get client => 'ग्राहक';
+
+  @override
+  String get clientNameLabel => 'ग्राहक का नाम';
+
+  @override
+  String get typeOfWork => 'काम का प्रकार, जैसे जुताई';
+
+  @override
+  String get time => 'समय';
+
+  @override
+  String get areaUnit => 'माप';
+
+  @override
+  String get ratePerAcre => 'प्रति एकड़ दर (₹)';
+
+  @override
+  String get notesOptional => 'नोट (वैकल्पिक)';
+
+  @override
+  String get saveJob => 'काम सेव करें';
+
+  @override
+  String get yourTractors => 'आपके ट्रैक्टर';
+
+  @override
+  String get noTractorsAdded => 'अभी कोई ट्रैक्टर नहीं जोड़ा है।';
+
+  @override
+  String get unknown => 'पता नहीं';
+
+  @override
+  String expensesAndReturns(String expenses, String returns) {
+    return 'खर्चे $expenses | आमदनी $returns';
+  }
+
+  @override
+  String fuelAndArea(String litres, String acres) {
+    return 'डीज़ल $litres ली | $acres एकड़';
+  }
+
+  @override
+  String netAmount(String amount) {
+    return 'शुद्ध $amount';
+  }
+
+  @override
+  String get noChartData => 'दिखाने के लिए कुछ नहीं है';
+
+  @override
+  String get invalidData => 'जानकारी सही नहीं है';
+
+  @override
+  String get cancelRunningJob => 'रद्द';
+
+  @override
+  String get keepJob => 'रहने दें';
 }

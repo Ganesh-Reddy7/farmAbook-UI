@@ -1,7 +1,9 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/features/tractor/models/tractor_period.dart';
 import 'package:flutter/material.dart';
+import '../models/tractor_labels.dart';
 
 const _shape = RoundedRectangleBorder(
   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -32,10 +34,10 @@ class _PeriodSheet extends StatefulWidget {
 }
 
 class _PeriodSheetState extends State<_PeriodSheet> {
-  static const _filters = {
-    'monthly': 'Monthly',
-    'yearly': 'Yearly',
-    'all': 'All Time',
+  Map<String, String> get _filters => {
+    'monthly': context.texts.filterMonthly,
+    'yearly': context.texts.filterYearly,
+    'all': context.texts.filterAllTime,
   };
   static const _months = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
   static final _accent = Colors.green.shade700;
@@ -101,7 +103,7 @@ class _PeriodSheetState extends State<_PeriodSheet> {
 
   Future<void> _pickYear() async {
     final year = await _pick(
-        'Select Year',
+        context.texts.selectYearTitle,
         [for (var i = 0; i < 6; i++) _thisYear - i],
         _year,
         financialYearLabel,
@@ -110,8 +112,8 @@ class _PeriodSheetState extends State<_PeriodSheet> {
   }
 
   Future<void> _pickMonth() async {
-    final month = await _pick('Select Month', _months, _month,
-        (m) => monthNames[m - 1].substring(0, 3), 4);
+    final month = await _pick(context.texts.selectMonth, _months, _month,
+        (m) => shortMonthName(m), 4);
     if (month != null && mounted) setState(() => _month = month);
   }
 
@@ -137,7 +139,7 @@ class _PeriodSheetState extends State<_PeriodSheet> {
                   fontWeight: FontWeight.w700,
                   color: colors.text)),
           const SizedBox(height: 24),
-          Align(alignment: Alignment.centerLeft, child: _label('View Filter')),
+          Align(alignment: Alignment.centerLeft, child: _label(context.texts.viewFilter)),
           Align(
             alignment: Alignment.centerLeft,
             child: Wrap(spacing: 10, children: [
@@ -158,11 +160,11 @@ class _PeriodSheetState extends State<_PeriodSheet> {
           ),
           const SizedBox(height: 24),
           if (_filter != 'all')
-            _selector('Year', financialYearLabel(_year), _pickYear),
+            _selector(context.texts.year, financialYearLabel(_year), _pickYear),
           if (_filter == 'monthly')
             _selector(
-                'Month',
-                '${monthNames[_month - 1]} ${calendarYearOf(_year, _month)}',
+                context.texts.month,
+                '${monthName(_month)} ${calendarYearOf(_year, _month)}',
                 _pickMonth),
           const SizedBox(height: 14),
           Row(children: [
@@ -176,7 +178,7 @@ class _PeriodSheetState extends State<_PeriodSheet> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
                 ),
-                child: const Text('Cancel'),
+                child: Text(context.texts.cancel),
               ),
             ),
             const SizedBox(width: 16),
@@ -194,7 +196,7 @@ class _PeriodSheetState extends State<_PeriodSheet> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
                 ),
-                child: const Text('Apply Filter'),
+                child: Text(context.texts.applyFilter),
               ),
             ),
           ]),

@@ -1,13 +1,23 @@
-enum JobStatus {
-  pending('PENDING', 'Planned'),
-  running('IN_PROGRESS', 'In progress'),
-  completed('COMPLETED', 'Finished'),
-  cancelled('CANCELLED', 'Cancelled');
+import 'package:farmabook/core/l10n/texts.dart';
 
-  const JobStatus(this.code, this.label);
+import 'tractor_labels.dart';
+
+enum JobStatus {
+  pending('PENDING'),
+  running('IN_PROGRESS'),
+  completed('COMPLETED'),
+  cancelled('CANCELLED');
+
+  const JobStatus(this.code);
 
   final String code;
-  final String label;
+
+  String label(AppTexts texts) => switch (this) {
+        pending => texts.jobPending,
+        running => texts.jobRunning,
+        completed => texts.jobCompleted,
+        cancelled => texts.jobCancelled,
+      };
 }
 
 /// A planned piece of tractor work (the backend calls it a schedule).
@@ -38,8 +48,9 @@ class TractorJob {
     final elapsed = json['elapsedSeconds'] as num?;
     return TractorJob(
       id: json['id'],
-      type: json['jobType'] ?? 'Work',
-      client: json['clientDisplayName'] ?? 'Unknown client',
+      type: json['jobType'] ?? appTexts.work,
+      client: clientLabel(
+          json['clientDisplayName'] ?? appTexts.unknownClient),
       status: JobStatus.values.firstWhere((s) => s.code == json['status'],
           orElse: () => JobStatus.pending),
       acres: (json['areaInAcres'] as num? ?? 0).toDouble(),

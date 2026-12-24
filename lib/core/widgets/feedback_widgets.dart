@@ -55,6 +55,7 @@ Future<bool> confirm(
   required String title,
   required String message,
   required String confirmLabel,
+  String? cancelLabel,
 }) async {
   final colors = appColorsOf(context);
   final answer = await showDialog<bool>(
@@ -66,7 +67,7 @@ Future<bool> confirm(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialog, false),
-          child: Text(context.texts.cancel, style: TextStyle(color: colors.secondaryText)),
+          child: Text(cancelLabel ?? context.texts.cancel, style: TextStyle(color: colors.secondaryText)),
         ),
         TextButton(
           onPressed: () => Navigator.pop(dialog, true),

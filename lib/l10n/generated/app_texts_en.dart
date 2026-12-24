@@ -1955,4 +1955,711 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get errorEndBeforeStart => 'End date must be after start date';
+
+  @override
+  String get monthlyReturnsExpenses => 'Monthly Returns and Expenses (₹)';
+
+  @override
+  String get monthlyFuelAcres => 'Monthly Fuel and Acres';
+
+  @override
+  String get monthlyProfit => 'Monthly Profit (₹)';
+
+  @override
+  String get fuel => 'Fuel';
+
+  @override
+  String get acresWorked => 'Acres Worked';
+
+  @override
+  String get filterMonthly => 'Monthly';
+
+  @override
+  String get filterYearly => 'Yearly';
+
+  @override
+  String get filterAllTime => 'All Time';
+
+  @override
+  String get selectYearTitle => 'Select Year';
+
+  @override
+  String get selectMonth => 'Select Month';
+
+  @override
+  String get viewFilter => 'View Filter';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get applyFilter => 'Apply Filter';
+
+  @override
+  String titleForPeriod(String what, String period) {
+    return '$what for $period';
+  }
+
+  @override
+  String titleAllTime(String what) {
+    return 'All $what';
+  }
+
+  @override
+  String get jobPending => 'Planned';
+
+  @override
+  String get jobRunning => 'In progress';
+
+  @override
+  String get jobCompleted => 'Finished';
+
+  @override
+  String get jobCancelled => 'Cancelled';
+
+  @override
+  String get unknownClient => 'Unknown client';
+
+  @override
+  String get othersClient => 'Others';
+
+  @override
+  String get othersTypeName => 'Others (type a name)';
+
+  @override
+  String get tractorActive => 'Active';
+
+  @override
+  String get tractorInactive => 'Inactive';
+
+  @override
+  String get tractorMaintenance => 'Maintenance';
+
+  @override
+  String get expenseRepair => 'Repair';
+
+  @override
+  String get expenseMaintenance => 'Maintenance';
+
+  @override
+  String get expenseOther => 'Other';
+
+  @override
+  String get workPending => 'PENDING';
+
+  @override
+  String get workPartlyPaid => 'PARTIALLY PAID';
+
+  @override
+  String get workPaid => 'PAID';
+
+  @override
+  String litresValue(String value) {
+    return '$value L';
+  }
+
+  @override
+  String get unknownModel => 'Unknown Model';
+
+  @override
+  String makeAndPower(String make, String hp) {
+    return 'Make: $make | Power: $hp HP';
+  }
+
+  @override
+  String get statusLabel => 'Status:';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get totalExpenses => 'Total Expenses';
+
+  @override
+  String get totalReturns => 'Total Returns';
+
+  @override
+  String get fuelUsed => 'Fuel Used';
+
+  @override
+  String get areaWorked => 'Area Worked';
+
+  @override
+  String get netProfit => 'Net Profit';
+
+  @override
+  String get tractorAdded => '✅ Tractor added successfully!';
+
+  @override
+  String get addTractorTitle => 'Add Tractor';
+
+  @override
+  String get addTractor => 'Add tractor';
+
+  @override
+  String get serialNumber => 'Serial Number';
+
+  @override
+  String get enterSerial => 'Enter tractor serial number';
+
+  @override
+  String get needSerial => 'Please enter serial number';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get enterModel => 'Enter tractor model';
+
+  @override
+  String get needModel => 'Please enter model';
+
+  @override
+  String get capacityHp => 'Capacity (HP)';
+
+  @override
+  String get enterHp => 'Enter horsepower (HP)';
+
+  @override
+  String get needHp => 'Please enter capacity';
+
+  @override
+  String get purchaseDate => 'Purchase Date';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get needDate => 'Please select a date';
+
+  @override
+  String get purchaseCost => 'Purchase Cost (₹)';
+
+  @override
+  String get enterPurchaseCost => 'Enter purchase cost';
+
+  @override
+  String get needCost => 'Please enter cost';
+
+  @override
+  String get saveTractor => 'Save Tractor';
+
+  @override
+  String get callFailed => 'Unable to make call';
+
+  @override
+  String get whatsAppNotOpened => 'Unable to open WhatsApp';
+
+  @override
+  String get appFailed => 'Unable to open app';
+
+  @override
+  String helloClient(String name) {
+    return 'Hello $name,';
+  }
+
+  @override
+  String get earned => 'Earned';
+
+  @override
+  String get balance => 'Balance';
+
+  @override
+  String get acres => 'Acres';
+
+  @override
+  String get clientWorkActive => 'Active';
+
+  @override
+  String get partiallyPaid => 'Partially Paid';
+
+  @override
+  String get clientWorkCompleted => 'Completed';
+
+  @override
+  String get noRecords => 'No Records found';
+
+  @override
+  String get clientAdded => '✅ Client added successfully!';
+
+  @override
+  String get addClient => 'Add Client';
+
+  @override
+  String get personName => 'Person’s Name';
+
+  @override
+  String get enterClientName => 'Enter full name';
+
+  @override
+  String get needName => 'Please enter a name';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get enterPhoneNumber => 'Enter phone number';
+
+  @override
+  String get invalidPhone => 'Invalid phone number';
+
+  @override
+  String get addressOptional => 'Address (Optional)';
+
+  @override
+  String get enterAddress => 'Enter address';
+
+  @override
+  String get descriptionOptionalTitle => 'Description (Optional)';
+
+  @override
+  String get writeNotes => 'Write any notes or details';
+
+  @override
+  String get saveClient => 'Save Client';
+
+  @override
+  String get searchClients => 'Search clients...';
+
+  @override
+  String get clients => 'Clients';
+
+  @override
+  String get noClients => 'No Client Data found';
+
+  @override
+  String dueAndAcres(String amount, String acres) {
+    return '$amount due • $acres acres';
+  }
+
+  @override
+  String get activityDate => 'Activity Date';
+
+  @override
+  String get amountReceivedLabel => 'Amount Received';
+
+  @override
+  String get remainingAmount => 'Remaining Amount';
+
+  @override
+  String get fullyReceived => 'Amount fully received.';
+
+  @override
+  String get addPaymentTitle => 'Add Payment';
+
+  @override
+  String get enterAmount => 'Enter amount';
+
+  @override
+  String get closePaymentTitle => 'Close Payment';
+
+  @override
+  String get validAmount => 'Enter valid amount';
+
+  @override
+  String get paymentAdded => 'Payment added!';
+
+  @override
+  String get closePaymentQ => 'Close payment?';
+
+  @override
+  String closePaymentText(String amount, String name) {
+    return 'This marks the remaining $amount from $name as received.';
+  }
+
+  @override
+  String get closePayment => 'Close payment';
+
+  @override
+  String get paymentClosed => 'Payment closed!';
+
+  @override
+  String get endJob => 'End job';
+
+  @override
+  String get startJob => 'Start job';
+
+  @override
+  String get cancelJob => 'Cancel job';
+
+  @override
+  String get endJobQ => 'End job?';
+
+  @override
+  String get startJobQ => 'Start job?';
+
+  @override
+  String get cancelJobQ => 'Cancel job?';
+
+  @override
+  String jobFor(String type, String client) {
+    return '$type for $client';
+  }
+
+  @override
+  String jobNow(String status) {
+    return 'Job is now $status';
+  }
+
+  @override
+  String get tractorDashboard => 'Tractor Dashboard';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get activeTask => 'Active Task';
+
+  @override
+  String get todaySummary => 'Today Summary';
+
+  @override
+  String get upcomingTasks => 'Upcoming Tasks';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get tractorStatus => 'Tractor Status';
+
+  @override
+  String get noTractorsYet => 'No tractors added yet';
+
+  @override
+  String get performance => 'Performance';
+
+  @override
+  String earnedInWeek(String amount) {
+    return '$amount in the last 7 days';
+  }
+
+  @override
+  String perHour(String amount) {
+    return '$amount/hr';
+  }
+
+  @override
+  String fuelToday(String litres) {
+    return '$litres L today';
+  }
+
+  @override
+  String get recentActivity => 'Recent Activity';
+
+  @override
+  String get noWorkYet => 'No work yet';
+
+  @override
+  String get noActiveTask => 'No active task';
+
+  @override
+  String get noUpcomingTasks => 'No upcoming tasks';
+
+  @override
+  String get noJobsYet => 'No jobs yet';
+
+  @override
+  String get schedules => 'Schedules';
+
+  @override
+  String clientValue(String name) {
+    return 'Client: $name';
+  }
+
+  @override
+  String get end => 'End';
+
+  @override
+  String hoursValue(String value) {
+    return '$value h';
+  }
+
+  @override
+  String get hours => 'Hours';
+
+  @override
+  String get earnings => 'Earnings';
+
+  @override
+  String acresAndCost(String acres, String amount) {
+    return '$acres acres • about $amount';
+  }
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get noPlannedJob => 'There is no planned job to start';
+
+  @override
+  String get needActiveTractor => 'Please add an active tractor first';
+
+  @override
+  String get expenseAdded => 'Expense added successfully!';
+
+  @override
+  String get addExpenseTitle => 'Add Expense';
+
+  @override
+  String get addExpense => 'Add expense';
+
+  @override
+  String get selectTractorTitle => 'Select Tractor';
+
+  @override
+  String get selectTractor => 'Select tractor';
+
+  @override
+  String get expenseType => 'Expense Type';
+
+  @override
+  String get selectExpenseType => 'Select Expense Type';
+
+  @override
+  String get selectType => 'Select type';
+
+  @override
+  String get litres => 'No. of Litres';
+
+  @override
+  String get enterLitres => 'Enter litres';
+
+  @override
+  String get needLitres => 'Please enter litres';
+
+  @override
+  String get validNumber => 'Enter valid number';
+
+  @override
+  String get enterValidNumber => 'Enter a valid number';
+
+  @override
+  String get enterExpenseAmount => 'Enter expense amount';
+
+  @override
+  String get needAmount => 'Please enter amount';
+
+  @override
+  String get enterShortDescription => 'Enter short description';
+
+  @override
+  String get saveExpense => 'Save Expense';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get filterReturns => 'Filter Returns';
+
+  @override
+  String get filterExpenses => 'Filter Expenses';
+
+  @override
+  String get sortByAmount => 'Sort By Amount';
+
+  @override
+  String get lowToHigh => 'Low to High';
+
+  @override
+  String get highToLow => 'High to Low';
+
+  @override
+  String get clearSort => 'Clear Sort';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get yearlyReturns => 'Yearly Returns (₹)';
+
+  @override
+  String get monthlyReturns => 'Monthly Returns (₹)';
+
+  @override
+  String returnsSummary(String year) {
+    return 'Returns Summary, $year';
+  }
+
+  @override
+  String get noReturnsForFilter => 'No returns found for selected filter';
+
+  @override
+  String get yearlySummary => 'Yearly Summary (₹)';
+
+  @override
+  String get areaVsFuel => 'Area (Acre) Vs Fuel (L)';
+
+  @override
+  String get yearlyProfit => 'Yearly Profit (₹)';
+
+  @override
+  String get allTimeExpenses => 'All-Time Expenses';
+
+  @override
+  String get noExpensesForFilter => 'No expenses found for selected filter';
+
+  @override
+  String get yearlyInvestment => 'Yearly Investment (₹)';
+
+  @override
+  String get totalYearlyInvestment => 'Total Yearly Investment';
+
+  @override
+  String get monthlyInvestment => 'Monthly Investment (₹)';
+
+  @override
+  String get totalMonthlyInvestment => 'Total Monthly Investment';
+
+  @override
+  String get noNotes => 'No notes';
+
+  @override
+  String get selectClientTitle => 'Select Client';
+
+  @override
+  String get selectClient => 'Select client';
+
+  @override
+  String get needStartTime => 'Please select start time';
+
+  @override
+  String get needEndTime => 'Please select end time';
+
+  @override
+  String get needClient => 'Please select the client';
+
+  @override
+  String get returnAdded => '✅ Return added successfully!';
+
+  @override
+  String get addReturnTitle => 'Add Return';
+
+  @override
+  String get workedWith => 'Worked With / Name';
+
+  @override
+  String get enterName => 'Enter name';
+
+  @override
+  String get startTime => 'Start Time';
+
+  @override
+  String get endTime => 'End Time';
+
+  @override
+  String get selectStartTime => 'Select start time';
+
+  @override
+  String get selectEndTime => 'Select end time';
+
+  @override
+  String get acresTrips => 'Acres/Trips';
+
+  @override
+  String get enterAcresTrips => 'Enter acres or number of trips';
+
+  @override
+  String get earnedAmount => 'Earned Amount (₹)';
+
+  @override
+  String get enterEarnedAmount => 'Enter earned amount';
+
+  @override
+  String get enterDescription => 'Enter description';
+
+  @override
+  String get saveReturnTitle => 'Save Return';
+
+  @override
+  String get totalsFailed => 'Could not load the totals. Tap to try again.';
+
+  @override
+  String get profitPercent => 'Profit %';
+
+  @override
+  String get unitGuntas => 'Guntas';
+
+  @override
+  String get unitBighas => 'Bighas';
+
+  @override
+  String get needTractorClient => 'Please choose the tractor and the client';
+
+  @override
+  String get jobAdded => 'Job added';
+
+  @override
+  String get addJobTitle => 'Add Job';
+
+  @override
+  String get fillThisIn => 'Please fill this in';
+
+  @override
+  String get client => 'Client';
+
+  @override
+  String get clientNameLabel => 'Client\'s name';
+
+  @override
+  String get typeOfWork => 'Type of work, such as ploughing';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get areaUnit => 'Area unit';
+
+  @override
+  String get ratePerAcre => 'Rate per acre (₹)';
+
+  @override
+  String get notesOptional => 'Notes (optional)';
+
+  @override
+  String get saveJob => 'Save Job';
+
+  @override
+  String get yourTractors => 'Your Tractors';
+
+  @override
+  String get noTractorsAdded => 'No tractors added yet.';
+
+  @override
+  String get unknown => 'Unknown';
+
+  @override
+  String expensesAndReturns(String expenses, String returns) {
+    return 'Expenses $expenses | Returns $returns';
+  }
+
+  @override
+  String fuelAndArea(String litres, String acres) {
+    return 'Fuel $litres L | Area $acres acres';
+  }
+
+  @override
+  String netAmount(String amount) {
+    return 'Net $amount';
+  }
+
+  @override
+  String get noChartData => 'No data available';
+
+  @override
+  String get invalidData => 'Invalid data';
+
+  @override
+  String get cancelRunningJob => 'Cancel';
+
+  @override
+  String get keepJob => 'Cancel';
 }

@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/features/tractor/widgets/bottom_sheet_selector.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
@@ -9,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:farmabook/features/tractor/models/tractor.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
+import '../models/tractor_labels.dart';
 
 class AddExpensePage extends ConsumerStatefulWidget {
   const AddExpensePage({Key? key}) : super(key: key);
@@ -83,7 +85,7 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
   void _saveExpense() async {
     if (_saving) return;
     if (_selectedTractor == null) {
-      showMessage(context, 'Please add an active tractor first');
+      showMessage(context, context.texts.needActiveTractor);
       return;
     }
     if (_formKey.currentState!.validate()) {
@@ -112,8 +114,8 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
         if (!mounted) return;
         refreshTractor(ref);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Expense added successfully!"),
+          SnackBar(
+            content: Text(context.texts.expenseAdded),
             backgroundColor: Colors.green,
             behavior: SnackBarBehavior.floating,
           ),
@@ -148,7 +150,7 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Add Expense",
+          context.texts.addExpenseTitle,
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 22,
@@ -164,12 +166,12 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // ---------------- Tractor ----------------
-              _fieldLabel("Tractor", colors.text),
+              _fieldLabel(context.texts.tabTractor, colors.text),
               GestureDetector(
                 onTap: () async {
                   final selected = await showBottomSheetSelector<Tractor>(
                     context: context,
-                    title: "Select Tractor",
+                    title: context.texts.selectTractorTitle,
                     items: tractorNames,
                     displayText: (t) => t.displayName,
                     selected: _selectedTractor,
@@ -181,7 +183,8 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
                   }
                 },
                 child: _dropdownLikeField(
-                  value: _selectedTractor?.displayName ?? "Select tractor",
+                  isHint: _selectedTractor == null,
+                  value: _selectedTractor?.displayName ?? context.texts.selectTractor,
                   colors: colors,
                 ),
               ),
@@ -189,7 +192,7 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
               const SizedBox(height: 20),
 
               // ---------------- Date ----------------
-              _fieldLabel("Date", colors.text),
+              _fieldLabel(context.texts.date, colors.text),
               TextFormField(
                 readOnly: true,
                 onTap: () => _pickDate(context),
@@ -198,26 +201,26 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
                       ? ""
                       : DateFormat('dd MMM yyyy').format(_selectedDate!),
                 ),
-                decoration: _inputDecoration("Select date", colors).copyWith(
+                decoration: _inputDecoration(context.texts.selectDate, colors).copyWith(
                   suffixIcon:
                   Icon(Icons.calendar_today, color: Colors.green.shade600),
                 ),
                 style: TextStyle(color: colors.text),
                 validator: (_) =>
-                _selectedDate == null ? "Please select a date" : null,
+                _selectedDate == null ? context.texts.needDate : null,
               ),
 
               const SizedBox(height: 20),
 
               // ---------------- Expense Type ----------------
-              _fieldLabel("Expense Type", colors.text),
+              _fieldLabel(context.texts.expenseType, colors.text),
               GestureDetector(
                 onTap: () async {
                   final selected = await showBottomSheetSelector<String>(
                     context: context,
-                    title: "Select Expense Type",
+                    title: context.texts.selectExpenseType,
                     items: _expenseTypes,
-                    displayText: (v) => v,
+                    displayText: expenseTypeLabel,
                     selected: _selectedExpenseType,
                       color: colors.card
                   );
@@ -227,7 +230,10 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
                   }
                 },
                 child: _dropdownLikeField(
-                  value: _selectedExpenseType ?? "Select type",
+                  isHint: _selectedExpenseType == null,
+                  value: _selectedExpenseType == null
+                      ? context.texts.selectType
+                      : expenseTypeLabel(_selectedExpenseType!),
                   colors: colors,
                 ),
               ),
@@ -235,18 +241,18 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
               // ---------------- Fuel Litres ----------------
               if (_selectedExpenseType == "Fuel") ...[
                 const SizedBox(height: 20),
-                _fieldLabel("No. of Litres", colors.text),
+                _fieldLabel(context.texts.litres, colors.text),
                 _buildTextField(
                   controller: _litresController,
-                  hint: "Enter litres",
+                  hint: context.texts.enterLitres,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   validator: (val) {
                     if (_selectedExpenseType == "Fuel") {
                       if (val == null || val.isEmpty) {
-                        return "Please enter litres";
+                        return context.texts.needLitres;
                       }
                       if (parseAmount(val) == null) {
-                        return "Enter valid number";
+                        return context.texts.validNumber;
                       }
                     }
                     return null;
@@ -258,23 +264,23 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
               const SizedBox(height: 20),
 
               // ---------------- Amount ----------------
-              _fieldLabel("Amount (₹)", colors.text),
+              _fieldLabel(context.texts.amountLabel, colors.text),
               _buildTextField(
                 controller: _amountController,
-                hint: "Enter expense amount",
+                hint: context.texts.enterExpenseAmount,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 validator: (val) {
-                  if (val == null || val.isEmpty) return "Please enter amount";
-                  if (parseAmount(val) == null) return "Enter valid number";
+                  if (val == null || val.isEmpty) return context.texts.needAmount;
+                  if (parseAmount(val) == null) return context.texts.validNumber;
                   return null;
                 },
                 colors: colors,
               ),
               const SizedBox(height: 20),
-              _fieldLabel("Description (Optional)", colors.text),
+              _fieldLabel(context.texts.descriptionOptionalTitle, colors.text),
               _buildTextField(
                 controller: _descriptionController,
-                hint: "Enter short description",
+                hint: context.texts.enterShortDescription,
                 colors: colors,
               ),
 
@@ -285,8 +291,8 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
                 child: ElevatedButton.icon(
                   onPressed: _saving ? null : _saveExpense,
                   icon: const Icon(Icons.save, color: Colors.white),
-                  label: const Text(
-                    "Save Expense",
+                  label: Text(
+                    context.texts.saveExpense,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
@@ -312,6 +318,7 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
 
   Widget _dropdownLikeField({
     required String value,
+    required bool isHint,
     required AppColors colors,
   }) {
     return Container(
@@ -330,7 +337,7 @@ class _AddExpensePageState extends ConsumerState<AddExpensePage> {
               style: TextStyle(
                 fontSize: 16,
                 color: colors.text.withOpacity(
-                    value.startsWith("Select") ? 0.5 : 1),
+                    isHint ? 0.5 : 1),
               ),
             ),
           ),

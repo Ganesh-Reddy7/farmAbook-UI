@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -17,6 +18,7 @@ import 'package:farmabook/widgets/no_data_widget.dart';
 import 'package:farmabook/widgets/sectionTitle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/tractor_labels.dart';
 
 enum _Sort {
   none(Icons.swap_vert),
@@ -41,11 +43,11 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
   @override
   bool get wantKeepAlive => true;
 
-  static const _statuses = {
-    'ALL': 'All',
-    'PENDING': 'Pending',
-    'PARTIALLY_PAID': 'Partially Paid',
-    'PAID': 'Paid',
+  Map<String, String> get _tabs => {
+    'ALL': context.texts.all,
+    'PENDING': context.texts.pending,
+    'PARTIALLY_PAID': context.texts.partiallyPaid,
+    'PAID': context.texts.paid,
   };
 
   TractorPeriod _period = currentTractorYear();
@@ -56,7 +58,7 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
 
   Future<void> _filter() async {
     final period = await showPeriodFilterSheet(context,
-        title: 'Filter Returns', period: _period);
+        title: context.texts.filterReturns, period: _period);
     if (period != null && mounted) setState(() => _period = period);
   }
 
@@ -71,16 +73,16 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
       builder: (sheet) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const SizedBox(height: 16),
-          Text('Sort By Amount',
+          Text(context.texts.sortByAmount,
               style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: colors.text)),
           const SizedBox(height: 20),
           for (final (sort, icon, label) in [
-            (_Sort.lowToHigh, Icons.arrow_downward, 'Low to High'),
-            (_Sort.highToLow, Icons.arrow_upward, 'High to Low'),
-            (_Sort.none, Icons.close, 'Clear Sort'),
+            (_Sort.lowToHigh, Icons.arrow_downward, context.texts.lowToHigh),
+            (_Sort.highToLow, Icons.arrow_upward, context.texts.highToLow),
+            (_Sort.none, Icons.close, context.texts.clearSort),
           ])
             ListTile(
               leading: Icon(icon, color: colors.text),
@@ -119,19 +121,19 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
             Row(children: [
               Expanded(
                 child: SectionTitle(
-                    title: periodTitle('Returns', _period), isDark: _isDark),
+                    title: periodTitle(context.texts.returns, _period), isDark: _isDark),
               ),
               IconButton(
                 onPressed: _chooseSort,
                 icon: Icon(_sort.icon),
                 color: colors.text,
-                tooltip: 'Sort',
+                tooltip: context.texts.sort,
               ),
               IconButton(
                 onPressed: _filter,
                 icon: const Icon(Icons.filter_list),
                 color: colors.text,
-                tooltip: 'Filter',
+                tooltip: context.texts.filter,
               ),
             ]),
             const SizedBox(height: 12),
@@ -148,7 +150,7 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
         children: [
           FloatingActionButton(
             heroTag: 'viewClients',
-            tooltip: 'Clients',
+            tooltip: context.texts.clients,
             backgroundColor: Colors.blueGrey,
             onPressed: () => Navigator.of(context)
                 .push(SlideFromRightRoute(page: const ViewClientsPage())),
@@ -157,7 +159,7 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
           const SizedBox(height: 12),
           FloatingActionButton(
             heroTag: 'addReturn',
-            tooltip: 'Add return',
+            tooltip: context.texts.addReturn,
             backgroundColor: Colors.green,
             onPressed: () => Navigator.of(context)
                 .push(SlideFromRightRoute(page: const AddReturnPage())),
@@ -175,7 +177,7 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
     List<double> monthly(String key) =>
         [for (final m in months) (m[key] as num).toDouble()];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionTitle(title: 'Yearly Returns (₹)', isDark: _isDark),
+      SectionTitle(title: context.texts.yearlyReturns, isDark: _isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: _isDark,
@@ -184,22 +186,22 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
         values: [
           for (final r in rows) (r['totalYearAmount'] as num).toDouble()
         ],
-        legend1: 'Total Returns',
+        legend1: context.texts.totalReturns,
         barColor: Colors.blueAccent,
         barWidth: 20,
       ),
       Divider(color: colors.divider),
       const SizedBox(height: 12),
-      SectionTitle(title: 'Monthly Returns (₹)', isDark: _isDark),
+      SectionTitle(title: context.texts.monthlyReturns, isDark: _isDark),
       const SizedBox(height: 12),
       CommonBarChart(
         isDark: _isDark,
         chartBg: colors.card,
-        labels: [for (final m in months) '${m['month']}'],
+        labels: [for (final m in months) monthLabel('${m['month']}')],
         values: monthly('total'),
         values2: monthly('received'),
-        legend1: 'Total Amount',
-        legend2: 'Amount Received',
+        legend1: context.texts.calcTotalAmount,
+        legend2: context.texts.amountReceivedLabel,
         barColor: Colors.blue,
         barColor2: Colors.green,
         barWidth: 8,
@@ -207,8 +209,8 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
       const SizedBox(height: 16),
       Divider(color: colors.divider),
       SectionTitle(
-          title: 'Returns Summary, '
-              '${financialYearLabel(financialYearOf(DateTime.now()))}',
+          title: context.texts.returnsSummary(
+              financialYearLabel(financialYearOf(DateTime.now()))),
           isDark: _isDark),
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
@@ -223,24 +225,24 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
           child: Row(spacing: 12, children: [
             for (final (label, key, icon, color) in [
               (
-                'Total',
+                context.texts.total,
                 'totalYearAmount',
                 Icons.account_balance,
                 Colors.blueAccent
               ),
               (
-                'Received',
+                context.texts.received,
                 'totalYearReceived',
                 Icons.currency_rupee,
                 Colors.orange
               ),
               (
-                'Balance',
+                context.texts.balance,
                 'totalYearRemaining',
                 Icons.balance,
                 Colors.redAccent
               ),
-              ('Acres', 'totalYearAcres', Icons.landscape, Colors.green),
+              (context.texts.acres, 'totalYearAcres', Icons.landscape, Colors.green),
             ])
               Expanded(
                 child: InfoCard(
@@ -282,13 +284,13 @@ class _TractorReturnsScreenState extends ConsumerState<TractorReturnsScreen>
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(children: [
-          for (final MapEntry(:key, :value) in _statuses.entries)
+          for (final MapEntry(:key, :value) in _tabs.entries)
             _statusTab(key, value, withStatus(key).length),
         ]),
       ),
       if (shown.isEmpty)
         NoDataWidget(
-            message: 'No returns found for selected filter', isDark: _isDark)
+            message: context.texts.noReturnsForFilter, isDark: _isDark)
       else
         MonthGroups(
           items: shown,
@@ -360,7 +362,7 @@ class _ReturnListItem extends StatelessWidget {
     final acres = (activity['acresWorked'] as num? ?? 0).toDouble();
     final earned = (activity['amountEarned'] as num? ?? 0).toDouble();
     final date = DateTime.parse(activity['activityDate']);
-    final String name = activity['clientName'] ?? 'Unknown Client';
+    final String name = activity['clientName'] ?? context.texts.unknownClient;
     return Column(children: [
       Material(
         color: Colors.transparent,
@@ -389,14 +391,15 @@ class _ReturnListItem extends StatelessWidget {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(name,
+                      Text(clientLabel(name),
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               fontSize: 16,
                               color: colors.text,
                               fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
-                      Text('${formatDate(date)} • ${formatNumber(acres)} acres',
+                      Text('${formatDate(date)} • '
+                          '${context.texts.acresValue(formatNumber(acres))}',
                           style: TextStyle(
                               fontSize: 12,
                               color: colors.text.withValues(alpha: 0.6))),
@@ -418,7 +421,7 @@ class _ReturnListItem extends StatelessWidget {
                         color: statusColor, shape: BoxShape.circle),
                   ),
                   const SizedBox(width: 6),
-                  Text(status.replaceAll('_', ' '),
+                  Text(paymentStatusLabel(status),
                       style: TextStyle(
                           fontSize: 10,
                           color: statusColor,

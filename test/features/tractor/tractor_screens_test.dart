@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/features/tractor/models/tractor_labels.dart';
 import 'package:farmabook/features/tractor/models/tractor_period.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 import 'package:farmabook/widgets/barChart.dart';
@@ -160,7 +161,7 @@ void main() {
       await tap(tester, find.text('Monthly'));
       await tap(
           tester,
-          find.text('${monthNames[today.month - 1]} ${today.year}').last);
+          find.text('${monthName(today.month)} ${today.year}').last);
       await tap(tester, find.text('Jan').last);
       await tap(tester, find.text('Apply Filter'));
       expect(find.text('Returns for January ${year + 1}'), findsOneWidget);

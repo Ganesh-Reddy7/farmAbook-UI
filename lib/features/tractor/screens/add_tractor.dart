@@ -1,3 +1,4 @@
+import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/widgets/common_bottom_sheet.dart';
+import '../models/tractor_labels.dart';
 
 class AddTractorPage extends ConsumerStatefulWidget {
   const AddTractorPage({Key? key}) : super(key: key);
@@ -82,8 +84,8 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
       refreshTractor(ref);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("✅ Tractor added successfully!"),
+        SnackBar(
+          content: Text(context.texts.tractorAdded),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
         ),
@@ -115,7 +117,7 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Add Tractor",
+          context.texts.addTractorTitle,
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 22,
@@ -132,67 +134,67 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _fieldLabel("Serial Number", colors.text),
+                  _fieldLabel(context.texts.serialNumber, colors.text),
                   _buildTextField(
                     controller: _serialController,
-                    hint: "Enter tractor serial number",
+                    hint: context.texts.enterSerial,
                     validator: (val) => val == null || val.isEmpty
-                        ? "Please enter serial number"
+                        ? context.texts.needSerial
                         : null,
                     colors: colors,
                   ),
                   const SizedBox(height: 20),
 
-                  _fieldLabel("Model", colors.text),
+                  _fieldLabel(context.texts.model, colors.text),
                   _buildTextField(
                     controller: _modelController,
-                    hint: "Enter tractor model",
+                    hint: context.texts.enterModel,
                     validator: (val) =>
-                    val == null || val.isEmpty ? "Please enter model" : null,
+                    val == null || val.isEmpty ? context.texts.needModel : null,
                     colors: colors,
                   ),
                   const SizedBox(height: 20),
 
-                  _fieldLabel("Capacity (HP)", colors.text),
+                  _fieldLabel(context.texts.capacityHp, colors.text),
                   _buildTextField(
                     controller: _capacityController,
-                    hint: "Enter horsepower (HP)",
+                    hint: context.texts.enterHp,
                     keyboardType: TextInputType.number,
                     validator: (val) => val == null || val.isEmpty
-                        ? "Please enter capacity"
+                        ? context.texts.needHp
                         : null,
                     colors: colors,
                   ),
                   const SizedBox(height: 20),
 
-                  _fieldLabel("Purchase Date", colors.text),
+                  _fieldLabel(context.texts.purchaseDate, colors.text),
                   TextFormField(
                     controller: _purchaseDateController,
                     readOnly: true,
                     onTap: () => _pickDate(context),
-                    decoration: _inputDecoration("Select date", colors).copyWith(
+                    decoration: _inputDecoration(context.texts.selectDate, colors).copyWith(
                       suffixIcon:
                       Icon(Icons.calendar_today, color: Colors.green.shade600),
                     ),
                     style: TextStyle(color: colors.text),
                     validator: (value) =>
-                    value == null || value.isEmpty ? "Please select a date" : null,
+                    value == null || value.isEmpty ? context.texts.needDate : null,
                   ),
                   const SizedBox(height: 20),
 
-                  _fieldLabel("Purchase Cost (₹)", colors.text),
+                  _fieldLabel(context.texts.purchaseCost, colors.text),
                   _buildTextField(
                     controller: _purchaseCostController,
-                    hint: "Enter purchase cost",
+                    hint: context.texts.enterPurchaseCost,
                     keyboardType: TextInputType.number,
                     validator: (val) => val == null || val.isEmpty
-                        ? "Please enter cost"
+                        ? context.texts.needCost
                         : null,
                     colors: colors,
                   ),
                   const SizedBox(height: 20),
 
-                  _fieldLabel("Status", colors.text),
+                  _fieldLabel(context.texts.status, colors.text),
                   Container(
                     decoration: BoxDecoration(
                       color: colors.card,
@@ -204,6 +206,7 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
                         final selected = await CommonBottomSheet.showSelector(
                           context: context,
                           options: _statuses,
+                          label: tractorStatusLabel,
                           selectedValue: _status,
                           background: colors.card,
                           textColor: colors.text,
@@ -222,7 +225,7 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(_status, style: TextStyle(fontSize: 16, color: colors.text)),
+                            Text(tractorStatusLabel(_status), style: TextStyle(fontSize: 16, color: colors.text)),
                             Icon(Icons.keyboard_arrow_down, color: Colors.green.shade600),
                           ],
                         ),
@@ -235,8 +238,8 @@ class _AddTractorPageState extends ConsumerState<AddTractorPage> {
                     child: ElevatedButton.icon(
                       onPressed: _isLoading ? null : _saveTractor,
                       icon: const Icon(Icons.save, color: Colors.white),
-                      label: const Text(
-                        "Save Tractor",
+                      label: Text(
+                        context.texts.saveTractor,
                         style: TextStyle(
                             fontWeight: FontWeight.w600, color: Colors.white),
                       ),
