@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:farmabook/core/widgets/app_header.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
@@ -94,6 +96,7 @@ class ProfileTile extends StatelessWidget {
     this.value,
     this.onTap,
     this.color,
+    this.trailing,
   });
 
   final IconData icon;
@@ -106,6 +109,9 @@ class ProfileTile extends StatelessWidget {
 
   /// For rows that stand out, such as logging out.
   final Color? color;
+
+  /// Takes the place of the arrow, for example a switch.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +159,9 @@ class ProfileTile extends StatelessWidget {
                   style: TextStyle(fontSize: 13, color: colors.secondaryText)),
             ),
           ],
-          if (onTap != null && color == null) ...[
+          if (trailing != null)
+            trailing!
+          else if (onTap != null && color == null) ...[
             const SizedBox(width: 4),
             Icon(Icons.chevron_right, size: 20, color: colors.secondaryText),
           ],
@@ -163,11 +171,58 @@ class ProfileTile extends StatelessWidget {
   }
 }
 
+/// Row with a switch.
+class SwitchTile extends StatelessWidget {
+  const SwitchTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return MergeSemantics(
+        child: ProfileTile(
+          icon: icon,
+          title: title,
+          subtitle: subtitle,
+          onTap: () => onChanged(!value),
+          trailing: Switch(
+            value: value,
+            onChanged: onChanged,
+            activeTrackColor: Colors.green,
+            activeThumbColor: Colors.white,
+            // The defaults follow the opposite palette, see appColorsOf
+            inactiveTrackColor: colors.card,
+            inactiveThumbColor: colors.secondaryText,
+            trackOutlineColor: WidgetStateProperty.resolveWith((states) =>
+                states.contains(WidgetState.selected)
+                    ? Colors.transparent
+                    : colors.secondaryText),
+          ),
+        ),
+      );
+  }
+}
+
+/// The user's photo, or the initials without one.
 class InitialsAvatar extends StatelessWidget {
-  const InitialsAvatar({super.key, required this.name, this.radius = 30});
+  const InitialsAvatar(
+      {super.key, required this.name, this.radius = 30, this.photo});
 
   final String name;
   final double radius;
+  final Uint8List? photo;
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +230,7 @@ class InitialsAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: colors.accent.withValues(alpha: 0.16),
+      foregroundImage: photo == null ? null : MemoryImage(photo!),
       child: name.trim().isEmpty
           ? Icon(Icons.person_outline, size: radius, color: colors.accent)
           : Text(AppHeader.initialsOf(name),

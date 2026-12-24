@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/profile_providers.dart';
+import '../widgets/photo_editor.dart';
 import '../widgets/profile_tiles.dart';
 import 'edit_profile_screen.dart';
 
@@ -45,6 +46,8 @@ class PersonalDetailsScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          PhotoEditor(name: user.username),
+          const SizedBox(height: 8),
           TileGroup(title: 'Account', children: [
             _Detail('Name', user.username),
             _Detail('Mobile number', user.phone),

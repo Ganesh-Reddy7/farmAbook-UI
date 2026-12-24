@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
+import 'package:farmabook/features/auth/screens/login_screen.dart';
+import 'package:farmabook/features/profile/widgets/app_lock_gate.dart';
 import 'splash_screen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive/hive.dart';
@@ -23,12 +25,15 @@ Future<void> main() async {
   );
 }
 
+final _navigator = GlobalKey<NavigatorState>();
+
 class FarmAbookApp extends ConsumerWidget {
   const FarmAbookApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
+      navigatorKey: _navigator,
       debugShowCheckedModeBanner: false,
       title: 'FarmAbook',
 
@@ -42,7 +47,12 @@ class FarmAbookApp extends ConsumerWidget {
           data: mediaQuery.copyWith(
             textScaleFactor: 1.0, // 🔥 Prevent system font scaling
           ),
-          child: child!,
+          child: AppLockGate(
+            onSignedOut: () => _navigator.currentState?.pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (_) => false),
+            child: child!,
+          ),
         );
       },
 

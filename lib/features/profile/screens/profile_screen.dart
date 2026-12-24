@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/session/current_user.dart';
-import 'package:farmabook/core/session/session_manager.dart';
+import 'package:farmabook/core/notifications/reminder_service.dart';
+import 'package:farmabook/core/security/device_auth.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -9,7 +12,6 @@ import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
 import 'package:farmabook/features/land/screens/parcels_screen.dart';
-import 'package:farmabook/features/loan/providers/interest_calculator_provider.dart';
 import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
 import 'package:farmabook/features/tractor/screens/client_list.dart';
 import 'package:farmabook/models/user.dart';
@@ -20,11 +22,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/farmer_profile.dart';
 import '../providers/profile_providers.dart';
+import '../providers/sign_out.dart';
 import '../widgets/overview_card.dart';
 import '../widgets/profile_tiles.dart';
 import '../widgets/theme_picker.dart';
 import 'about_screen.dart';
 import 'change_password_screen.dart';
+import 'close_account_screen.dart';
 import 'edit_profile_screen.dart';
 import 'help_screen.dart';
 import 'personal_details_screen.dart';
@@ -42,12 +46,49 @@ class ProfileScreen extends ConsumerWidget {
       confirmLabel: 'Log out',
     );
     if (!sure || !context.mounted) return;
-    // Everything else is dropped with its screens
-    ref.invalidate(interestCalculatorProvider);
-    await SessionManager.clear();
+    await signOut(ref);
     if (!context.mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
+  }
+
+  /// Both turning the lock on and off need the fingerprint or PIN.
+  Future<void> _setAppLock(BuildContext context, WidgetRef ref, bool on) async {
+    final result = await ref
+        .read(deviceAuthProvider)
+        .ask(on ? 'Turn on the app lock' : 'Turn off the app lock');
+    if (!context.mounted) return;
+    switch (result) {
+      case DeviceAuthResult.confirmed:
+        ref.read(appSettingsProvider.notifier).setAppLock(on);
+      case DeviceAuthResult.unavailable:
+        showMessage(context, 'Set up a screen lock on your phone first');
+      case DeviceAuthResult.refused:
+        break;
+    }
+  }
+
+  Future<void> _setReminders(BuildContext context, WidgetRef ref,
+      {bool? loans, bool? jobs}) async {
+    final service = ref.read(reminderServiceProvider);
+    final notifier = ref.read(appSettingsProvider.notifier);
+    try {
+      if ((loans ?? jobs)! && !await service.requestPermission()) {
+        if (context.mounted) {
+          showMessage(context,
+              'Allow notifications for FarmAbook in your phone settings');
+        }
+        return;
+      }
+      if (!context.mounted) return;
+      notifier.setReminders(loans: loans, jobs: jobs);
+      final settings = ref.read(appSettingsProvider);
+      if (!settings.loanReminders && !settings.jobReminders) {
+        await service.replaceAll(const []);
+      }
+    } on Exception {
+      if (context.mounted) showMessage(context, 'Reminders do not work here');
+    }
   }
 
   Future<void> _chooseStartTab(BuildContext context, WidgetRef ref) async {
@@ -73,6 +114,7 @@ class ProfileScreen extends ConsumerWidget {
       return const ProfilePage(title: 'Profile', child: SizedBox.shrink());
     }
     final farmer = user.isFarmer;
+    final settings = ref.watch(appSettingsProvider);
     void open(Widget page) =>
         Navigator.of(context).push(SlideFromRightRoute(page: page));
     return ProfilePage(
@@ -93,7 +135,9 @@ class ProfileScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
             _UserHeader(
-                user: user, onTap: () => open(const PersonalDetailsScreen())),
+                user: user,
+                photo: ref.watch(profilePhotoProvider).valueOrNull,
+                onTap: () => open(const PersonalDetailsScreen())),
             if (farmer) ...[
               _CompletionCard(
                   profile: ref.watch(farmerProfileProvider).valueOrNull,
@@ -139,13 +183,37 @@ class ProfileScreen extends ConsumerWidget {
                 title: 'Change password',
                 onTap: () => open(const ChangePasswordScreen()),
               ),
+              SwitchTile(
+                icon: Icons.fingerprint,
+                title: 'App lock',
+                subtitle: 'Open with fingerprint or phone PIN',
+                value: settings.appLock,
+                onChanged: (on) => _setAppLock(context, ref, on),
+              ),
             ]),
+            if (farmer)
+              TileGroup(title: 'Reminders', children: [
+                SwitchTile(
+                  icon: Icons.account_balance_outlined,
+                  title: 'Loans',
+                  subtitle: 'A week before a loan matures, and on the day',
+                  value: settings.loanReminders,
+                  onChanged: (on) => _setReminders(context, ref, loans: on),
+                ),
+                SwitchTile(
+                  icon: Icons.agriculture_outlined,
+                  title: 'Tractor jobs',
+                  subtitle: 'One hour before a job starts',
+                  value: settings.jobReminders,
+                  onChanged: (on) => _setReminders(context, ref, jobs: on),
+                ),
+              ]),
             TileGroup(title: 'Settings', children: [
               const ThemePicker(),
               ProfileTile(
                 icon: Icons.home_outlined,
                 title: 'Open the app on',
-                value: ref.watch(appSettingsProvider).startTab.label,
+                value: settings.startTab.label,
                 onTap: () => _chooseStartTab(context, ref),
               ),
             ]),
@@ -169,6 +237,11 @@ class ProfileScreen extends ConsumerWidget {
                 color: Colors.redAccent,
                 onTap: () => _logout(context, ref),
               ),
+              ProfileTile(
+                icon: Icons.person_off_outlined,
+                title: 'Close account',
+                onTap: () => open(const CloseAccountScreen()),
+              ),
             ]),
           ],
         ),
@@ -189,9 +262,11 @@ class ProfileScreen extends ConsumerWidget {
 }
 
 class _UserHeader extends StatelessWidget {
-  const _UserHeader({required this.user, required this.onTap});
+  const _UserHeader(
+      {required this.user, required this.photo, required this.onTap});
 
   final User user;
+  final Uint8List? photo;
   final VoidCallback onTap;
 
   @override
@@ -206,7 +281,7 @@ class _UserHeader extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 20),
           child: Row(children: [
-            InitialsAvatar(name: user.username),
+            InitialsAvatar(name: user.username, photo: photo),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

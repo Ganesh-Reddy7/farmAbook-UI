@@ -33,7 +33,7 @@ void main() {
 
   /// Starts the whole app, as `main` does.
   Future<void> openApp(WidgetTester tester,
-      {Size size = const Size(400, 1800)}) async {
+      {Size size = const Size(400, 2400)}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -49,7 +49,7 @@ void main() {
   }
 
   Future<void> openProfile(WidgetTester tester,
-      {Size size = const Size(400, 1800)}) async {
+      {Size size = const Size(400, 2400)}) async {
     await openApp(tester, size: size);
     await tap(tester, find.byTooltip('Profile'));
   }
@@ -160,7 +160,7 @@ void main() {
       expect(find.text('The passwords differ'), findsOneWidget);
       expect(api.sent('POST'), isEmpty);
       await fill('wrong', 'new-password', 'new-password');
-      expect(find.text('Your current password is wrong'), findsOneWidget);
+      expect(find.text('That is not your current password'), findsOneWidget);
       await fill('old-password', 'new-password', 'new-password');
       expect(api.password, 'new-password');
       expect(button, findsNothing);

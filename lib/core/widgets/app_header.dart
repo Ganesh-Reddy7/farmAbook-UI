@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import 'app_logo.dart';
@@ -10,12 +12,16 @@ class AppHeader extends StatelessWidget {
     super.key,
     required this.userName,
     required this.onOpenProfile,
+    this.photo,
     this.actions = const [],
   });
 
   /// Null until the stored login is loaded.
   final String? userName;
   final VoidCallback onOpenProfile;
+
+  /// Shown instead of the initials.
+  final Uint8List? photo;
 
   /// Extra buttons of the open tab, shown before the profile.
   final List<Widget> actions;
@@ -73,6 +79,7 @@ class AppHeader extends StatelessWidget {
           icon: CircleAvatar(
             radius: 18,
             backgroundColor: colors.accent.withValues(alpha: 0.16),
+            foregroundImage: photo == null ? null : MemoryImage(photo!),
             child: name.isEmpty
                 ? Icon(Icons.person_outline, size: 20, color: colors.accent)
                 : Text(initialsOf(name),

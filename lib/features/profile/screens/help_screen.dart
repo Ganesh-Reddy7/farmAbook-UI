@@ -1,10 +1,31 @@
+import 'package:farmabook/core/app_info.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../widgets/profile_tiles.dart';
 
 class HelpScreen extends StatelessWidget {
-  const HelpScreen({super.key});
+  const HelpScreen(
+      {super.key, this.phone = supportPhone, this.email = supportEmail});
+
+  /// Rows without a contact are left out.
+  final String phone;
+  final String email;
+
+  Future<void> _open(BuildContext context, String address) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(Uri.parse(address),
+          mode: LaunchMode.externalApplication);
+    } on PlatformException {
+      opened = false;
+    }
+    if (!opened && context.mounted) showMessage(context, 'Could not open this');
+  }
+
 
   static const _answers = [
     (
@@ -38,7 +59,7 @@ class HelpScreen extends StatelessWidget {
     (
       'How do I share my accounts?',
       'Open Profile, Reports, choose the year and tap Share statement. You '
-          'can send it on WhatsApp or copy the text.'
+          'can share a PDF, send it on WhatsApp or copy the text.'
     ),
   ];
 
@@ -50,7 +71,30 @@ class HelpScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          TileGroup(children: [
+          if (phone.isNotEmpty || email.isNotEmpty)
+            TileGroup(title: 'Contact us', children: [
+              if (phone.isNotEmpty) ...[
+                ProfileTile(
+                  icon: Icons.call_outlined,
+                  title: 'Call',
+                  value: phone,
+                  onTap: () => _open(context, 'tel:+91$phone'),
+                ),
+                ProfileTile(
+                  icon: Icons.chat_outlined,
+                  title: 'WhatsApp',
+                  onTap: () => _open(context, 'https://wa.me/91$phone'),
+                ),
+              ],
+              if (email.isNotEmpty)
+                ProfileTile(
+                  icon: Icons.mail_outline,
+                  title: 'Email',
+                  subtitle: email,
+                  onTap: () => _open(context, 'mailto:$email'),
+                ),
+            ]),
+          TileGroup(title: 'Questions', children: [
             for (final (question, answer) in _answers)
               Theme(
                 data: Theme.of(context)

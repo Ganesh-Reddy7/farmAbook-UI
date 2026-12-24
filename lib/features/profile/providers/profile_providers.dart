@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/features/cultivation/providers/report_providers.dart';
 import 'package:farmabook/features/loan/providers/loan_providers.dart';
@@ -12,6 +14,10 @@ final profileServiceProvider = Provider((_) => ProfileService());
 
 final farmerProfileProvider = FutureProvider.autoDispose<FarmerProfile>(
     (ref) => ref.watch(profileServiceProvider).getFarmerProfile());
+
+/// Null without a photo. Also shown in the header of the main tabs.
+final profilePhotoProvider = FutureProvider.autoDispose<Uint8List?>(
+    (ref) => ref.watch(profileServiceProvider).getPhoto());
 
 /// Built from the same providers as the three main tabs, so the totals agree.
 final yearStatementProvider =

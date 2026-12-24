@@ -6,6 +6,7 @@ import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/core/widgets/money_figures.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
+import 'package:farmabook/features/cultivation/models/profit_report.dart';
 import 'package:farmabook/features/cultivation/providers/report_providers.dart';
 import 'package:farmabook/features/cultivation/widgets/total_cards.dart';
 import 'package:farmabook/features/cultivation/widgets/yearly_chart.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/statement_pdf.dart';
 import '../models/year_statement.dart';
 import '../providers/profile_providers.dart';
 import '../widgets/profile_tiles.dart';
@@ -51,10 +53,36 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     if (picked != null && mounted) setState(() => _year = picked);
   }
 
+  static const _pdf = 'Share as PDF';
+
+  Future<void> _sharePdf(YearStatement statement) async {
+    final user = ref.read(currentUserProvider).valueOrNull;
+    try {
+      final file = await buildStatementPdf(
+        statement,
+        name: user?.username ?? '',
+        phone: user?.phone ?? '',
+        crops: _cropsOf(statement.year),
+        today: DateTime.now(),
+      );
+      await ref.read(sharePdfProvider)(
+          file, 'FarmAbook ${financialYearLabel(statement.year)}.pdf');
+    } catch (_) {
+      if (mounted) showMessage(context, 'Could not make the PDF');
+    }
+  }
+
+  /// Most profitable first. Empty until loaded.
+  List<CropProfit> _cropsOf(int year) {
+    final crops = ref.read(cropProfitsProvider(year)).valueOrNull;
+    return [...?crops?.best, ...?crops?.lowest.reversed];
+  }
+
   Future<void> _share(YearStatement statement) async {
     final how = await _choose<String>('Share statement',
-        const ['Send on WhatsApp', 'Copy text'], (label) => label, null);
+        const [_pdf, 'Send on WhatsApp', 'Copy text'], (label) => label, null);
     if (how == null || !mounted) return;
+    if (how == _pdf) return _sharePdf(statement);
     final text = statement.toText(
         name: ref.read(currentUserProvider).valueOrNull?.username ?? '',
         today: DateTime.now());
@@ -198,13 +226,14 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   /// Profit of each crop. Extra information, so left out when it cannot load.
   List<Widget> _crops() {
     final colors = appColorsOf(context);
-    final crops = ref.watch(cropProfitsProvider(_year)).valueOrNull;
-    if (crops == null || crops.best.isEmpty) return const [];
+    ref.watch(cropProfitsProvider(_year));
+    final crops = _cropsOf(_year);
+    if (crops.isEmpty) return const [];
     return [
       SurfaceCard(
         child: Column(children: [
           for (final (index, crop)
-              in [...crops.best, ...crops.lowest.reversed].indexed)
+              in crops.indexed)
             Padding(
               padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
               child: Row(children: [

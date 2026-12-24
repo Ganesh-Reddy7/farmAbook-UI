@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class FakeProfileApi {
   final requests = <http.Request>[];
   String password = 'old-password';
+  String? photo;
+  bool closed = false;
 
   /// While set, every call fails with this message.
   String? failure;
@@ -33,6 +35,8 @@ class FakeProfileApi {
     'stateName': 'Telangana',
     'profileSetupPercentage': 91,
   };
+
+  final jobs = <Map<String, dynamic>>[];
 
   final loans = <Map<String, dynamic>>[
     _loan(1, true, 50000, 2500),
@@ -101,6 +105,18 @@ class FakeProfileApi {
         }
         password = body['newPassword'];
         return ok(null);
+      case '/users/me/photo':
+        if (request.method == 'PUT') photo = body['image'];
+        if (request.method == 'DELETE') photo = null;
+        return ok(photo == null ? null : {'image': photo});
+      case '/users/me/close':
+        if (body['password'] != password) {
+          return refuse(401, 'INVALID_CREDENTIALS');
+        }
+        closed = true;
+        return ok(null);
+      case '/tractor/schedule/farmer/42':
+        return ok(jobs);
       case '/farmers/me':
         if (request.method == 'PATCH') {
           farmer.addAll(Map<String, dynamic>.from(body));

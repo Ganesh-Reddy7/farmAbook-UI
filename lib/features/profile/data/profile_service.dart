@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:farmabook/core/network/api_client.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -42,14 +45,32 @@ class ProfileService {
     if (changes.isNotEmpty) await api.patch('/farmers/me', body: changes);
   }
 
-  Future<void> changePassword(String current, String next) async {
+  /// Null when the user has no photo.
+  Future<Uint8List?> getPhoto() async {
+    final data = await api.get('/users/me/photo');
+    return data == null ? null : base64Decode(data['image']);
+  }
+
+  Future<void> savePhoto(Uint8List photo) =>
+      api.put('/users/me/photo', body: {'image': base64Encode(photo)});
+
+  Future<void> deletePhoto() => api.delete('/users/me/photo');
+
+  Future<void> changePassword(String current, String next) =>
+      _withPassword('/users/me/password',
+          {'currentPassword': current, 'newPassword': next});
+
+  /// Stops the login. The backend keeps the records.
+  Future<void> closeAccount(String password) =>
+      _withPassword('/users/me/close', {'password': password});
+
+  Future<void> _withPassword(String path, Map<String, String> body) async {
     try {
-      await api.post('/users/me/password',
-          body: {'currentPassword': current, 'newPassword': next});
+      await api.post(path, body: body);
     } on ApiException catch (e) {
       throw switch (e.message) {
         'INVALID_CREDENTIALS' =>
-          ApiException('Your current password is wrong',
+          ApiException('That is not your current password',
               statusCode: e.statusCode),
         'ACCOUNT_LOCKED' => ApiException(
             'Too many wrong attempts. Please try again later.',

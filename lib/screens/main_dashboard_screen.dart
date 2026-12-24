@@ -1,5 +1,7 @@
 import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
+import 'package:farmabook/features/profile/providers/profile_providers.dart';
+import 'package:farmabook/features/profile/providers/reminder_providers.dart';
 import 'package:farmabook/features/profile/screens/profile_screen.dart';
 import 'package:farmabook/core/widgets/app_header.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +40,8 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(currentUserProvider);
+    // Keeps the reminders up to date while the app is open
+    ref.listen(reminderSyncProvider, (_, __) {});
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
     final Color secondaryText = isDark
@@ -55,6 +59,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
           children: [
             AppHeader(
               userName: user.valueOrNull?.username,
+              photo: ref.watch(profilePhotoProvider).valueOrNull,
               onOpenProfile: _navigateToProfile,
             ),
             Expanded(
