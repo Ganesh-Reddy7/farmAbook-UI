@@ -10,7 +10,8 @@ import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 
 class MainDashboardScreen extends StatefulWidget {
   final VoidCallback onToggleTheme;
-  const MainDashboardScreen({required this.onToggleTheme, Key? key}) : super(key: key);
+  const MainDashboardScreen({required this.onToggleTheme, Key? key})
+    : super(key: key);
 
   @override
   State<MainDashboardScreen> createState() => _MainDashboardScreenState();
@@ -49,10 +50,7 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
 
     Navigator.of(context).push(
       SlideFromRightRoute(
-        page: ProfileScreen(
-          user: _user,
-          onToggleTheme: widget.onToggleTheme,
-        ),
+        page: ProfileScreen(user: _user, onToggleTheme: widget.onToggleTheme),
       ),
     );
   }
@@ -61,8 +59,12 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
-    final Color secondaryText = isDark ? Colors.grey.shade300 : Colors.grey.shade700;
-    final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
+    final Color secondaryText = isDark
+        ? Colors.grey.shade300
+        : Colors.grey.shade700;
+    final Color accent = isDark
+        ? Colors.greenAccent.shade200
+        : Colors.green.shade700;
 
     return Scaffold(
       backgroundColor: scaffoldBg,
@@ -76,7 +78,9 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
               onOpenProfile: _navigateToProfile,
             ),
             Expanded(
-              child: _screens.isNotEmpty ? _screens[_selectedIndex] : const Center(child: CircularProgressIndicator()),
+              child: _screens.isNotEmpty
+                  ? _screens[_selectedIndex]
+                  : const Center(child: CircularProgressIndicator()),
             ),
           ],
         ),
@@ -88,9 +92,18 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
         unselectedItemColor: secondaryText,
         onTap: _onTabSelected,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard_rounded), label: "Dashboard"),
-          BottomNavigationBarItem(icon: Icon(Icons.account_balance), label: "Loan Management"),
-          BottomNavigationBarItem(icon: Icon(Icons.agriculture), label: "Tractor"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard_rounded),
+            label: "Dashboard",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance),
+            label: "Loan Management",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.agriculture),
+            label: "Tractor",
+          ),
         ],
       ),
     );

@@ -3,6 +3,7 @@ import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/cultivation/models/crop_cycle.dart';
 import 'package:farmabook/features/cultivation/screens/add_crop_cycle_screen.dart';
 import 'package:farmabook/features/cultivation/screens/crop_cycles_screen.dart';
+import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -144,7 +145,9 @@ void main() {
       ..addCycle('c1', 'p1', 'Rice', 'KHARIF', 1.41, year, localName: 'వరి')
       ..addCycle('c2', 'gone', 'Mango', 'YEARLY', 1.64, year);
     await api.run(() async {
-      await api.open(tester, const CropCyclesScreen());
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await tester.tap(find.widgetWithText(Tab, 'Crops'));
+      await tester.pumpAndSettle();
       expect(find.text('2 crops · 3.05 acres'), findsOneWidget);
       expect(find.text('Rice · వరి'), findsOneWidget);
       expect(find.text('Kharif · 1.41 acres · Sown 5 Jul 2026'), findsOneWidget);
@@ -169,7 +172,13 @@ void main() {
       await tester.tap(find.text(financialYearLabel(year - 1)));
       await tester.pumpAndSettle();
     });
-    expect(api.requests.last.url.queryParameters, {'year': '${year - 1}'});
+    expect(
+        api.requests
+            .where((r) => r.url.path == '/api/parcelCropCycle/farmer/crop-cycles')
+            .last
+            .url
+            .queryParameters,
+        {'year': '${year - 1}'});
   });
 
   testWidgets('screens fit a small phone', (tester) async {

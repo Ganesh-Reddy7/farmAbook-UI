@@ -3,6 +3,7 @@ import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
 import 'package:farmabook/features/land/screens/parcels_screen.dart';
 import 'package:farmabook/utils/slide_route.dart';
@@ -11,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/crop_cycle.dart';
 import '../providers/crop_cycle_providers.dart';
-import '../widgets/year_button.dart';
+import '../providers/dashboard_year_provider.dart';
 import 'add_crop_cycle_screen.dart';
 
 /// The Crops tab: crops grown in one year, optionally one season.
@@ -24,7 +25,7 @@ class CropCyclesScreen extends ConsumerStatefulWidget {
 
 class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     with AutomaticKeepAliveClientMixin {
-  int _year = financialYearOf(DateTime.now());
+  int get _year => ref.read(dashboardYearProvider);
   Season? _season;
 
   @override
@@ -44,10 +45,8 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     final saved = await Navigator.of(context).push<CropCycle>(
         SlideFromRightRoute(page: AddCropCycleScreen(year: _year)));
     if (saved == null || !mounted) return;
-    setState(() {
-      _year = saved.year;
-      if (_season != saved.season) _season = null;
-    });
+    ref.read(dashboardYearProvider.notifier).state = saved.year;
+    if (_season != saved.season) setState(() => _season = null);
     showMessage(
         context,
         saved.exceedsParcel
@@ -77,30 +76,12 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    ref.watch(dashboardYearProvider);
     final colors = appColorsOf(context);
     final cycles = ref.watch(cropCyclesProvider(_year));
     return Scaffold(
       backgroundColor: colors.card,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Crops',
-            style: TextStyle(
-                color: colors.primaryText,
-                fontWeight: FontWeight.bold,
-                fontSize: 20)),
-        actions: [
-          TextButton.icon(
-            onPressed: () => Navigator.of(context)
-                .push(SlideFromRightRoute(page: const ParcelsScreen())),
-            icon: Icon(Icons.landscape, color: colors.accent),
-            label: Text('My land', style: TextStyle(color: colors.accent)),
-          ),
-        ],
-      ),
       floatingActionButton: FloatingActionButton(
-        mini: true,
         heroTag: 'add-crop-cycle',
         tooltip: 'Add crop',
         backgroundColor: colors.accent,
@@ -111,7 +92,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
         onRefresh: _refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
           children: [
             _filters(),
             ...cycles.when(
@@ -139,13 +120,9 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
 
   Widget _filters() {
     final colors = appColorsOf(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        YearButton(
-          year: _year,
-          onChanged: (year) => setState(() => _year = year),
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Wrap(
           spacing: 8,
           children: [
@@ -164,8 +141,15 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
               ),
           ],
         ),
-        const SizedBox(height: 8),
-      ],
+        TextButton.icon(
+          onPressed: () => Navigator.of(context)
+              .push(SlideFromRightRoute(page: const ParcelsScreen())),
+          style: TextButton.styleFrom(
+              foregroundColor: colors.accent, padding: EdgeInsets.zero),
+          icon: const Icon(Icons.landscape),
+          label: const Text('My land'),
+        ),
+      ]),
     );
   }
 
@@ -192,7 +176,7 @@ class _CropCyclesScreenState extends ConsumerState<CropCyclesScreen>
     final area = shown.fold<double>(0, (sum, cycle) => sum + (cycle.area ?? 0));
     return [
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.only(bottom: 10),
         child: Text(
           '${shown.length} ${shown.length == 1 ? 'crop' : 'crops'} · '
           '${formatNumber(area)} acres',
@@ -232,13 +216,8 @@ class _CycleCard extends StatelessWidget {
       if (cycle.sowingDate != null)
         'Sown ${formatDate(cycle.sowingDate!)}',
     ];
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      padding: const EdgeInsets.only(left: 14, top: 8, bottom: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
+    return SurfaceCard(
+      padding: const EdgeInsets.only(left: 16, top: 6, bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
