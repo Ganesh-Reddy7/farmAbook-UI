@@ -1,8 +1,8 @@
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:flutter/material.dart';
 
-import 'surface_card.dart';
 
 /// Share of each crop in a total, largest first. Shows nothing for one crop.
 class CropShares extends StatelessWidget {
