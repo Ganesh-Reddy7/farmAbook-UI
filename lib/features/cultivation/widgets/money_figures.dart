@@ -1,7 +1,9 @@
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
 
-/// A bordered row of labelled amounts.
+import 'surface_card.dart';
+
+/// A row of labelled amounts.
 class MoneyFigures extends StatelessWidget {
   const MoneyFigures({super.key, required this.figures});
 
@@ -11,12 +13,8 @@ class MoneyFigures extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = appColorsOf(context);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
+    return SurfaceCard(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
       child: Row(children: [
         for (final (label, value, color) in figures)
           Expanded(
@@ -25,6 +23,7 @@ class MoneyFigures extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: colors.secondaryText)),
               const SizedBox(height: 2),
               FittedBox(
+                fit: BoxFit.scaleDown,
                 child: Text(value,
                     style: TextStyle(
                         fontSize: 16,

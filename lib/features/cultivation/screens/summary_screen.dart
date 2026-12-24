@@ -7,14 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/profit_report.dart';
+import '../providers/dashboard_year_provider.dart';
 import '../providers/report_providers.dart';
-import '../widgets/money_figures.dart';
-import '../widgets/year_button.dart';
+import '../widgets/surface_card.dart';
+import '../widgets/total_cards.dart';
 import '../widgets/yearly_chart.dart';
-
-/// Green for a profit, red for a loss.
-Color profitColor(double profit) =>
-    profit < 0 ? Colors.redAccent : Colors.green;
 
 /// The Summary tab: profit or loss per year and per crop.
 class SummaryScreen extends ConsumerStatefulWidget {
@@ -26,7 +23,7 @@ class SummaryScreen extends ConsumerStatefulWidget {
 
 class _SummaryScreenState extends ConsumerState<SummaryScreen>
     with AutomaticKeepAliveClientMixin {
-  int _year = financialYearOf(DateTime.now());
+  int get _year => ref.read(dashboardYearProvider);
 
   @override
   bool get wantKeepAlive => true;
@@ -43,24 +40,15 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    ref.watch(dashboardYearProvider);
     final colors = appColorsOf(context);
     return Scaffold(
       backgroundColor: colors.card,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Summary',
-            style: TextStyle(
-                color: colors.primaryText,
-                fontWeight: FontWeight.bold,
-                fontSize: 20)),
-      ),
       body: RefreshIndicator(
         onRefresh: _refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
           children: ref.watch(yearReportsProvider).when(
                 loading: () => const [
                   Padding(
@@ -77,15 +65,9 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
                   ),
                 ],
                 data: (reports) => [
+                  _yearFigures(reports[_year], reports[_year - 1]),
+                  const SizedBox(height: 8),
                   const YearlyChart(),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: YearButton(
-                      year: _year,
-                      onChanged: (year) => setState(() => _year = year),
-                    ),
-                  ),
-                  ..._yearFigures(reports[_year], reports[_year - 1]),
                   _CropProfits(year: _year),
                   const _CropProfits(year: null),
                 ],
@@ -95,47 +77,34 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen>
     );
   }
 
-  List<Widget> _yearFigures(YearReport? report, YearReport? previous) {
+  Widget _yearFigures(YearReport? report, YearReport? previous) {
     if (report == null || (report.investment == 0 && report.returns == 0)) {
-      return [
-        StateMessage(
-          icon: Icons.insights,
-          message: 'Nothing recorded for ${financialYearLabel(_year)}. Add '
-              'investments and returns to see your profit.',
-        ),
-      ];
+      return StateMessage(
+        icon: Icons.insights,
+        message: 'Nothing recorded for ${financialYearLabel(_year)}. Add '
+            'investments and returns to see your profit.',
+      );
     }
-    final colors = appColorsOf(context);
     final change = report.profit - (previous?.profit ?? 0);
     final hasPrevious = previous != null &&
         (previous.investment != 0 || previous.returns != 0);
-    return [
-      MoneyFigures(figures: [
-        ('Invested', formatMoney(report.investment), Colors.orange),
-        ('Returns', formatMoney(report.returns), Colors.green),
-        (
-          report.profit < 0 ? 'Loss' : 'Profit',
-          formatMoney(report.profit.abs()),
-          profitColor(report.profit),
-        ),
-      ]),
-      const SizedBox(height: 8),
-      for (final line in [
-        if (report.investment > 0)
-          '${report.profit < 0 ? 'Loss' : 'Profit'} is '
-              '${formatNumber(report.profitPercentage.abs())}% of what you '
-              'invested',
-        if (report.unpaid > 0) '${formatMoney(report.unpaid)} still to pay',
-        if (hasPrevious && change != 0)
-          '${formatMoney(change.abs())} ${change < 0 ? 'worse' : 'better'} '
-              'than ${financialYearLabel(_year - 1)}',
-      ])
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(line,
-              style: TextStyle(fontSize: 13, color: colors.secondaryText)),
-        ),
-    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final line in [
+          if (report.unpaid > 0) '${formatMoney(report.unpaid)} still to pay',
+          if (hasPrevious && change != 0)
+            '${formatMoney(change.abs())} ${change < 0 ? 'worse' : 'better'} '
+                'than ${financialYearLabel(_year - 1)}',
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(line,
+                style: TextStyle(
+                    fontSize: 13, color: appColorsOf(context).secondaryText)),
+          ),
+      ],
+    );
   }
 }
 
@@ -177,15 +146,10 @@ class _CropProfits extends ConsumerWidget {
     if (crops.isEmpty) return const [];
     final colors = appColorsOf(context);
     return [
-      const SizedBox(height: 24),
-      Text(title,
-          style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: colors.primaryText)),
+      SectionTitle(title),
       for (final crop in crops)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+        SurfaceCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(children: [
             Expanded(
               flex: 2,
@@ -194,7 +158,7 @@ class _CropProfits extends ConsumerWidget {
                 children: [
                   Text(crop.cropName,
                       style:
-                          TextStyle(fontSize: 14, color: colors.primaryText)),
+                          TextStyle(fontSize: 15, color: colors.primaryText)),
                   Text(
                       [
                         'Invested ${formatMoney(crop.investment)}',
@@ -212,7 +176,7 @@ class _CropProfits extends ConsumerWidget {
               child: Text(formatMoney(crop.profit),
                   textAlign: TextAlign.end,
                   style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: profitColor(crop.profit))),
             ),

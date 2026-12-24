@@ -9,10 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/crop_return.dart';
 import '../providers/crop_return_providers.dart';
+import '../providers/dashboard_year_provider.dart';
 import '../providers/report_providers.dart';
 import '../widgets/crop_shares.dart';
 import '../widgets/money_figures.dart';
-import '../widgets/year_button.dart';
+import '../widgets/surface_card.dart';
 import '../widgets/yearly_chart.dart';
 import 'add_crop_return_screen.dart';
 
@@ -26,7 +27,7 @@ class CropReturnsScreen extends ConsumerStatefulWidget {
 
 class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
     with AutomaticKeepAliveClientMixin {
-  int _year = financialYearOf(DateTime.now());
+  int get _year => ref.read(dashboardYearProvider);
 
   @override
   bool get wantKeepAlive => true;
@@ -44,7 +45,7 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
     final date = await Navigator.of(context).push<DateTime>(
         SlideFromRightRoute(page: AddCropReturnScreen(year: _year)));
     if (date == null || !mounted) return;
-    setState(() => _year = financialYearOf(date));
+    ref.read(dashboardYearProvider.notifier).state = financialYearOf(date);
     showMessage(context, 'Return saved');
   }
 
@@ -69,21 +70,11 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    ref.watch(dashboardYearProvider);
     final colors = appColorsOf(context);
     return Scaffold(
       backgroundColor: colors.card,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: IconThemeData(color: colors.primaryText),
-        title: Text('Returns',
-            style: TextStyle(
-                color: colors.primaryText,
-                fontWeight: FontWeight.bold,
-                fontSize: 20)),
-      ),
       floatingActionButton: FloatingActionButton(
-        mini: true,
         heroTag: 'add-crop-return',
         tooltip: 'Add return',
         backgroundColor: colors.accent,
@@ -94,16 +85,8 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
         onRefresh: _refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
           children: [
-            const YearlyChart(showInvestment: false),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: YearButton(
-                year: _year,
-                onChanged: (year) => setState(() => _year = year),
-              ),
-            ),
             ...ref.watch(cropReturnsProvider(_year)).when(
                   loading: () => const [
                     Padding(
@@ -145,11 +128,13 @@ class _CropReturnsScreenState extends ConsumerState<CropReturnsScreen>
         ('Received', formatMoney(amount), Colors.green),
         ('Quantity', formatNumber(quantity), appColorsOf(context).primaryText),
       ]),
+      const YearlyChart(showInvestment: false),
       CropShares(
         title: 'Returns by crop',
         color: Colors.green,
         amounts: [for (final entry in returns) (entry.cropName, entry.amount)],
       ),
+      const SectionTitle('All returns'),
       for (final entry in [...returns]..sort((a, b) => b.date.compareTo(a.date)))
         _ReturnCard(entry: entry, onDelete: () => _delete(entry)),
     ];
@@ -167,13 +152,8 @@ class _ReturnCard extends StatelessWidget {
     final colors = appColorsOf(context);
     final small = TextStyle(fontSize: 13, color: colors.secondaryText);
     final note = entry.description;
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      padding: const EdgeInsets.only(left: 14, top: 8, bottom: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
+    return SurfaceCard(
+      padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
       child: Row(children: [
         Expanded(
           flex: 2,

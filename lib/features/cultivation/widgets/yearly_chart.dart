@@ -40,19 +40,22 @@ class YearlyChart extends ConsumerWidget {
     }
     final (label1, color1, value1) = series.first;
     final second = series.length > 1 ? series[1] : null;
-    return CommonBarChart(
-      isDark: Theme.of(context).brightness != Brightness.dark,
-      chartBg: appColorsOf(context).card,
-      labels: [for (final year in years) financialYearLabel(year.year)],
-      values: [for (final year in years) value1(year)],
-      values2:
-          second == null ? null : [for (final year in years) second.$3(year)],
-      legend1: label1,
-      legend2: second?.$1,
-      barColor: color1,
-      barColor2: second?.$2 ?? Colors.green,
-      barWidth: second == null ? 18 : 12,
-      height: 220,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: CommonBarChart(
+        isDark: Theme.of(context).brightness != Brightness.dark,
+        chartBg: appColorsOf(context).card,
+        labels: [for (final year in years) financialYearLabel(year.year)],
+        values: [for (final year in years) value1(year)],
+        values2:
+            second == null ? null : [for (final year in years) second.$3(year)],
+        legend1: label1,
+        legend2: second?.$1,
+        barColor: color1,
+        barColor2: second?.$2 ?? Colors.green,
+        barWidth: second == null ? 18 : 12,
+        height: 220,
+      ),
     );
   }
 }

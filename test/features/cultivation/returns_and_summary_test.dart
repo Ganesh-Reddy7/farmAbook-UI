@@ -3,8 +3,8 @@ import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/cultivation/screens/add_crop_return_screen.dart';
 import 'package:farmabook/features/cultivation/screens/crop_returns_screen.dart';
 import 'package:farmabook/features/cultivation/screens/summary_screen.dart';
-import 'package:farmabook/screens/dashboard_screen.dart';
-import 'package:farmabook/widgets/frosted_card.dart';
+import 'package:farmabook/features/cultivation/widgets/surface_card.dart';
+import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -91,9 +91,9 @@ void main() {
       ..addInvestment('i3', 'c1', 300, '${year - 1}-05-01')
       ..addReturn('r1', 'c1', 1800, today, quantity: 20);
     await api.run(() async {
-      await api.open(tester, const SummaryScreen());
-      expect(find.text('Profit'), findsOneWidget);
-      expect(find.text('Profit is 20% of what you invested'), findsOneWidget);
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      expect(find.text('₹300'), findsOneWidget); // profit
+      expect(find.text('20.0%'), findsOneWidget);
       expect(find.text('₹400 still to pay'), findsOneWidget);
       expect(
           find.text('₹600 better than ${financialYearLabel(year - 1)}'),
@@ -106,7 +106,7 @@ void main() {
 
       await tap(tester, find.byIcon(Icons.arrow_drop_down));
       await tap(tester, find.text(financialYearLabel(year - 1)).last);
-      expect(find.text('Loss is 100% of what you invested'), findsOneWidget);
+      expect(find.text('-100.0%'), findsOneWidget);
     });
   });
 
@@ -136,24 +136,46 @@ void main() {
     expect(find.textContaining('Nothing recorded for $label'), findsOneWidget);
   });
 
-  testWidgets('dashboard cards follow changes made in a tab', (tester) async {
+  testWidgets('the cards open the tabs and follows changes made in them',
+      (tester) async {
     api.addInvestment('i1', 'c1', 2000, today);
-    Finder card(String title, String value) => find.byWidgetPredicate((w) =>
-        w is FrostedCardResponsive && w.title == title && w.value == value);
     await api.run(() async {
-      await api.open(tester, const Scaffold(body: DashboardScreen()),
-          size: const Size(900, 1600));
-      expect(card('Profit/Loss', '-₹2,000'), findsOneWidget);
-      expect(card('Returns', '₹0'), findsOneWidget);
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      expect(find.text('-100.0%'), findsOneWidget);
+      expect(find.text('₹0'), findsOneWidget);
 
-      await tap(tester, find.widgetWithText(Tab, 'Returns'));
+      await tester.ensureVisible(find.widgetWithText(SurfaceCard, 'Investments'));
+      await tap(tester, find.widgetWithText(SurfaceCard, 'Investments'));
+      expect(find.text('All investments'), findsOneWidget);
+      await tap(tester, find.widgetWithText(Tab, 'Summary'));
+
+      await tester.ensureVisible(find.widgetWithText(SurfaceCard, 'Returns').first);
+      await tap(tester, find.widgetWithText(SurfaceCard, 'Returns').first);
       await tap(tester, find.byTooltip('Add return'));
       await addRiceReturn(tester);
+      await tap(tester, find.widgetWithText(Tab, 'Summary'));
     });
-    expect(card('Profit/Loss', '₹3,000'), findsOneWidget);
-    expect(card('Investments', '₹2,000'), findsOneWidget);
-    expect(card('Returns', '₹5,000'), findsOneWidget);
-    expect(card('Profit/Loss %', '150.0%'), findsOneWidget);
+    expect(find.text('₹3,000'), findsWidgets); // profit
+    expect(find.text('150.0%'), findsOneWidget);
+    expect(find.text('₹5,000'), findsOneWidget);
+  });
+
+  testWidgets('one year applies to every tab', (tester) async {
+    api
+      ..addInvestment('old', 'c1', 999, '${year - 1}-05-01')
+      ..addReturn('r-old', 'c1', 1500, '${year - 1}-11-01');
+    await api.run(() async {
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await tap(tester, find.byIcon(Icons.arrow_drop_down));
+      await tap(tester, find.text(financialYearLabel(year - 1)).last);
+      await tap(tester, find.widgetWithText(Tab, 'Investments'));
+      expect(find.text('Seeds'), findsOneWidget);
+      await tap(tester, find.widgetWithText(Tab, 'Returns'));
+      expect(find.text('All returns'), findsOneWidget);
+      await tap(tester, find.widgetWithText(Tab, 'Crops'));
+      expect(find.text('No crops recorded for ${financialYearLabel(year - 1)}.'),
+          findsOneWidget);
+    });
   });
 
   testWidgets('screens fit a small phone', (tester) async {
@@ -163,8 +185,10 @@ void main() {
       ..addReturn('r2', 'c2', 99999999, today, description: 'Sold at market');
     const size = Size(320, 568);
     await api.run(() async {
-      await api.open(tester, const SummaryScreen(), size: size);
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}),
+          size: size);
+      expect(tester.takeException(), isNull);
+      await tester.drag(find.byType(ListView), const Offset(0, -500));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });

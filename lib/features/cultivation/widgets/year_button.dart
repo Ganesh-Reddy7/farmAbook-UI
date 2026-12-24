@@ -2,6 +2,9 @@ import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../providers/dashboard_year_provider.dart';
 
 /// Next year and the last five, newest first.
 List<int> cropYears() {
@@ -9,17 +12,16 @@ List<int> cropYears() {
   return [for (var year = current + 1; year >= current - 4; year--) year];
 }
 
-/// Shows a year as "2026-27" and lets the user pick another.
-class YearButton extends StatelessWidget {
-  const YearButton({super.key, required this.year, required this.onChanged});
-
-  final int year;
-  final ValueChanged<int> onChanged;
+/// Shows the year of the dashboard tabs as "2026-27" and lets the user pick
+/// another. Sits in the app's top bar while the Dashboard is open.
+class DashboardYearButton extends ConsumerWidget {
+  const DashboardYearButton({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = appColorsOf(context);
-    return TextButton.icon(
+    final year = ref.watch(dashboardYearProvider);
+    return OutlinedButton(
       onPressed: () async {
         final picked = await CommonBottomSheetSelector.show<int>(
           context: context,
@@ -30,14 +32,20 @@ class YearButton extends StatelessWidget {
           textColor: colors.primaryText,
           selected: year,
         );
-        if (picked != null && context.mounted) onChanged(picked);
+        if (picked != null && context.mounted) {
+          ref.read(dashboardYearProvider.notifier).state = picked;
+        }
       },
-      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-      icon: Icon(Icons.date_range, size: 18, color: colors.primaryText),
-      label: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(financialYearLabel(year),
-            style: TextStyle(fontSize: 16, color: colors.primaryText)),
-        Icon(Icons.arrow_drop_down, color: colors.primaryText),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: colors.primaryText,
+        side: BorderSide(color: colors.border),
+        padding: const EdgeInsets.only(left: 12, right: 6),
+        minimumSize: const Size(0, 36),
+        shape: const StadiumBorder(),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Text(financialYearLabel(year), style: const TextStyle(fontSize: 14)),
+        const Icon(Icons.arrow_drop_down, size: 20),
       ]),
     );
   }

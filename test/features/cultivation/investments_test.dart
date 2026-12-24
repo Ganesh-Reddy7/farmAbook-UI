@@ -3,6 +3,7 @@ import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/features/cultivation/screens/add_investment_screen.dart';
 import 'package:farmabook/features/cultivation/screens/investment_detail_screen.dart';
 import 'package:farmabook/features/cultivation/screens/investments_screen.dart';
+import 'package:farmabook/screens/main_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -112,8 +113,9 @@ void main() {
       ..addInvestment('i2', 'c2', 1000, today)
       ..addInvestment('old', 'c1', 999, '${year - 1}-05-01');
     await api.run(() async {
-      await api.open(tester, const InvestmentsScreen());
-      expect(find.text('₹4,000'), findsOneWidget);
+      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await tap(tester, find.widgetWithText(Tab, 'Investments'));
+      expect(find.text('₹4,000'), findsNWidgets(2)); // card and total
       expect(find.text('₹3,000 · 75%'), findsOneWidget);
       expect(find.text('₹1,000 unpaid'), findsOneWidget);
       expect(find.text('₹999'), findsNothing);

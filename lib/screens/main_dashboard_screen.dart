@@ -1,4 +1,5 @@
 import 'package:farmabook/screens/userProfile/profile_screen.dart';
+import 'package:farmabook/features/cultivation/widgets/year_button.dart';
 import 'package:flutter/material.dart';
 import '../models/user.dart';
 import 'package:farmabook/core/session/session_manager.dart';
@@ -9,7 +10,8 @@ import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 
 class MainDashboardScreen extends StatefulWidget {
   final VoidCallback onToggleTheme;
-  const MainDashboardScreen({required this.onToggleTheme, Key? key}) : super(key: key);
+  const MainDashboardScreen({required this.onToggleTheme, Key? key})
+    : super(key: key);
 
   @override
   State<MainDashboardScreen> createState() => _MainDashboardScreenState();
@@ -47,10 +49,7 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
 
     Navigator.of(context).push(
       SlideFromRightRoute(
-        page: ProfileScreen(
-          user: _user,
-          onToggleTheme: widget.onToggleTheme,
-        ),
+        page: ProfileScreen(user: _user, onToggleTheme: widget.onToggleTheme),
       ),
     );
   }
@@ -60,8 +59,12 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
     final Color primaryText = isDark ? Colors.white : Colors.black87;
-    final Color secondaryText = isDark ? Colors.grey.shade300 : Colors.grey.shade700;
-    final Color accent = isDark ? Colors.greenAccent.shade200 : Colors.green.shade700;
+    final Color secondaryText = isDark
+        ? Colors.grey.shade300
+        : Colors.grey.shade700;
+    final Color accent = isDark
+        ? Colors.greenAccent.shade200
+        : Colors.green.shade700;
 
     return Scaffold(
       backgroundColor: scaffoldBg,
@@ -90,14 +93,16 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                "FarmAbook",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: primaryText,
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "FarmAbook",
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: primaryText,
+                                  ),
                                 ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 2),
                               Text(
@@ -117,12 +122,22 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
                   ),
                   Row(
                     children: [
+                      const SizedBox(width: 8),
+                      if (_selectedIndex == 0) const DashboardYearButton(),
                       IconButton(
-                        icon: Icon(Icons.brightness_6, color: primaryText.withOpacity(0.9)),
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(
+                          Icons.brightness_6,
+                          color: primaryText.withOpacity(0.9),
+                        ),
                         onPressed: widget.onToggleTheme,
                       ),
                       IconButton(
-                        icon: Icon(Icons.person, color: primaryText.withOpacity(0.9)),
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(
+                          Icons.person,
+                          color: primaryText.withOpacity(0.9),
+                        ),
                         onPressed: _navigateToProfile,
                       ),
                     ],
@@ -131,7 +146,9 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
               ),
             ),
             Expanded(
-              child: _screens.isNotEmpty ? _screens[_selectedIndex] : const Center(child: CircularProgressIndicator()),
+              child: _screens.isNotEmpty
+                  ? _screens[_selectedIndex]
+                  : const Center(child: CircularProgressIndicator()),
             ),
           ],
         ),
@@ -143,9 +160,18 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
         unselectedItemColor: secondaryText,
         onTap: _onTabSelected,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard_rounded), label: "Dashboard"),
-          BottomNavigationBarItem(icon: Icon(Icons.account_balance), label: "Loan Management"),
-          BottomNavigationBarItem(icon: Icon(Icons.agriculture), label: "Tractor"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard_rounded),
+            label: "Dashboard",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance),
+            label: "Loan Management",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.agriculture),
+            label: "Tractor",
+          ),
         ],
       ),
     );
