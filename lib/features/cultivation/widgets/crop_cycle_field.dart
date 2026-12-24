@@ -52,15 +52,13 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppDropdown<int>(
-          // A new key shows the year of a crop added from here
-          key: ValueKey('year $_year'),
+        AppSelectField<int>(
           label: 'Crop year',
           icon: Icons.date_range,
           items: cropYears(),
           itemLabel: financialYearLabel,
           value: _year,
-          onChanged: (year) => _select(year ?? _year, null),
+          onChanged: (year) => _select(year, null),
         ),
         const SizedBox(height: 16),
         ref.watch(cropCyclesProvider(_year)).when(
@@ -97,8 +95,7 @@ class _CropCycleFieldState extends ConsumerState<CropCycleField> {
         parcel.id: parcel.title,
     };
     final selected = cycles.where((cycle) => cycle.id == _cycleId).firstOrNull;
-    return AppDropdown<CropCycle>(
-      key: ValueKey('crop $_year ${selected?.id}'),
+    return AppSelectField<CropCycle>(
       label: 'Crop',
       icon: Icons.grass,
       items: cycles,

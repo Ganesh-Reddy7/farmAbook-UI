@@ -133,15 +133,13 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                   validator: _validateArea,
                 ),
                 const SizedBox(height: 16),
-                AppDropdown<AreaUnit>(
-                  // A new list rebuilds the field with the units of that state
-                  key: ObjectKey(_units),
+                AppSelectField<AreaUnit>(
                   label: 'Unit',
                   icon: Icons.straighten,
                   items: _units,
                   itemLabel: (unit) => unit.label,
                   value: _unit,
-                  onChanged: (unit) => _unit = unit ?? _unit,
+                  onChanged: (unit) => setState(() => _unit = unit),
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
@@ -150,13 +148,14 @@ class _AddParcelScreenState extends ConsumerState<AddParcelScreen> {
                   controller: _surveyNumber,
                 ),
                 const SizedBox(height: 16),
-                AppDropdown<OwnershipType>(
+                AppSelectField<OwnershipType>(
                   label: 'Ownership (optional)',
                   icon: Icons.person_outline,
                   items: OwnershipType.values,
                   itemLabel: (type) => type.label,
                   value: _ownership,
-                  onChanged: (type) => _ownership = type,
+                  onChanged: (type) => setState(() => _ownership = type),
+                  onClear: () => setState(() => _ownership = null),
                 ),
                 const SizedBox(height: 24),
                 AppSaveButton(

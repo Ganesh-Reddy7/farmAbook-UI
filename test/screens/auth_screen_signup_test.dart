@@ -22,6 +22,7 @@ void main() {
               'statusCode': 200,
               'response': [
                 {'roleUUID': 'role-1', 'roleName': 'FARMER'},
+                {'roleUUID': 'role-2', 'roleName': 'WORKER'},
               ],
             }),
             200,
@@ -30,7 +31,8 @@ void main() {
         return http.Response(jsonEncode({'result': true, 'message': 'ok'}), 201);
       });
 
-  Future<void> openSignupAndSubmit(WidgetTester tester, String password) async {
+  Future<void> openSignupAndSubmit(WidgetTester tester, String password,
+      {String? role}) async {
     tester.view.physicalSize = const Size(1200, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -40,6 +42,14 @@ void main() {
     await tester.tap(find.text('Register'));
     await tester.pumpAndSettle();
     expect(find.text('Farmer'), findsOneWidget);
+    if (role != null) {
+      await tester.tap(find.text('Farmer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(role));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.text(role), findsOneWidget);
+    }
 
     Finder field(String hint) => find.byWidgetPredicate(
         (w) => w is TextField && w.decoration?.hintText == hint);
@@ -71,5 +81,13 @@ void main() {
         () => openSignupAndSubmit(tester, 'longer-1'), mockClient);
     expect(registerCalls(), hasLength(1));
     expect(jsonDecode(registerCalls().single.body)['roleType'], 'FARMER');
+  });
+
+  testWidgets('signup sends the role picked from the sheet', (tester) async {
+    requests = [];
+    await http.runWithClient(
+        () => openSignupAndSubmit(tester, 'longer-1', role: 'Worker'),
+        mockClient);
+    expect(jsonDecode(registerCalls().single.body)['roleType'], 'WORKER');
   });
 }

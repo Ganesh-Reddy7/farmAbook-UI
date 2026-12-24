@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme/app_colors.dart';
+import '../../widgets/common_bottom_sheet_selector.dart';
 
 /// Colours for the current theme. The app maps its light mode to the dark
 /// palette, so keep that rule in this one place.
@@ -68,9 +69,9 @@ class AppTextField extends StatelessWidget {
   }
 }
 
-/// Drop-down for a short, fixed list of choices.
-class AppDropdown<T> extends StatelessWidget {
-  const AppDropdown({
+/// Opens a bottom sheet to choose one of [items], like the year selection.
+class AppSelectField<T> extends StatelessWidget {
+  const AppSelectField({
     super.key,
     required this.label,
     required this.icon,
@@ -78,7 +79,7 @@ class AppDropdown<T> extends StatelessWidget {
     required this.itemLabel,
     required this.value,
     required this.onChanged,
-    this.validator,
+    this.onClear,
   });
 
   final String label;
@@ -86,28 +87,36 @@ class AppDropdown<T> extends StatelessWidget {
   final List<T> items;
   final String Function(T) itemLabel;
   final T? value;
-  final ValueChanged<T?> onChanged;
-  final String? Function(T?)? validator;
+  final ValueChanged<T> onChanged;
+
+  /// For optional fields: shows a clear button when there is a value.
+  final VoidCallback? onClear;
+
+  Future<void> _choose(BuildContext context) async {
+    FocusScope.of(context).unfocus();
+    final colors = appColorsOf(context);
+    final picked = await CommonBottomSheetSelector.show<T>(
+      context: context,
+      title: label,
+      items: items,
+      displayText: itemLabel,
+      backgroundColor: colors.card,
+      textColor: colors.primaryText,
+      selected: value,
+    );
+    if (picked != null && context.mounted) onChanged(picked);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = appColorsOf(context);
-    return DropdownButtonFormField<T>(
-      initialValue: value,
-      isExpanded: true,
-      validator: validator,
-      onChanged: onChanged,
-      dropdownColor: colors.card,
-      iconEnabledColor: colors.secondaryText,
-      style: TextStyle(color: colors.primaryText, fontSize: 15),
-      decoration: appInputDecoration(colors, label, icon),
-      items: [
-        for (final item in items)
-          DropdownMenuItem(
-            value: item,
-            child: Text(itemLabel(item), overflow: TextOverflow.ellipsis),
-          ),
-      ],
+    final current = value;
+    return AppTapField(
+      label: label,
+      icon: icon,
+      value: current == null ? null : itemLabel(current),
+      trailingIcon: Icons.keyboard_arrow_down,
+      onTap: () => _choose(context),
+      onClear: onClear,
     );
   }
 }
@@ -121,10 +130,12 @@ class AppTapField extends StatelessWidget {
     required this.value,
     required this.onTap,
     this.onClear,
+    this.trailingIcon = Icons.chevron_right,
   });
 
   final String label;
   final IconData icon;
+  final IconData trailingIcon;
   final String? value;
   final VoidCallback onTap;
 
@@ -151,7 +162,7 @@ class AppTapField extends StatelessWidget {
                     icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
                     onPressed: onClear,
                   )
-                : Icon(Icons.chevron_right, color: colors.secondaryText),
+                : Icon(trailingIcon, color: colors.secondaryText),
           ),
           child: value == null
               ? null

@@ -240,9 +240,7 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppDropdown<Parcel>(
-              // A new key makes the field pick up land added from this screen
-              key: ValueKey(selected?.id),
+            AppSelectField<Parcel>(
               label: 'Land',
               icon: Icons.landscape_outlined,
               items: parcels,
@@ -264,28 +262,28 @@ class _AddCropCycleScreenState extends ConsumerState<AddCropCycleScreen> {
             Row(
               children: [
                 Expanded(
-                  child: AppDropdown<int>(
+                  child: AppSelectField<int>(
                     label: 'Year',
                     icon: Icons.date_range,
                     items: cropYears(),
                     itemLabel: financialYearLabel,
                     value: _year,
                     onChanged: (year) {
-                      _year = year ?? _year;
+                      _year = year;
                       _loadAvailability();
                     },
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: AppDropdown<Season>(
+                  child: AppSelectField<Season>(
                     label: 'Season',
                     icon: Icons.wb_sunny_outlined,
                     items: Season.values,
                     itemLabel: (season) => season.label,
                     value: _season,
                     onChanged: (season) {
-                      _season = season ?? _season;
+                      _season = season;
                       _loadAvailability();
                     },
                   ),

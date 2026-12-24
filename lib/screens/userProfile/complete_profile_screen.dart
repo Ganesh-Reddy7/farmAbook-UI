@@ -6,6 +6,7 @@ import '../../services/profile_service.dart';
 import 'package:farmabook/core/network/api_exception.dart';
 import 'package:farmabook/features/location/models/location_option.dart';
 import 'package:farmabook/features/location/widgets/village_picker.dart';
+import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import '../main_dashboard_screen.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
@@ -396,28 +397,44 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
+  String _genderLabel(String gender) =>
+      gender[0] + gender.substring(1).toLowerCase();
+
+  Future<void> _pickGender() async {
+    FocusScope.of(context).unfocus();
+    final picked = await CommonBottomSheetSelector.show<String>(
+      context: context,
+      title: 'Select gender',
+      items: _genders,
+      displayText: _genderLabel,
+      backgroundColor: _inputBg,
+      textColor: _textPrimary,
+      selected: _gender,
+    );
+    if (picked != null && mounted) setState(() => _gender = picked);
+  }
+
   Widget _genderField() {
-    return Container(
-      decoration: BoxDecoration(
-        color: _inputBg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _inputBorder, width: 0.8),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: _gender,
-          isExpanded: true,
-          hint: const Text('Select gender', style: TextStyle(fontSize: 14, color: _textDim)),
-          icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: _textDim),
-          dropdownColor: const Color(0xFF111E0E),
+    return GestureDetector(
+      onTap: _pickGender,
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: _inputBg,
           borderRadius: BorderRadius.circular(12),
-          style: const TextStyle(fontSize: 15, color: _textPrimary),
-          items: _genders.map((g) {
-            final label = g[0] + g.substring(1).toLowerCase();
-            return DropdownMenuItem(value: g, child: Text(label));
-          }).toList(),
-          onChanged: (v) => setState(() => _gender = v),
+          border: Border.all(color: _inputBorder, width: 0.8),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                _gender == null ? 'Select gender' : _genderLabel(_gender!),
+                style: TextStyle(fontSize: 15, color: _gender == null ? _textDim : _textPrimary),
+              ),
+            ),
+            const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: _textDim),
+          ],
         ),
       ),
     );

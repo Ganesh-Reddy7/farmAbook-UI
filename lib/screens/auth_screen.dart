@@ -1,4 +1,5 @@
 import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/RoleType.dart';
@@ -467,7 +468,7 @@ class _AuthScreenState extends State<AuthScreen>
 
           _label('Role'),
           const SizedBox(height: 8),
-          _roleDropdown(),
+          _roleField(),
           const SizedBox(height: 20),
         ],
 
@@ -711,7 +712,7 @@ class _AuthScreenState extends State<AuthScreen>
     );
   }
 
-  Widget _roleDropdown() {
+  Widget _roleField() {
     if (_rolesLoading) {
       return Container(
         height: 50,
@@ -760,41 +761,52 @@ class _AuthScreenState extends State<AuthScreen>
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: _inputBg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _inputBorder, width: 0.8),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<RoleType>(
-          value: _selectedRole,
-          isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: _textDim),
-          dropdownColor: const Color(0xFF111E0E),
+    final selected = _selectedRole;
+    return GestureDetector(
+      onTap: _pickRole,
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: _inputBg,
           borderRadius: BorderRadius.circular(12),
-          style: const TextStyle(fontSize: 15, color: _textPrimary),
-          items: _roleTypes.map((role) {
-            final label = role.roleName.isEmpty
-                ? role.roleName
-                : role.roleName[0].toUpperCase() +
-                role.roleName.substring(1).toLowerCase();
-            return DropdownMenuItem<RoleType>(
-              value: role,
-              child: Row(
-                children: [
-                  const Icon(Icons.badge_outlined, size: 17, color: _textDim),
-                  const SizedBox(width: 10),
-                  Text(label),
-                ],
+          border: Border.all(color: _inputBorder, width: 0.8),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.badge_outlined, size: 17, color: _textDim),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                selected == null ? 'Select role' : _roleLabel(selected),
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15, color: selected == null ? _textDim : _textPrimary),
               ),
-            );
-          }).toList(),
-          onChanged: (val) => setState(() => _selectedRole = val),
+            ),
+            const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: _textDim),
+          ],
         ),
       ),
     );
+  }
+
+  String _roleLabel(RoleType role) => role.roleName.isEmpty
+      ? role.roleName
+      : role.roleName[0].toUpperCase() +
+          role.roleName.substring(1).toLowerCase();
+
+  Future<void> _pickRole() async {
+    FocusScope.of(context).unfocus();
+    final picked = await CommonBottomSheetSelector.show<RoleType>(
+      context: context,
+      title: 'Select role',
+      items: _roleTypes,
+      displayText: _roleLabel,
+      backgroundColor: _inputBg,
+      textColor: _textPrimary,
+      selected: _selectedRole,
+    );
+    if (picked != null && mounted) setState(() => _selectedRole = picked);
   }
 
   Widget _strengthBar() {

@@ -1,3 +1,4 @@
+import 'package:farmabook/widgets/common_bottom_sheet_selector.dart';
 import 'package:flutter/material.dart';
 
 import '../data/location_service.dart';
@@ -24,7 +25,7 @@ class VillagePickerColors {
   final Color error;
 }
 
-/// One drop-down in the chain, with its options and loading state.
+/// One selector in the chain, with its options and loading state.
 class _Level {
   _Level(this.name);
 
@@ -42,7 +43,7 @@ class _Level {
   }
 }
 
-/// State, district, sub-district and village drop-downs, each loading from the
+/// State, district, sub-district and village selectors, each loading from the
 /// one above. [onChanged] gets the village, or null while none is chosen.
 class VillagePicker extends StatefulWidget {
   const VillagePicker({
@@ -133,7 +134,7 @@ class _VillagePickerState extends State<VillagePicker> {
           if (i > 0) const SizedBox(height: 20),
           widget.labelBuilder(_levels[i].name),
           const SizedBox(height: 8),
-          _dropdown(i),
+          _selector(i),
         ],
       ],
     );
@@ -154,7 +155,7 @@ class _VillagePickerState extends State<VillagePicker> {
     );
   }
 
-  Widget _dropdown(int index) {
+  Widget _selector(int index) {
     final colors = widget.colors;
     final level = _levels[index];
     final name = level.name.toLowerCase();
@@ -204,24 +205,42 @@ class _VillagePickerState extends State<VillagePicker> {
       );
     }
 
-    return _box(
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<LocationOption>(
-          value: level.selected,
-          isExpanded: true,
-          hint: Text('Select $name', style: hintStyle),
-          icon: Icon(Icons.keyboard_arrow_down_rounded,
-              size: 18, color: colors.hint),
-          dropdownColor: colors.fill,
-          borderRadius: BorderRadius.circular(12),
-          style: TextStyle(fontSize: 15, color: colors.text),
-          items: [
-            for (final option in level.options)
-              DropdownMenuItem(value: option, child: Text(option.name)),
-          ],
-          onChanged: (option) => _select(index, option),
+    final selected = level.selected;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        onTap: () => _choose(index),
+        child: _box(
+          child: Row(children: [
+            Expanded(
+              child: Text(
+                selected?.name ?? 'Select $name',
+                overflow: TextOverflow.ellipsis,
+                style: selected == null
+                    ? hintStyle
+                    : TextStyle(fontSize: 15, color: colors.text),
+              ),
+            ),
+            Icon(Icons.keyboard_arrow_down_rounded,
+                size: 18, color: colors.hint),
+          ]),
         ),
       ),
     );
+  }
+
+  Future<void> _choose(int index) async {
+    FocusScope.of(context).unfocus();
+    final level = _levels[index];
+    final option = await CommonBottomSheetSelector.show<LocationOption>(
+      context: context,
+      title: 'Select ${level.name.toLowerCase()}',
+      items: level.options,
+      displayText: (option) => option.name,
+      backgroundColor: widget.colors.fill,
+      textColor: widget.colors.text,
+      selected: level.selected,
+    );
+    if (option != null && mounted) _select(index, option);
   }
 }
