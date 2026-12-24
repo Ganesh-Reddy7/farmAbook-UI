@@ -34,13 +34,19 @@ enum AppThemeChoice {
 enum StartTab {
   dashboard,
   loans,
-  tractor;
+  tractor,
+  market;
 
   String label(AppTexts texts) => switch (this) {
         dashboard => texts.tabDashboard,
         loans => texts.tabLoans,
         tractor => texts.tabTractor,
+        market => texts.tabMarket,
       };
+
+  /// The first three are about the user's own farm.
+  static List<StartTab> forUser({required bool farmer}) =>
+      farmer ? values : const [market];
 }
 
 /// Choices kept on this phone.

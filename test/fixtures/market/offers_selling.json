@@ -1,0 +1,54 @@
+{
+ "result": true,
+ "message": "Offers fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "items": [
+   {
+    "id": "c0f26f71-e49a-4fa6-8082-d17df2a02aad",
+    "listing": {
+     "id": "01e1bc88-b7f8-43b6-b3a6-8ff4baf48678",
+     "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+     "cropName": "Rice",
+     "cropDisplayName": "వరి",
+     "variety": "Sona Masuri",
+     "quantity": 100.0,
+     "minOrderQuantity": 5.0,
+     "price": 2650.0,
+     "negotiable": true,
+     "grade": "B",
+     "organic": false,
+     "availableFrom": "2026-12-28",
+     "districtName": "Adilabad",
+     "stateName": "Telangana",
+     "status": "ACTIVE",
+     "inspectionStatus": "NONE",
+     "seller": {
+      "id": "cb6cc058-3ab0-42be-a271-e8620f35d075",
+      "name": "Lakshmi Devi",
+      "verified": false,
+      "rating": null,
+      "ratingCount": 0
+     },
+     "photoId": null
+    },
+    "buyer": {
+     "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+     "name": "Sri Balaji Rice Mill",
+     "verified": true,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "quantity": 20.0,
+    "price": 2400.0,
+    "counterPrice": null,
+    "message": "Ready to collect tomorrow",
+    "status": "PENDING",
+    "expiresAt": "2026-12-27T05:09:18.987904",
+    "createdAt": "2026-12-25T05:09:18.992546"
+   }
+  ],
+  "hasMore": false
+ },
+ "exMessage": null
+}

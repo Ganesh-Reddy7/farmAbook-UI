@@ -1,0 +1,28 @@
+{
+ "result": true,
+ "message": "Verifications fetched successfully",
+ "statusCode": 200,
+ "response": [
+  {
+   "userId": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+   "name": "Sri Balaji Rice Mill",
+   "phone": "9155556003",
+   "buyerType": "MILLER",
+   "address": "12 Market Road, Warangal",
+   "documentType": "GST",
+   "image": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==",
+   "submittedAt": "2026-12-25T05:09:18.524506"
+  },
+  {
+   "userId": "64b8a13b-43b9-4f4e-a913-515aac801765",
+   "name": "Anand Traders",
+   "phone": "9155556004",
+   "buyerType": "MILLER",
+   "address": "12 Market Road, Warangal",
+   "documentType": "GST",
+   "image": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==",
+   "submittedAt": "2026-12-25T05:09:18.563823"
+  }
+ ],
+ "exMessage": null
+}

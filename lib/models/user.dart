@@ -40,6 +40,8 @@ class User {
   /// Stored logins from before roles were sent only have the farmer id.
   bool get isFarmer => roles.contains('FARMER') || legacyFarmerId != null;
 
+  bool get isAdmin => roles.contains('ADMIN');
+
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'],

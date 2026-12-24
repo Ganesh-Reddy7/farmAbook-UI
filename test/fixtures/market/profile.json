@@ -1,0 +1,22 @@
+{
+ "result": true,
+ "message": "Market profile fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "exists": true,
+  "canSell": false,
+  "displayName": "Sri Balaji Rice Mill",
+  "buyerType": "MILLER",
+  "address": "12 Market Road, Warangal",
+  "stateId": "8828c9d6-ed76-5c09-bf64-ba9e9cd90896",
+  "stateName": "Telangana",
+  "districtId": "0aee8b76-9a29-508f-9674-ad4300ba444f",
+  "districtName": "Adilabad",
+  "upiId": "mill@bank",
+  "verificationStatus": "VERIFIED",
+  "verificationNote": null,
+  "rating": null,
+  "ratingCount": 0
+ },
+ "exMessage": null
+}

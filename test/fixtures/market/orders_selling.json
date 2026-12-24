@@ -1,0 +1,53 @@
+{
+ "result": true,
+ "message": "Orders fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "items": [
+   {
+    "id": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "orderNumber": 1023,
+    "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "quantity": 40.0,
+    "amount": 100000.0,
+    "farmers": 1,
+    "buyer": {
+     "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+     "name": "Sri Balaji Rice Mill",
+     "verified": true,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "status": "AWAITING_FARMERS",
+    "itemStatus": "PENDING",
+    "dueAt": "2026-12-27T05:09:19.262415",
+    "createdAt": "2026-12-25T05:09:19.263524"
+   },
+   {
+    "id": "f4c69bd1-479c-40b6-b4b2-f8f8cb77b51a",
+    "orderNumber": 1022,
+    "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "quantity": 40.0,
+    "amount": 100000.0,
+    "farmers": 1,
+    "buyer": {
+     "id": "64b8a13b-43b9-4f4e-a913-515aac801765",
+     "name": "Anand Traders",
+     "verified": true,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "status": "CANCELLED",
+    "itemStatus": "CANCELLED",
+    "dueAt": null,
+    "createdAt": "2026-12-25T05:09:19.172782"
+   }
+  ],
+  "hasMore": false
+ },
+ "exMessage": null
+}

@@ -1,0 +1,15 @@
+{
+ "result": true,
+ "message": "Price suggested",
+ "statusCode": 200,
+ "response": {
+  "suggested": 2441.0,
+  "low": null,
+  "high": null,
+  "basis": "MSP",
+  "samples": 0,
+  "msp": 2441.0,
+  "mspSeason": "2026-27"
+ },
+ "exMessage": null
+}

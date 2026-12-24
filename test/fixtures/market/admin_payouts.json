@@ -1,0 +1,32 @@
+{
+ "result": true,
+ "message": "Payouts fetched successfully",
+ "statusCode": 200,
+ "response": [
+  {
+   "id": "ccea51e8-4c2c-485d-9722-6a1dbcf039bc",
+   "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+   "orderNumber": 1023,
+   "payeeName": "Lakshmi Devi",
+   "upiId": null,
+   "kind": "FARMER",
+   "amount": 53000.0,
+   "status": "DUE",
+   "reference": null,
+   "createdAt": "2026-12-25T05:09:19.604904"
+  },
+  {
+   "id": "b118272a-4684-474f-88ba-9357753de3b1",
+   "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+   "orderNumber": 1023,
+   "payeeName": "Ramesh Kumar",
+   "upiId": null,
+   "kind": "FARMER",
+   "amount": 100000.0,
+   "status": "DUE",
+   "reference": null,
+   "createdAt": "2026-12-25T05:09:19.606611"
+  }
+ ],
+ "exMessage": null
+}

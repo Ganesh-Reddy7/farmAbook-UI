@@ -1,0 +1,53 @@
+{
+ "result": true,
+ "message": "Orders fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "items": [
+   {
+    "id": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "orderNumber": 1023,
+    "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "quantity": 60.0,
+    "amount": 153000.0,
+    "farmers": 2,
+    "buyer": {
+     "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+     "name": "Sri Balaji Rice Mill",
+     "verified": true,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "status": "COMPLETED",
+    "itemStatus": null,
+    "dueAt": null,
+    "createdAt": "2026-12-25T05:09:19.263524"
+   },
+   {
+    "id": "e76b48dd-853d-4ee7-bd36-71a2df8d30df",
+    "orderNumber": 1021,
+    "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "quantity": 20.0,
+    "amount": 51000.0,
+    "farmers": 1,
+    "buyer": {
+     "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+     "name": "Sri Balaji Rice Mill",
+     "verified": true,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "status": "AWAITING_PAYMENT",
+    "itemStatus": null,
+    "dueAt": "2026-12-27T05:09:19.094017",
+    "createdAt": "2026-12-25T05:09:19.095753"
+   }
+  ],
+  "hasMore": false
+ },
+ "exMessage": null
+}

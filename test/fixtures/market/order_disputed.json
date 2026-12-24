@@ -1,0 +1,81 @@
+{
+ "result": true,
+ "message": "Order fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "order": {
+   "id": "e76b48dd-853d-4ee7-bd36-71a2df8d30df",
+   "orderNumber": 1021,
+   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+   "cropName": "Rice",
+   "cropDisplayName": "వరి",
+   "quantity": 20.0,
+   "amount": 51000.0,
+   "farmers": 1,
+   "buyer": {
+    "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+    "name": "Sri Balaji Rice Mill",
+    "verified": true,
+    "rating": null,
+    "ratingCount": 0
+   },
+   "status": "DISPUTED",
+   "itemStatus": null,
+   "dueAt": null,
+   "createdAt": "2026-12-25T05:09:19.095753"
+  },
+  "side": "BUYING",
+  "stateName": "Telangana",
+  "deliveryAddress": "12 Market Road, Warangal",
+  "buyerPhone": null,
+  "items": [
+   {
+    "id": "88ebbc13-08f8-4afb-a5c9-6a1d7d7e03a9",
+    "listingId": "01e1bc88-b7f8-43b6-b3a6-8ff4baf48678",
+    "seller": {
+     "id": "cb6cc058-3ab0-42be-a271-e8620f35d075",
+     "name": "Lakshmi Devi",
+     "verified": false,
+     "rating": 5.0,
+     "ratingCount": 1
+    },
+    "sellerPhone": "9155556002",
+    "variety": "Sona Masuri",
+    "grade": "B",
+    "villageName": "Mallapur",
+    "districtName": "Adilabad",
+    "quantity": 20.0,
+    "price": 2550.0,
+    "amount": 51000.0,
+    "status": "ACCEPTED",
+    "rating": null
+   }
+  ],
+  "payTo": null,
+  "payment": {
+   "id": "957cf6a0-fea6-45b4-b39a-4c0f813a8c80",
+   "orderId": "e76b48dd-853d-4ee7-bd36-71a2df8d30df",
+   "orderNumber": 1021,
+   "buyerName": "Sri Balaji Rice Mill",
+   "amount": 51000.0,
+   "reference": "UTR1555562",
+   "status": "HELD",
+   "note": null,
+   "submittedAt": "2026-12-25T05:09:19.766415"
+  },
+  "shipment": null,
+  "dispute": {
+   "orderId": "e76b48dd-853d-4ee7-bd36-71a2df8d30df",
+   "openedBy": "Sri Balaji Rice Mill",
+   "reason": "NOT_DELIVERED",
+   "description": "The farmer does not answer",
+   "image": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==",
+   "status": "OPEN",
+   "resolution": null,
+   "refundAmount": null,
+   "createdAt": "2026-12-25T05:09:19.803055"
+  },
+  "payouts": []
+ },
+ "exMessage": null
+}
