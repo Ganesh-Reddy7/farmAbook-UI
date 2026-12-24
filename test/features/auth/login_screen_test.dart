@@ -30,7 +30,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await http.runWithClient(() async {
-      await tester.pumpWidget(MaterialApp(home: LoginScreen(toggleTheme: () {})));
+      await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
       await tester.enterText(
           find.widgetWithText(TextFormField, 'Mobile number'), phone);
       await tester.enterText(
@@ -96,7 +96,7 @@ void main() {
 
   testWidgets('forgot password does not claim that a link was sent',
       (tester) async {
-    await tester.pumpWidget(MaterialApp(home: LoginScreen(toggleTheme: () {})));
+    await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
     await tester.ensureVisible(find.text('Forgot password?'));
     await tester.tap(find.text('Forgot password?'));
     await tester.pumpAndSettle();

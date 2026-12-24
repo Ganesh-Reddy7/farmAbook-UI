@@ -24,7 +24,7 @@ void main() {
 
     await api.run(() async {
       await api.open(
-          tester, CompleteProfileScreen(user: user, toggleTheme: () {}),
+          tester, CompleteProfileScreen(user: user),
           size: const Size(600, 2000));
       expect(find.text('Select sub-district first'), findsOneWidget);
       api.failures.clear();

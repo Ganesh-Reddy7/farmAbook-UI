@@ -11,9 +11,7 @@ import '../widgets/auth_widgets.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.toggleTheme});
-
-  final VoidCallback toggleTheme;
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -65,8 +63,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       TextInput.finishAutofillContext();
       final next = _needsProfileCompletion(user)
-          ? CompleteProfileScreen(user: user, toggleTheme: widget.toggleTheme)
-          : MainDashboardScreen(onToggleTheme: widget.toggleTheme);
+          ? CompleteProfileScreen(user: user)
+          : const MainDashboardScreen();
       Navigator.pushReplacement(
         context,
         PageRouteBuilder(

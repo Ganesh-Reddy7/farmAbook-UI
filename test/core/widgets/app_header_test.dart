@@ -12,7 +12,6 @@ void main() {
       home: Scaffold(
         body: AppHeader(
           userName: name,
-          onToggleTheme: () => taps.add('theme'),
           onOpenProfile: () => taps.add('profile'),
           actions: const [Text('extra')],
         ),
@@ -26,16 +25,15 @@ void main() {
         ['RK', 'R', 'AC', 'వ']);
   });
 
-  testWidgets('shows the user and opens the theme and profile',
+  testWidgets('shows the user and opens the profile',
       (tester) async {
     final taps = await open(
         tester, 'Venkata Satyanarayana Subrahmanyam Ramesh Kumar');
     expect(tester.takeException(), isNull);
     expect(find.text('VK'), findsOneWidget);
     expect(find.text('extra'), findsOneWidget);
-    await tester.tap(find.byTooltip('Use light theme'));
     await tester.tap(find.byTooltip('Profile'));
-    expect(taps, ['theme', 'profile']);
+    expect(taps, ['profile']);
   });
 
   testWidgets('works before the user is loaded', (tester) async {

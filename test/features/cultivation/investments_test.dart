@@ -113,7 +113,7 @@ void main() {
       ..addInvestment('i2', 'c2', 1000, today)
       ..addInvestment('old', 'c1', 999, '${year - 1}-05-01');
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await api.open(tester, const MainDashboardScreen());
       await tap(tester, find.widgetWithText(Tab, 'Investments'));
       expect(find.text('₹4,000'), findsNWidgets(2)); // card and total
       expect(find.text('₹3,000 · 75%'), findsOneWidget);

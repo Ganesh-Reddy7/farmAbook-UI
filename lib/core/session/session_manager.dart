@@ -100,6 +100,19 @@ class SessionManager {
     await prefs.setString(_userDataKey, jsonEncode(user));
   }
 
+  /// Copies name, email and verification into the stored user. The rest stays,
+  /// because some fields are sent at login only.
+  static Future<void> updateUser(Map<String, dynamic> changes) async {
+    final prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getString(_userDataKey);
+    if (stored == null) return;
+    await saveUser({
+      ...jsonDecode(stored) as Map<String, dynamic>,
+      for (final key in ['username', 'email', 'isEmailVerified'])
+        if (changes[key] != null) key: changes[key],
+    });
+  }
+
   /// The signed-in user, or null when nobody is signed in.
   static Future<User?> getUser() async {
     final prefs = await SharedPreferences.getInstance();

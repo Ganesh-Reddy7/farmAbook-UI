@@ -11,12 +11,10 @@ import '../main_dashboard_screen.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   final User user;
-  final VoidCallback toggleTheme;
 
   const CompleteProfileScreen({
     super.key,
     required this.user,
-    required this.toggleTheme,
   });
 
   @override
@@ -119,7 +117,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         context,
         PageRouteBuilder(
           pageBuilder: (_, a, __) =>
-              MainDashboardScreen(onToggleTheme: widget.toggleTheme),
+              const MainDashboardScreen(),
           transitionsBuilder: (_, a, __, child) =>
               FadeTransition(opacity: a, child: child),
           transitionDuration: const Duration(milliseconds: 400),

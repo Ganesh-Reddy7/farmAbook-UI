@@ -91,7 +91,7 @@ void main() {
       ..addInvestment('i3', 'c1', 300, '${year - 1}-05-01')
       ..addReturn('r1', 'c1', 1800, today, quantity: 20);
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await api.open(tester, const MainDashboardScreen());
       expect(find.text('₹300'), findsOneWidget); // profit
       expect(find.text('20.0%'), findsOneWidget);
       expect(find.text('₹400 still to pay'), findsOneWidget);
@@ -140,7 +140,7 @@ void main() {
       (tester) async {
     api.addInvestment('i1', 'c1', 2000, today);
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await api.open(tester, const MainDashboardScreen());
       expect(find.text('-100.0%'), findsOneWidget);
       expect(find.text('₹0'), findsOneWidget);
 
@@ -165,7 +165,7 @@ void main() {
       ..addInvestment('old', 'c1', 999, '${year - 1}-05-01')
       ..addReturn('r-old', 'c1', 1500, '${year - 1}-11-01');
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await api.open(tester, const MainDashboardScreen());
       await tap(tester, find.byIcon(Icons.arrow_drop_down));
       await tap(tester, find.text(financialYearLabel(year - 1)).last);
       await tap(tester, find.widgetWithText(Tab, 'Investments'));
@@ -185,7 +185,7 @@ void main() {
       ..addReturn('r2', 'c2', 99999999, today, description: 'Sold at market');
     const size = Size(320, 568);
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}),
+      await api.open(tester, const MainDashboardScreen(),
           size: size);
       expect(tester.takeException(), isNull);
       await tester.drag(find.byType(ListView), const Offset(0, -500));

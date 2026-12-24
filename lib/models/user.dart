@@ -37,6 +37,9 @@ class User {
   String? get primaryRole =>
       roles.isNotEmpty ? roles.first : (userRoles.isNotEmpty ? userRoles.first.roleName : null);
 
+  /// Stored logins from before roles were sent only have the farmer id.
+  bool get isFarmer => roles.contains('FARMER') || legacyFarmerId != null;
+
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'],

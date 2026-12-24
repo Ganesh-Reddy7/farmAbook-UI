@@ -3,23 +3,21 @@ import 'package:flutter/material.dart';
 import 'app_logo.dart';
 import 'form_widgets.dart';
 
-/// Top bar shared by the main tabs: logo, app and user name, theme switch and
-/// profile.
+/// Top bar shared by the main tabs: logo, app and user name, and profile.
+/// The theme is chosen in the profile.
 class AppHeader extends StatelessWidget {
   const AppHeader({
     super.key,
     required this.userName,
-    required this.onToggleTheme,
     required this.onOpenProfile,
     this.actions = const [],
   });
 
   /// Null until the stored login is loaded.
   final String? userName;
-  final VoidCallback onToggleTheme;
   final VoidCallback onOpenProfile;
 
-  /// Extra buttons of the open tab, shown before the theme switch.
+  /// Extra buttons of the open tab, shown before the profile.
   final List<Widget> actions;
 
   /// "Ramesh Kumar" -> "RK"
@@ -69,14 +67,6 @@ class AppHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         ...actions,
-        IconButton(
-          tooltip: looksDark ? 'Use light theme' : 'Use dark theme',
-          icon: Icon(
-              looksDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-              size: 22,
-              color: colors.secondaryText),
-          onPressed: onToggleTheme,
-        ),
         IconButton(
           tooltip: 'Profile',
           padding: EdgeInsets.zero,

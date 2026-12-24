@@ -1,62 +1,43 @@
-import 'package:farmabook/screens/userProfile/profile_screen.dart';
+import 'package:farmabook/core/session/current_user.dart';
+import 'package:farmabook/core/settings/app_settings.dart';
+import 'package:farmabook/features/profile/screens/profile_screen.dart';
 import 'package:farmabook/core/widgets/app_header.dart';
 import 'package:flutter/material.dart';
-import '../models/user.dart';
-import 'package:farmabook/core/session/session_manager.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../utils/slide_route.dart';
 import 'dashboard_screen.dart';
 import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 
-class MainDashboardScreen extends StatefulWidget {
-  final VoidCallback onToggleTheme;
-  const MainDashboardScreen({required this.onToggleTheme, Key? key})
-    : super(key: key);
+class MainDashboardScreen extends ConsumerStatefulWidget {
+  const MainDashboardScreen({super.key});
 
   @override
-  State<MainDashboardScreen> createState() => _MainDashboardScreenState();
+  ConsumerState<MainDashboardScreen> createState() =>
+      _MainDashboardScreenState();
 }
 
-class _MainDashboardScreenState extends State<MainDashboardScreen> {
-  int _selectedIndex = 0;
-  User? _user;
-  List<Widget> _screens = [];
+class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
+  static const _screens = [
+    DashboardScreen(),
+    LoanManagementScreen(),
+    TractorScreen(),
+  ];
 
-  @override
-  void initState() {
-    super.initState();
-    _loadUser();
-  }
-
-  void _loadUser() async {
-    User? user = await SessionManager.getUser();
-    if (!mounted) return;
-    setState(() {
-      _user = user;
-      _screens = [
-        const DashboardScreen(),
-        const LoanManagementScreen(),
-        const TractorScreen(),
-      ];
-    });
-  }
+  late int _selectedIndex = ref.read(appSettingsProvider).startTab.index;
 
   void _onTabSelected(int index) {
     setState(() => _selectedIndex = index);
   }
 
   void _navigateToProfile() {
-    if (_user == null) return;
-
-    Navigator.of(context).push(
-      SlideFromRightRoute(
-        page: ProfileScreen(user: _user, onToggleTheme: widget.onToggleTheme),
-      ),
-    );
+    if (ref.read(currentUserProvider).valueOrNull == null) return;
+    Navigator.of(context).push(SlideFromRightRoute(page: const ProfileScreen()));
   }
 
   @override
   Widget build(BuildContext context) {
+    final user = ref.watch(currentUserProvider);
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
     final Color secondaryText = isDark
@@ -73,12 +54,11 @@ class _MainDashboardScreenState extends State<MainDashboardScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppHeader(
-              userName: _user?.username,
-              onToggleTheme: widget.onToggleTheme,
+              userName: user.valueOrNull?.username,
               onOpenProfile: _navigateToProfile,
             ),
             Expanded(
-              child: _screens.isNotEmpty
+              child: user.hasValue
                   ? _screens[_selectedIndex]
                   : const Center(child: CircularProgressIndicator()),
             ),

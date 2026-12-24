@@ -26,7 +26,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     return http.runWithClient(() async {
-      await tester.pumpWidget(MaterialApp(home: LoginScreen(toggleTheme: () {})));
+      await tester.pumpWidget(MaterialApp(home: const LoginScreen()));
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
       await body();

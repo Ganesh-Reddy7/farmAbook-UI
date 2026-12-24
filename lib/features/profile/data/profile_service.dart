@@ -1,0 +1,61 @@
+import 'package:farmabook/core/network/api_client.dart';
+import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/core/session/session_manager.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+
+import '../models/farmer_profile.dart';
+
+/// The signed-in user's own account. Errors are thrown as ApiException.
+class ProfileService {
+  ProfileService({this.api = const ApiClient()});
+
+  final ApiClient api;
+
+  Future<FarmerProfile> getFarmerProfile() async =>
+      FarmerProfile.fromJson(await api.get('/farmers/me'));
+
+  /// Also updates the stored login, which the header shows.
+  Future<void> updateAccount(
+      {required String name, required String email}) async {
+    final saved =
+        await api.patch('/users/me', body: {'username': name, 'email': email});
+    await SessionManager.updateUser(Map<String, dynamic>.from(saved));
+  }
+
+  /// Details that are null keep their saved value.
+  Future<void> updateFarmerDetails({
+    DateTime? dateOfBirth,
+    Gender? gender,
+    String? aadhaarNumber,
+    double? farmSizeInAcres,
+    String? pincode,
+    String? villageId,
+  }) async {
+    final changes = {
+      if (dateOfBirth != null) 'dateOfBirth': apiDate(dateOfBirth),
+      if (gender != null) 'gender': gender.code,
+      if (aadhaarNumber != null) 'aadhaarNumber': aadhaarNumber,
+      if (farmSizeInAcres != null) 'farmSizeInAcres': farmSizeInAcres,
+      if (pincode != null) 'pincode': pincode,
+      if (villageId != null) 'villageId': villageId,
+    };
+    if (changes.isNotEmpty) await api.patch('/farmers/me', body: changes);
+  }
+
+  Future<void> changePassword(String current, String next) async {
+    try {
+      await api.post('/users/me/password',
+          body: {'currentPassword': current, 'newPassword': next});
+    } on ApiException catch (e) {
+      throw switch (e.message) {
+        'INVALID_CREDENTIALS' =>
+          ApiException('Your current password is wrong',
+              statusCode: e.statusCode),
+        'ACCOUNT_LOCKED' => ApiException(
+            'Too many wrong attempts. Please try again later.',
+            statusCode: e.statusCode),
+        _ => e,
+      };
+    }
+  }
+}

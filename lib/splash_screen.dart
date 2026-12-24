@@ -6,12 +6,7 @@ import 'package:farmabook/core/session/session_manager.dart';
 
 
 class SplashScreen extends StatefulWidget {
-  final VoidCallback toggleTheme;
-
-  const SplashScreen({
-    Key? key,
-    required this.toggleTheme,
-  }) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -78,8 +73,8 @@ class _SplashScreenState extends State<SplashScreen>
   void _runSplashFlow() async {
     bool isValid = await checkTokenValidity();
     _nextScreen = isValid
-        ? MainDashboardScreen(onToggleTheme: widget.toggleTheme)
-        : LoginScreen(toggleTheme: widget.toggleTheme);
+        ? const MainDashboardScreen()
+        : const LoginScreen();
 
     Timer(const Duration(milliseconds: 3000), () {
       if (!mounted) return;

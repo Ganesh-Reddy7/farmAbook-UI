@@ -145,7 +145,7 @@ void main() {
       ..addCycle('c1', 'p1', 'Rice', 'KHARIF', 1.41, year, localName: 'వరి')
       ..addCycle('c2', 'gone', 'Mango', 'YEARLY', 1.64, year);
     await api.run(() async {
-      await api.open(tester, MainDashboardScreen(onToggleTheme: () {}));
+      await api.open(tester, const MainDashboardScreen());
       await tester.tap(find.widgetWithText(Tab, 'Crops'));
       await tester.pumpAndSettle();
       expect(find.text('2 crops · 3.05 acres'), findsOneWidget);

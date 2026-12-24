@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:farmabook/core/settings/app_settings.dart';
 import 'splash_screen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive/hive.dart';
@@ -11,32 +13,21 @@ Future<void> main() async {
   await Hive.openBox("farmAbook_cache");
   await dotenv.load(fileName: ".env");
 
+  final preferences = await SharedPreferences.getInstance();
+
   runApp(
-    const ProviderScope(
-      child: FarmAbookApp(),
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      child: const FarmAbookApp(),
     ),
   );
 }
 
-class FarmAbookApp extends StatefulWidget {
+class FarmAbookApp extends ConsumerWidget {
   const FarmAbookApp({super.key});
 
   @override
-  _FarmAbookAppState createState() => _FarmAbookAppState();
-}
-
-class _FarmAbookAppState extends State<FarmAbookApp> {
-  ThemeMode _themeMode = ThemeMode.light;
-
-  void _toggleTheme() {
-    setState(() {
-      _themeMode =
-      _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'FarmAbook',
@@ -84,14 +75,15 @@ class _FarmAbookAppState extends State<FarmAbookApp> {
         ),
       ),
 
-      themeMode: _themeMode,
+      themeMode: ref
+          .watch(appSettingsProvider)
+          .theme
+          .mode(MediaQuery.platformBrightnessOf(context)),
 
       // -------------------------------
       // 🚀 SPLASH SCREEN
       // -------------------------------
-      home: SplashScreen(
-        toggleTheme: _toggleTheme,
-      ),
+      home: const SplashScreen(),
     );
   }
 }
