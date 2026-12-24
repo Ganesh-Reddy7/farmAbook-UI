@@ -1,3 +1,4 @@
+import 'package:farmabook/core/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
 import 'auth_widgets.dart';
@@ -26,7 +27,7 @@ class AuthHeader extends StatelessWidget {
                 alignment: Alignment.topLeft,
                 child: Row(
                   children: [
-                    _Logo(),
+                    AppLogo(size: 56),
                     SizedBox(width: 14),
                     Text('FarmAbook',
                         style: TextStyle(
@@ -39,28 +40,6 @@ class AuthHeader extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Logo extends StatelessWidget {
-  const _Logo();
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      // The image has a wide empty margin, so zoom in on the drawing
-      child: Transform.scale(
-        scale: 1.25,
-        child: Image.asset(
-          'assets/icon/Upgraded_Icon.png',
-          width: 56,
-          height: 56,
-          cacheWidth: 256,
-          excludeFromSemantics: true,
         ),
       ),
     );
