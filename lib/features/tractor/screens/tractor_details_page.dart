@@ -1,64 +1,16 @@
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/features/tractor/widgets/monthly_tractor_charts.dart';
 import 'package:flutter/material.dart';
 
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
-import 'package:farmabook/widgets/NegativeBarChart.dart';
-import 'package:farmabook/widgets/barChart.dart';
-import 'package:farmabook/widgets/sectionTitle.dart';
 
-class TractorDetailPage extends StatefulWidget {
+class TractorDetailPage extends StatelessWidget {
   final Map<String, dynamic> tractor;
+
   const TractorDetailPage({super.key, required this.tractor});
 
   @override
-  State<TractorDetailPage> createState() => _TractorDetailPageState();
-}
-
-class _TractorDetailPageState extends State<TractorDetailPage> {
-  final TractorService _tractorService = TractorService();
-  late final Map<String, dynamic> tractor = widget.tractor;
-  List<String> monthlyChartLabels = [];
-  List<double> monthlyReturns = [];
-  List<double> monthlyExpenses = [];
-  List<double> monthlyAcresWorked = [];
-  List<double> monthlyFuelConsumed= [];
-  List<double> monthlyProfit = [];
-  @override
-  void initState() {
-    super.initState();
-    _loadMonthlyChartData();
-  }
-  Future<void> _loadMonthlyChartData() async {
-    try {
-      int year = DateTime.now().year;
-      final data = await _tractorService.getMonthlyTractorStats(
-        year: year,
-        tractorId: tractor['id'],
-      );
-      if (data.isNotEmpty) {
-        setState(() {
-          monthlyChartLabels = data.map((m) => m["month"].toString()).toList();
-          monthlyReturns =
-              data.map<double>((m) => (m["returnsAmount"] as num).toDouble()).toList();
-          monthlyExpenses =
-              data.map<double>((m) => (m["expenseAmount"] as num).toDouble()).toList();
-          monthlyAcresWorked =
-              data.map<double>((m) => (m["acresWorked"] as num).toDouble()).toList();
-          monthlyFuelConsumed =
-              data.map<double>((m) => (m["fuelLitres"] as num).toDouble()).toList();
-          monthlyProfit =
-              data.map<double>((m) => (m["totalProfit"] as num).toDouble()).toList();
-        });
-      }
-    } catch (e) {
-      debugPrint("Error loading monthly chart: $e");
-    }
-  }
-
-
-  @override
   Widget build(BuildContext context) {
-    final Map<String, dynamic> tractor = widget.tractor;
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -177,7 +129,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
               children: [
                 _metricCard(
                     "Total Expenses",
-                    "₹${expenses.toStringAsFixed(2)}",
+                    formatMoney(expenses),
                     Icons.money_off,
                     Colors.red,
                     isDark,
@@ -185,7 +137,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
                     colors.border),
                 _metricCard(
                     "Total Returns",
-                    "₹${returns.toStringAsFixed(2)}",
+                    formatMoney(returns),
                     Icons.attach_money,
                     Colors.green,
                     isDark,
@@ -193,7 +145,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
                     colors.border),
                 _metricCard(
                     "Fuel Used",
-                    "${fuel.toStringAsFixed(1)} L",
+                    "${formatNumber(fuel)} L",
                     Icons.local_gas_station,
                     Colors.orange,
                     isDark,
@@ -201,7 +153,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
                     colors.border),
                 _metricCard(
                     "Area Worked",
-                    "${area.toStringAsFixed(2)} acres",
+                    "${formatNumber(area)} acres",
                     Icons.terrain,
                     Colors.blue,
                     isDark,
@@ -209,7 +161,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
                     colors.border),
                 _metricCard(
                     "Net Profit",
-                    "₹${profit.toStringAsFixed(2)}",
+                    formatMoney(profit),
                     Icons.trending_up,
                     profit >= 0 ? Colors.green : Colors.red,
                     isDark,
@@ -218,47 +170,7 @@ class _TractorDetailPageState extends State<TractorDetailPage> {
               ],
             ),
             const SizedBox(height: 28),
-            const SizedBox(height: 8),
-            SectionTitle(title: "Monthly Returns and Expenses (₹)", isDark: isDark),
-            const SizedBox(height: 16),
-            CommonBarChart(
-              isDark: isDark,
-              chartBg: colors.card,
-              labels: monthlyChartLabels,
-              values: monthlyReturns,
-              values2: monthlyExpenses,
-              legend1: "Returns",
-              legend2: "Expenses",
-              barColor2: Colors.blue,
-              barColor: Colors.green,
-              barWidth: 8,
-            ),
-            const SizedBox(height: 16),
-            SectionTitle(title: "Monthly Fuel and Acres", isDark: isDark),
-            const SizedBox(height: 16),
-            CommonBarChart(
-              isDark: isDark,
-              chartBg: colors.card,
-              labels: monthlyChartLabels,
-              values: monthlyFuelConsumed,
-              values2: monthlyAcresWorked,
-              legend1: "Fuel",
-              legend2: "Acres Worked",
-              barColor: Colors.limeAccent,
-              barColor2: Colors.brown,
-              barWidth: 8,
-            ),
-            const SizedBox(height: 16),
-            SectionTitle(title: "Monthly Profit (₹)", isDark: isDark),
-            const SizedBox(height: 16),
-            SizedBox(
-              height: 300,
-              child: SingleMetricChart(
-                years: monthlyChartLabels,
-                values: monthlyProfit,
-                isDark: isDark,
-              ),
-            ),
+            MonthlyTractorCharts(tractorId: tractor['tractorId']),
             const SizedBox(height: 24),
           ],
         ),

@@ -30,21 +30,27 @@ class InfoCard extends StatelessWidget {
           child: Icon(icon, color: iconColor, size: 28),
         ),
         const SizedBox(height: 8),
-        Text(
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
           label,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
             color: textColor,
           ),
+          ),
         ),
         const SizedBox(height: 4),
-        Text(
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
           value,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: textColor,
+          ),
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:convert';
 
 import 'package:farmabook/core/network/api_exception.dart';
@@ -66,7 +67,8 @@ void main() {
         () => s.getReturns(filter: 'yearly', year: 2026));
     const expenses = 'GET /api/tractor-expenses/farmer/year-month-wise/42';
     expect(requests.map(urlOf), [
-      '$expenses?year=2026&month=3',
+      // March of the year 2026-27
+      '$expenses?year=2027&month=3',
       '$expenses?year=2026',
       expenses,
       'GET /api/tractor-activities/farmer/year-month-wise/42/activities?year=2026',
@@ -81,14 +83,14 @@ void main() {
     expect(rows.single['fuelLitres'], 0.0);
   });
 
-  test('failures throw, except lists which come back empty', () async {
+  test('failures throw instead of looking like no data', () async {
     final s = TractorService();
     await withReply(403, {'message': 'ACCESS_DENIED'}, () async {
       await expectLater(s.addTractor({}), throwsA(isA<ApiException>()));
       await expectLater(s.getExpenseSummary(), throwsA(isA<ApiException>()));
-      expect(await s.fetchTractors(), isEmpty);
-      expect(await s.getTractorList(), isEmpty);
-      expect(await s.getClients(), isEmpty);
+      await expectLater(s.fetchTractors(), throwsA(isA<ApiException>()));
+      await expectLater(s.getTractorList(), throwsA(isA<ApiException>()));
+      await expectLater(s.getClients(), throwsA(isA<ApiException>()));
     });
   });
 
@@ -97,7 +99,8 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await withReply(status, {'message': 'Not allowed'}, () async {
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(ProviderScope(
+          child: MaterialApp(
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
@@ -107,15 +110,11 @@ void main() {
             ),
           ),
         ),
-      ));
+      )));
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField).first, 'Ramesh');
-      await tester.tap(find.byType(TextFormField).at(1)); // date picker
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField).at(2), '9000000000');
+      await tester.enterText(find.byType(TextFormField).at(1), '9000000000');
       await tester.tap(find.byWidgetPredicate((w) => w is ElevatedButton));
       await tester.pumpAndSettle();
     });
@@ -131,7 +130,7 @@ void main() {
   testWidgets('a rejected client keeps the page open with the reason',
       (tester) async {
     await saveClient(tester, 403);
-    expect(find.text('⚠ Error: Not allowed'), findsOneWidget);
+    expect(find.text('Not allowed'), findsOneWidget);
     expect(find.byType(AddClientPage), findsOneWidget);
   });
 }

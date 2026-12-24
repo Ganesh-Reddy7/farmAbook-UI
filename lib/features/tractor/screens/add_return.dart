@@ -1,10 +1,15 @@
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:farmabook/features/tractor/models/tractor.dart';
 import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
 
-class AddReturnPage extends StatefulWidget {
+class AddReturnPage extends ConsumerStatefulWidget {
   final int? clientId;
   final String? clientName;
 
@@ -12,12 +17,12 @@ class AddReturnPage extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<AddReturnPage> createState() => _AddReturnPageState();
+  ConsumerState<AddReturnPage> createState() => _AddReturnPageState();
 }
 
-class _AddReturnPageState extends State<AddReturnPage> {
+class _AddReturnPageState extends ConsumerState<AddReturnPage> {
   final _formKey = GlobalKey<FormState>();
-  final tractorService = TractorService();
+  TractorService get tractorService => ref.read(tractorServiceProvider);
 
   List<Tractor> tractorList = [];
   Tractor? _selectedTractor;
@@ -55,6 +60,7 @@ class _AddReturnPageState extends State<AddReturnPage> {
   Future<void> _loadTractors() async {
     try {
       final tractors = await tractorService.getTractorList();
+      if (!mounted) return;
       setState(() {
         tractorList = tractors;
         if (tractorList.isNotEmpty && _selectedTractor == null) {
@@ -62,7 +68,7 @@ class _AddReturnPageState extends State<AddReturnPage> {
         }
       });
     } catch (e) {
-      debugPrint("Error loading tractors: $e");
+      if (mounted) showMessage(context, apiErrorText(e));
     }
   }
 
@@ -106,6 +112,10 @@ class _AddReturnPageState extends State<AddReturnPage> {
 
     if (!_formKey.currentState!.validate()) return;
 
+    if (_selectedTractor == null) {
+      showMessage(context, 'Please add an active tractor first');
+      return;
+    }
     if (_startTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select start time')),
@@ -141,7 +151,7 @@ class _AddReturnPageState extends State<AddReturnPage> {
       "notes": _descriptionController.text.trim().isNotEmpty
           ? _descriptionController.text.trim()
           : null,
-      "clientId": widget.clientId ?? null,
+      "clientId": widget.clientId,
       // farmerId will be appended by service (if your service does so)
     };
 
@@ -149,6 +159,10 @@ class _AddReturnPageState extends State<AddReturnPage> {
 
     try {
       await tractorService.addReturn(payload);
+
+      if (!mounted) return;
+
+      refreshTractor(ref);
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -160,10 +174,11 @@ class _AddReturnPageState extends State<AddReturnPage> {
 
       Navigator.pop(context, payload);
     } catch (e) {
+        if (!mounted) return;
       debugPrint("Error adding return: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Error: $e"),
+          content: Text(apiErrorText(e)),
           backgroundColor: Colors.orange,
         ),
       );
@@ -264,7 +279,7 @@ class _AddReturnPageState extends State<AddReturnPage> {
                           child: _dropdownLikeField(
                             value: _startTime == null
                                 ? "Select start time"
-                                : _formatTimeOfDay(_startTime!),
+                                : _startTime!.format(context),
                             colors: colors,
                           ),
                         ),
@@ -282,7 +297,7 @@ class _AddReturnPageState extends State<AddReturnPage> {
                           child: _dropdownLikeField(
                             value: _endTime == null
                                 ? "Select end time"
-                                : _formatTimeOfDay(_endTime!),
+                                : _endTime!.format(context),
                             colors: colors,
                           ),
                         ),
@@ -300,8 +315,8 @@ class _AddReturnPageState extends State<AddReturnPage> {
                 controller: _areaTripsController,
                 hint: "Enter acres or number of trips",
                 validator: (v) =>
-                v == null || v.isEmpty ? "Enter value" : null,
-                keyboardType: TextInputType.number,
+                parseAmount(v) == null ? "Enter a valid number" : null,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 colors: colors,
               ),
 
@@ -312,8 +327,8 @@ class _AddReturnPageState extends State<AddReturnPage> {
               _buildTextField(
                 controller: _earnedController,
                 hint: "Enter earned amount",
-                validator: (v) => v == null || v.isEmpty ? "Enter amount" : null,
-                keyboardType: TextInputType.number,
+                validator: (v) => parseAmount(v) == null ? "Enter a valid amount" : null,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 colors: colors,
               ),
 

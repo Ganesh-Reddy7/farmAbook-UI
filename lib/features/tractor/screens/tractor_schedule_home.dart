@@ -1,874 +1,708 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
-import 'package:farmabook/theme/app_colors.dart';
 
-// ====================== MAIN SCREEN ======================
-class TractorDashboard extends StatefulWidget {
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
+import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/features/tractor/models/expense.dart';
+import 'package:farmabook/features/tractor/models/tractor_job.dart';
+import 'package:farmabook/features/tractor/models/tractor_period.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:farmabook/features/tractor/screens/add_job.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
+import 'package:farmabook/utils/slide_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+const TractorPeriod _allTime = (filter: 'all', year: null, month: null);
+
+/// Asks first, then moves [job] to [status].
+Future<void> _changeJob(BuildContext context, WidgetRef ref, TractorJob job,
+    JobStatus status, String action) async {
+  final sure = await confirm(
+    context,
+    title: '$action?',
+    message: '${job.type} for ${job.client}',
+    confirmLabel: action,
+  );
+  if (!sure || !context.mounted) return;
+  try {
+    await ref.read(tractorServiceProvider).setJobStatus(job.id, status);
+    if (!context.mounted) return;
+    refreshTractor(ref);
+    showMessage(context, 'Job is now ${status.label.toLowerCase()}');
+  } catch (e) {
+    if (context.mounted) showMessage(context, apiErrorText(e));
+  }
+}
+
+/// Jobs to do now and next, with today's and this week's figures.
+class TractorDashboard extends ConsumerWidget {
   const TractorDashboard({super.key});
 
   @override
-  State<TractorDashboard> createState() => _TractorDashboardState();
-}
-
-class _TractorDashboardState extends State<TractorDashboard>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
-  Map<String, dynamic>? activeTask;
-  List<Map<String, dynamic>> upcomingTasks = [];
-  Timer? _timer;
-  Duration elapsed = Duration.zero;
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadDashboard();
-  }
-
-  Future<void> _loadDashboard() async {
-    if (!mounted) return;
-    setState(() => isLoading = true);
-
-    // Simulate API call
-    await Future.delayed(const Duration(milliseconds: 600));
-
-    if (!mounted) return;
-
-    setState(() {
-      activeTask = {
-        "title": "Ploughing",
-        "farmer": "Ramesh",
-        "startTime": DateTime.now().subtract(const Duration(minutes: 20)),
-        "status": "IN_PROGRESS",
-      };
-
-      upcomingTasks = [
-        {"title": "Seeding", "farmer": "Suresh", "time": "4:00 PM"},
-        {"title": "Harvesting", "farmer": "Mahesh", "time": "6:00 PM"},
-      ];
-
-      _startTimer();
-      isLoading = false;
-    });
-  }
-
-  void _startTimer() {
-    final start = activeTask?["startTime"] as DateTime?;
-    if (start == null) return;
-
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(() => elapsed = DateTime.now().difference(start));
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    super.build(context);
-    final theme = Theme.of(context);
-    final colors = AppColors.fromTheme(theme.brightness == Brightness.light);
-    final textTheme = theme.textTheme;
-
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = appColorsOf(context);
+    final jobs = ref.watch(tractorJobsProvider);
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: colors.card,
-        title: Text(
-          "Tractor Dashboard",
-          style: textTheme.titleLarge?.copyWith(color: colors.text),
-        ),
+        iconTheme: IconThemeData(color: colors.text),
+        title:
+            Text('Tractor Dashboard', style: TextStyle(color: colors.text)),
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: 'Refresh',
             icon: const Icon(Icons.refresh),
-            onPressed: _loadDashboard,
-            color: colors.text,
+            onPressed: () => refreshTractor(ref),
           ),
         ],
       ),
-      body: isLoading
-          ? Center(
-        child: CircularProgressIndicator(
-          color: colors.primaryText,
-        ),
-      )
-          : RefreshIndicator(
-        color: colors.primaryText,
-        onRefresh: _loadDashboard,
+      body: TractorRefresh(
+        waitFor: [
+          tractorJobsProvider.future,
+          tractorReturnsProvider(_allTime).future,
+          tractorExpensesProvider(_allTime).future,
+          tractorListProvider.future,
+        ],
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Active Task
-              _SectionTitle(title: "Active Task", textTheme: textTheme),
-              const SizedBox(height: 12),
-              activeTask != null
-                  ? ActiveTaskCard(
-                elapsed: elapsed,
-                task: activeTask!,
-                onPause: () => _showActionDialog("Pause Task"),
-                onEnd: () => _showActionDialog("End Task"),
-                onCancel: () => _showActionDialog("Cancel Task"),
-                colors: colors,
-                textTheme: textTheme,
-              )
-                  : _EmptyState(
-                icon: Icons.hourglass_empty,
-                message: "No active task",
-                colors: colors,
-                textTheme: textTheme,
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const _Title('Active Task'),
+            TractorAsync(value: jobs, builder: (jobs) => _active(ref, jobs)),
+            const _Title('Today Summary'),
+            _WorkFigures(builder: (work) => _SummaryRow(work: work)),
+            const _Title('Upcoming Tasks'),
+            TractorAsync(value: jobs, builder: _upcoming),
+            const _Title('Quick Actions'),
+            _QuickActions(next: _pending(jobs.valueOrNull ?? []).firstOrNull),
+            const _Title('Tractor Status'),
+            TractorAsync(
+              value: ref.watch(tractorListProvider),
+              builder: (tractors) => Column(children: [
+                if (tractors.isEmpty)
+                  const _InfoCard(
+                      icon: Icons.agriculture, text: 'No tractors added yet'),
+                for (final t in tractors)
+                  _InfoCard(
+                    icon: t['status'] == 'Active'
+                        ? Icons.check_circle
+                        : Icons.pause_circle,
+                    color: t['status'] == 'Active'
+                        ? Colors.green
+                        : Colors.orange,
+                    text: '${t['model']} • ${t['status']}',
+                  ),
+              ]),
+            ),
+            const _Title('Performance'),
+            _WorkFigures(
+              builder: (work) => _InfoCard(
+                icon: Icons.currency_rupee,
+                text: '${formatMoney(work.weekEarned)} in the last 7 days'
+                    '${work.weekHours > 0 ? ' • ${formatMoney((work.weekEarned / work.weekHours).round())}/hr' : ''}',
               ),
-              const SizedBox(height: 24),
-
-              // Today Summary
-              _SectionTitle(title: "Today Summary", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _SummaryRow(colors: colors, textTheme: textTheme),
-              const SizedBox(height: 24),
-
-              // Upcoming Tasks
-              _SectionTitle(title: "Upcoming Tasks", textTheme: textTheme),
-              const SizedBox(height: 12),
-              upcomingTasks.isEmpty
-                  ? _EmptyState(
-                icon: Icons.calendar_today,
-                message: "No upcoming tasks",
-                colors: colors,
-                textTheme: textTheme,
-              )
-                  : Column(
-                children: upcomingTasks
-                    .map((task) => _TaskCard(
-                  task: task,
-                  colors: colors,
-                  textTheme: textTheme,
-                ))
-                    .toList(),
-              ),
-              const SizedBox(height: 24),
-
-              // Quick Actions
-              _SectionTitle(title: "Quick Actions", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _QuickActions(colors: colors, textTheme: textTheme),
-              const SizedBox(height: 24),
-
-              // Tractor Status
-              _SectionTitle(title: "Tractor Status", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _InfoCard(
-                icon: Icons.check_circle,
-                text: "Active • Service in 10 days",
-                color: colors.secondaryText,
-                colors: colors,
-                textTheme: textTheme,
-              ),
-              const SizedBox(height: 16),
-
-              // Performance
-              _SectionTitle(title: "Performance", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _InfoCard(
-                icon: Icons.monetization_on,
-                text: "₹25,000 this week • ₹800/hr",
-                color: colors.secondaryText,
-                colors: colors,
-                textTheme: textTheme,
-              ),
-              const SizedBox(height: 16),
-
-              // Fuel
-              _SectionTitle(title: "Fuel", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _InfoCard(
+            ),
+            const _Title('Fuel'),
+            _WorkFigures(
+              builder: (work) => _InfoCard(
                 icon: Icons.local_gas_station,
-                text: "18L today • ₹1800",
-                color: colors.primaryText,
-                colors: colors,
-                textTheme: textTheme,
+                color: Colors.orange,
+                text: '${formatNumber(work.fuelLitres)} L today'
+                    ' • ${formatMoney(work.fuelCost)}',
               ),
-              const SizedBox(height: 16),
-
-              // Alerts
-              _SectionTitle(title: "Alerts", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _InfoCard(
-                icon: Icons.notification_important,
-                text: "Upcoming job in 30 mins",
-                color: colors.primaryText,
-                colors: colors,
-                textTheme: textTheme,
-              ),
-              const SizedBox(height: 16),
-
-              // Recent Activity
-              _SectionTitle(title: "Recent Activity", textTheme: textTheme),
-              const SizedBox(height: 12),
-              _InfoCard(
-                icon: Icons.history,
-                text: "Ploughing ₹2000",
-                color: colors.text.withOpacity(0.5),
-                colors: colors,
-                textTheme: textTheme,
-              ),
-              const SizedBox(height: 8),
-              _InfoCard(
-                icon: Icons.history,
-                text: "Seeding ₹1500",
-                color: colors.text.withOpacity(0.5),
-                colors: colors,
-                textTheme: textTheme,
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
+            ),
+            const _Title('Recent Activity'),
+            _WorkFigures(
+              builder: (work) => Column(children: [
+                if (work.recent.isEmpty)
+                  const _InfoCard(icon: Icons.history, text: 'No work yet'),
+                for (final a in work.recent)
+                  _InfoCard(
+                    icon: Icons.history,
+                    text: '${a['clientName'] ?? 'Unknown client'}'
+                        ' • ${formatMoney(a['amountEarned'] ?? 0)}'
+                        ' • ${formatDate(DateTime.parse(a['activityDate']))}',
+                  ),
+              ]),
+            ),
+          ]),
         ),
       ),
     );
   }
 
-  void _showActionDialog(String action) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text("$action Task"),
-        content: Text("Are you sure you want to $action the current task?"),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("$action confirmed")),
-              );
-            },
-            child: Text(action),
-          ),
-        ],
+  static Iterable<TractorJob> _pending(List<TractorJob> jobs) =>
+      jobs.where((job) => job.status == JobStatus.pending);
+
+  Widget _active(WidgetRef ref, List<TractorJob> jobs) {
+    final running = jobs.where((job) => job.status == JobStatus.running);
+    if (running.isEmpty) {
+      return const _EmptyState(
+          icon: Icons.hourglass_empty, message: 'No active task');
+    }
+    return Column(children: [
+      for (final job in running) ActiveTaskCard(key: ValueKey(job.id), job: job),
+    ]);
+  }
+
+  Widget _upcoming(List<TractorJob> jobs) {
+    final pending = _pending(jobs);
+    if (pending.isEmpty) {
+      return const _EmptyState(
+          icon: Icons.calendar_today, message: 'No upcoming tasks');
+    }
+    return Column(
+        children: [for (final job in pending.take(5)) _TaskCard(job: job)]);
+  }
+}
+
+/// Every job with its status, newest first.
+class AllJobsPage extends ConsumerWidget {
+  const AllJobsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = appColorsOf(context);
+    return Scaffold(
+      backgroundColor: colors.background,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: colors.card,
+        iconTheme: IconThemeData(color: colors.text),
+        title: Text('Schedules', style: TextStyle(color: colors.text)),
+        centerTitle: true,
+      ),
+      body: TractorRefresh(
+        waitFor: [tractorJobsProvider.future],
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          children: [
+            TractorAsync(
+              value: ref.watch(tractorJobsProvider),
+              builder: (jobs) => jobs.isEmpty
+                  ? const _EmptyState(
+                      icon: Icons.calendar_today, message: 'No jobs yet')
+                  : Column(children: [
+                      for (final job in jobs.reversed)
+                        _TaskCard(job: job, showStatus: true),
+                    ]),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-// ====================== WIDGETS ======================
+/// Figures worked out from the returns and expenses.
+class _Work {
+  _Work(JsonRow returns, List<Expense> expenses) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final weekStart = DateTime(now.year, now.month, now.day - 6);
+    final activities = List<JsonRow>.from(returns['activities'] ?? [])
+      ..sort((a, b) =>
+          '${b['activityDate']}'.compareTo('${a['activityDate']}'));
+    recent = activities.take(3).toList();
+    for (final a in activities) {
+      final date = DateTime.parse(a['activityDate']);
+      final earned = (a['amountEarned'] as num? ?? 0).toDouble();
+      final worked = _hours(a['startTime'], a['endTime']);
+      if (!date.isBefore(weekStart) && !date.isAfter(today)) {
+        weekEarned += earned;
+        weekHours += worked;
+      }
+      if (date == today) {
+        hours += worked;
+        this.earned += earned;
+        acres += (a['acresWorked'] as num? ?? 0).toDouble();
+      }
+    }
+    for (final e in expenses) {
+      if (DateUtils.isSameDay(e.expenseDate, today) &&
+          e.type.toLowerCase() == 'fuel') {
+        fuelLitres += e.litres;
+        fuelCost += e.cost;
+      }
+    }
+  }
 
-// Section Title
-class _SectionTitle extends StatelessWidget {
-  final String title;
-  final TextTheme textTheme;
+  late final List<JsonRow> recent;
+  double hours = 0, earned = 0, acres = 0;
+  double fuelLitres = 0, fuelCost = 0;
+  double weekEarned = 0, weekHours = 0;
 
-  const _SectionTitle({
-    required this.title,
-    required this.textTheme,
-  });
+  /// Hours between two "09:30:00" times; work may run past midnight.
+  static double _hours(String? start, String? end) {
+    double? parse(String? time) {
+      final parts = time?.split(':').map(int.tryParse).toList();
+      if (parts == null || parts.length < 2 || parts.contains(null)) {
+        return null;
+      }
+      return parts[0]! + parts[1]! / 60;
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.bold,
-      ),
-    );
+    final from = parse(start), to = parse(end);
+    if (from == null || to == null) return 0;
+    return to >= from ? to - from : to - from + 24;
   }
 }
 
-// Active Task Card
-class ActiveTaskCard extends StatelessWidget {
-  final Duration elapsed;
-  final Map<String, dynamic> task;
-  final VoidCallback? onPause;
-  final VoidCallback? onEnd;
-  final VoidCallback? onCancel;
-  final AppColors colors;
-  final TextTheme textTheme;
+class _WorkFigures extends ConsumerWidget {
+  const _WorkFigures({required this.builder});
 
-  const ActiveTaskCard({
-    super.key,
-    required this.elapsed,
-    required this.task,
-    this.onPause,
-    this.onEnd,
-    this.onCancel,
-    required this.colors,
-    required this.textTheme,
-  });
+  final Widget Function(_Work) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => TractorAsync(
+        value: ref.watch(tractorReturnsProvider(_allTime)),
+        builder: (returns) => TractorAsync(
+          value: ref.watch(tractorExpensesProvider(_allTime)),
+          builder: (expenses) => builder(_Work(returns, expenses)),
+        ),
+      );
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 12),
+        child: Text(text,
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: appColorsOf(context).text)),
+      );
+}
+
+/// A running job with a clock counting since it was started.
+class ActiveTaskCard extends ConsumerStatefulWidget {
+  const ActiveTaskCard({super.key, required this.job});
+
+  final TractorJob job;
+
+  @override
+  ConsumerState<ActiveTaskCard> createState() => _ActiveTaskCardState();
+}
+
+class _ActiveTaskCardState extends ConsumerState<ActiveTaskCard> {
+  late final Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(
+        const Duration(seconds: 1), (_) => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final job = widget.job;
+    final startedAt = job.startedAt;
+    final elapsed = startedAt == null
+        ? Duration.zero
+        : DateTime.now().difference(startedAt);
+    String two(int value) => value.toString().padLeft(2, '0');
     return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            colors.primaryText,
-            colors.primaryText.withOpacity(0.8),
-          ],
+          colors: [Colors.green.shade800, Colors.green.shade600],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: colors.primaryText.withOpacity(0.2),
+            color: Colors.green.withValues(alpha: 0.2),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Column(
-        children: [
-          // Task Title
-          Text(
-            task["title"] ?? "Unknown Task",
-            style: textTheme.titleMedium?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          // Farmer Name
-          Text(
-            "Farmer: ${task["farmer"] ?? "N/A"}",
-            style: textTheme.bodySmall?.copyWith(
-              color: Colors.white.withOpacity(0.9),
-            ),
-          ),
+      child: Column(children: [
+        Text(job.type,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Text('Client: ${job.client}',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white, fontSize: 12)),
+        if (startedAt != null) ...[
           const SizedBox(height: 16),
-
-          // Timer
           SizedBox(
             height: 120,
             width: 120,
-            child: CustomPaint(
-              painter: _AnalogPainter(elapsed),
-            ),
+            child: CustomPaint(painter: _AnalogPainter(elapsed)),
           ),
           const SizedBox(height: 8),
-
-          // Elapsed Time Text
           Text(
-            "${elapsed.inHours.toString().padLeft(2, '0')}:"
-                "${(elapsed.inMinutes % 60).toString().padLeft(2, '0')}:"
-                "${(elapsed.inSeconds % 60).toString().padLeft(2, '0')}",
-            style: textTheme.titleLarge?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Action Buttons
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _ActionBtn(
-                text: "Pause",
-                color: colors.secondaryText,
-                onPressed: onPause,
-                textTheme: textTheme,
-              ),
-              _ActionBtn(
-                text: "End",
-                color: Colors.white,
-                textColor: colors.primaryText,
-                onPressed: onEnd,
-                textTheme: textTheme,
-              ),
-              _ActionBtn(
-                text: "Cancel",
-                color: colors.secondaryText,
-                onPressed: onCancel,
-                textTheme: textTheme,
-              ),
-            ],
-          ),
+              '${two(elapsed.inHours)}:${two(elapsed.inMinutes % 60)}:'
+              '${two(elapsed.inSeconds % 60)}',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold)),
         ],
+        const SizedBox(height: 16),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          _button('End', Colors.white, Colors.green.shade800,
+              () => _changeJob(context, ref, job, JobStatus.completed, 'End job')),
+          _button(
+              'Cancel',
+              Colors.green.shade900,
+              Colors.white,
+              () => _changeJob(
+                  context, ref, job, JobStatus.cancelled, 'Cancel job')),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _button(
+          String text, Color color, Color textColor, VoidCallback onPressed) =>
+      ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: textColor,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
+      );
+}
+
+class _SummaryRow extends StatelessWidget {
+  const _SummaryRow({required this.work});
+
+  final _Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final (value, label, icon) in [
+        ('${formatNumber(work.hours)} h', 'Hours', Icons.access_time),
+        (formatMoney(work.earned), 'Earnings', Icons.currency_rupee),
+        (
+          '${formatNumber(work.fuelLitres)} L',
+          'Fuel',
+          Icons.local_gas_station
+        ),
+        (formatNumber(work.acres), 'Acres', Icons.agriculture),
+      ])
+        Expanded(
+          child: Column(children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: colors.text.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: colors.text, size: 20),
+            ),
+            const SizedBox(height: 8),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(value,
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold, color: colors.text)),
+            ),
+            Text(label,
+                style: TextStyle(fontSize: 12, color: colors.secondaryText)),
+          ]),
+        ),
+    ]);
+  }
+}
+
+class _TaskCard extends ConsumerWidget {
+  const _TaskCard({required this.job, this.showStatus = false});
+
+  final TractorJob job;
+  final bool showStatus;
+
+  Future<void> _choose(BuildContext context, WidgetRef ref) async {
+    final colors = appColorsOf(context);
+    final pending = job.status == JobStatus.pending;
+    final next = await showModalBottomSheet<JobStatus>(
+      context: context,
+      backgroundColor: colors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheet) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const SizedBox(height: 16),
+          Text('${job.type} for ${job.client}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: colors.text)),
+          const SizedBox(height: 4),
+          Text(
+              '${formatNumber(job.acres)} acres'
+              ' • about ${formatMoney(job.expectedCost)}',
+              style: TextStyle(color: colors.secondaryText)),
+          const SizedBox(height: 12),
+          ListTile(
+            leading: Icon(pending ? Icons.play_arrow : Icons.check,
+                color: Colors.green),
+            title: Text(pending ? 'Start job' : 'End job'),
+            textColor: colors.text,
+            onTap: () => Navigator.pop(
+                sheet, pending ? JobStatus.running : JobStatus.completed),
+          ),
+          ListTile(
+            leading: const Icon(Icons.close, color: Colors.redAccent),
+            title: const Text('Cancel job'),
+            textColor: colors.text,
+            onTap: () => Navigator.pop(sheet, JobStatus.cancelled),
+          ),
+        ]),
       ),
     );
+    if (next == null || !context.mounted) return;
+    await _changeJob(
+        context,
+        ref,
+        job,
+        next,
+        switch (next) {
+          JobStatus.running => 'Start job',
+          JobStatus.completed => 'End job',
+          _ => 'Cancel job',
+        });
   }
-}
-
-// Summary Row
-class _SummaryRow extends StatelessWidget {
-  final AppColors colors;
-  final TextTheme textTheme;
-
-  const _SummaryRow({
-    required this.colors,
-    required this.textTheme,
-  });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _MiniCard(
-          value: "6h",
-          label: "Hours",
-          icon: Icons.access_time,
-          color: colors.primaryText,
-          textTheme: textTheme,
-        ),
-        _MiniCard(
-          value: "₹4500",
-          label: "Earnings",
-          icon: Icons.monetization_on,
-          color: colors.secondaryText,
-          textTheme: textTheme,
-        ),
-        _MiniCard(
-          value: "18L",
-          label: "Fuel",
-          icon: Icons.local_gas_station,
-          color: colors.secondaryText,
-          textTheme: textTheme,
-        ),
-        _MiniCard(
-          value: "12",
-          label: "Acres",
-          icon: Icons.agriculture,
-          color: colors.secondaryText,
-          textTheme: textTheme,
-        ),
-      ],
-    );
-  }
-}
-
-// Mini Card
-class _MiniCard extends StatelessWidget {
-  final String value;
-  final String label;
-  final IconData icon;
-  final Color color;
-  final TextTheme textTheme;
-
-  const _MiniCard({
-    required this.value,
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.textTheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: color, size: 20),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          value,
-          style: textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-        Text(
-          label,
-          style: textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// Task Card
-class _TaskCard extends StatelessWidget {
-  final Map<String, dynamic> task;
-  final AppColors colors;
-  final TextTheme textTheme;
-
-  const _TaskCard({
-    required this.task,
-    required this.colors,
-    required this.textTheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = appColorsOf(context);
+    final when = job.when;
+    final open =
+        job.status == JobStatus.pending || job.status == JobStatus.running;
     return Card(
+      color: colors.card,
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: colors.border),
       ),
       child: ListTile(
+        onTap: open ? () => _choose(context, ref) : null,
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: colors.primaryText.withOpacity(0.1),
+            color: Colors.green.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
           child: const Icon(Icons.agriculture, color: Colors.green),
         ),
-        title: Text(
-          task["title"] ?? "Unknown Task",
-          style: textTheme.bodyLarge,
-        ),
+        title: Text(job.type, style: TextStyle(color: colors.text)),
         subtitle: Text(
-          "Farmer: ${task["farmer"] ?? "N/A"}",
-          style: textTheme.bodySmall,
-        ),
-        trailing: Text(
-          task["time"] ?? "N/A",
-          style: textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colors.primaryText,
-          ),
-        ),
+            showStatus
+                ? '${job.client} • ${job.status.label}'
+                : 'Client: ${job.client}',
+            style: TextStyle(color: colors.secondaryText)),
+        trailing: when == null
+            ? null
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(DateFormat('h:mm a').format(when),
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: colors.text)),
+                  Text(
+                      DateUtils.isSameDay(when, DateTime.now())
+                          ? 'Today'
+                          : formatDate(when),
+                      style: TextStyle(
+                          fontSize: 11, color: colors.secondaryText)),
+                ],
+              ),
       ),
     );
   }
 }
 
-// Quick Actions
-class _QuickActions extends StatelessWidget {
-  final AppColors colors;
-  final TextTheme textTheme;
+class _QuickActions extends ConsumerWidget {
+  const _QuickActions({required this.next});
 
-  const _QuickActions({
-    required this.colors,
-    required this.textTheme,
-  });
+  /// The job that "Start" begins.
+  final TractorJob? next;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _ActionIcon(
-          icon: Icons.add,
-          label: "Add",
-          color: colors.primaryText,
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Add task tapped")),
-          ),
-          textTheme: textTheme,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = appColorsOf(context);
+    final job = next;
+    return Row(children: [
+      for (final (icon, label, onTap) in [
+        (
+          Icons.add,
+          'Add',
+          () => Navigator.of(context)
+              .push(SlideFromRightRoute(page: const AddJobPage()))
         ),
-        _ActionIcon(
-          icon: Icons.play_arrow,
-          label: "Start",
-          color: colors.secondaryText,
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Start task tapped")),
-          ),
-          textTheme: textTheme,
+        (
+          Icons.play_arrow,
+          'Start',
+          () => job == null
+              ? showMessage(context, 'There is no planned job to start')
+              : _changeJob(context, ref, job, JobStatus.running, 'Start job')
         ),
-        _ActionIcon(
-          icon: Icons.calendar_today,
-          label: "Schedules",
-          color: colors.secondaryText,
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Schedules tapped")),
-          ),
-          textTheme: textTheme,
+        (
+          Icons.calendar_today,
+          'Schedules',
+          () => Navigator.of(context)
+              .push(SlideFromRightRoute(page: const AllJobsPage()))
         ),
-        _ActionIcon(
-          icon: Icons.analytics,
-          label: "Reports",
-          color: colors.secondaryText,
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Reports tapped")),
+        // The charts are on the Tractor tab, just below this page
+        (Icons.analytics, 'Reports', () => Navigator.of(context).pop()),
+      ])
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onTap,
+            child: Column(children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.green.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: Colors.green, size: 24),
+              ),
+              const SizedBox(height: 8),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    style: TextStyle(fontSize: 12, color: colors.text)),
+              ),
+            ]),
           ),
-          textTheme: textTheme,
         ),
-      ],
-    );
+    ]);
   }
 }
 
-// Info Card
 class _InfoCard extends StatelessWidget {
-  final String text;
-  final IconData icon;
-  final Color color;
-  final AppColors colors;
-  final TextTheme textTheme;
+  const _InfoCard({required this.icon, required this.text, this.color});
 
-  const _InfoCard({
-    required this.text,
-    required this.icon,
-    required this.color,
-    required this.colors,
-    required this.textTheme,
-  });
+  final IconData icon;
+  final String text;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
     return Container(
+      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: colors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
-        ),
+        border: Border.all(color: colors.border),
       ),
-      child: Row(
-        children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: textTheme.bodyMedium,
-            ),
-          ),
-        ],
-      ),
+      child: Row(children: [
+        Icon(icon, color: color ?? colors.secondaryText, size: 20),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text, style: TextStyle(color: colors.text))),
+      ]),
     );
   }
 }
 
-// Action Button
-class _ActionBtn extends StatelessWidget {
-  final String text;
-  final Color color;
-  final Color? textColor;
-  final VoidCallback? onPressed;
-  final TextTheme textTheme;
-
-  const _ActionBtn({
-    required this.text,
-    required this.color,
-    this.textColor,
-    this.onPressed,
-    required this.textTheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: textColor ?? Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        elevation: 2,
-      ),
-      child: Text(
-        text,
-        style: textTheme.bodySmall?.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-}
-
-// Action Icon
-class _ActionIcon extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback? onTap;
-  final TextTheme textTheme;
-
-  const _ActionIcon({
-    required this.icon,
-    required this.label,
-    required this.color,
-    this.onTap,
-    required this.textTheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 24),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: textTheme.bodySmall,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Empty State
 class _EmptyState extends StatelessWidget {
+  const _EmptyState({required this.icon, required this.message});
+
   final IconData icon;
   final String message;
-  final AppColors colors;
-  final TextTheme textTheme;
-
-  const _EmptyState({
-    required this.icon,
-    required this.message,
-    required this.colors,
-    required this.textTheme,
-  });
 
   @override
   Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: colors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
-        ),
+        border: Border.all(color: colors.border),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 48, color: colors.text.withOpacity(0.5)),
-          const SizedBox(height: 12),
-          Text(
-            message,
-            style: textTheme.bodyMedium?.copyWith(
-              color: colors.text.withOpacity(0.7),
-            ),
-          ),
-        ],
-      ),
+      child: Column(children: [
+        Icon(icon, size: 48, color: colors.secondaryText),
+        const SizedBox(height: 12),
+        Text(message, style: TextStyle(color: colors.secondaryText)),
+      ]),
     );
   }
 }
 
-// Analog Painter
+/// Clock face showing the elapsed time.
 class _AnalogPainter extends CustomPainter {
-  final Duration elapsed;
-
   _AnalogPainter(this.elapsed);
+
+  final Duration elapsed;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
+    final center = size.center(Offset.zero);
     final radius = size.width / 2;
-
-    // Draw outer circle
-    final outerPaint = Paint()
-      ..color = Colors.white.withOpacity(0.3)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4;
-    canvas.drawCircle(center, radius, outerPaint);
-
-    // Draw inner circle
-    final innerPaint = Paint()
-      ..color = Colors.white.withOpacity(0.5)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    canvas.drawCircle(center, radius * 0.8, innerPaint);
-
-    // Draw hour ticks
-    for (int i = 0; i < 12; i++) {
-      final angle = i * (pi / 6);
-      final tickStart = Offset(
-        center.dx + radius * 0.7 * cos(angle),
-        center.dy + radius * 0.7 * sin(angle),
-      );
-      final tickEnd = Offset(
-        center.dx + radius * 0.8 * cos(angle),
-        center.dy + radius * 0.8 * sin(angle),
-      );
-      canvas.drawLine(
-        tickStart,
-        tickEnd,
-        Paint()
-          ..color = Colors.white.withOpacity(0.7)
-          ..strokeWidth = 2,
-      );
+    // Turns are clockwise from the top
+    Offset at(double turns, double length) {
+      final angle = turns * 2 * pi - pi / 2;
+      return center + Offset(cos(angle), sin(angle)) * (radius * length);
     }
 
-    // Draw hour hand (for elapsed hours)
-    final hours = elapsed.inHours % 12;
-    final hourAngle = (hours * 30 + elapsed.inMinutes % 60 * 0.5) * pi / 180;
-    final hourHandEnd = Offset(
-      center.dx + radius * 0.4 * cos(hourAngle),
-      center.dy + radius * 0.4 * sin(hourAngle),
-    );
-    canvas.drawLine(
-      center,
-      hourHandEnd,
-      Paint()
-        ..color = Colors.white
-        ..strokeWidth = 6,
-    );
+    Paint line(Color color, double width) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
 
-    // Draw minute hand (for elapsed minutes)
-    final minutes = elapsed.inMinutes % 60;
-    final minuteAngle = minutes * 6 * pi / 180;
-    final minuteHandEnd = Offset(
-      center.dx + radius * 0.6 * cos(minuteAngle),
-      center.dy + radius * 0.6 * sin(minuteAngle),
-    );
-    canvas.drawLine(
-      center,
-      minuteHandEnd,
-      Paint()
-        ..color = Colors.white
-        ..strokeWidth = 4,
-    );
-
-    // Draw second hand (for elapsed seconds)
-    final seconds = elapsed.inSeconds % 60;
-    final secondAngle = seconds * 6 * pi / 180;
-    final secondHandEnd = Offset(
-      center.dx + radius * 0.8 * cos(secondAngle),
-      center.dy + radius * 0.8 * sin(secondAngle),
-    );
-    canvas.drawLine(
-      center,
-      secondHandEnd,
-      Paint()
-        ..color = Colors.red
-        ..strokeWidth = 2,
-    );
-
-    // Draw center dot
-    canvas.drawCircle(
-      center,
-      4,
-      Paint()..color = Colors.white,
-    );
+    canvas.drawCircle(center, radius, line(Colors.white30, 4));
+    canvas.drawCircle(center, radius * 0.8, line(Colors.white54, 2));
+    for (var hour = 0; hour < 12; hour++) {
+      canvas.drawLine(
+          at(hour / 12, 0.7), at(hour / 12, 0.8), line(Colors.white70, 2));
+    }
+    final seconds = elapsed.inSeconds;
+    canvas.drawLine(center, at(seconds / 43200, 0.4), line(Colors.white, 6));
+    canvas.drawLine(center, at(seconds / 3600, 0.6), line(Colors.white, 4));
+    canvas.drawLine(center, at(seconds / 60, 0.8), line(Colors.red, 2));
+    canvas.drawCircle(center, 4, Paint()..color = Colors.white);
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(_AnalogPainter old) => old.elapsed != elapsed;
 }

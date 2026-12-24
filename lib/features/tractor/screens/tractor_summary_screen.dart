@@ -1,147 +1,101 @@
+import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/features/tractor/models/tractor_period.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
 import 'package:farmabook/features/tractor/screens/tractor_schedule_home.dart';
-import 'package:flutter/material.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
-import 'package:farmabook/theme/app_colors.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
 import 'package:farmabook/utils/slide_route.dart';
 import 'package:farmabook/widgets/NegativeBarChart.dart';
 import 'package:farmabook/widgets/barChart.dart';
 import 'package:farmabook/widgets/sectionTitle.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class TractorSummaryScreen extends StatefulWidget {
-  const TractorSummaryScreen({Key? key}) : super(key: key);
+class TractorSummaryScreen extends ConsumerStatefulWidget {
+  const TractorSummaryScreen({super.key});
+
   @override
-  State<TractorSummaryScreen> createState() => _TractorSummaryScreenState();
+  ConsumerState<TractorSummaryScreen> createState() =>
+      _TractorSummaryScreenState();
 }
 
-class _TractorSummaryScreenState extends State<TractorSummaryScreen> with AutomaticKeepAliveClientMixin{
+class _TractorSummaryScreenState extends ConsumerState<TractorSummaryScreen>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
-  List<double> chartValuesExpense = [];
-  List<double> chartValuesReturns = [];
-  List<double> chartValuesFuel = [];
-  List<double> chartValuesArea = [];
-  List<double> yearlyProfit = [];
-  List<int> chartYears = [];
-  bool isLoading = false;
-
-  final tractorService = TractorService();
-
-  @override
-  void initState() {
-    super.initState();
-    _loadSummaryData();
-  }
-
-  Future<void> _loadSummaryData() async{
-    setState(() => isLoading = true);
-    try {
-      int currentYear = DateTime.now().year;
-      int startYear = currentYear - 5;
-      final yearlyList = await tractorService.getYearlySummary(
-        startYear: startYear,
-        endYear: currentYear,
-      );
-      chartYears = yearlyList.map<int>((y) => y["year"] as int).toList();
-      chartValuesExpense = yearlyList.map<double>((y) => (y["totalExpenses"] as num).toDouble()).toList();
-      chartValuesReturns = yearlyList.map<double>((y) => (y["totalReturns"] as num).toDouble()).toList();
-      chartValuesFuel = yearlyList.map<double>((y) => (y["fuelLitres"] as num).toDouble()).toList();
-      chartValuesArea = yearlyList.map<double>((y) => (y["acresWorked"] as num).toDouble()).toList();
-      yearlyProfit = yearlyList.map<double>((y) => (y["totalProfit"] as num).toDouble()).toList();
-    } catch (e) {
-      debugPrint("Error loading chart data: $e");
-    }
-
-    setState(() => isLoading = false);
-
-  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness != Brightness.dark;
-    final colors = AppColors.fromTheme(isDark);
-
-    if (isLoading) {
-      return Scaffold(
-        backgroundColor: colors.card,
-        body: const Center(
-          child: CircularProgressIndicator(color: Colors.green),
-        ),
-      );
-    }
-
+    super.build(context);
     return Scaffold(
-      backgroundColor: colors.card,
-      body: SafeArea(
-        child: RefreshIndicator(
-            color: colors.card,
-            strokeWidth: 2.5,
-            onRefresh: () async {
-              _loadSummaryData();
-              await Future.delayed(const Duration(milliseconds: 300));
-            },
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SectionTitle(title: "Yearly Summary (₹)", isDark: isDark),
-                  const SizedBox(height: 12),
-                  CommonBarChart(
-                    isDark: isDark,
-                    chartBg: colors.card,
-                    labels: chartYears.map((e) => e.toString()).toList(),
-                    values: chartValuesReturns,
-                    values2: chartValuesExpense,
-                    legend1: "Total Returns",
-                    legend2: "Total Expenses",
-                    barColor2: Colors.blue,
-                    barColor: Colors.green,
-                    barWidth: 16,
-                  ),
-                  const SizedBox(height: 12),
-                  SectionTitle(title: "Area(Acre) Vs Fuel(L)", isDark: isDark),
-                  const SizedBox(height: 12),
-                  CommonBarChart(
-                    isDark: isDark,
-                    chartBg: colors.card,
-                    labels: chartYears.map((e) => e.toString()).toList(),
-                    values: chartValuesArea,
-                    values2: chartValuesFuel,
-                    legend1: "Area",
-                    legend2: "Fuel",
-                    barColor: Colors.brown,
-                    barColor2: Colors.orangeAccent,
-                    barWidth: 16,
-                  ),
-                  const SizedBox(height: 12),
-                  SectionTitle(title: "Yearly Profit (₹)", isDark: isDark),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 300,
-                    child: SingleMetricChart(
-                      years: chartYears.map((e) => e.toString()).toList(),
-                      values: yearlyProfit,
-                      isDark: isDark,
-                    ),
-                  )
-                ],
-              ),
+      backgroundColor: appColorsOf(context).card,
+      body: TractorRefresh(
+        waitFor: [tractorYearlySummaryProvider.future],
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+          children: [
+            TractorAsync(
+              value: ref.watch(tractorYearlySummaryProvider),
+              builder: _charts,
             ),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'tractorJobs',
+        tooltip: 'Tractor jobs',
         backgroundColor: Colors.green,
         child: const Icon(Icons.schedule_outlined, color: Colors.white),
-        onPressed: () {
-          Navigator.of(context).push(
-            SlideFromRightRoute(
-              page: const TractorDashboard(),
-            ),
-          ).then((_) => _loadSummaryData());
-        },
+        onPressed: () => Navigator.of(context)
+            .push(SlideFromRightRoute(page: const TractorDashboard())),
       ),
     );
+  }
+
+  Widget _charts(List<JsonRow> rows) {
+    final isDark = Theme.of(context).brightness != Brightness.dark;
+    final chartBg = appColorsOf(context).card;
+    final years = [for (final r in rows) shortYearLabel(r['year'])];
+    List<double> values(String key) => [for (final r in rows) r[key] as double];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      SectionTitle(title: 'Yearly Summary (₹)', isDark: isDark),
+      const SizedBox(height: 12),
+      CommonBarChart(
+        isDark: isDark,
+        chartBg: chartBg,
+        labels: years,
+        values: values('totalReturns'),
+        values2: values('totalExpenses'),
+        legend1: 'Total Returns',
+        legend2: 'Total Expenses',
+        barColor: Colors.green,
+        barColor2: Colors.blue,
+        barWidth: 16,
+      ),
+      const SizedBox(height: 12),
+      SectionTitle(title: 'Area (Acre) Vs Fuel (L)', isDark: isDark),
+      const SizedBox(height: 12),
+      CommonBarChart(
+        isDark: isDark,
+        chartBg: chartBg,
+        labels: years,
+        values: values('acresWorked'),
+        values2: values('fuelLitres'),
+        legend1: 'Area',
+        legend2: 'Fuel',
+        barColor: Colors.brown,
+        barColor2: Colors.orangeAccent,
+        barWidth: 16,
+      ),
+      const SizedBox(height: 12),
+      SectionTitle(title: 'Yearly Profit (₹)', isDark: isDark),
+      const SizedBox(height: 12),
+      SingleMetricChart(
+        height: 300,
+        years: years,
+        values: values('totalProfit'),
+        isDark: isDark,
+      ),
+    ]);
   }
 }

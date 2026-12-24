@@ -1,11 +1,14 @@
-import 'package:farmabook/core/network/api_exception.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:flutter/services.dart';
 
 import 'package:farmabook/theme/app_colors.dart';
 
-class PaymentDetailsPage extends StatefulWidget {
+class PaymentDetailsPage extends ConsumerStatefulWidget {
   final int activityId;
   final String title;
   final double totalAmount;
@@ -24,15 +27,21 @@ class PaymentDetailsPage extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<PaymentDetailsPage> createState() => _PaymentDetailsPageState();
+  ConsumerState<PaymentDetailsPage> createState() => _PaymentDetailsPageState();
 }
 
-class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
+class _PaymentDetailsPageState extends ConsumerState<PaymentDetailsPage> {
   final TextEditingController _paymentController = TextEditingController();
-  final tractorService = TractorService();
   bool _loading = false;
 
-  double get remaining => widget.totalAmount - widget.amountReceived;
+  double get remaining =>
+      parseAmount('${widget.totalAmount - widget.amountReceived}') ?? 0;
+
+  @override
+  void dispose() {
+    _paymentController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +73,15 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - 32), // less the padding
                 child: IntrinsicHeight(
                   child: Column(
                     children: [
                       _buildDetailsCard(colors),
                       const SizedBox(height: 20),
 
-                      if (remaining == 0) _buildFullyPaidCard(),
+                      if (remaining <= 0) _buildFullyPaidCard(),
                       if (remaining > 0) _buildAddPaymentCard(colors, isDark),
 
                       const Spacer(),
@@ -97,14 +107,14 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
       ),
       child: Column(
         children: [
-          _buildRow("Acres Worked", "${widget.acres} acres", colors),
+          _buildRow("Acres Worked", "${formatNumber(widget.acres)} acres", colors),
           _buildRow("Activity Date", widget.date, colors),
           const Divider(height: 24),
-          _buildRow("Total Amount", "₹${widget.totalAmount}", colors, bold: true),
-          _buildRow("Amount Received", "₹${widget.amountReceived}", colors),
+          _buildRow("Total Amount", formatMoney(widget.totalAmount), colors, bold: true),
+          _buildRow("Amount Received", formatMoney(widget.amountReceived), colors),
           _buildRow(
             "Remaining Amount",
-            "₹${remaining.toStringAsFixed(0)}",
+            formatMoney(remaining),
             colors,
             color: remaining > 0 ? Colors.orange.shade700 : Colors.green.shade700,
           ),
@@ -158,12 +168,13 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
 
           TextField(
             controller: _paymentController,
-            keyboardType: TextInputType.number,
+            keyboardType:
+                const TextInputType.numberWithOptions(decimal: true),
             style: TextStyle(
               color: isDark ? Colors.white : Colors.black,
             ),
             inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
               _MaxAmountFormatter(remaining),
             ],
             decoration: InputDecoration(
@@ -215,55 +226,38 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
   }
 
   Future<void> _addPaymentAPI() async {
-    final amount = double.tryParse(_paymentController.text);
-
-    if (amount == null || amount <= 0) {
+    final amount = parseAmount(_paymentController.text);
+    if (amount == null) {
       _showSnack("Enter valid amount", Colors.red);
       return;
     }
-    if (amount > remaining) {
-      _showSnack("Amount exceeds remaining", Colors.orange);
-      return;
-    }
-
-    setState(() => _loading = true);
-    final paid = await _pay(amount);
-    setState(() => _loading = false);
-
-    if (!mounted) return;
-
-    if (paid) {
-      _showSnack("Payment added!", Colors.green);
-      Navigator.pop(context, true);
-    } else {
-      _showSnack("Failed to add payment", Colors.red);
-    }
-  }
-
-  Future<bool> _pay(double amount) async {
-    try {
-      await tractorService.addClosePayment(
-          activityId: widget.activityId, paymentAmount: amount);
-      return true;
-    } on ApiException {
-      return false;
-    }
+    await _pay(amount, "Payment added!");
   }
 
   Future<void> _closePaymentAPI() async {
+    final sure = await confirm(
+      context,
+      title: 'Close payment?',
+      message: 'This marks the remaining ${formatMoney(remaining)} '
+          'from ${widget.title} as received.',
+      confirmLabel: 'Close payment',
+    );
+    if (sure && mounted) await _pay(remaining, "Payment closed!");
+  }
+
+  Future<void> _pay(double amount, String done) async {
     setState(() => _loading = true);
-
-    final paid = await _pay(remaining);
-
-    setState(() => _loading = false);
-
-    if (!mounted) return;
-
-    if (paid) {
-      _showSnack("Payment closed!", Colors.green);
+    try {
+      await ref.read(tractorServiceProvider).addClosePayment(
+          activityId: widget.activityId, paymentAmount: amount);
+      if (!mounted) return;
+      refreshTractor(ref);
+      _showSnack(done, Colors.green);
       Navigator.pop(context, true);
-    } else {
-      _showSnack("Failed to close payment", Colors.red);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      _showSnack(apiErrorText(e), Colors.red);
     }
   }
 
@@ -274,7 +268,9 @@ class _PaymentDetailsPageState extends State<PaymentDetailsPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: TextStyle(color: colors.text.withOpacity(0.7))),
+          Expanded(
+              child: Text(title,
+                  style: TextStyle(color: colors.text.withOpacity(0.7)))),
           Text(
             value,
             style: TextStyle(

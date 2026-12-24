@@ -1,7 +1,10 @@
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/features/tractor/providers/tractor_providers.dart';
+import 'package:farmabook/features/tractor/widgets/tractor_async.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:farmabook/features/tractor/data/tractor_service.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/utils/slide_route.dart';
 import 'package:farmabook/widgets/no_data_widget.dart';
@@ -9,70 +12,52 @@ import 'package:farmabook/features/tractor/screens/add_close_payment.dart';
 import 'package:farmabook/features/tractor/screens/add_return.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class ClientDetailsPage extends StatefulWidget {
+class ClientDetailsPage extends ConsumerStatefulWidget {
   final int clientId;
   final String clientName;
-  final String phone;
+
+  /// Missing for "Others", which stands for unsaved clients.
+  final String? phone;
 
   const ClientDetailsPage({
     Key? key,
     required this.clientId,
     required this.clientName,
-    required this.phone,
+    this.phone,
   }) : super(key: key);
 
   @override
-  State<ClientDetailsPage> createState() => _ClientDetailsPageState();
+  ConsumerState<ClientDetailsPage> createState() => _ClientDetailsPageState();
 }
 
-class _ClientDetailsPageState extends State<ClientDetailsPage>
+class _ClientDetailsPageState extends ConsumerState<ClientDetailsPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final tractorService = TractorService();
-
-  bool isLoading = true;
   bool isExpanded = false;
 
-  double totalBalance = 0;
-  double totalEarned = 0;
-  double totalAcres = 0;
-  double totalReceived = 0;
+  /// Digits only, or null when there is no number to call.
+  String? get _phone {
+    final digits = widget.phone?.replaceAll(RegExp(r'\D'), '') ?? '';
+    return digits.isEmpty ? null : digits;
+  }
 
-  List<Map<String, dynamic>> active = [];
-  List<Map<String, dynamic>> partial = [];
-  List<Map<String, dynamic>> completed = [];
+  /// WhatsApp needs the country code: Indian numbers get 91.
+  String get _whatsAppNumber {
+    final digits = _phone!.replaceFirst(RegExp(r'^0+'), '');
+    return digits.length == 10 ? '91$digits' : digits;
+  }
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    _fetchActivities();
   }
 
-  Future<void> _fetchActivities() async {
-    try {
-      final data = await tractorService.getClientActivities(widget.clientId);
-      setState(() {
-        totalEarned = (data["totalAmountToBeReceived"] ?? 0).toDouble();
-        totalReceived = (data["totalEarned"] ?? 0).toDouble();
-        totalBalance = (data["totalAmountRemaining"] ?? 0).toDouble();
-        totalAcres = (data["totalAcres"] ?? 0).toDouble();
-
-        final status = data["statusWise"] ?? {};
-
-        active = List<Map<String, dynamic>>.from(status["PENDING"] ?? []);
-        partial = List<Map<String, dynamic>>.from(status["PARTIALLY_PAID"] ?? []);
-        completed = List<Map<String, dynamic>>.from(status["PAID"] ?? []);
-
-        isLoading = false;
-      });
-    } catch (e) {
-      setState(() => isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error: $e"), backgroundColor: Colors.red),
-      );
-    }
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   Future<void> _callClient() async {
@@ -115,15 +100,15 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
   }
 
   Future<void> _openWhatsApp() async {
-    final phone = widget.phone;
     final message = Uri.encodeComponent("Hello ${widget.clientName},");
-    final url = Uri.parse("https://wa.me/$phone?text=$message");
+    final url = Uri.parse("https://wa.me/$_whatsAppNumber?text=$message");
 
     try {
       final launched = await launchUrl(url, mode: LaunchMode.externalApplication);
       if (!launched) throw Exception("Failed");
     } catch (e) {
       log("WhatsApp error: $e");
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Unable to open WhatsApp"), backgroundColor: Colors.red),
       );
@@ -166,85 +151,22 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
         actions: [
           IconButton(
             icon: Icon(Icons.refresh, color: colors.text),
-            onPressed: () {
-              setState(() => isLoading = true);
-              _fetchActivities();
-            },
+            onPressed: () => refreshTractor(ref),
           ),
         ],
       ),
 
-      body: isLoading
-          ? const Center(
-        child: CircularProgressIndicator(color: Colors.green),
-      )
-          : Column(
-        children: [
-          const SizedBox(height: 10),
-
-          // ---------- TOP STATS ----------
-          Padding(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildInfoCard("Total", "₹${totalEarned.toStringAsFixed(0)}", Colors.orange.shade700, colors),
-                _buildInfoCard("Earned", "₹${totalReceived.toStringAsFixed(0)}", Colors.green.shade700, colors),
-                _buildInfoCard("Balance", "₹${totalBalance.toStringAsFixed(0)}", Colors.red.shade700, colors),
-                _buildInfoCard("Acres", "${totalAcres.toStringAsFixed(1)}", Colors.blue.shade700, colors),
-              ],
-            ),
-          ),
-
-          // ---------- Tabs ----------
-          TabBar(
-            controller: _tabController,
-            indicatorColor: Colors.green.shade700,
-            labelColor: Colors.green.shade700,
-            unselectedLabelColor: colors.text.withOpacity(0.6),
-            tabs: const [
-              Tab(text: "Active"),
-              Tab(text: "Partially Paid"),
-              Tab(text: "Completed"),
-            ],
-          ),
-
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                RefreshIndicator(
-                  color: Colors.green.shade600,
-                  backgroundColor: colors.background,   // background circle color
-                  onRefresh: _fetchActivities,
-                  child: _buildPaymentList(active, colors , isDark),
-                ),
-                RefreshIndicator(
-                  color:Colors.green.shade600,
-                  backgroundColor: colors.background,   // background circle color
-                  onRefresh: _fetchActivities,
-                  child: _buildPaymentList(partial, colors ,isDark),
-                ),
-                RefreshIndicator(
-                  color: Colors.green.shade600,
-                  backgroundColor: colors.background,   // background circle color
-                  onRefresh: _fetchActivities,
-                  child: _buildPaymentList(completed, colors , isDark),
-                ),
-              ],
-            ),
-          ),
-        ],
+      body: TractorAsync(
+        value: ref.watch(tractorClientActivitiesProvider(widget.clientId)),
+        builder: (data) => _content(data, colors, isDark),
       ),
-
       // ------------------ TWO FLOATING BUTTONS ------------------
       floatingActionButton: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           // --- EXPANDED ACTIONS ---
-          if (isExpanded) ...[
+          if (isExpanded && _phone != null) ...[
             // WhatsApp
             Container(
               margin: const EdgeInsets.only(bottom: 10),
@@ -282,6 +204,7 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
             ),
           ],
 
+          if (_phone != null)
           FloatingActionButton(
             heroTag: "expandBtn",
             backgroundColor: Colors.green.shade900,
@@ -316,17 +239,84 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
     );
   }
 
+  Widget _content(JsonRow data, AppColors colors, bool isDark) {
+    double number(String key) => (data[key] as num? ?? 0).toDouble();
+    final totalEarned = number("totalAmountToBeReceived");
+    final totalReceived = number("totalEarned");
+    final totalBalance = number("totalAmountRemaining");
+    final totalAcres = number("totalAcres");
+    final status = data["statusWise"] ?? {};
+    List<JsonRow> withStatus(String key) => List<JsonRow>.from(status[key] ?? [])
+      ..sort((a, b) =>
+          "${b["activityDate"]}".compareTo("${a["activityDate"]}"));
+    final active = withStatus("PENDING");
+    final partial = withStatus("PARTIALLY_PAID");
+    final completed = withStatus("PAID");
+    return Column(
+        children: [
+          const SizedBox(height: 10),
+
+          // ---------- TOP STATS ----------
+          Padding(
+            padding:
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildInfoCard("Total", formatMoney(totalEarned), Colors.orange.shade700, colors),
+                _buildInfoCard("Earned", formatMoney(totalReceived), Colors.green.shade700, colors),
+                _buildInfoCard("Balance", formatMoney(totalBalance), Colors.red.shade700, colors),
+                _buildInfoCard("Acres", formatNumber(totalAcres), Colors.blue.shade700, colors),
+              ],
+            ),
+          ),
+
+          // ---------- Tabs ----------
+          TabBar(
+            controller: _tabController,
+            indicatorColor: Colors.green.shade700,
+            labelColor: Colors.green.shade700,
+            unselectedLabelColor: colors.text.withOpacity(0.6),
+            tabs: const [
+              Tab(child: FittedBox(child: Text("Active"))),
+              Tab(child: FittedBox(child: Text("Partially Paid"))),
+              Tab(child: FittedBox(child: Text("Completed"))),
+            ],
+          ),
+
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                _buildPaymentList(active, colors , isDark),
+                _buildPaymentList(partial, colors ,isDark),
+                _buildPaymentList(completed, colors , isDark),
+              ],
+            ),
+          ),
+        ],
+      );
+  }
+
   // -------------------- Payment List --------------------
   Widget _buildPaymentList(List<Map<String, dynamic>> list, AppColors colors , bool isDark) {
+    final refresh = [tractorClientActivitiesProvider(widget.clientId).future];
     if (list.isEmpty) {
-      return NoDataWidget(
-        message: "No Records found",
-        isDark: isDark,
+      return TractorRefresh(
+        waitFor: refresh,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          children: [
+            NoDataWidget(message: "No Records found", isDark: isDark),
+          ],
+        ),
       );
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
+    return TractorRefresh(waitFor: refresh, child: ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 160),
       itemCount: list.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (_, index) {
@@ -334,24 +324,19 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
         final statusData = _getStatusIcon(item["paymentStatus"] ?? "");
 
         return InkWell(
-          onTap: () async {
-            final updated = await Navigator.of(context).push(
+          onTap: () {
+            Navigator.of(context).push(
               SlideFromRightRoute(
                 page: PaymentDetailsPage(
                   activityId: item["id"],
                   title: item["notes"] ?? "Work",
                   totalAmount: (item["amountEarned"] ?? 0).toDouble(),
                   amountReceived: (item["amountPaid"] ?? 0).toDouble(),
-                  date: item["activityDate"] ?? "",
+                  date: formatDate(DateTime.parse(item["activityDate"])),
                   acres: (item["acresWorked"] ?? 0).toDouble(),
                 ),
               ),
             );
-
-            if (updated == true) {
-              setState(() => isLoading = true);
-              _fetchActivities();
-            }
           },
           child: Container(
             padding: const EdgeInsets.all(14),
@@ -389,7 +374,8 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        "${item["activityDate"]} • ${item["acresWorked"]} acres",
+                        "${formatDate(DateTime.parse(item["activityDate"]))} • "
+                        "${formatNumber(item["acresWorked"] ?? 0)} acres",
                         style: TextStyle(
                           color: colors.text.withOpacity(0.6),
                           fontSize: 13,
@@ -403,7 +389,7 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      "₹${item["amountEarned"]}",
+                      formatMoney(item["amountEarned"] ?? 0),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: statusData["color"],
@@ -411,14 +397,6 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
                       ),
                     ),
                     const SizedBox(height: 4),
-                    // Text(
-                    //   item["paymentStatus"] ?? "",
-                    //   style: TextStyle(
-                    //     color: statusData["color"],
-                    //     fontWeight: FontWeight.bold,
-                    //     fontSize: 13,
-                    //   ),
-                    // ),
                   ],
                 ),
               ],
@@ -426,14 +404,14 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
           ),
         );
       },
-    );
+    ));
   }
   // -------------------- Info Card --------------------
   Widget _buildInfoCard(String title, String value, Color color, AppColors colors) {
     return Expanded(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
         decoration: BoxDecoration(
           color: colors.background,
           borderRadius: BorderRadius.circular(14),
@@ -447,12 +425,15 @@ class _ClientDetailsPageState extends State<ClientDetailsPage>
                   fontSize: 13,
                 )),
             const SizedBox(height: 6),
-            Text(
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
               value,
               style: TextStyle(
                 color: color,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
+              ),
               ),
             ),
           ],

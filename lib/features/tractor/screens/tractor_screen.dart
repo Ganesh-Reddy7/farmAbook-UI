@@ -1,3 +1,5 @@
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/utils/financial_year.dart';
 import 'package:flutter/material.dart';
 import 'package:farmabook/theme/app_colors.dart';
 import 'package:farmabook/widgets/frosted_card.dart';
@@ -35,7 +37,8 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final colors = AppColors.fromTheme(isDark);
-    final statsAsync = ref.watch(tractorStatsProvider(2025));
+    final statsAsync = ref
+        .watch(tractorStatsProvider(financialYearOf(DateTime.now())));
     return SafeArea(
       child: Container(
         color: colors.card,
@@ -43,18 +46,20 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
           children: [
             // const SizedBox(height: 8),
             statsAsync.when(
+              skipLoadingOnReload: true,
               loading: () => const SizedBox(
                 height: 70,
                 child: Center(child: CircularProgressIndicator()),
               ),
               error: (err, _) => SizedBox(
                 height: 70,
-                child: Center(
-                  child: Text(
-                    "Error loading stats",
+                child: InkWell(
+                  onTap: () => refreshTractor(ref),
+                  child: Center(child: Text(
+                    "Could not load the totals. Tap to try again.",
                     style: TextStyle(color: colors.secondaryText),
                   ),
-                ),
+                )),
               ),
 
               data: (stats) {
@@ -67,19 +72,19 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
                 final cardData = [
                   {
                     'title': 'Total Expenses',
-                    'value': "₹${totalExpenses.toStringAsFixed(0)}",
+                    'value': formatMoney(totalExpenses.round()),
                     'color': Colors.red,
                     'icon': Icons.money_off,
                   },
                   {
                     'title': 'Total Returns',
-                    'value': "₹${totalReturns.toStringAsFixed(0)}",
+                    'value': formatMoney(totalReturns.round()),
                     'color': Colors.green,
                     'icon': Icons.attach_money,
                   },
                   {
                     'title': 'Profit',
-                    'value': "₹${profit.toStringAsFixed(0)}",
+                    'value': formatMoney(profit.round()),
                     'color': profit >= 0 ? Colors.green : Colors.red,
                     'icon': Icons.trending_up,
                   },
@@ -91,13 +96,13 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
                   },
                   {
                     'title': 'Fuel Used (L)',
-                    'value': "${stats.fuelLitres.toStringAsFixed(1)} L",
+                    'value': "${formatNumber(stats.fuelLitres)} L",
                     'color': Colors.orange,
                     'icon': Icons.local_gas_station,
                   },
                   {
                     'title': 'Acres Worked',
-                    'value': "${stats.acresWorked.toStringAsFixed(1)} acres",
+                    'value': "${formatNumber(stats.acresWorked)} acres",
                     'color': Colors.blue,
                     'icon': Icons.landscape,
                   },
@@ -145,12 +150,12 @@ class _TractorScreenState extends ConsumerState<TractorScreen>
                 isScrollable: !isWideScreen,
                 tabAlignment:
                 isWideScreen ? TabAlignment.fill : TabAlignment.start,
-                labelPadding: const EdgeInsets.symmetric(horizontal: 10.0),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 6.0),
                 tabs: const [
-                  Tab(text: "Summary"),
-                  Tab(text: "Expenses"),
-                  Tab(text: "Returns"),
-                  Tab(text: "Tractor"),
+                  Tab(child: FittedBox(child: Text("Summary"))),
+                  Tab(child: FittedBox(child: Text("Expenses"))),
+                  Tab(child: FittedBox(child: Text("Returns"))),
+                  Tab(child: FittedBox(child: Text("Tractor"))),
                 ],
               );
             }),
