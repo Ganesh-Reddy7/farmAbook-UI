@@ -35,8 +35,9 @@ void main() {
   test('payment, close and payment history use the loan endpoints', () async {
     final service = LoanService();
     await withReply(200, {'id': 7}, () async {
-      expect(await service.addPayment(7, 50, DateTime(2026, 3, 4)), isTrue);
-      expect(await service.closeLoan(7), isTrue);
+      final loan = await service.addPayment(7, 50, DateTime(2026, 3, 4));
+      expect(loan.id, 7);
+      await service.closeLoan(7);
     });
     final history = await withReply(
         200, [{'id': 1, 'amount': 50, 'loanId': 7}], () => service.getPaymentHistory(7));
@@ -51,11 +52,13 @@ void main() {
     expect(history.single.amount, 50);
   });
 
-  test('a failed loan call gives screens false or an empty list', () async {
+  test('a failed loan call throws', () async {
     await withReply(403, {'message': 'ACCESS_DENIED'}, () async {
-      expect(await LoanService().closeLoan(7), isFalse);
-      expect(await LoanService().getLoansForFarmer(), isEmpty);
-      expect(await LoanService().getPaymentHistory(7), isEmpty);
+      final denied = throwsA(
+          isA<ApiException>().having((e) => e.statusCode, 'status', 403));
+      await expectLater(LoanService().closeLoan(7), denied);
+      await expectLater(LoanService().getLoansForFarmer(), denied);
+      await expectLater(LoanService().getPaymentHistory(7), denied);
     });
     expect(requests, hasLength(3));
   });

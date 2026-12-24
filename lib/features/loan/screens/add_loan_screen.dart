@@ -1,196 +1,174 @@
-import 'dart:io';
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
+import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:farmabook/features/loan/data/loan_service.dart';
-import 'package:farmabook/theme/app_colors.dart';
-import 'package:farmabook/widgets/FrostedInput.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AddLoanScreen extends StatefulWidget {
+import '../providers/loan_providers.dart';
+
+/// Records money the user lent ([isGiven]) or borrowed. Closes with true once
+/// it is saved.
+class AddLoanScreen extends ConsumerStatefulWidget {
+  const AddLoanScreen({super.key, required this.isGiven});
+
   final bool isGiven;
 
-  const AddLoanScreen({Key? key, required this.isGiven}) : super(key: key);
-
   @override
-  State<AddLoanScreen> createState() => _AddLoanScreenState();
+  ConsumerState<AddLoanScreen> createState() => _AddLoanScreenState();
 }
 
-class _AddLoanScreenState extends State<AddLoanScreen> {
+class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
+  static const _maxYears = 50;
+
   final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _amount = TextEditingController();
+  final _rate = TextEditingController();
+  final _years = TextEditingController();
+  final _description = TextEditingController();
+  DateTime _startDate = DateUtils.dateOnly(DateTime.now());
+  bool _saving = false;
 
-  final TextEditingController sourceController = TextEditingController();
-  final TextEditingController amountController = TextEditingController();
-  final TextEditingController interestController = TextEditingController();
-  final TextEditingController maturityController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
-  DateTime? startDate;
-  File? bondFile;
+  @override
+  void dispose() {
+    for (final field in [_name, _amount, _rate, _years, _description]) {
+      field.dispose();
+    }
+    super.dispose();
+  }
 
-  Future<void> _pickStartDate() async {
+  String? _validateRate(String? text) {
+    final rate = parseAmount(text, min: 0);
+    return rate == null || rate > 100 ? 'Enter a rate from 0 to 100' : null;
+  }
+
+  String? _validateYears(String? text) {
+    if (text == null || text.trim().isEmpty) return null;
+    final years = int.tryParse(text.trim());
+    return years == null || years < 1 || years > _maxYears
+        ? 'Enter whole years, from 1 to $_maxYears'
+        : null;
+  }
+
+  Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: startDate ?? DateTime.now(),
+      initialDate: _startDate,
       firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
     );
-    if (picked != null) {
-      setState(() {
-        startDate = picked;
-      });
+    if (picked != null && mounted) setState(() => _startDate = picked);
+  }
+
+  Future<void> _save() async {
+    FocusScope.of(context).unfocus();
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    try {
+      await ref.read(loanServiceProvider).addLoan(
+            source: _name.text.trim(),
+            amount: parseAmount(_amount.text)!,
+            interest: parseAmount(_rate.text, min: 0)!,
+            startDate: _startDate,
+            maturityYears: int.tryParse(_years.text.trim()),
+            description: _description.text.trim(),
+            isGiven: widget.isGiven,
+          );
+      refreshLoans(ref);
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      showMessage(context, apiErrorText(e));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final colors = AppColors.fromTheme(isDark);
-    final Color accent = widget.isGiven ? (isDark ? Colors.greenAccent.shade200 : Colors.green.shade700) : (isDark ? Colors.redAccent.shade200 : Colors.red.shade700);
-    final String title = widget.isGiven ? "Add Lent Loan" : "Add Debt";
-
+    const gap = SizedBox(height: 16);
+    final colors = appColorsOf(context);
     return Scaffold(
       backgroundColor: colors.card,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: accent),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          title,
-          style: TextStyle(color: accent, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
+        iconTheme: IconThemeData(color: colors.primaryText),
+        title: Text(widget.isGiven ? 'Add money you lent' : 'Add money you owe',
+            style: TextStyle(
+                color: colors.primaryText,
+                fontWeight: FontWeight.bold,
+                fontSize: 18)),
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          double formWidth = constraints.maxWidth < 600 ? constraints.maxWidth : 600;
-          return Center(
-            child: SizedBox(
-              width: formWidth,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        FrostedInput(
-                          label: "Name",
-                          icon: Icons.person,
-                          controller: sourceController,
-                        ),
-                        const SizedBox(height: 16),
-
-                        FrostedInput(
-                          label: "Amount",
-                          icon: Icons.attach_money,
-                          controller: amountController,
-                          keyboardType: TextInputType.number,
-                        ),
-                        const SizedBox(height: 16),
-
-                        FrostedInput(
-                          label: "Interest (%)",
-                          icon: Icons.percent,
-                          controller: interestController,
-                          keyboardType: TextInputType.number,
-                        ),
-                        const SizedBox(height: 16),
-
-                        FrostedInput(
-                          label: "Start Date",
-                          icon: Icons.date_range,
-                          readOnly: true,
-                          onTap: _pickStartDate,
-                          controller: TextEditingController(
-                            text: startDate != null
-                                ? "${startDate!.toLocal()}".split(' ')[0]
-                                : "",
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-
-                        FrostedInput(
-                          label: "Maturity Period (Years)",
-                          icon: Icons.calendar_today,
-                          controller: maturityController,
-                          keyboardType: TextInputType.number,
-                        ),
-                        const SizedBox(height: 16),
-
-                        FrostedInput(
-                          label: "Description",
-                          icon: Icons.description,
-                          controller: descriptionController,
-                          maxLines: 3,
-                        ),
-                        const SizedBox(height: 16),
-
-                        // Submit Button
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: () async {
-                              if (_formKey.currentState!.validate()) {
-                                bool success =
-                                await LoanService().addLentLoan(
-                                  source: sourceController.text,
-                                  amount: double.tryParse(amountController.text) ?? 0,
-                                  interest: double.tryParse(interestController.text) ?? 0,
-                                  startDate: startDate ?? DateTime.now(),
-                                  maturityYears:
-                                  int.tryParse(maturityController.text) ?? 0,
-                                  description: descriptionController.text,
-                                  isGiven: widget.isGiven,
-                                );
-
-                                if (success) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        widget.isGiven
-                                            ? "Lent loan added successfully!"
-                                            : "Debt added successfully!",
-                                      ),
-                                    ),
-                                  );
-                                  Navigator.pop(context);
-                                } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        widget.isGiven
-                                            ? "Failed to add lent loan."
-                                            : "Failed to add debt.",
-                                      ),
-                                    ),
-                                  );
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: accent,
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12)),
-                            ),
-                            child: Text(
-                              "Add",
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppTextField(
+                  label: widget.isGiven ? 'Lent to' : 'Borrowed from',
+                  icon: Icons.person_outline,
+                  controller: _name,
+                  validator: (text) => text == null || text.trim().isEmpty
+                      ? 'Enter the name'
+                      : null,
+                ),
+                gap,
+                AppTextField(
+                  label: 'Amount (₹)',
+                  icon: Icons.currency_rupee,
+                  controller: _amount,
+                  decimal: true,
+                  validator: (text) =>
+                      parseAmount(text) == null ? 'Enter a valid amount' : null,
+                ),
+                gap,
+                AppTextField(
+                  label: 'Interest (% per month)',
+                  icon: Icons.percent,
+                  controller: _rate,
+                  decimal: true,
+                  validator: _validateRate,
+                ),
+                gap,
+                AppTapField(
+                  label: 'Start date',
+                  icon: Icons.calendar_today,
+                  value: formatDate(_startDate),
+                  onTap: _pickDate,
+                ),
+                gap,
+                AppTextField(
+                  label: 'Maturity period in years (optional)',
+                  icon: Icons.event_repeat,
+                  controller: _years,
+                  decimal: true,
+                  validator: _validateYears,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
+                  child: Text(
+                      'When this period ends, unpaid interest is added to the '
+                      'principal.',
+                      style:
+                          TextStyle(fontSize: 12, color: colors.secondaryText)),
+                ),
+                gap,
+                AppTextField(
+                  label: 'Description (optional)',
+                  icon: Icons.notes,
+                  controller: _description,
+                ),
+                const SizedBox(height: 24),
+                AppSaveButton(
+                    label: 'Save loan', saving: _saving, onPressed: _save),
+              ],
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

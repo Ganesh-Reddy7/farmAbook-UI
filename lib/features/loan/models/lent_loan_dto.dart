@@ -45,6 +45,31 @@ class LentLoanDTO {
     this.lastCompoundedDate,
   });
 
+  bool get closed => isClosed == true;
+
+  /// True for money the user lent, false for money the user owes.
+  bool get lent => isGiven == true;
+
+  String get name {
+    final text = source?.trim() ?? '';
+    return text.isEmpty ? 'No name' : text;
+  }
+
+  /// Principal that is not paid back yet.
+  double get amountLeft => closed ? 0 : remainingPrincipal ?? principal ?? 0;
+
+  /// Interest up to today. The backend keeps counting it for closed loans.
+  double get interestDue => closed ? 0 : currentInterest ?? 0;
+
+  double get totalDue => amountLeft + interestDue;
+
+  /// Within 30 days of the maturity date, or past it.
+  bool get maturesSoon => !closed && nearMaturity == true;
+
+  DateTime? get startedOn => DateTime.tryParse(startDate ?? '');
+  DateTime? get closedOn => DateTime.tryParse(endDate ?? '');
+  DateTime? get maturesOn => DateTime.tryParse(nextMaturityDate ?? '');
+
   factory LentLoanDTO.fromJson(Map<String, dynamic> json) {
     return LentLoanDTO(
       id: json['id'],

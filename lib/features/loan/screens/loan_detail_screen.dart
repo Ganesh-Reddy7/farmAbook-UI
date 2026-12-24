@@ -1,509 +1,529 @@
-import 'package:farmabook/features/loan/data/loan_service.dart';
+import 'package:farmabook/core/network/api_error_text.dart';
+import 'package:farmabook/core/utils/formatters.dart';
+import 'package:farmabook/core/widgets/feedback_widgets.dart';
+import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:farmabook/features/loan/models/payment_history_dto.dart';
-import 'package:farmabook/features/loan/models/lent_loan_dto.dart';
-import 'dart:ui';
-import 'package:farmabook/theme/app_colors.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum AmountType { actual, updatedPrincipal, returns, total }
+import '../models/lent_loan_dto.dart';
+import '../models/payment_history_dto.dart';
+import '../providers/loan_providers.dart';
+import '../widgets/add_payment_sheet.dart';
+import '../widgets/loan_style.dart';
 
-class LoanDetailScreen extends StatefulWidget {
-  final LentLoanDTO loan;
+/// One loan with its payments. Follows changes to the loan while it is open.
+class LoanDetailScreen extends ConsumerStatefulWidget {
   const LoanDetailScreen({super.key, required this.loan});
 
+  final LentLoanDTO loan;
+
   @override
-  State<LoanDetailScreen> createState() => _LoanDetailScreenState();
+  ConsumerState<LoanDetailScreen> createState() => _LoanDetailScreenState();
 }
 
+class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
+  _Amount _amount = _Amount.actual;
+  bool _closing = false;
 
-class _LoanDetailScreenState extends State<LoanDetailScreen> {
-  AmountType selectedAmountType = AmountType.actual;
-  bool isLoading = false;
-  List<PaymentHistoryDTO> _paymentHistory = [];
-  bool _loadingPayments = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchPayments();
+  Future<void> _addPayment(LentLoanDTO loan) async {
+    final after = await showAddPaymentSheet(context, loan);
+    if (after == null || !mounted) return;
+    showMessage(
+      context,
+      after.closed
+          ? 'Payment saved. The loan is paid back and closed.'
+          : 'Payment saved',
+    );
   }
 
-  Future<void> _fetchPayments() async {
-    setState(() => _loadingPayments = true);
-    final payments = await LoanService().getPaymentHistory(widget.loan.id!);
-    setState(() {
-      _paymentHistory = payments;
-      _loadingPayments = false;
-    });
+  Future<void> _close(LentLoanDTO loan) async {
+    final sure = await confirm(
+      context,
+      title: 'Close this loan?',
+      message:
+          '${loanMoney(loan.totalDue)} is still due. Closing marks the '
+          'loan as settled without recording a payment. It cannot be reopened.',
+      confirmLabel: 'Close loan',
+    );
+    if (!sure || !mounted) return;
+    setState(() => _closing = true);
+    try {
+      await ref.read(loanServiceProvider).closeLoan(loan.id!);
+      refreshLoans(ref);
+      if (!mounted) return;
+      showMessage(context, 'Loan closed');
+    } catch (e) {
+      if (mounted) showMessage(context, apiErrorText(e));
+    }
+    if (mounted) setState(() => _closing = false);
   }
 
   @override
   Widget build(BuildContext context) {
-    final loan = widget.loan;
-    final bool isDark = Theme.of(context).brightness != Brightness.dark;
-    final colors = AppColors.fromTheme(isDark);
-    final Color accent = Colors.greenAccent.shade400;
-
-    double actualAmount = loan.principal ?? 0;
-    double updatedAmount = loan.updatedPrincipal ?? 0;
-    double returnsAmount = loan.currentInterest ?? 0;
-    double totalAmount = (loan.updatedPrincipal ?? 0) + (loan.currentInterest ?? 0);
-
+    final colors = appColorsOf(context);
+    final loan = ref
+            .watch(loansProvider)
+            .valueOrNull
+            ?.where((loan) => loan.id == widget.loan.id)
+            .firstOrNull ??
+        widget.loan;
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF081712) : Colors.grey[100],
+      backgroundColor: colors.card,
       appBar: AppBar(
-        title: Text("Loan Details", style: TextStyle(color: colors.primaryText)),
-        backgroundColor: isDark ? const Color(0xFF081712) : Colors.green,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: colors.primaryText),
+        title: Text('Loan details',
+            style: TextStyle(color: colors.primaryText)),
       ),
+      bottomNavigationBar: loan.closed ? null : _actions(loan),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildOverviewCard(loan, colors.primaryText, colors.secondaryText, accent, isDark),
+          _Overview(loan: loan),
           const SizedBox(height: 20),
-          _buildAmountToggle(accent, isDark),
+          _amountTabs(),
           const SizedBox(height: 20),
-          _buildAmountDisplay(accent, actualAmount, updatedAmount, returnsAmount, totalAmount),
+          _amountPanel(loan),
           const SizedBox(height: 20),
-          _buildMaturityProgress(loan, accent, colors.secondaryText),
-          const SizedBox(height: 20),
-          _buildDetailsSection(loan, colors.primaryText, colors.secondaryText, totalAmount),
-          const SizedBox(height: 40),
-          _buildPaymentHistorySection(),
+          if (!loan.closed && loan.maturesOn != null) ...[
+            _MaturityProgress(loan: loan),
+            const SizedBox(height: 20),
+          ],
+          ..._details(loan),
+          const SizedBox(height: 28),
+          Text('Payment history',
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
+                  color: colors.primaryText)),
+          const SizedBox(height: 8),
+          ..._payments(loan),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(
-          children: [
-            // Close Loan Button
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: isLoading ? null : _handleCloseLoan,
-                child: isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Close Loan", style: TextStyle(fontWeight: FontWeight.bold)),
-              ),
-            ),
-            const SizedBox(width: 12),
-            // Add Payment Button
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: accent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: isLoading ? null : _handleAddPayment,
-                child: isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Add Payment", style: TextStyle(fontWeight: FontWeight.bold)),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
-  /// ------------------ API Functions ------------------
-
-  Future<void> _handleCloseLoan() async {
-    setState(() => isLoading = true);
-    final success = await LoanService().closeLoan(widget.loan.id!);
-    setState(() => isLoading = false);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(success ? "Loan closed successfully" : "Failed to close loan")),
-    );
-
-    if (success) Navigator.pop(context); // Close screen if successful
-  }
-
-  Future<void> _handleAddPayment() async {
-    final amountController = TextEditingController();
-    DateTime? selectedDate;
-
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: const Text("Add Payment"),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: amountController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: "Amount"),
+  Widget _amountTabs() {
+    final colors = appColorsOf(context);
+    final accent = _accentOf(context);
+    return Row(spacing: 8, children: [
+      for (final amount in _Amount.values)
+        Expanded(
+          child: Semantics(
+            button: true,
+            selected: amount == _amount,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => setState(() => _amount = amount),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                height: 36,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: amount == _amount ? accent : _surfaceOf(context),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                      color: amount == _amount ? accent : colors.border,
+                      width: 1.2),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(amount.label,
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color:
+                              amount == _amount ? Colors.black87 : accent)),
+                ),
               ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(selectedDate != null
-                        ? "Date: ${selectedDate!.toLocal().toString().split(' ')[0]}"
-                        : "Select Payment Date"),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.calendar_today),
-                    onPressed: () async {
-                      final picked = await showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2000),
-                        lastDate: DateTime(2100),
-                      );
-                      if (picked != null) setDialogState(() => selectedDate = picked);
-                    },
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text("Cancel")),
-            ElevatedButton(
-              onPressed: () {
-                if (amountController.text.isEmpty || selectedDate == null) return;
-                Navigator.pop(context, true);
-              },
-              child: const Text("Add Payment"),
-            ),
-          ],
         ),
-      ),
-    );
-
-    if (result == true) {
-      final amount = double.tryParse(amountController.text);
-      if (amount != null && selectedDate != null) {
-        setState(() => isLoading = true);
-        final success = await LoanService().addPayment(widget.loan.id!, amount, selectedDate!);
-        setState(() => isLoading = false);
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(success ? "Payment added successfully" : "Failed to add payment")),
-        );
-        _fetchPayments(); // refresh list
-      }
-    }
+    ]);
   }
 
-  /// ------------------ UI Widgets ------------------
-
-  Widget _buildAmountDisplay(Color accent, double actual, double updated, double returns, double total) {
+  Widget _amountPanel(LentLoanDTO loan) {
+    final accent = _accentOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(colors: [accent.withOpacity(0.3), accent.withOpacity(0.1)]),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 12, offset: const Offset(0, 6))],
+        gradient: LinearGradient(colors: [
+          accent.withValues(alpha: 0.3),
+          accent.withValues(alpha: 0.1),
+        ]),
       ),
-      child: Center(
-        child: Text(
-          selectedAmountType == AmountType.actual
-              ? "₹${actual.toStringAsFixed(0)}"
-              : selectedAmountType == AmountType.updatedPrincipal
-              ? "₹${updated.toStringAsFixed(0)}"
-              : selectedAmountType == AmountType.returns
-              ? "₹${returns.toStringAsFixed(0)}"
-              : "₹${total.toStringAsFixed(0)}",
-          style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: accent),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOverviewCard(LentLoanDTO loan, Color primaryText, Color secondaryText,
-      Color accent, bool isDark) {
-    final status = loan.isClosed == true
-        ? "Closed"
-        : loan.nearMaturity == true
-        ? "Near Maturity"
-        : "Active";
-    Color statusColor = status == "Closed"
-        ? Colors.grey
-        : status == "Near Maturity"
-        ? Colors.orangeAccent
-        : Colors.greenAccent.shade400;
-
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-      decoration: BoxDecoration(
-        color: isDark ? Colors.white12 : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 5))],
-        border: Border.all(color: accent.withOpacity(0.3), width: 1),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: accent.withOpacity(0.2)),
-            child: Icon(Icons.account_balance_wallet, color: accent, size: 36),
-          ),
-          const SizedBox(height: 12),
-          Text(loan.source ?? "Unknown",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: primaryText),
-              textAlign: TextAlign.center),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: statusColor.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-                child: Text(status, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: statusColor)),
-              ),
-              Row(children: [Icon(Icons.percent, color: accent, size: 16), const SizedBox(width: 4), Text("${loan.interestRate?.toStringAsFixed(2) ?? '0'}%", style: TextStyle(fontSize: 12, color: secondaryText))]),
-              Row(children: [Icon(Icons.calendar_today, color: accent, size: 16), const SizedBox(width: 4), Text(loan.nextMaturityDate ?? "N/A", style: TextStyle(fontSize: 12, color: secondaryText))]),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAmountToggle(Color accent, bool isDark) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: AmountType.values.map((type) {
-        final isSelected = type == selectedAmountType;
-        return Expanded(
-          child: GestureDetector(
-            onTap: () => setState(() => selectedAmountType = type),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              decoration: BoxDecoration(
-                color: isSelected ? accent : isDark ? Colors.white12 : Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: isSelected ? accent : Colors.grey.shade400, width: 1.2),
-              ),
-              child: Center(
-                child: Text(
-                  type.name.toUpperCase().replaceAll("UPDATEDPRINCIPAL", "UPDATED"),
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isSelected ? Colors.white : accent),
-                ),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  Widget _buildMaturityProgress(LentLoanDTO loan, Color accent, Color secondaryText) {
-    final lastCompounded = DateTime.tryParse(loan.lastCompoundedDate ?? '') ?? DateTime.now();
-    final nextMaturity = DateTime.tryParse(loan.nextMaturityDate ?? '') ?? DateTime.now();
-    final totalMonths = (nextMaturity.year - lastCompounded.year) * 12 + (nextMaturity.month - lastCompounded.month);
-    final elapsedMonths = (DateTime.now().year - lastCompounded.year) * 12 + (DateTime.now().month - lastCompounded.month);
-    final progress = totalMonths > 0 ? (elapsedMonths / totalMonths).clamp(0.0, 1.0) : 1.0;
-    Color progressColor = progress < 0.7 ? Colors.green : progress < 0.9 ? Colors.orange : Colors.redAccent;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("Maturity Progress", style: TextStyle(color: secondaryText, fontWeight: FontWeight.w500)),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: LinearProgressIndicator(
-            value: progress,
-            color: progressColor,
-            backgroundColor: Colors.grey.shade300.withOpacity(0.3),
-            minHeight: 10,
-          ),
+      child: Column(children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(loanMoney(_amount.of(loan)),
+              style: TextStyle(
+                  fontSize: 32, fontWeight: FontWeight.bold, color: accent)),
         ),
         const SizedBox(height: 4),
-        Text("${(progress * 100).toStringAsFixed(1)}%", style: TextStyle(color: secondaryText, fontSize: 12)),
-      ],
+        Text(_amount.meaning,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: 12, color: appColorsOf(context).secondaryText)),
+      ]),
     );
   }
 
-  Widget _buildDetailsSection(LentLoanDTO loan, Color primaryText, Color secondaryText, double totalAmount) {
-    Widget _detailRow(String label, String value) {
-      return Container(
-        margin: const EdgeInsets.symmetric(vertical: 6),
+  Widget _actions(LentLoanDTO loan) {
+    final style = ElevatedButton.styleFrom(
+      foregroundColor: Colors.black87,
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    );
+    const bold = TextStyle(fontWeight: FontWeight.bold);
+    return SafeArea(
+      child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white12,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 3,
-              child: Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: secondaryText,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+        child: Row(spacing: 12, children: [
+          Expanded(
+            child: ElevatedButton(
+              style: style.copyWith(
+                  backgroundColor: const WidgetStatePropertyAll(Colors.white)),
+              onPressed: _closing ? null : () => _close(loan),
+              child: const Text('Close loan', style: bold),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              flex: 2,
-              child: Text(
-                value,
-                maxLines: 2,
-                textAlign: TextAlign.end,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: primaryText,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+          ),
+          Expanded(
+            child: ElevatedButton(
+              style: style.copyWith(
+                  backgroundColor: WidgetStatePropertyAll(_accentOf(context))),
+              onPressed: _closing ? null : () => _addPayment(loan),
+              child: const Text('Add payment', style: bold),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  List<Widget> _details(LentLoanDTO loan) {
+    String date(DateTime? value) => value == null ? '–' : formatDate(value);
+    final years = loan.maturityPeriodYears ?? 0;
+    final description = loan.description?.trim() ?? '';
+    return [
+      for (final (label, value) in [
+        ('Principal', loanMoney(loan.principal ?? 0)),
+        ('Updated principal', loanMoney(_Amount.updated.of(loan))),
+        ('Paid', loanMoney(loan.amountPaid ?? 0)),
+        if (!loan.closed) ...[
+          ('Principal left', loanMoney(loan.amountLeft)),
+          ('Interest / Returns', loanMoney(loan.interestDue)),
+          ('Total amount', loanMoney(loan.totalDue)),
+        ],
+        if (loan.closed && loan.finalInterest != null)
+          ('Interest at closing', loanMoney(loan.finalInterest!)),
+        ('Start date', date(loan.startedOn)),
+        if (loan.closed) ('End date', date(loan.closedOn)),
+        if (years > 0) ('Maturity period (years)', '$years'),
+        if (description.isNotEmpty) ('Description', description),
+      ])
+        _DetailRow(label: label, value: value),
+    ];
+  }
+
+  List<Widget> _payments(LentLoanDTO loan) {
+    final id = loan.id;
+    if (id == null) return const [];
+    return ref.watch(loanPaymentsProvider(id)).when(
+          loading: () => const [
+            Padding(
+              padding: EdgeInsets.all(24),
+              child: Center(child: CircularProgressIndicator()),
             ),
           ],
-        ),
-      );
-    }
+          error: (error, _) => [
+            StateMessage(
+              icon: Icons.cloud_off,
+              message: apiErrorText(error),
+              actionLabel: 'Try again',
+              onAction: () => ref.invalidate(loanPaymentsProvider(id)),
+            ),
+          ],
+          data: (payments) => payments.isEmpty
+              ? [
+                  Text('No payments yet.',
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: appColorsOf(context).secondaryText)),
+                ]
+              : [
+                  for (final payment in [...payments]
+                    ..sort((a, b) => b.paymentDate == a.paymentDate
+                        ? b.id.compareTo(a.id)
+                        : b.paymentDate.compareTo(a.paymentDate)))
+                    _PaymentCard(payment: payment),
+                ],
+        );
+  }
+}
 
-    return Column(
-      children: [
-        _detailRow("Principal", "₹${loan.principal?.toStringAsFixed(0) ?? '0'}"),
-        _detailRow("Updated Principal", "₹${loan.updatedPrincipal?.toStringAsFixed(0) ?? '0'}"),
-        _detailRow("Interest / Returns", "₹${loan.currentInterest?.toStringAsFixed(0) ?? '0'}"),
-        _detailRow("Total Amount", "₹${totalAmount.toStringAsFixed(0)}"),
-        _detailRow("Start Date", "${loan.startDate ?? 'N/A'}"),
-        _detailRow("End Date", "${loan.endDate ?? 'N/A'}"),
-        _detailRow("Maturity Period (Years)", "${loan.maturityPeriodYears ?? '0'}"),
-        _detailRow("Description", "${loan.description ?? 'N/A'}"),
-      ],
+/// The amounts the user can switch between.
+enum _Amount {
+  actual('ACTUAL', 'Amount at the start'),
+  updated('UPDATED', 'Start amount with interest added at maturity'),
+  returns('RETURNS', 'Interest due today'),
+  total('TOTAL', 'Principal left and interest due today');
+
+  const _Amount(this.label, this.meaning);
+
+  final String label;
+  final String meaning;
+
+  double of(LentLoanDTO loan) => switch (this) {
+        actual => loan.principal ?? 0,
+        updated => loan.updatedPrincipal ?? loan.principal ?? 0,
+        returns => loan.interestDue,
+        total => loan.totalDue,
+      };
+}
+
+bool _looksDark(BuildContext context) =>
+    Theme.of(context).brightness != Brightness.dark;
+
+Color _accentOf(BuildContext context) =>
+    _looksDark(context) ? Colors.greenAccent.shade400 : Colors.green;
+
+Color _surfaceOf(BuildContext context) =>
+    _looksDark(context) ? Colors.white12 : Colors.white;
+
+class _Overview extends StatelessWidget {
+  const _Overview({required this.loan});
+
+  final LentLoanDTO loan;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    final accent = _accentOf(context);
+    final (status, statusColor) = loan.closed
+        ? ('Closed', Colors.grey)
+        : loan.maturesSoon
+            ? ('Near maturity', Colors.orange)
+            : ('Active', accent);
+    final maturesOn = loan.maturesOn;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+      decoration: BoxDecoration(
+        color: _surfaceOf(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: accent.withValues(alpha: 0.3)),
+      ),
+      child: Column(children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+              shape: BoxShape.circle, color: accent.withValues(alpha: 0.2)),
+          child: Icon(Icons.account_balance_wallet, color: accent, size: 36),
+        ),
+        const SizedBox(height: 12),
+        Text(loan.name,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: colors.primaryText)),
+        const SizedBox(height: 2),
+        Text(loan.lent ? 'You lent' : 'You owe',
+            style: TextStyle(fontSize: 13, color: colors.secondaryText)),
+        const SizedBox(height: 12),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 20,
+          runSpacing: 8,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12)),
+              child: Text(status,
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: statusColor)),
+            ),
+            _fact(context, Icons.percent,
+                '${formatNumber(loan.interestRate ?? 0)}% a month'),
+            if (maturesOn != null)
+              _fact(context, Icons.calendar_today, formatDate(maturesOn)),
+          ],
+        ),
+      ]),
     );
   }
 
-  Widget _buildPaymentHistorySection() {
-    if (_loadingPayments) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    if (_paymentHistory.isEmpty) {
-      return const SizedBox();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.only(bottom: 12.0),
-          child: Text(
-            "Payment History",
+  Widget _fact(BuildContext context, IconData icon, String text) =>
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, color: _accentOf(context), size: 16),
+        const SizedBox(width: 4),
+        Text(text,
             style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-              letterSpacing: 0.5,
-            ),
-          ),
+                fontSize: 12, color: appColorsOf(context).secondaryText)),
+      ]);
+}
+
+/// How much of the current maturity period has passed.
+class _MaturityProgress extends StatelessWidget {
+  const _MaturityProgress({required this.loan});
+
+  final LentLoanDTO loan;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    final end = loan.maturesOn!;
+    final years = loan.maturityPeriodYears ?? 0;
+    final start =
+        DateTime(end.year - (years > 0 ? years : 1), end.month, end.day);
+    final passed = (DateTime.now().difference(start).inHours /
+            end.difference(start).inHours)
+        .clamp(0.0, 1.0);
+    final small = TextStyle(fontSize: 12, color: colors.secondaryText);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('Maturity progress',
+          style: TextStyle(
+              color: colors.secondaryText, fontWeight: FontWeight.w500)),
+      const SizedBox(height: 6),
+      LinearProgressIndicator(
+        value: passed,
+        minHeight: 10,
+        borderRadius: BorderRadius.circular(12),
+        color: passed < 0.7
+            ? Colors.green
+            : passed < 0.9
+                ? Colors.orange
+                : Colors.redAccent,
+        backgroundColor: Colors.grey.withValues(alpha: 0.3),
+      ),
+      const SizedBox(height: 4),
+      Row(children: [
+        Expanded(
+            child: Text('${(passed * 100).toStringAsFixed(1)}%', style: small)),
+        Text(maturityText(loan)!, style: small),
+      ]),
+    ]);
+  }
+}
+
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+          color: _surfaceOf(context), borderRadius: BorderRadius.circular(12)),
+      child: Row(children: [
+        Expanded(
+          child: Text(label,
+              style: TextStyle(
+                  color: colors.secondaryText, fontWeight: FontWeight.w500)),
         ),
-        ..._paymentHistory.map(
-              (p) => Container(
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                colors: [
-                  Colors.greenAccent.withOpacity(0.15),
-                  Colors.black.withOpacity(0.4),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              border: Border.all(color: Colors.greenAccent.withOpacity(0.3), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
-                  blurRadius: 12,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(value,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                  color: colors.primaryText, fontWeight: FontWeight.bold)),
+        ),
+      ]),
+    );
+  }
+}
+
+class _PaymentCard extends StatelessWidget {
+  const _PaymentCard({required this.payment});
+
+  final PaymentHistoryDTO payment;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    final accent = _accentOf(context);
+    final date = DateTime.tryParse(payment.paymentDate);
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: accent.withValues(alpha: 0.3)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withValues(alpha: 0.15),
+            _looksDark(context)
+                ? Colors.black.withValues(alpha: 0.4)
+                : Colors.white,
+          ],
+        ),
+      ),
+      child: Row(children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(colors: [
+              accent.withValues(alpha: 0.8),
+              accent.withValues(alpha: 0.2),
+            ]),
+          ),
+          child:
+              const Icon(Icons.payments_rounded, color: Colors.black, size: 28),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                // Leading Icon with premium glow
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        Colors.greenAccent.withOpacity(0.8),
-                        Colors.greenAccent.withOpacity(0.2),
-                      ],
-                    ),
-                  ),
-                  child: const Icon(Icons.payments_rounded, color: Colors.black, size: 28),
-                ),
-                const SizedBox(width: 16),
-
-                // Payment details
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "₹${p.amount.toStringAsFixed(2)}",
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        "Principal: ₹${p.principalPaid.toStringAsFixed(2)} | Interest: ₹${p.interestPaid.toStringAsFixed(2)}",
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.white.withOpacity(0.7),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Date badge
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.white.withOpacity(0.1),
-                    border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
-                  ),
-                  child: Text(
-                    p.paymentDate,
+                Text(formatMoney(payment.amount),
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.greenAccent.shade100,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: colors.primaryText)),
+                if (date != null)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: accent.withValues(alpha: 0.3)),
                     ),
+                    child: Text(formatDate(date),
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: accent)),
                   ),
-                ),
               ],
             ),
-          ),
+            const SizedBox(height: 4),
+            Text(
+                'Principal ${loanMoney(payment.principalPaid)} | '
+                'Interest ${loanMoney(payment.interestPaid)}',
+                style: TextStyle(fontSize: 13, color: colors.secondaryText)),
+          ]),
         ),
-      ],
+      ]),
     );
   }
 }
