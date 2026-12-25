@@ -191,6 +191,7 @@ class PriceSuggestion {
   /// "From 5 recent sales · ₹2,000 to ₹2,400 per quintal"
   String explain(AppTexts texts) => [
         switch (basis) {
+          PriceBasis.mandi => texts.marketBasisMandi('$samples'),
           PriceBasis.sales => texts.marketBasisSales('$samples'),
           PriceBasis.listings => texts.marketBasisListings('$samples'),
           PriceBasis.msp => texts.marketBasisMsp,

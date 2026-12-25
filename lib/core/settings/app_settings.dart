@@ -35,18 +35,24 @@ enum StartTab {
   dashboard,
   loans,
   tractor,
-  market;
+  market,
+  mandi;
 
   String label(AppTexts texts) => switch (this) {
         dashboard => texts.tabDashboard,
         loans => texts.tabLoans,
         tractor => texts.tabTractor,
         market => texts.tabMarket,
+        mandi => texts.tabMandi,
       };
+
+  /// For the bottom bar.
+  String shortLabel(AppTexts texts) =>
+      this == loans ? texts.tabLoansShort : label(texts);
 
   /// The first three are about the user's own farm.
   static List<StartTab> forUser({required bool farmer}) =>
-      farmer ? values : const [market];
+      farmer ? values : const [market, mandi];
 }
 
 /// Choices kept on this phone.

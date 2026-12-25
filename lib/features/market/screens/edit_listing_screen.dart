@@ -20,9 +20,12 @@ import '../widgets/market_widgets.dart';
 
 /// Puts a crop on sale, or changes [detail]. Closes with the listing's id.
 class EditListingScreen extends ConsumerStatefulWidget {
-  const EditListingScreen({super.key, this.detail});
+  const EditListingScreen({super.key, this.detail, this.crop});
 
   final ListingDetail? detail;
+
+  /// Already chosen for a new listing.
+  final CropOption? crop;
 
   @override
   ConsumerState<EditListingScreen> createState() => _EditListingScreenState();
@@ -45,7 +48,7 @@ class _EditListingScreenState extends ConsumerState<EditListingScreen> {
   late final _description = _field(widget.detail?.description);
 
   late CropOption? _crop =
-      _old == null ? null : CropOption(id: _old.cropId, name: _old.cropName);
+      _old == null ? widget.crop : CropOption(id: _old.cropId, name: _old.cropName);
   late QualityGrade? _grade = _old?.grade;
   late bool _negotiable = _old?.negotiable ?? true;
   late bool _organic = _old?.organic ?? false;

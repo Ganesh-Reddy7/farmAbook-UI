@@ -67,23 +67,8 @@ class _BuyTabState extends ConsumerState<BuyTab>
   }
 
   Future<void> _chooseRegion() async {
-    var region = ref.read(marketFilterProvider).region;
-    final chosen = await showMarketSheet<Region>(
-      context,
-      context.texts.marketChooseRegion,
-      (sheet) => StatefulBuilder(
-        builder: (context, setSheet) => Column(children: [
-          RegionFields(
-              region: region,
-              onChanged: (value) => setSheet(() => region = value)),
-          const SizedBox(height: 18),
-          AppSaveButton(
-              label: regionLabel(context.texts, region),
-              saving: false,
-              onPressed: () => Navigator.pop(sheet, region)),
-        ]),
-      ),
-    );
+    final chosen =
+        await chooseRegion(context, ref.read(marketFilterProvider).region);
     if (chosen != null && mounted) {
       _set(ref.read(marketFilterProvider).withRegion(chosen));
     }
@@ -154,11 +139,11 @@ class _BuyTabState extends ConsumerState<BuyTab>
     super.build(context);
     final filter = ref.watch(marketFilterProvider);
     final header = [
-      _Choice(
+      ChoiceTile(
           icon: Icons.place_outlined,
           text: regionLabel(context.texts, filter.region),
           onTap: _chooseRegion),
-      _Choice(
+      ChoiceTile(
           icon: Icons.grass,
           text: filter.crop?.name ?? context.texts.marketAllCrops,
           onTap: _chooseCrop,
@@ -254,49 +239,6 @@ class _BuyTabState extends ConsumerState<BuyTab>
       itemBuilder: (listing) => ListingCard(
           listing: listing,
           onTap: () => openMarketPage(context, ListingScreen(id: listing.id))),
-    );
-  }
-}
-
-/// A chosen value that opens its selection.
-class _Choice extends StatelessWidget {
-  const _Choice(
-      {required this.icon, required this.text, required this.onTap, this.onClear});
-
-  final IconData icon;
-  final String text;
-  final VoidCallback onTap;
-  final VoidCallback? onClear;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = appColorsOf(context);
-    return SurfaceCard(
-      gap: 8,
-      padding: EdgeInsets.zero,
-      onTap: onTap,
-      child: SizedBox(
-        height: 48,
-        child: Row(children: [
-          const SizedBox(width: 12),
-          Icon(icon, size: 20, color: colors.accent),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(text,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 15, color: colors.primaryText)),
-          ),
-          if (onClear == null)
-            Icon(Icons.keyboard_arrow_down, color: colors.secondaryText)
-          else
-            IconButton(
-                tooltip: context.texts.clear,
-                icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
-                onPressed: onClear),
-          if (onClear == null) const SizedBox(width: 12),
-        ]),
-      ),
     );
   }
 }

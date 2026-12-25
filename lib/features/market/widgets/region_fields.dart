@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/region.dart';
 import '../providers/market_providers.dart';
+import 'market_actions.dart';
 
 /// State and district selectors.
 class RegionFields extends ConsumerWidget {
@@ -93,3 +94,24 @@ String regionLabel(AppTexts texts, Region region) => region.state == null
     : region.district == null
         ? region.state!.name
         : '${region.district!.name}, ${region.state!.name}';
+
+/// Asks for a region in a sheet. Null when the user closes it.
+Future<Region?> chooseRegion(BuildContext context, Region current) {
+  var region = current;
+  return showMarketSheet<Region>(
+    context,
+    context.texts.marketChooseRegion,
+    (sheet) => StatefulBuilder(
+      builder: (context, setSheet) => Column(children: [
+        RegionFields(
+            region: region,
+            onChanged: (value) => setSheet(() => region = value)),
+        const SizedBox(height: 18),
+        AppSaveButton(
+            label: regionLabel(context.texts, region),
+            saving: false,
+            onPressed: () => Navigator.pop(sheet, region)),
+      ]),
+    ),
+  );
+}

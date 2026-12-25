@@ -3,6 +3,7 @@ import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -293,4 +294,48 @@ class Stars extends StatelessWidget {
                 size: size, color: Colors.amber),
         ]),
       );
+}
+
+/// A chosen value that opens its selection.
+class ChoiceTile extends StatelessWidget {
+  const ChoiceTile(
+      {super.key,
+      required this.icon, required this.text, required this.onTap, this.onClear});
+
+  final IconData icon;
+  final String text;
+  final VoidCallback onTap;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return SurfaceCard(
+      gap: 8,
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: SizedBox(
+        height: 48,
+        child: Row(children: [
+          const SizedBox(width: 12),
+          Icon(icon, size: 20, color: colors.accent),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15, color: colors.primaryText)),
+          ),
+          if (onClear == null)
+            Icon(Icons.keyboard_arrow_down, color: colors.secondaryText)
+          else
+            IconButton(
+                tooltip: context.texts.clear,
+                icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
+                onPressed: onClear),
+          if (onClear == null) const SizedBox(width: 12),
+        ]),
+      ),
+    );
+  }
 }

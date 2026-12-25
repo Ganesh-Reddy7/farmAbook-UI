@@ -7070,6 +7070,180 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Choose the quality'**
   String get marketGradeNeeded;
+
+  /// No description provided for @tabMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi'**
+  String get tabMandi;
+
+  /// No description provided for @mandiUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices up to {date}'**
+  String mandiUpdated(String date);
+
+  /// No description provided for @mandiSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search crop'**
+  String get mandiSearch;
+
+  /// No description provided for @mandiFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'My crops'**
+  String get mandiFollowed;
+
+  /// No description provided for @mandiAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get mandiAll;
+
+  /// No description provided for @mandiFollowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the star on a crop to see it here first'**
+  String get mandiFollowHint;
+
+  /// No description provided for @mandiFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my crops'**
+  String get mandiFollow;
+
+  /// No description provided for @mandiUnfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my crops'**
+  String get mandiUnfollow;
+
+  /// No description provided for @mandiNoPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices have arrived yet. Please check again later.'**
+  String get mandiNoPrices;
+
+  /// No description provided for @mandiNoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent prices in this region. Choose a larger one.'**
+  String get mandiNoneHere;
+
+  /// No description provided for @mandiNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop with this name'**
+  String get mandiNotFound;
+
+  /// No description provided for @mandiMarketsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Markets: {count}'**
+  String mandiMarketsValue(String count);
+
+  /// No description provided for @mandiAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price'**
+  String get mandiAverage;
+
+  /// No description provided for @mandiPerQuintal.
+  ///
+  /// In en, this message translates to:
+  /// **'₹ per quintal'**
+  String get mandiPerQuintal;
+
+  /// No description provided for @mandiUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {amount}'**
+  String mandiUp(String amount);
+
+  /// No description provided for @mandiDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {amount}'**
+  String mandiDown(String amount);
+
+  /// No description provided for @mandiSame.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get mandiSame;
+
+  /// No description provided for @mandiSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support price (MSP)'**
+  String get mandiSupport;
+
+  /// No description provided for @mandiBelowSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Average is {amount} below the support price'**
+  String mandiBelowSupport(String amount);
+
+  /// No description provided for @mandiTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Price trend'**
+  String get mandiTrend;
+
+  /// No description provided for @mandiTrendFew.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend appears after prices of two days have arrived'**
+  String get mandiTrendFew;
+
+  /// No description provided for @mandiDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String mandiDaysValue(String days);
+
+  /// No description provided for @mandiMarkets.
+  ///
+  /// In en, this message translates to:
+  /// **'Markets, best price first'**
+  String get mandiMarkets;
+
+  /// No description provided for @mandiRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String mandiRange(String low, String high);
+
+  /// No description provided for @mandiAllMarkets.
+  ///
+  /// In en, this message translates to:
+  /// **'All markets'**
+  String get mandiAllMarkets;
+
+  /// No description provided for @mandiSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell in E-Market'**
+  String get mandiSell;
+
+  /// No description provided for @mandiSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: AGMARKNET, data.gov.in'**
+  String get mandiSource;
+
+  /// No description provided for @marketBasisMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'From {count} mandis'**
+  String marketBasisMandi(String count);
+
+  /// No description provided for @tabLoansShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get tabLoansShort;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

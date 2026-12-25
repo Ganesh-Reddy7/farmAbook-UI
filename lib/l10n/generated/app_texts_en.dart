@@ -3863,4 +3863,110 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get marketGradeNeeded => 'Choose the quality';
+
+  @override
+  String get tabMandi => 'Mandi';
+
+  @override
+  String mandiUpdated(String date) {
+    return 'Prices up to $date';
+  }
+
+  @override
+  String get mandiSearch => 'Search crop';
+
+  @override
+  String get mandiFollowed => 'My crops';
+
+  @override
+  String get mandiAll => 'All crops';
+
+  @override
+  String get mandiFollowHint => 'Tap the star on a crop to see it here first';
+
+  @override
+  String get mandiFollow => 'Add to my crops';
+
+  @override
+  String get mandiUnfollow => 'Remove from my crops';
+
+  @override
+  String get mandiNoPrices =>
+      'No prices have arrived yet. Please check again later.';
+
+  @override
+  String get mandiNoneHere =>
+      'No recent prices in this region. Choose a larger one.';
+
+  @override
+  String get mandiNotFound => 'No crop with this name';
+
+  @override
+  String mandiMarketsValue(String count) {
+    return 'Markets: $count';
+  }
+
+  @override
+  String get mandiAverage => 'Average price';
+
+  @override
+  String get mandiPerQuintal => '₹ per quintal';
+
+  @override
+  String mandiUp(String amount) {
+    return 'Up $amount';
+  }
+
+  @override
+  String mandiDown(String amount) {
+    return 'Down $amount';
+  }
+
+  @override
+  String get mandiSame => 'No change';
+
+  @override
+  String get mandiSupport => 'Support price (MSP)';
+
+  @override
+  String mandiBelowSupport(String amount) {
+    return 'Average is $amount below the support price';
+  }
+
+  @override
+  String get mandiTrend => 'Price trend';
+
+  @override
+  String get mandiTrendFew =>
+      'The trend appears after prices of two days have arrived';
+
+  @override
+  String mandiDaysValue(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get mandiMarkets => 'Markets, best price first';
+
+  @override
+  String mandiRange(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String get mandiAllMarkets => 'All markets';
+
+  @override
+  String get mandiSell => 'Sell in E-Market';
+
+  @override
+  String get mandiSource => 'Source: AGMARKNET, data.gov.in';
+
+  @override
+  String marketBasisMandi(String count) {
+    return 'From $count mandis';
+  }
+
+  @override
+  String get tabLoansShort => 'Loans';
 }

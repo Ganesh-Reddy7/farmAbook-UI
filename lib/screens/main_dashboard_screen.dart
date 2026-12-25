@@ -13,6 +13,7 @@ import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 import 'package:farmabook/features/market/screens/market_notices_screen.dart';
 import 'package:farmabook/features/market/screens/market_screen.dart';
+import 'package:farmabook/features/mandi/screens/mandi_screen.dart';
 
 class MainDashboardScreen extends ConsumerStatefulWidget {
   const MainDashboardScreen({super.key});
@@ -30,6 +31,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
         StartTab.loans => const LoanManagementScreen(),
         StartTab.tractor => const TractorScreen(),
         StartTab.market => const MarketScreen(),
+        StartTab.mandi => const MandiScreen(),
       };
 
   static IconData _iconOf(StartTab tab) => switch (tab) {
@@ -37,6 +39,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
         StartTab.loans => Icons.account_balance,
         StartTab.tractor => Icons.agriculture,
         StartTab.market => Icons.storefront,
+        StartTab.mandi => Icons.currency_rupee,
       };
 
   void _navigateToProfile() {
@@ -84,24 +87,23 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
           ],
         ),
       ),
-      // A bar needs at least two tabs
-      bottomNavigationBar: tabs.length < 2
-          ? null
-          : BottomNavigationBar(
-              // The default for more than three tabs hides the labels
-              type: BottomNavigationBarType.fixed,
-              currentIndex: tabs.indexOf(selected),
-              backgroundColor: scaffoldBg,
-              selectedItemColor: accent,
-              unselectedItemColor: secondaryText,
-              onTap: (index) => setState(() => _selected = tabs[index]),
-              items: [
-                for (final tab in tabs)
-                  BottomNavigationBarItem(
-                      icon: Icon(_iconOf(tab)),
-                      label: tab.label(context.texts)),
-              ],
-            ),
+      bottomNavigationBar: BottomNavigationBar(
+        // The default for more than three tabs hides the labels
+        type: BottomNavigationBarType.fixed,
+        currentIndex: tabs.indexOf(selected),
+        backgroundColor: scaffoldBg,
+        selectedItemColor: accent,
+        unselectedItemColor: secondaryText,
+        // Five labels have to fit next to each other
+        selectedFontSize: 12,
+        unselectedFontSize: 11,
+        onTap: (index) => setState(() => _selected = tabs[index]),
+        items: [
+          for (final tab in tabs)
+            BottomNavigationBarItem(
+                icon: Icon(_iconOf(tab)), label: tab.shortLabel(context.texts)),
+        ],
+      ),
     );
   }
 }

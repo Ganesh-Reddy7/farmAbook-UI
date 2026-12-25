@@ -95,16 +95,18 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _chooseStartTab(BuildContext context, WidgetRef ref) async {
+  Future<void> _chooseStartTab(
+      BuildContext context, WidgetRef ref, List<StartTab> tabs) async {
     final colors = appColorsOf(context);
+    final chosen = ref.read(appSettingsProvider).startTab;
     final picked = await CommonBottomSheetSelector.show<StartTab>(
       context: context,
       title: context.texts.openAppOn,
-      items: StartTab.values,
+      items: tabs,
       displayText: (tab) => tab.label(context.texts),
       backgroundColor: colors.card,
       textColor: colors.primaryText,
-      selected: ref.read(appSettingsProvider).startTab,
+      selected: tabs.contains(chosen) ? chosen : tabs.first,
     );
     if (picked != null && context.mounted) {
       ref.read(appSettingsProvider.notifier).setStartTab(picked);
@@ -119,6 +121,9 @@ class ProfileScreen extends ConsumerWidget {
     }
     final farmer = user.isFarmer;
     final settings = ref.watch(appSettingsProvider);
+    final tabs = StartTab.forUser(farmer: farmer);
+    final startTab =
+        tabs.contains(settings.startTab) ? settings.startTab : tabs.first;
     void open(Widget page) =>
         Navigator.of(context).push(SlideFromRightRoute(page: page));
     return ProfilePage(
@@ -239,14 +244,12 @@ class ProfileScreen extends ConsumerWidget {
                 },
               ),
               const ThemePicker(),
-              // Others have only one tab
-              if (farmer)
-                ProfileTile(
-                  icon: Icons.home_outlined,
-                  title: context.texts.openAppOn,
-                  value: settings.startTab.label(context.texts),
-                  onTap: () => _chooseStartTab(context, ref),
-                ),
+              ProfileTile(
+                icon: Icons.home_outlined,
+                title: context.texts.openAppOn,
+                value: startTab.label(context.texts),
+                onTap: () => _chooseStartTab(context, ref, tabs),
+              ),
             ]),
             TileGroup(title: context.texts.help, children: [
               ProfileTile(
