@@ -73,11 +73,7 @@ class _Pair extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 10),
-        child: Row(children: [
-          Expanded(child: left),
-          const SizedBox(width: 8),
-          Expanded(child: right),
-        ]),
+        child: MarketActions([left, right]),
       );
 }
 

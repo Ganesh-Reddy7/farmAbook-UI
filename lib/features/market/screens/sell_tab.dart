@@ -1,5 +1,4 @@
 import 'package:farmabook/core/l10n/texts.dart';
-import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +6,7 @@ import '../models/listing.dart';
 import '../providers/market_providers.dart';
 import '../widgets/listing_card.dart';
 import '../widgets/market_actions.dart';
+import '../widgets/market_widgets.dart';
 import '../widgets/paged_list.dart';
 import 'edit_listing_screen.dart';
 import 'listing_screen.dart';
@@ -36,25 +36,21 @@ class _SellTabState extends ConsumerState<SellTab>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'sell-crop',
-        backgroundColor: appColorsOf(context).accent,
-        foregroundColor: Colors.black87,
-        onPressed: _add,
-        icon: const Icon(Icons.add),
-        label: Text(context.texts.marketAddListing),
-      ),
-      body: PagedList<Listing>(
-        query: 'mine',
-        load: ref.read(marketServiceProvider).getMyListings,
-        emptyIcon: Icons.storefront,
-        emptyMessage: context.texts.marketNoListings,
-        bottomSpace: 88,
-        itemBuilder: (listing) => ListingCard(
-            listing: listing, own: true, onTap: () => _open(listing.id)),
-      ),
+    return PagedList<Listing>(
+      query: 'mine',
+      load: ref.read(marketServiceProvider).getMyListings,
+      emptyIcon: Icons.storefront,
+      emptyMessage: context.texts.marketNoListings,
+      header: [
+        MarketButton(
+            label: context.texts.marketAddListing,
+            icon: Icons.add,
+            primary: true,
+            onPressed: _add),
+        const SizedBox(height: 12),
+      ],
+      itemBuilder: (listing) => ListingCard(
+          listing: listing, own: true, onTap: () => _open(listing.id)),
     );
   }
 }

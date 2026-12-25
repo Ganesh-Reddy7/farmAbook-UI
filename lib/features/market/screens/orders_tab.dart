@@ -42,7 +42,7 @@ class _OrdersTabState extends ConsumerState<OrdersTab>
         if (widget.farmer)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: MarketChips<TradeSide>(
+            child: MarketSegments<TradeSide>(
               values: const [TradeSide.selling, TradeSide.buying],
               label: (side) => side == TradeSide.selling
                   ? texts.marketSales
