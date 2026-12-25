@@ -56,11 +56,11 @@ void main() {
 
   Finder field(String label) => find.widgetWithText(TextFormField, label);
 
-  testWidgets('a buyer sees only the market, without selling', (tester) async {
+  testWidgets('a buyer sees no farm tabs and no selling', (tester) async {
     FakeMarketApi.signIn(roles: ['BUYER']);
     await api.run(() async {
       await open(tester, const MainDashboardScreen());
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.text('Dashboard'), findsNothing);
       expect(find.widgetWithText(Tab, 'Buy'), findsOneWidget);
       expect(find.widgetWithText(Tab, 'Sell'), findsNothing);
       // Starts in the buyer's own state

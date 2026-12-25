@@ -179,4 +179,4 @@ enum DisputeReason {
 
 enum TradeSide { buying, selling }
 
-enum PriceBasis { sales, listings, msp }
+enum PriceBasis { mandi, sales, listings, msp }

@@ -48,10 +48,7 @@ class ListingCard extends StatelessWidget {
                 '${texts.quintalsValue(formatNumber(listing.quantity))} · ${listing.districtName}',
                 style: TextStyle(fontSize: 13, color: colors.secondaryText)),
             const SizedBox(height: 6),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              if (own) ListingStatusTag(listing),
-              ListingTags(listing),
-            ]),
+            ListingTags(listing, showStatus: own),
             if (!own) ...[
               const SizedBox(height: 6),
               PersonLine(listing.seller),
@@ -85,14 +82,16 @@ class ListingStatusTag extends StatelessWidget {
 
 /// Grade, organic and inspection.
 class ListingTags extends StatelessWidget {
-  const ListingTags(this.listing, {super.key});
+  const ListingTags(this.listing, {super.key, this.showStatus = false});
 
   final Listing listing;
+  final bool showStatus;
 
   @override
   Widget build(BuildContext context) {
     final texts = context.texts;
     return Wrap(spacing: 6, runSpacing: 6, children: [
+      if (showStatus) ListingStatusTag(listing),
       MarketTag(listing.grade.short(texts), color: Colors.teal),
       if (listing.organic)
         MarketTag(texts.marketOrganic, color: Colors.green, icon: Icons.eco),

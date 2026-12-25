@@ -3853,4 +3853,108 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get marketGradeNeeded => 'गुणवत्ता चुनें';
+
+  @override
+  String get tabMandi => 'मंडी भाव';
+
+  @override
+  String mandiUpdated(String date) {
+    return '$date तक के भाव';
+  }
+
+  @override
+  String get mandiSearch => 'फसल खोजें';
+
+  @override
+  String get mandiFollowed => 'मेरी फसलें';
+
+  @override
+  String get mandiAll => 'सभी फसलें';
+
+  @override
+  String get mandiFollowHint => 'फसल पर तारा दबाएँ, वह यहाँ सबसे पहले दिखेगी';
+
+  @override
+  String get mandiFollow => 'मेरी फसलों में जोड़ें';
+
+  @override
+  String get mandiUnfollow => 'मेरी फसलों से हटाएँ';
+
+  @override
+  String get mandiNoPrices => 'अभी कोई भाव नहीं आया। बाद में फिर देखें।';
+
+  @override
+  String get mandiNoneHere =>
+      'इस क्षेत्र में हाल का भाव नहीं है। बड़ा क्षेत्र चुनें।';
+
+  @override
+  String get mandiNotFound => 'इस नाम की कोई फसल नहीं';
+
+  @override
+  String mandiMarketsValue(String count) {
+    return 'मंडियाँ: $count';
+  }
+
+  @override
+  String get mandiAverage => 'औसत भाव';
+
+  @override
+  String get mandiPerQuintal => '₹ प्रति क्विंटल';
+
+  @override
+  String mandiUp(String amount) {
+    return '$amount बढ़ा';
+  }
+
+  @override
+  String mandiDown(String amount) {
+    return '$amount घटा';
+  }
+
+  @override
+  String get mandiSame => 'कोई बदलाव नहीं';
+
+  @override
+  String get mandiSupport => 'समर्थन मूल्य (MSP)';
+
+  @override
+  String mandiBelowSupport(String amount) {
+    return 'औसत भाव समर्थन मूल्य से $amount कम है';
+  }
+
+  @override
+  String get mandiTrend => 'भाव का रुझान';
+
+  @override
+  String get mandiTrendFew => 'दो दिनों के भाव आने पर रुझान दिखेगा';
+
+  @override
+  String mandiDaysValue(String days) {
+    return '$days दिन';
+  }
+
+  @override
+  String get mandiMarkets => 'मंडियाँ, सबसे अच्छा भाव पहले';
+
+  @override
+  String mandiRange(String low, String high) {
+    return '$low से $high';
+  }
+
+  @override
+  String get mandiAllMarkets => 'सभी मंडियाँ';
+
+  @override
+  String get mandiSell => 'ई-मार्केट में बेचें';
+
+  @override
+  String get mandiSource => 'स्रोत: AGMARKNET, data.gov.in';
+
+  @override
+  String marketBasisMandi(String count) {
+    return '$count मंडियों के भाव से';
+  }
+
+  @override
+  String get tabLoansShort => 'कर्ज़';
 }

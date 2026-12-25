@@ -3,6 +3,7 @@ import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
+import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +19,7 @@ class MarketButton extends ConsumerStatefulWidget {
     this.icon,
     this.primary = false,
     this.danger = false,
+    this.quiet = false,
   });
 
   final String label;
@@ -25,6 +27,9 @@ class MarketButton extends ConsumerStatefulWidget {
   final IconData? icon;
   final bool primary;
   final bool danger;
+
+  /// Text only, for what is needed less often.
+  final bool quiet;
 
   @override
   ConsumerState<MarketButton> createState() => _MarketButtonState();
@@ -69,24 +74,132 @@ class _MarketButtonState extends ConsumerState<MarketButton> {
     );
     final shape =
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
-    const padding = EdgeInsets.symmetric(horizontal: 12, vertical: 12);
+    const padding = EdgeInsets.symmetric(horizontal: 12, vertical: 10);
+    // The same height for every kind, without the invisible space around it
+    // that Flutter adds
+    const size = Size(0, 46);
+    const tapTarget = MaterialTapTargetSize.shrinkWrap;
+    final onPressed = _busy ? null : _run;
+    if (widget.quiet) {
+      return TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+              foregroundColor: color,
+              minimumSize: size,
+              tapTargetSize: tapTarget,
+              padding: padding,
+              shape: shape),
+          child: content);
+    }
     return widget.primary
         ? ElevatedButton(
-            onPressed: _busy ? null : _run,
+            onPressed: onPressed,
             style: ElevatedButton.styleFrom(
+                elevation: 0,
                 backgroundColor: color,
                 foregroundColor: Colors.black87,
+                minimumSize: size,
+                tapTargetSize: tapTarget,
                 padding: padding,
                 shape: shape),
             child: content)
         : OutlinedButton(
-            onPressed: _busy ? null : _run,
+            onPressed: onPressed,
             style: OutlinedButton.styleFrom(
                 foregroundColor: color,
-                side: BorderSide(color: color.withValues(alpha: 0.5)),
+                side: BorderSide(
+                    color: widget.danger
+                        ? colors.border
+                        : color.withValues(alpha: 0.5)),
+                minimumSize: size,
+                tapTargetSize: tapTarget,
                 padding: padding,
                 shape: shape),
             child: content);
+  }
+}
+
+/// The buttons of a card or page: next to each other in the same size, with
+/// the main one on the right. [below] is for what is needed less often.
+class MarketActions extends StatelessWidget {
+  const MarketActions(this.children, {super.key, this.below});
+
+  final List<Widget> children;
+  final Widget? below;
+
+  @override
+  Widget build(BuildContext context) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final (index, child) in children.indexed) ...[
+              if (index > 0) const SizedBox(width: 10),
+              Expanded(child: child),
+            ],
+          ]),
+        ),
+        if (below != null) ...[const SizedBox(height: 4), below!],
+      ]);
+}
+
+/// Switches between a few views, over the full width.
+class MarketSegments<T> extends StatelessWidget {
+  const MarketSegments({
+    super.key,
+    required this.values,
+    required this.label,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<T> values;
+  final String Function(T) label;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        border: Border.all(color: colors.border),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(children: [
+        for (final value in values)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: value == selected,
+              child: Material(
+                color: value == selected
+                    ? colors.accent.withValues(alpha: 0.18)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(9),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(9),
+                  onTap: () => onSelected(value),
+                  child: Container(
+                    height: 38,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(label(value),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: value == selected
+                                ? colors.accent
+                                : colors.secondaryText)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
   }
 }
 
@@ -293,4 +406,48 @@ class Stars extends StatelessWidget {
                 size: size, color: Colors.amber),
         ]),
       );
+}
+
+/// A chosen value that opens its selection.
+class ChoiceTile extends StatelessWidget {
+  const ChoiceTile(
+      {super.key,
+      required this.icon, required this.text, required this.onTap, this.onClear});
+
+  final IconData icon;
+  final String text;
+  final VoidCallback onTap;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    return SurfaceCard(
+      gap: 8,
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: SizedBox(
+        height: 48,
+        child: Row(children: [
+          const SizedBox(width: 12),
+          Icon(icon, size: 20, color: colors.accent),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15, color: colors.primaryText)),
+          ),
+          if (onClear == null)
+            Icon(Icons.keyboard_arrow_down, color: colors.secondaryText)
+          else
+            IconButton(
+                tooltip: context.texts.clear,
+                icon: Icon(Icons.close, size: 18, color: colors.secondaryText),
+                onPressed: onClear),
+          if (onClear == null) const SizedBox(width: 12),
+        ]),
+      ),
+    );
+  }
 }

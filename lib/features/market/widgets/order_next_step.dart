@@ -87,7 +87,7 @@ class OrderNextStep extends ConsumerWidget {
       return [
         if (status == OrderStatus.awaitingFarmers)
           for (final item in detail.itemsWith(OrderItemStatus.pending))
-            _pair(
+            MarketActions([
               MarketButton(
                 label: texts.marketDecline,
                 danger: true,
@@ -104,7 +104,7 @@ class OrderNextStep extends ConsumerWidget {
                 onPressed: () => runMarketAction(context, ref,
                     () => service.answerItem(_id, item.id, accept: true)),
               ),
-            ),
+            ]),
         if (status == OrderStatus.pickupScheduled)
           for (final item in detail.itemsWith(OrderItemStatus.accepted))
             MarketButton(
@@ -154,12 +154,6 @@ class OrderNextStep extends ConsumerWidget {
         ),
     ];
   }
-
-  Widget _pair(Widget left, Widget right) => Row(children: [
-        Expanded(child: left),
-        const SizedBox(width: 8),
-        Expanded(child: right),
-      ]);
 
   Future<void> _asked(BuildContext context, WidgetRef ref,
       {required String title,

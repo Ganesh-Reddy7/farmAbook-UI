@@ -1,0 +1,90 @@
+{
+ "result": true,
+ "message": "Mandi prices fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "commodity": {
+   "id": "74c736f0-1348-4ca7-b99f-b0755f32e1a8",
+   "name": "Paddy(Common)",
+   "displayName": "వరి",
+   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+   "markets": 47,
+   "lowest": 2030.0,
+   "average": 2313,
+   "highest": 2660.0,
+   "change": -8,
+   "lastDate": "2026-12-25",
+   "followed": true
+  },
+  "msp": 2441.0,
+  "mspSeason": "2026-27",
+  "markets": [
+   {
+    "marketId": "d2833bdb-9ab3-4b02-ba93-9f6092a2753e",
+    "market": "Nagarkurnool (Rural)",
+    "district": "Nagarkurnool",
+    "state": "Telangana",
+    "variety": "Other",
+    "grade": "FAQ",
+    "date": "2026-12-25",
+    "low": 2510.0,
+    "modal": 2660.0,
+    "high": 2840.0,
+    "change": 0.0
+   },
+   {
+    "marketId": "fa232090-934f-4903-a944-a9165492989e",
+    "market": "Jogulamba Gadwal APMC",
+    "district": "Jogulamba Gadwal",
+    "state": "Telangana",
+    "variety": "Other",
+    "grade": "FAQ",
+    "date": "2026-12-25",
+    "low": 2500.0,
+    "modal": 2650.0,
+    "high": 2830.0,
+    "change": -10.0
+   },
+   {
+    "marketId": "d9956e03-bb6a-4c67-97a9-dc1d1a054181",
+    "market": "Hyderabad APMC",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "variety": "Local",
+    "grade": "FAQ",
+    "date": "2026-12-25",
+    "low": 2460.0,
+    "modal": 2610.0,
+    "high": 2790.0,
+    "change": -30.0
+   },
+   {
+    "marketId": "e6ec866d-a263-4cbe-9ee6-c54b634bf17b",
+    "market": "Bhadradri Kothagudem (Rural)",
+    "district": "Bhadradri Kothagudem",
+    "state": "Telangana",
+    "variety": "Local",
+    "grade": "FAQ",
+    "date": "2026-12-25",
+    "low": 2450.0,
+    "modal": 2600.0,
+    "high": 2780.0,
+    "change": 10.0
+   },
+   {
+    "marketId": "27f8a9dc-ac3a-4a4f-a59c-a5ec55795302",
+    "market": "Jangoan APMC",
+    "district": "Jangoan",
+    "state": "Telangana",
+    "variety": "Other",
+    "grade": "FAQ",
+    "date": "2026-12-25",
+    "low": 2450.0,
+    "modal": 2600.0,
+    "high": 2780.0,
+    "change": 10.0
+   }
+  ]
+ },
+ "exMessage": null
+}

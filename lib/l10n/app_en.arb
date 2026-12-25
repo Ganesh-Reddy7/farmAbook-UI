@@ -2336,5 +2336,93 @@
   "errorNoMoreFiles": "No more files can be added",
   "marketApply": "Show",
   "marketCheckFields": "Please check the marked fields",
-  "marketGradeNeeded": "Choose the quality"
+  "marketGradeNeeded": "Choose the quality",
+  "tabMandi": "Mandi",
+  "mandiUpdated": "Prices up to {date}",
+  "@mandiUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiSearch": "Search crop",
+  "mandiFollowed": "My crops",
+  "mandiAll": "All crops",
+  "mandiFollowHint": "Tap the star on a crop to see it here first",
+  "mandiFollow": "Add to my crops",
+  "mandiUnfollow": "Remove from my crops",
+  "mandiNoPrices": "No prices have arrived yet. Please check again later.",
+  "mandiNoneHere": "No recent prices in this region. Choose a larger one.",
+  "mandiNotFound": "No crop with this name",
+  "mandiMarketsValue": "Markets: {count}",
+  "@mandiMarketsValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiAverage": "Average price",
+  "mandiPerQuintal": "₹ per quintal",
+  "mandiUp": "Up {amount}",
+  "@mandiUp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiDown": "Down {amount}",
+  "@mandiDown": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiSame": "No change",
+  "mandiSupport": "Support price (MSP)",
+  "mandiBelowSupport": "Average is {amount} below the support price",
+  "@mandiBelowSupport": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiTrend": "Price trend",
+  "mandiTrendFew": "The trend appears after prices of two days have arrived",
+  "mandiDaysValue": "{days} days",
+  "@mandiDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiMarkets": "Markets, best price first",
+  "mandiRange": "{low} to {high}",
+  "@mandiRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiAllMarkets": "All markets",
+  "mandiSell": "Sell in E-Market",
+  "mandiSource": "Source: AGMARKNET, data.gov.in",
+  "marketBasisMandi": "From {count} mandis",
+  "@marketBasisMandi": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tabLoansShort": "Loans"
 }

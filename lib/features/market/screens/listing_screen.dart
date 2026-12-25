@@ -396,18 +396,14 @@ class _BuyerActions extends ConsumerWidget {
           primary: true,
           onPressed: () => _order(context, ref)),
       const SizedBox(height: 8),
-      Row(children: [
-        if (detail.listing.negotiable) ...[
-          Expanded(
-              child: MarketButton(
-                  label: texts.marketMakeOffer,
-                  onPressed: () => _offer(context, ref))),
-          const SizedBox(width: 8),
-        ],
-        Expanded(
-            child: MarketButton(
-                label: texts.marketAskSample,
-                onPressed: () => _sample(context, ref))),
+      MarketActions([
+        if (detail.listing.negotiable)
+          MarketButton(
+              label: texts.marketMakeOffer,
+              onPressed: () => _offer(context, ref)),
+        MarketButton(
+            label: texts.marketAskSample,
+            onPressed: () => _sample(context, ref)),
       ]),
     ]);
   }
@@ -517,30 +513,28 @@ class _OwnerActions extends ConsumerWidget {
     if (status == ListingStatus.closed) return const SizedBox.shrink();
     final active = status == ListingStatus.active;
     return _Bar(children: [
-      MarketButton(
-        label: texts.marketEditListing,
-        icon: Icons.edit_outlined,
-        primary: true,
-        onPressed: () async {
-          await openMarketPage(context, EditListingScreen(detail: detail));
-        },
-      ),
-      const SizedBox(height: 8),
-      Row(children: [
-        Expanded(
-          child: MarketButton(
+      MarketActions(
+        [
+          MarketButton(
               label: active ? texts.marketPause : texts.marketResume,
+              icon: active ? Icons.pause : Icons.play_arrow,
               onPressed: () => _setStatus(context, ref,
                   active ? ListingStatus.paused : ListingStatus.active)),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: MarketButton(
-              label: texts.marketCloseListing,
-              danger: true,
-              onPressed: () => _close(context, ref)),
-        ),
-      ]),
+          MarketButton(
+              label: texts.marketEditListing,
+              icon: Icons.edit_outlined,
+              primary: true,
+              onPressed: () async {
+                await openMarketPage(
+                    context, EditListingScreen(detail: detail));
+              }),
+        ],
+        below: MarketButton(
+            label: texts.marketCloseListing,
+            danger: true,
+            quiet: true,
+            onPressed: () => _close(context, ref)),
+      ),
     ]);
   }
 }

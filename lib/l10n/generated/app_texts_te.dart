@@ -3857,4 +3857,109 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get marketGradeNeeded => 'నాణ్యతను ఎంచుకోండి';
+
+  @override
+  String get tabMandi => 'మండి ధరలు';
+
+  @override
+  String mandiUpdated(String date) {
+    return '$date వరకు ధరలు';
+  }
+
+  @override
+  String get mandiSearch => 'పంట వెతకండి';
+
+  @override
+  String get mandiFollowed => 'నా పంటలు';
+
+  @override
+  String get mandiAll => 'అన్ని పంటలు';
+
+  @override
+  String get mandiFollowHint =>
+      'పంటపై నక్షత్రం నొక్కితే అది ఇక్కడ ముందుగా కనిపిస్తుంది';
+
+  @override
+  String get mandiFollow => 'నా పంటల్లో చేర్చండి';
+
+  @override
+  String get mandiUnfollow => 'నా పంటల నుండి తీసేయండి';
+
+  @override
+  String get mandiNoPrices => 'ఇంకా ధరలు రాలేదు. తర్వాత మళ్లీ చూడండి.';
+
+  @override
+  String get mandiNoneHere =>
+      'ఈ ప్రాంతంలో ఇటీవలి ధరలు లేవు. పెద్ద ప్రాంతం ఎంచుకోండి.';
+
+  @override
+  String get mandiNotFound => 'ఈ పేరుతో పంట లేదు';
+
+  @override
+  String mandiMarketsValue(String count) {
+    return 'మార్కెట్లు: $count';
+  }
+
+  @override
+  String get mandiAverage => 'సగటు ధర';
+
+  @override
+  String get mandiPerQuintal => 'క్వింటాలుకు ₹';
+
+  @override
+  String mandiUp(String amount) {
+    return '$amount పెరిగింది';
+  }
+
+  @override
+  String mandiDown(String amount) {
+    return '$amount తగ్గింది';
+  }
+
+  @override
+  String get mandiSame => 'మార్పు లేదు';
+
+  @override
+  String get mandiSupport => 'మద్దతు ధర (MSP)';
+
+  @override
+  String mandiBelowSupport(String amount) {
+    return 'సగటు ధర మద్దతు ధర కంటే $amount తక్కువ';
+  }
+
+  @override
+  String get mandiTrend => 'ధరల మార్పు';
+
+  @override
+  String get mandiTrendFew => 'రెండు రోజుల ధరలు వచ్చాక ధరల మార్పు కనిపిస్తుంది';
+
+  @override
+  String mandiDaysValue(String days) {
+    return '$days రోజులు';
+  }
+
+  @override
+  String get mandiMarkets => 'మార్కెట్లు, ఎక్కువ ధర ముందు';
+
+  @override
+  String mandiRange(String low, String high) {
+    return '$low నుండి $high';
+  }
+
+  @override
+  String get mandiAllMarkets => 'అన్ని మార్కెట్లు';
+
+  @override
+  String get mandiSell => 'ఈ-మార్కెట్‌లో అమ్మండి';
+
+  @override
+  String get mandiSource => 'మూలం: AGMARKNET, data.gov.in';
+
+  @override
+  String marketBasisMandi(String count) {
+    return '$count మండీల ధరల నుండి';
+  }
+
+  @override
+  String get tabLoansShort => 'అప్పులు';
 }

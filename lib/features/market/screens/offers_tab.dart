@@ -41,7 +41,7 @@ class _OffersTabState extends ConsumerState<OffersTab>
     final service = ref.read(marketServiceProvider);
     final header = [
       if (widget.farmer)
-        MarketChips<TradeSide>(
+        MarketSegments<TradeSide>(
           values: const [TradeSide.selling, TradeSide.buying],
           label: (side) => side == TradeSide.selling
               ? texts.marketReceived
@@ -49,13 +49,14 @@ class _OffersTabState extends ConsumerState<OffersTab>
           selected: _side,
           onSelected: (side) => setState(() => _side = side),
         ),
-      MarketChips<bool>(
+      if (widget.farmer) const SizedBox(height: 8),
+      MarketSegments<bool>(
         values: const [false, true],
         label: (samples) => samples ? texts.marketSamples : texts.marketOffers,
         selected: _samples,
         onSelected: (samples) => setState(() => _samples = samples),
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: 12),
     ];
     final side = _side;
     return _samples
@@ -202,32 +203,30 @@ class _OfferCard extends ConsumerWidget {
                 style: small),
           ),
         if (_myTurn) ...[
-          const SizedBox(height: 12),
-          MarketButton(
-              label: texts.marketAccept,
-              primary: true,
-              onPressed: () => _accept(context, ref)),
-          const SizedBox(height: 8),
-          Row(children: [
-            if (selling) ...[
-              Expanded(
-                child: MarketButton(
-                    label: texts.marketCounter,
-                    onPressed: () => _counter(context, ref)),
-              ),
-              const SizedBox(width: 8),
-            ],
-            Expanded(
-              child: MarketButton(
+          const SizedBox(height: 14),
+          MarketActions(
+            [
+              MarketButton(
                   label: texts.marketReject,
                   danger: true,
                   onPressed: () => runMarketAction(
                       context, ref, () => service.rejectOffer(offer.id),
                       done: texts.marketAnswerSent)),
-            ),
-          ]),
+              MarketButton(
+                  label: texts.marketAccept,
+                  primary: true,
+                  onPressed: () => _accept(context, ref)),
+            ],
+            below: selling
+                ? MarketButton(
+                    label: texts.marketCounter,
+                    icon: Icons.currency_rupee,
+                    quiet: true,
+                    onPressed: () => _counter(context, ref))
+                : null,
+          ),
         ] else if (!selling && offer.status == OfferStatus.pending) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           MarketButton(
               label: texts.marketWithdraw,
               danger: true,
@@ -279,21 +278,16 @@ class _SampleCard extends ConsumerWidget {
               icon: Icons.call,
               onTap: () => callPhone(context, sample.buyerPhone!)),
         if (selling && sample.status == SampleStatus.requested) ...[
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(
-              child: MarketButton(
-                  label: texts.marketDecline,
-                  danger: true,
-                  onPressed: () => answer(false)),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: MarketButton(
-                  label: texts.marketSampleSentButton,
-                  primary: true,
-                  onPressed: () => answer(true)),
-            ),
+          const SizedBox(height: 12),
+          MarketActions([
+            MarketButton(
+                label: texts.marketDecline,
+                danger: true,
+                onPressed: () => answer(false)),
+            MarketButton(
+                label: texts.marketSampleSentButton,
+                primary: true,
+                onPressed: () => answer(true)),
           ]),
         ],
       ]),
