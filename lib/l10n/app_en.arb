@@ -1535,5 +1535,806 @@
   "noChartData": "No data available",
   "invalidData": "Invalid data",
   "cancelRunningJob": "Cancel",
-  "keepJob": "Cancel"
+  "keepJob": "Cancel",
+  "tabMarket": "E-Market",
+  "roleBuyer": "Buyer",
+  "marketBuy": "Buy",
+  "marketSell": "Sell",
+  "marketOffers": "Offers",
+  "marketOrders": "Orders",
+  "marketOnSale": "On sale",
+  "marketOffersToAnswer": "Offers to answer",
+  "marketOrdersToDo": "Orders to act on",
+  "marketMoneyComing": "Money coming to you",
+  "quintalsValue": "{value} quintals",
+  "@quintalsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perQuintalValue": "{price} per quintal",
+  "@perQuintalValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "quintalHint": "1 quintal = 100 kg",
+  "marketAllIndia": "All India",
+  "marketAnyDistrict": "All districts",
+  "marketChooseRegion": "Choose region",
+  "marketAllCrops": "All crops",
+  "marketCropsOnSale": "Crops on sale",
+  "marketNothingOnSale": "Nothing is on sale here yet. Try a larger region.",
+  "marketFarmersValue": "Farmers: {count}",
+  "@marketFarmersValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marketPriceRange": "{low} to {high} per quintal",
+  "@marketPriceRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "marketAverageValue": "Average {price}",
+  "@marketAverageValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketFilters": "Filters",
+  "marketMinGrade": "Quality at least",
+  "marketAnyGrade": "Any quality",
+  "marketOrganic": "Organic",
+  "marketOrganicOnly": "Organic only",
+  "marketInspected": "Inspected",
+  "marketInspectedOnly": "Inspected only",
+  "marketSortNewest": "Newest first",
+  "marketSortPriceLow": "Lowest price first",
+  "marketSortPriceHigh": "Highest price first",
+  "marketSortRating": "Best rated first",
+  "marketBulkBuy": "Buy a large quantity",
+  "gradeA": "Grade A (best)",
+  "gradeB": "Grade B (good)",
+  "gradeC": "Grade C (average)",
+  "gradeShort": "Grade {grade}",
+  "@gradeShort": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "marketVerified": "Verified",
+  "marketNoRating": "Not rated yet",
+  "marketRatingValue": "{stars} ({count})",
+  "@marketRatingValue": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marketSoldOut": "Sold out",
+  "marketPaused": "Paused",
+  "marketClosed": "Closed",
+  "marketSellOnlyFarmers": "Only farmers can sell crops",
+  "marketNoListings": "You have nothing on sale. Add your first crop.",
+  "marketAddListing": "Sell a crop",
+  "marketEditListing": "Edit listing",
+  "marketVariety": "Variety (optional)",
+  "marketQuantityQuintals": "Quantity (quintals)",
+  "marketMinOrder": "Smallest order (quintals)",
+  "marketMinOrderTooHigh": "Cannot be more than the quantity",
+  "marketPricePerQuintal": "Price per quintal (₹)",
+  "marketNegotiable": "Buyers can offer another price",
+  "marketNegotiableShort": "Negotiable",
+  "marketFixedPrice": "Fixed price",
+  "marketGrade": "Quality",
+  "marketMoisture": "Moisture % (optional)",
+  "marketMoistureLabel": "Moisture",
+  "marketHarvestDate": "Harvest date (optional)",
+  "marketHarvestLabel": "Harvested on",
+  "marketAvailableFrom": "Ready for pickup from",
+  "marketDescription": "Description (optional)",
+  "marketCropPlace": "Where is the crop?",
+  "marketMyVillage": "My own village",
+  "marketOtherVillage": "Another village",
+  "marketListingSaved": "Saved. Add photos so buyers can see your crop.",
+  "marketSuggestedPrice": "Suggested price: {price}",
+  "@marketSuggestedPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUsePrice": "Use this price",
+  "marketBasisSales": "From {count} recent sales",
+  "@marketBasisSales": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBasisListings": "From {count} crops on sale now",
+  "@marketBasisListings": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBasisMsp": "Government support price",
+  "marketMspValue": "Support price (MSP): {price}",
+  "@marketMspValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBelowMsp": "This is below the support price of {price}",
+  "@marketBelowMsp": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketPause": "Pause",
+  "marketResume": "Sell again",
+  "marketCloseListing": "Close listing",
+  "marketCloseListingQ": "Close this listing?",
+  "marketCloseListingText": "Buyers will no longer see it. It cannot be opened again.",
+  "marketPhotos": "Photos",
+  "marketAddPhoto": "Add photo",
+  "marketCertificates": "Certificates",
+  "marketAddCertificate": "Add certificate",
+  "marketInspectionReport": "Inspection report",
+  "marketRemoveFileQ": "Remove this file?",
+  "marketRemoveFileText": "Buyers will no longer see it.",
+  "marketAskInspection": "Ask for an inspection",
+  "marketInspectionHint": "A passed inspection shows buyers that the quality is right.",
+  "marketInspectionRequested": "Inspection requested",
+  "marketInspectionPassed": "Inspection passed",
+  "marketInspectionFailed": "Inspection not passed",
+  "marketSeller": "Seller",
+  "marketDetails": "Details",
+  "marketLeft": "Still for sale",
+  "marketSmallestOrder": "Smallest order",
+  "marketPlace": "Place",
+  "marketReviews": "What buyers say",
+  "marketMakeOffer": "Offer a price",
+  "marketYourPrice": "Your price per quintal (₹)",
+  "marketMessage": "Message (optional)",
+  "marketSendOffer": "Send offer",
+  "marketOfferSent": "Offer sent. The farmer has 48 hours to answer.",
+  "marketAskSample": "Ask for a sample",
+  "marketAskSampleQ": "Ask for a sample?",
+  "marketAskSampleText": "The farmer will see your address and phone number to send it.",
+  "marketSampleAsked": "The farmer has received your request",
+  "marketOrderNow": "Order",
+  "marketHowMuch": "How much do you want?",
+  "marketQuantityBetween": "Between {low} and {high} quintals",
+  "@marketQuantityBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "marketDeliveryAddress": "Delivery address",
+  "marketPlaceOrder": "Place order",
+  "marketOrderPlaced": "Order placed. The farmers have 48 hours to confirm.",
+  "marketOrderHint": "You pay only after the farmers have confirmed.",
+  "marketFindFarmers": "Find farmers",
+  "marketBulkHint": "We fill your order from the cheapest farmers of the region. One vehicle collects it all.",
+  "marketMissing": "Only {found} of {wanted} quintals are on sale here",
+  "@marketMissing": {
+    "placeholders": {
+      "found": {
+        "type": "String"
+      },
+      "wanted": {
+        "type": "String"
+      }
+    }
+  },
+  "marketStateNeeded": "Choose a state",
+  "marketCropNeeded": "Choose a crop",
+  "marketDistrictNeeded": "Choose a district",
+  "marketDateNeeded": "Choose a date",
+  "marketEnterNumber": "Enter a valid number",
+  "marketFieldNeeded": "Please fill this in",
+  "marketReceived": "Received",
+  "marketSent": "Sent",
+  "marketSamples": "Samples",
+  "marketNoOffers": "No offers yet",
+  "marketNoSamples": "No sample requests yet",
+  "marketOfferFor": "{quantity} quintals at {price}",
+  "@marketOfferFor": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketListedPrice": "Asked price {price}",
+  "@marketListedPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketCounterValue": "Farmer's price: {price}",
+  "@marketCounterValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "marketAccept": "Accept",
+  "marketReject": "Refuse",
+  "marketCounter": "Other price",
+  "marketWithdraw": "Take back",
+  "marketAcceptOfferQ": "Accept this offer?",
+  "marketAcceptOfferText": "{quantity} quintals for {total}. This becomes an order.",
+  "@marketAcceptOfferText": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "marketOfferAccepted": "Accepted. The order is ready for payment.",
+  "marketAnswerSent": "Answer sent",
+  "marketValidUntil": "Valid until {date}",
+  "@marketValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPending": "Waiting for the farmer",
+  "offerCountered": "Waiting for the buyer",
+  "offerAccepted": "Accepted",
+  "offerRejected": "Refused",
+  "offerWithdrawn": "Taken back",
+  "offerExpired": "Expired",
+  "sampleRequested": "Requested",
+  "sampleSent": "Sent",
+  "sampleDeclined": "Declined",
+  "marketSampleSentButton": "I sent it",
+  "marketDecline": "Decline",
+  "marketSales": "My sales",
+  "marketPurchases": "My purchases",
+  "marketNoOrders": "No orders yet",
+  "marketOrderNumber": "Order {number}",
+  "@marketOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAwaitingFarmers": "Farmers confirm",
+  "orderAwaitingPayment": "Payment",
+  "orderPaymentReview": "Payment being checked",
+  "orderPaid": "Paid, arrange pickup",
+  "orderPickupScheduled": "Pickup planned",
+  "orderInTransit": "On the way",
+  "orderCompleted": "Delivered",
+  "orderDisputed": "Problem being checked",
+  "orderRefunded": "Refunded",
+  "orderCancelled": "Cancelled",
+  "itemPending": "Waiting for the farmer",
+  "itemAccepted": "Confirmed",
+  "itemDeclined": "Declined",
+  "itemHandedOver": "Handed over",
+  "itemDelivered": "Delivered",
+  "itemCancelled": "Cancelled",
+  "marketNextStep": "Next step",
+  "marketDoFarmersWait": "Waiting for the farmers to confirm. You pay after that.",
+  "marketDoConfirm": "Do you still have this crop? Confirm so that the buyer can pay.",
+  "marketDoOthersConfirm": "You have confirmed. Waiting for the other farmers.",
+  "marketDoPay": "Pay the total by UPI, then enter the transaction number here.",
+  "marketDoWaitPay": "Waiting for the buyer's payment. Keep the crop, but do not hand it over yet.",
+  "marketDoReview": "We are checking that the payment has arrived.",
+  "marketDoPickup": "Your money is held safely. Send a vehicle to collect the crop.",
+  "marketDoWaitPickup": "The money is held safely. The buyer will now send a vehicle.",
+  "marketDoHandOver": "Check the vehicle number, hand over the crop, then confirm here.",
+  "marketDoWaitHandOver": "The vehicle collects the crop from the farmers.",
+  "marketDoReceive": "Check the crop when it arrives. Confirm only when everything is right, as the farmers are paid then.",
+  "marketDoWaitReceive": "On the way to the buyer. You are paid once the buyer confirms.",
+  "marketDoRate": "Delivered. Rate the farmers to help other buyers.",
+  "marketDoPaidOut": "Delivered. Your money is on its way to you.",
+  "marketDoDispute": "The money stays held until the problem is solved. We will contact both sides.",
+  "marketDoCancelled": "This order was cancelled. Nothing has to be paid.",
+  "marketDoRefunded": "The buyer gets the money back.",
+  "marketUntil": "Until {date}",
+  "@marketUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marketConfirmCrop": "Confirm",
+  "marketDeclineOrderQ": "Decline this order?",
+  "marketDeclineOrderText": "The crop goes back on sale and the buyer is told.",
+  "marketCancelOrder": "Cancel order",
+  "marketCancelOrderQ": "Cancel this order?",
+  "marketCancelOrderText": "Do not cancel if you have already paid.",
+  "marketKeepOrder": "Keep it",
+  "marketPayTo": "Pay to",
+  "marketUpiId": "UPI ID",
+  "marketOpenUpi": "Open UPI app",
+  "marketUpiFailed": "No UPI app found. Pay to the UPI ID shown.",
+  "marketNoPaymentSetup": "Payments are not open yet. Please try again later.",
+  "marketReference": "Transaction number (UTR)",
+  "marketReferenceInvalid": "Enter the letters and digits only, at least 6",
+  "marketIPaid": "I have paid",
+  "marketPaymentSent": "Thank you. We will check the payment.",
+  "marketPaymentRejected": "The payment was not found: {note}",
+  "@marketPaymentRejected": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "marketPickup": "Pickup",
+  "marketSchedulePickup": "Plan pickup",
+  "marketChangePickup": "Change pickup",
+  "marketPickupDate": "Pickup date",
+  "marketVehicleNumber": "Vehicle number",
+  "marketDriverName": "Driver's name",
+  "marketDriverPhone": "Driver's phone number",
+  "marketPhoneInvalid": "Enter a 10-digit mobile number",
+  "marketPickupSaved": "Pickup planned. The farmers have been told.",
+  "marketHandOver": "Crop handed over",
+  "marketHandOverQ": "Have you handed over the crop?",
+  "marketHandOverText": "Vehicle {vehicle}. Confirm only after it is loaded.",
+  "@marketHandOverText": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "marketConfirmDelivery": "Everything is right",
+  "marketConfirmDeliveryQ": "Is everything right?",
+  "marketConfirmDeliveryText": "The farmers are paid now. You cannot report a problem after this.",
+  "marketReportProblem": "Report a problem",
+  "marketProblem": "Problem",
+  "marketProblemWhat": "What is wrong?",
+  "marketProblemText": "Describe the problem",
+  "marketProblemSent": "Thank you. The money is held until this is solved.",
+  "marketPhotoAdded": "Photo added",
+  "problemQuality": "Quality is not as promised",
+  "problemQuantity": "Quantity is not right",
+  "problemNotDelivered": "Not delivered",
+  "problemDamaged": "Damaged",
+  "problemOther": "Something else",
+  "marketReportedBy": "Reported by {name}",
+  "@marketReportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketRefundValue": "Refund: {amount}",
+  "@marketRefundValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "marketFarmers": "Farmers",
+  "marketYourPart": "Your part",
+  "marketBuyer": "Buyer",
+  "marketPayouts": "Money to you",
+  "marketPayoutDue": "Being sent",
+  "marketPayoutPaid": "Sent, number {reference}",
+  "@marketPayoutPaid": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "marketAddUpi": "Add your UPI ID in your market profile so that we can pay you.",
+  "marketInvoice": "Invoice (PDF)",
+  "marketInvoiceTitle": "Invoice",
+  "marketRate": "Rate",
+  "marketRateTitle": "How was the crop from {name}?",
+  "@marketRateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketStarsLabel": "{count} stars",
+  "@marketStarsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marketRated": "Thank you for the rating",
+  "marketProfile": "Market profile",
+  "marketProfileHint": "Buyers and sellers see your name. Your phone number and address are shared only once an order is paid.",
+  "marketNameLabel": "Name or business name",
+  "marketBuyerType": "I buy as",
+  "marketBuyerTypeOptional": "I buy as (optional)",
+  "buyerTrader": "Trader",
+  "buyerMiller": "Miller",
+  "buyerProcessor": "Food processor",
+  "buyerRetailer": "Shop",
+  "buyerExporter": "Exporter",
+  "buyerCooperative": "Cooperative or FPO",
+  "buyerConsumer": "For my own use",
+  "marketUpiOptional": "UPI ID for payments to you (optional)",
+  "marketUpiInvalid": "Example: name@bank",
+  "marketProfileSaved": "Market profile saved",
+  "marketVerification": "Verification",
+  "verificationNone": "Buyers must be verified. Farmers get a badge that buyers trust.",
+  "verificationPending": "We are checking your document",
+  "verificationDone": "Your account is verified",
+  "verificationRejected": "Not accepted: {note}",
+  "@verificationRejected": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "marketGetVerified": "Get verified",
+  "marketDocumentType": "Document",
+  "marketDocumentPhoto": "Photo of the document",
+  "marketDocumentHint": "The photo is deleted as soon as it has been checked.",
+  "marketSendDocument": "Send for checking",
+  "documentAadhaar": "Aadhaar card",
+  "documentPan": "PAN card",
+  "documentGst": "GST certificate",
+  "documentTradeLicence": "Trade licence",
+  "documentLandRecord": "Land record",
+  "marketVerifyFirstQ": "Get verified first",
+  "marketVerifyFirstText": "Farmers sell to verified buyers only. Save your market profile and send a photo of one document.",
+  "marketNotifications": "Notifications",
+  "marketNoNotifications": "Nothing new",
+  "noticeVerified": "Your account is verified. You can buy now.",
+  "noticeVerificationRejected": "Your document was not accepted. Please send another one.",
+  "noticeInspectionDone": "{crop}: the inspection is done",
+  "@noticeInspectionDone": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOfferReceived": "{person} offers {amount} per quintal for your {crop}",
+  "@noticeOfferReceived": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOfferCountered": "{person} asks {amount} per quintal for {crop}",
+  "@noticeOfferCountered": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOfferAccepted": "{person} accepted the offer for {crop}: {amount}",
+  "@noticeOfferAccepted": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOfferRejected": "{person} refused the offer for {crop}",
+  "@noticeOfferRejected": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeSampleRequested": "{person} asks for a sample of your {crop}",
+  "@noticeSampleRequested": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeSampleSent": "{person} sent the sample of {crop}",
+  "@noticeSampleSent": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeSampleDeclined": "{person} cannot send a sample of {crop}",
+  "@noticeSampleDeclined": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOrderReceived": "{person} ordered your {crop} for {amount}. Please confirm.",
+  "@noticeOrderReceived": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeItemDeclined": "{person} cannot deliver the {crop} you ordered",
+  "@noticeItemDeclined": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeReadyToPay": "{crop}: farmers have confirmed. Please pay {amount}.",
+  "@noticeReadyToPay": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOrderCancelled": "The order for {crop} was cancelled",
+  "@noticeOrderCancelled": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePaymentConfirmed": "{crop}: the payment of {amount} has arrived",
+  "@noticePaymentConfirmed": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePaymentRejected": "{crop}: the payment was not found. Please check it.",
+  "@noticePaymentRejected": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePickupScheduled": "{person} planned the pickup of {crop}",
+  "@noticePickupScheduled": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeDispatched": "Your {crop} is on the way",
+  "@noticeDispatched": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeDelivered": "{person} received the {crop}. You will get {amount}.",
+  "@noticeDelivered": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeDisputeOpened": "{person} reported a problem with the order for {crop}",
+  "@noticeDisputeOpened": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeDisputeResolved": "The problem with {crop} is solved. Refund: {amount}.",
+  "@noticeDisputeResolved": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePayoutSent": "{amount} was sent to you for {crop}",
+  "@noticePayoutSent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeRated": "{person} rated your {crop}",
+  "@noticeRated": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMarket": "Market administration",
+  "adminWaiting": "Waiting for you",
+  "adminVerifications": "Verifications",
+  "adminPayments": "Payments to check",
+  "adminPayouts": "Payouts to send",
+  "adminDisputes": "Problems",
+  "adminInspections": "Inspections",
+  "adminActiveListings": "Crops on sale",
+  "adminOpenOrders": "Open orders",
+  "adminMoneyHeld": "Money held",
+  "adminSales": "Paid to farmers",
+  "adminTopCrops": "Most sold crops",
+  "adminTopRegions": "Most ordered from",
+  "adminMonths": "Sales by month",
+  "adminNothing": "Nothing waits here",
+  "adminApprove": "Approve",
+  "adminReason": "Reason",
+  "adminPaymentArrived": "Money has arrived",
+  "adminPaymentArrivedQ": "Has {amount} arrived?",
+  "@adminPaymentArrivedQ": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPaymentArrivedText": "Check the transaction number {reference} in the bank account first.",
+  "@adminPaymentArrivedText": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNotFound": "Not found",
+  "adminMarkPaid": "Mark as sent",
+  "adminNoUpi": "No UPI ID. Please call them.",
+  "adminPayoutFarmer": "To farmer",
+  "adminPayoutRefund": "Refund to buyer",
+  "adminRefundAmount": "Refund to the buyer (₹)",
+  "adminDecision": "Decision",
+  "adminResolve": "Save decision",
+  "adminPassed": "Passed",
+  "adminFailed": "Not passed",
+  "adminReport": "Report",
+  "adminOpenOrder": "Open order",
+  "errorOrderMoved": "The order has already moved on. Please refresh.",
+  "errorPriceChanged": "A price has changed. Please check the order again.",
+  "errorNotOnSale": "This crop is no longer on sale",
+  "errorLessLeft": "Less is left than you want to buy",
+  "errorTooSmall": "The farmer does not sell such a small quantity",
+  "errorOpenOffer": "You already have an open offer for this crop",
+  "errorOfferDone": "This offer is already answered",
+  "errorOfferExpired": "This offer has expired",
+  "errorSampleAsked": "You already asked for a sample",
+  "errorReferenceUsed": "This transaction number was already used",
+  "errorRefundTooLow": "The refund must cover what was not handed over",
+  "errorRefundTooHigh": "The refund cannot be more than the order",
+  "errorNoVillage": "Please choose the village where the crop is",
+  "errorNoMoreFiles": "No more files can be added",
+  "marketApply": "Show",
+  "marketCheckFields": "Please check the marked fields",
+  "marketGradeNeeded": "Choose the quality"
 }

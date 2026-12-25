@@ -71,12 +71,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   /// Roles the app does not know yet keep the name of the backend.
-  String _roleLabel(RoleType role) => role.roleName == 'FARMER'
-      ? context.texts.roleFarmer
-      : role.roleName.isEmpty
-          ? role.roleName
-          : role.roleName[0].toUpperCase() +
-          role.roleName.substring(1).toLowerCase();
+  String _roleLabel(RoleType role) => switch (role.roleName) {
+        'FARMER' => context.texts.roleFarmer,
+        'BUYER' => context.texts.roleBuyer,
+        '' => '',
+        final name => name[0].toUpperCase() + name.substring(1).toLowerCase(),
+      };
 
   Future<void> _pickRole() async {
     FocusScope.of(context).unfocus();

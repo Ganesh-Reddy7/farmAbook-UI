@@ -25,6 +25,8 @@ The app is moving to a feature-first layout. `features/loan` and `features/tract
 - `lib/core/`: shared code with no feature logic. `ApiClient` (all HTTP calls), `SessionManager` (stored login, farmer ID), `widgets/` (form fields, messages, dialogs) and `utils/` (financial year, formats).
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
 - `features/cultivation` (crop cycles, investments, workers, returns, summary) replaces `lib/screens/dashboard/` and its services and models. Those are unused; do not extend them.
+- `features/market` (E-Market): quantities in quintals, prices per quintal. Send every change through `runMarketAction`, which shows the refusal of the backend and loads the market again. Users who are not farmers see only the market tab (`StartTab.forUser`). Its tests play back answers recorded from the backend in `test/fixtures/market`; record them again when the API changes.
+- PDF pages are drawn with `core/pdf/page_pdf.dart`, because the pdf fonts cannot join Telugu and Hindi letters.
 - After any change to investments, payments or returns call `refreshMoney(ref)`, which updates every tab and the dashboard cards.
 - The year runs April to March. Use `financialYearOf`; do not hardcode the months.
 - Texts the user sees go into `lib/l10n/app_en.arb`, `app_te.arb` and `app_hi.arb`; then run `flutter gen-l10n`. Use `context.texts` in widgets and `appTexts` elsewhere. Values sent to the backend stay in English. Read crop names with `cropNameFrom`.

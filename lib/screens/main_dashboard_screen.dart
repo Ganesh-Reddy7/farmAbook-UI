@@ -11,6 +11,8 @@ import '../utils/slide_route.dart';
 import 'dashboard_screen.dart';
 import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
+import 'package:farmabook/features/market/screens/market_notices_screen.dart';
+import 'package:farmabook/features/market/screens/market_screen.dart';
 
 class MainDashboardScreen extends ConsumerStatefulWidget {
   const MainDashboardScreen({super.key});
@@ -21,17 +23,21 @@ class MainDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
-  static const _screens = [
-    DashboardScreen(),
-    LoanManagementScreen(),
-    TractorScreen(),
-  ];
+  late StartTab _selected = ref.read(appSettingsProvider).startTab;
 
-  late int _selectedIndex = ref.read(appSettingsProvider).startTab.index;
+  static Widget _screenOf(StartTab tab) => switch (tab) {
+        StartTab.dashboard => const DashboardScreen(),
+        StartTab.loans => const LoanManagementScreen(),
+        StartTab.tractor => const TractorScreen(),
+        StartTab.market => const MarketScreen(),
+      };
 
-  void _onTabSelected(int index) {
-    setState(() => _selectedIndex = index);
-  }
+  static IconData _iconOf(StartTab tab) => switch (tab) {
+        StartTab.dashboard => Icons.dashboard_rounded,
+        StartTab.loans => Icons.account_balance,
+        StartTab.tractor => Icons.agriculture,
+        StartTab.market => Icons.storefront,
+      };
 
   void _navigateToProfile() {
     if (ref.read(currentUserProvider).valueOrNull == null) return;
@@ -43,6 +49,9 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
     final user = ref.watch(currentUserProvider);
     // Keeps the reminders up to date while the app is open
     ref.listen(reminderSyncProvider, (_, __) {});
+    final tabs =
+        StartTab.forUser(farmer: user.valueOrNull?.isFarmer ?? true);
+    final selected = tabs.contains(_selected) ? _selected : tabs.first;
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
     final Color secondaryText = isDark
@@ -62,36 +71,37 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
               userName: user.valueOrNull?.username,
               photo: ref.watch(profilePhotoProvider).valueOrNull,
               onOpenProfile: _navigateToProfile,
+              actions: [
+                if (selected == StartTab.market && user.hasValue)
+                  const MarketNoticeButton(),
+              ],
             ),
             Expanded(
               child: user.hasValue
-                  ? _screens[_selectedIndex]
+                  ? _screenOf(selected)
                   : const Center(child: CircularProgressIndicator()),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        backgroundColor: scaffoldBg,
-        selectedItemColor: accent,
-        unselectedItemColor: secondaryText,
-        onTap: _onTabSelected,
-        items: [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.dashboard_rounded),
-            label: context.texts.tabDashboard,
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.account_balance),
-            label: context.texts.tabLoans,
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.agriculture),
-            label: context.texts.tabTractor,
-          ),
-        ],
-      ),
+      // A bar needs at least two tabs
+      bottomNavigationBar: tabs.length < 2
+          ? null
+          : BottomNavigationBar(
+              // The default for more than three tabs hides the labels
+              type: BottomNavigationBarType.fixed,
+              currentIndex: tabs.indexOf(selected),
+              backgroundColor: scaffoldBg,
+              selectedItemColor: accent,
+              unselectedItemColor: secondaryText,
+              onTap: (index) => setState(() => _selected = tabs[index]),
+              items: [
+                for (final tab in tabs)
+                  BottomNavigationBarItem(
+                      icon: Icon(_iconOf(tab)),
+                      label: tab.label(context.texts)),
+              ],
+            ),
     );
   }
 }

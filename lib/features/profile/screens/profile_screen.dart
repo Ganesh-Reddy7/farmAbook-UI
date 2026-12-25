@@ -14,6 +14,8 @@ import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
 import 'package:farmabook/features/land/screens/parcels_screen.dart';
+import 'package:farmabook/features/market/screens/market_admin_screen.dart';
+import 'package:farmabook/features/market/screens/market_profile_screen.dart';
 import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
 import 'package:farmabook/features/tractor/screens/client_list.dart';
 import 'package:farmabook/models/user.dart';
@@ -172,6 +174,20 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ]),
             ],
+            TileGroup(title: context.texts.tabMarket, children: [
+              ProfileTile(
+                icon: Icons.storefront,
+                title: context.texts.marketProfile,
+                subtitle: context.texts.marketVerification,
+                onTap: () => open(const MarketProfileScreen()),
+              ),
+              if (user.isAdmin)
+                ProfileTile(
+                  icon: Icons.admin_panel_settings_outlined,
+                  title: context.texts.adminMarket,
+                  onTap: () => open(const MarketAdminScreen()),
+                ),
+            ]),
             TileGroup(title: context.texts.accountAndSecurity, children: [
               ProfileTile(
                 icon: Icons.person_outline,
@@ -223,12 +239,14 @@ class ProfileScreen extends ConsumerWidget {
                 },
               ),
               const ThemePicker(),
-              ProfileTile(
-                icon: Icons.home_outlined,
-                title: context.texts.openAppOn,
-                value: settings.startTab.label(context.texts),
-                onTap: () => _chooseStartTab(context, ref),
-              ),
+              // Others have only one tab
+              if (farmer)
+                ProfileTile(
+                  icon: Icons.home_outlined,
+                  title: context.texts.openAppOn,
+                  value: settings.startTab.label(context.texts),
+                  onTap: () => _chooseStartTab(context, ref),
+                ),
             ]),
             TileGroup(title: context.texts.help, children: [
               ProfileTile(

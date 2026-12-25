@@ -1,0 +1,56 @@
+{
+ "result": true,
+ "message": "Listing fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "listing": {
+   "id": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+   "cropName": "Rice",
+   "cropDisplayName": "వరి",
+   "variety": "Sona Masuri",
+   "quantity": 40.0,
+   "minOrderQuantity": 5.0,
+   "price": 2500.0,
+   "negotiable": true,
+   "grade": "A",
+   "organic": true,
+   "availableFrom": "2026-12-28",
+   "districtName": "Adilabad",
+   "stateName": "Telangana",
+   "status": "ACTIVE",
+   "inspectionStatus": "PASSED",
+   "seller": {
+    "id": "aa8b3d4e-871a-4e15-b95c-88bcff7ec1bb",
+    "name": "Ramesh Kumar",
+    "verified": false,
+    "rating": null,
+    "ratingCount": 0
+   },
+   "photoId": "46c52dc8-84ba-444e-9a8d-fdcc0566186f"
+  },
+  "own": true,
+  "moisture": 13.5,
+  "harvestDate": "2026-12-01",
+  "description": "Dried and cleaned.",
+  "villageId": "8bfd2907-15da-5fbe-8810-6e652d084818",
+  "villageName": "Mallapur",
+  "stateId": "8828c9d6-ed76-5c09-bf64-ba9e9cd90896",
+  "districtId": "0aee8b76-9a29-508f-9674-ad4300ba444f",
+  "inspectionNote": "Clean, 13% moisture",
+  "inspectedAt": "2026-12-25T05:09:18.826938",
+  "files": [
+   {
+    "id": "46c52dc8-84ba-444e-9a8d-fdcc0566186f",
+    "kind": "PHOTO"
+   },
+   {
+    "id": "81d57c7d-0ae1-40ad-9626-0da702043718",
+    "kind": "CERTIFICATE"
+   }
+  ],
+  "msp": 2441.0,
+  "ratings": []
+ },
+ "exMessage": null
+}

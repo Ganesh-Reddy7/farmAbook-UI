@@ -1,0 +1,19 @@
+{
+ "result": true,
+ "message": "Payments fetched successfully",
+ "statusCode": 200,
+ "response": [
+  {
+   "id": "c7e872b6-1289-4432-923e-c54f36601141",
+   "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+   "orderNumber": 1023,
+   "buyerName": "Sri Balaji Rice Mill",
+   "amount": 153000.0,
+   "reference": "UTR1555561",
+   "status": "SUBMITTED",
+   "note": null,
+   "submittedAt": "2026-12-25T05:09:19.404449"
+  }
+ ],
+ "exMessage": null
+}

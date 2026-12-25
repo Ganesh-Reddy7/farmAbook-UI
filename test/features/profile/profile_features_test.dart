@@ -5,7 +5,7 @@ import 'package:farmabook/core/notifications/reminder_service.dart';
 import 'package:farmabook/core/security/device_auth.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
-import 'package:farmabook/features/profile/data/statement_pdf.dart';
+import 'package:farmabook/core/pdf/page_pdf.dart';
 import 'package:farmabook/features/profile/screens/help_screen.dart';
 import 'package:farmabook/features/profile/widgets/photo_editor.dart';
 import 'package:farmabook/features/profile/widgets/profile_tiles.dart';

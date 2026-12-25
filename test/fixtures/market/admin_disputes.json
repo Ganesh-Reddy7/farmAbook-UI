@@ -1,0 +1,19 @@
+{
+ "result": true,
+ "message": "Problems fetched successfully",
+ "statusCode": 200,
+ "response": [
+  {
+   "orderId": "e76b48dd-853d-4ee7-bd36-71a2df8d30df",
+   "openedBy": "Sri Balaji Rice Mill",
+   "reason": "NOT_DELIVERED",
+   "description": "The farmer does not answer",
+   "image": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==",
+   "status": "OPEN",
+   "resolution": null,
+   "refundAmount": null,
+   "createdAt": "2026-12-25T05:09:19.803055"
+  }
+ ],
+ "exMessage": null
+}

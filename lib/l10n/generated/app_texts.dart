@@ -4952,6 +4952,2124 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get keepJob;
+
+  /// No description provided for @tabMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Market'**
+  String get tabMarket;
+
+  /// No description provided for @roleBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get roleBuyer;
+
+  /// No description provided for @marketBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get marketBuy;
+
+  /// No description provided for @marketSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get marketSell;
+
+  /// No description provided for @marketOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get marketOffers;
+
+  /// No description provided for @marketOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get marketOrders;
+
+  /// No description provided for @marketOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'On sale'**
+  String get marketOnSale;
+
+  /// No description provided for @marketOffersToAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers to answer'**
+  String get marketOffersToAnswer;
+
+  /// No description provided for @marketOrdersToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders to act on'**
+  String get marketOrdersToDo;
+
+  /// No description provided for @marketMoneyComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Money coming to you'**
+  String get marketMoneyComing;
+
+  /// No description provided for @quintalsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} quintals'**
+  String quintalsValue(String value);
+
+  /// No description provided for @perQuintalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per quintal'**
+  String perQuintalValue(String price);
+
+  /// No description provided for @quintalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1 quintal = 100 kg'**
+  String get quintalHint;
+
+  /// No description provided for @marketAllIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'All India'**
+  String get marketAllIndia;
+
+  /// No description provided for @marketAnyDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'All districts'**
+  String get marketAnyDistrict;
+
+  /// No description provided for @marketChooseRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose region'**
+  String get marketChooseRegion;
+
+  /// No description provided for @marketAllCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get marketAllCrops;
+
+  /// No description provided for @marketCropsOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops on sale'**
+  String get marketCropsOnSale;
+
+  /// No description provided for @marketNothingOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is on sale here yet. Try a larger region.'**
+  String get marketNothingOnSale;
+
+  /// No description provided for @marketFarmersValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers: {count}'**
+  String marketFarmersValue(String count);
+
+  /// No description provided for @marketPriceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} per quintal'**
+  String marketPriceRange(String low, String high);
+
+  /// No description provided for @marketAverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {price}'**
+  String marketAverageValue(String price);
+
+  /// No description provided for @marketFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get marketFilters;
+
+  /// No description provided for @marketMinGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality at least'**
+  String get marketMinGrade;
+
+  /// No description provided for @marketAnyGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Any quality'**
+  String get marketAnyGrade;
+
+  /// No description provided for @marketOrganic.
+  ///
+  /// In en, this message translates to:
+  /// **'Organic'**
+  String get marketOrganic;
+
+  /// No description provided for @marketOrganicOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Organic only'**
+  String get marketOrganicOnly;
+
+  /// No description provided for @marketInspected.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspected'**
+  String get marketInspected;
+
+  /// No description provided for @marketInspectedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspected only'**
+  String get marketInspectedOnly;
+
+  /// No description provided for @marketSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get marketSortNewest;
+
+  /// No description provided for @marketSortPriceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price first'**
+  String get marketSortPriceLow;
+
+  /// No description provided for @marketSortPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest price first'**
+  String get marketSortPriceHigh;
+
+  /// No description provided for @marketSortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Best rated first'**
+  String get marketSortRating;
+
+  /// No description provided for @marketBulkBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a large quantity'**
+  String get marketBulkBuy;
+
+  /// No description provided for @gradeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade A (best)'**
+  String get gradeA;
+
+  /// No description provided for @gradeB.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade B (good)'**
+  String get gradeB;
+
+  /// No description provided for @gradeC.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade C (average)'**
+  String get gradeC;
+
+  /// No description provided for @gradeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {grade}'**
+  String gradeShort(String grade);
+
+  /// No description provided for @marketVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get marketVerified;
+
+  /// No description provided for @marketNoRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated yet'**
+  String get marketNoRating;
+
+  /// No description provided for @marketRatingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} ({count})'**
+  String marketRatingValue(String stars, String count);
+
+  /// No description provided for @marketSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get marketSoldOut;
+
+  /// No description provided for @marketPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get marketPaused;
+
+  /// No description provided for @marketClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get marketClosed;
+
+  /// No description provided for @marketSellOnlyFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Only farmers can sell crops'**
+  String get marketSellOnlyFarmers;
+
+  /// No description provided for @marketNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have nothing on sale. Add your first crop.'**
+  String get marketNoListings;
+
+  /// No description provided for @marketAddListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell a crop'**
+  String get marketAddListing;
+
+  /// No description provided for @marketEditListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get marketEditListing;
+
+  /// No description provided for @marketVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety (optional)'**
+  String get marketVariety;
+
+  /// No description provided for @marketQuantityQuintals.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (quintals)'**
+  String get marketQuantityQuintals;
+
+  /// No description provided for @marketMinOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest order (quintals)'**
+  String get marketMinOrder;
+
+  /// No description provided for @marketMinOrderTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be more than the quantity'**
+  String get marketMinOrderTooHigh;
+
+  /// No description provided for @marketPricePerQuintal.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per quintal (₹)'**
+  String get marketPricePerQuintal;
+
+  /// No description provided for @marketNegotiable.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers can offer another price'**
+  String get marketNegotiable;
+
+  /// No description provided for @marketNegotiableShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiable'**
+  String get marketNegotiableShort;
+
+  /// No description provided for @marketFixedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price'**
+  String get marketFixedPrice;
+
+  /// No description provided for @marketGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get marketGrade;
+
+  /// No description provided for @marketMoisture.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisture % (optional)'**
+  String get marketMoisture;
+
+  /// No description provided for @marketMoistureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisture'**
+  String get marketMoistureLabel;
+
+  /// No description provided for @marketHarvestDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest date (optional)'**
+  String get marketHarvestDate;
+
+  /// No description provided for @marketHarvestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvested on'**
+  String get marketHarvestLabel;
+
+  /// No description provided for @marketAvailableFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup from'**
+  String get marketAvailableFrom;
+
+  /// No description provided for @marketDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get marketDescription;
+
+  /// No description provided for @marketCropPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the crop?'**
+  String get marketCropPlace;
+
+  /// No description provided for @marketMyVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'My own village'**
+  String get marketMyVillage;
+
+  /// No description provided for @marketOtherVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Another village'**
+  String get marketOtherVillage;
+
+  /// No description provided for @marketListingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Add photos so buyers can see your crop.'**
+  String get marketListingSaved;
+
+  /// No description provided for @marketSuggestedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested price: {price}'**
+  String marketSuggestedPrice(String price);
+
+  /// No description provided for @marketUsePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this price'**
+  String get marketUsePrice;
+
+  /// No description provided for @marketBasisSales.
+  ///
+  /// In en, this message translates to:
+  /// **'From {count} recent sales'**
+  String marketBasisSales(String count);
+
+  /// No description provided for @marketBasisListings.
+  ///
+  /// In en, this message translates to:
+  /// **'From {count} crops on sale now'**
+  String marketBasisListings(String count);
+
+  /// No description provided for @marketBasisMsp.
+  ///
+  /// In en, this message translates to:
+  /// **'Government support price'**
+  String get marketBasisMsp;
+
+  /// No description provided for @marketMspValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Support price (MSP): {price}'**
+  String marketMspValue(String price);
+
+  /// No description provided for @marketBelowMsp.
+  ///
+  /// In en, this message translates to:
+  /// **'This is below the support price of {price}'**
+  String marketBelowMsp(String price);
+
+  /// No description provided for @marketPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get marketPause;
+
+  /// No description provided for @marketResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell again'**
+  String get marketResume;
+
+  /// No description provided for @marketCloseListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Close listing'**
+  String get marketCloseListing;
+
+  /// No description provided for @marketCloseListingQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this listing?'**
+  String get marketCloseListingQ;
+
+  /// No description provided for @marketCloseListingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers will no longer see it. It cannot be opened again.'**
+  String get marketCloseListingText;
+
+  /// No description provided for @marketPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get marketPhotos;
+
+  /// No description provided for @marketAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get marketAddPhoto;
+
+  /// No description provided for @marketCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates'**
+  String get marketCertificates;
+
+  /// No description provided for @marketAddCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add certificate'**
+  String get marketAddCertificate;
+
+  /// No description provided for @marketInspectionReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection report'**
+  String get marketInspectionReport;
+
+  /// No description provided for @marketRemoveFileQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this file?'**
+  String get marketRemoveFileQ;
+
+  /// No description provided for @marketRemoveFileText.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers will no longer see it.'**
+  String get marketRemoveFileText;
+
+  /// No description provided for @marketAskInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for an inspection'**
+  String get marketAskInspection;
+
+  /// No description provided for @marketInspectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A passed inspection shows buyers that the quality is right.'**
+  String get marketInspectionHint;
+
+  /// No description provided for @marketInspectionRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection requested'**
+  String get marketInspectionRequested;
+
+  /// No description provided for @marketInspectionPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection passed'**
+  String get marketInspectionPassed;
+
+  /// No description provided for @marketInspectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection not passed'**
+  String get marketInspectionFailed;
+
+  /// No description provided for @marketSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get marketSeller;
+
+  /// No description provided for @marketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get marketDetails;
+
+  /// No description provided for @marketLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Still for sale'**
+  String get marketLeft;
+
+  /// No description provided for @marketSmallestOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest order'**
+  String get marketSmallestOrder;
+
+  /// No description provided for @marketPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get marketPlace;
+
+  /// No description provided for @marketReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'What buyers say'**
+  String get marketReviews;
+
+  /// No description provided for @marketMakeOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a price'**
+  String get marketMakeOffer;
+
+  /// No description provided for @marketYourPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price per quintal (₹)'**
+  String get marketYourPrice;
+
+  /// No description provided for @marketMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get marketMessage;
+
+  /// No description provided for @marketSendOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send offer'**
+  String get marketSendOffer;
+
+  /// No description provided for @marketOfferSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer sent. The farmer has 48 hours to answer.'**
+  String get marketOfferSent;
+
+  /// No description provided for @marketAskSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a sample'**
+  String get marketAskSample;
+
+  /// No description provided for @marketAskSampleQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a sample?'**
+  String get marketAskSampleQ;
+
+  /// No description provided for @marketAskSampleText.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer will see your address and phone number to send it.'**
+  String get marketAskSampleText;
+
+  /// No description provided for @marketSampleAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer has received your request'**
+  String get marketSampleAsked;
+
+  /// No description provided for @marketOrderNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get marketOrderNow;
+
+  /// No description provided for @marketHowMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you want?'**
+  String get marketHowMuch;
+
+  /// No description provided for @marketQuantityBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {low} and {high} quintals'**
+  String marketQuantityBetween(String low, String high);
+
+  /// No description provided for @marketDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get marketDeliveryAddress;
+
+  /// No description provided for @marketPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get marketPlaceOrder;
+
+  /// No description provided for @marketOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed. The farmers have 48 hours to confirm.'**
+  String get marketOrderPlaced;
+
+  /// No description provided for @marketOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay only after the farmers have confirmed.'**
+  String get marketOrderHint;
+
+  /// No description provided for @marketFindFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Find farmers'**
+  String get marketFindFarmers;
+
+  /// No description provided for @marketBulkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We fill your order from the cheapest farmers of the region. One vehicle collects it all.'**
+  String get marketBulkHint;
+
+  /// No description provided for @marketMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {found} of {wanted} quintals are on sale here'**
+  String marketMissing(String found, String wanted);
+
+  /// No description provided for @marketStateNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a state'**
+  String get marketStateNeeded;
+
+  /// No description provided for @marketCropNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a crop'**
+  String get marketCropNeeded;
+
+  /// No description provided for @marketDistrictNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a district'**
+  String get marketDistrictNeeded;
+
+  /// No description provided for @marketDateNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get marketDateNeeded;
+
+  /// No description provided for @marketEnterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get marketEnterNumber;
+
+  /// No description provided for @marketFieldNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill this in'**
+  String get marketFieldNeeded;
+
+  /// No description provided for @marketReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get marketReceived;
+
+  /// No description provided for @marketSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get marketSent;
+
+  /// No description provided for @marketSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples'**
+  String get marketSamples;
+
+  /// No description provided for @marketNoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers yet'**
+  String get marketNoOffers;
+
+  /// No description provided for @marketNoSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'No sample requests yet'**
+  String get marketNoSamples;
+
+  /// No description provided for @marketOfferFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} quintals at {price}'**
+  String marketOfferFor(String quantity, String price);
+
+  /// No description provided for @marketListedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked price {price}'**
+  String marketListedPrice(String price);
+
+  /// No description provided for @marketCounterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer\'s price: {price}'**
+  String marketCounterValue(String price);
+
+  /// No description provided for @marketAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get marketAccept;
+
+  /// No description provided for @marketReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuse'**
+  String get marketReject;
+
+  /// No description provided for @marketCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Other price'**
+  String get marketCounter;
+
+  /// No description provided for @marketWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get marketWithdraw;
+
+  /// No description provided for @marketAcceptOfferQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept this offer?'**
+  String get marketAcceptOfferQ;
+
+  /// No description provided for @marketAcceptOfferText.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} quintals for {total}. This becomes an order.'**
+  String marketAcceptOfferText(String quantity, String total);
+
+  /// No description provided for @marketOfferAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. The order is ready for payment.'**
+  String get marketOfferAccepted;
+
+  /// No description provided for @marketAnswerSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer sent'**
+  String get marketAnswerSent;
+
+  /// No description provided for @marketValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String marketValidUntil(String date);
+
+  /// No description provided for @offerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the farmer'**
+  String get offerPending;
+
+  /// No description provided for @offerCountered.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the buyer'**
+  String get offerCountered;
+
+  /// No description provided for @offerAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get offerAccepted;
+
+  /// No description provided for @offerRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get offerRejected;
+
+  /// No description provided for @offerWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get offerWithdrawn;
+
+  /// No description provided for @offerExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get offerExpired;
+
+  /// No description provided for @sampleRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get sampleRequested;
+
+  /// No description provided for @sampleSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get sampleSent;
+
+  /// No description provided for @sampleDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get sampleDeclined;
+
+  /// No description provided for @marketSampleSentButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I sent it'**
+  String get marketSampleSentButton;
+
+  /// No description provided for @marketDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get marketDecline;
+
+  /// No description provided for @marketSales.
+  ///
+  /// In en, this message translates to:
+  /// **'My sales'**
+  String get marketSales;
+
+  /// No description provided for @marketPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'My purchases'**
+  String get marketPurchases;
+
+  /// No description provided for @marketNoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get marketNoOrders;
+
+  /// No description provided for @marketOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String marketOrderNumber(String number);
+
+  /// No description provided for @orderAwaitingFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers confirm'**
+  String get orderAwaitingFarmers;
+
+  /// No description provided for @orderAwaitingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get orderAwaitingPayment;
+
+  /// No description provided for @orderPaymentReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment being checked'**
+  String get orderPaymentReview;
+
+  /// No description provided for @orderPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid, arrange pickup'**
+  String get orderPaid;
+
+  /// No description provided for @orderPickupScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup planned'**
+  String get orderPickupScheduled;
+
+  /// No description provided for @orderInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get orderInTransit;
+
+  /// No description provided for @orderCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderCompleted;
+
+  /// No description provided for @orderDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem being checked'**
+  String get orderDisputed;
+
+  /// No description provided for @orderRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get orderRefunded;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderCancelled;
+
+  /// No description provided for @itemPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the farmer'**
+  String get itemPending;
+
+  /// No description provided for @itemAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get itemAccepted;
+
+  /// No description provided for @itemDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get itemDeclined;
+
+  /// No description provided for @itemHandedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get itemHandedOver;
+
+  /// No description provided for @itemDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get itemDelivered;
+
+  /// No description provided for @itemCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get itemCancelled;
+
+  /// No description provided for @marketNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get marketNextStep;
+
+  /// No description provided for @marketDoFarmersWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the farmers to confirm. You pay after that.'**
+  String get marketDoFarmersWait;
+
+  /// No description provided for @marketDoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you still have this crop? Confirm so that the buyer can pay.'**
+  String get marketDoConfirm;
+
+  /// No description provided for @marketDoOthersConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'You have confirmed. Waiting for the other farmers.'**
+  String get marketDoOthersConfirm;
+
+  /// No description provided for @marketDoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the total by UPI, then enter the transaction number here.'**
+  String get marketDoPay;
+
+  /// No description provided for @marketDoWaitPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the buyer\'s payment. Keep the crop, but do not hand it over yet.'**
+  String get marketDoWaitPay;
+
+  /// No description provided for @marketDoReview.
+  ///
+  /// In en, this message translates to:
+  /// **'We are checking that the payment has arrived.'**
+  String get marketDoReview;
+
+  /// No description provided for @marketDoPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money is held safely. Send a vehicle to collect the crop.'**
+  String get marketDoPickup;
+
+  /// No description provided for @marketDoWaitPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'The money is held safely. The buyer will now send a vehicle.'**
+  String get marketDoWaitPickup;
+
+  /// No description provided for @marketDoHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the vehicle number, hand over the crop, then confirm here.'**
+  String get marketDoHandOver;
+
+  /// No description provided for @marketDoWaitHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle collects the crop from the farmers.'**
+  String get marketDoWaitHandOver;
+
+  /// No description provided for @marketDoReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the crop when it arrives. Confirm only when everything is right, as the farmers are paid then.'**
+  String get marketDoReceive;
+
+  /// No description provided for @marketDoWaitReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the buyer. You are paid once the buyer confirms.'**
+  String get marketDoWaitReceive;
+
+  /// No description provided for @marketDoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered. Rate the farmers to help other buyers.'**
+  String get marketDoRate;
+
+  /// No description provided for @marketDoPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered. Your money is on its way to you.'**
+  String get marketDoPaidOut;
+
+  /// No description provided for @marketDoDispute.
+  ///
+  /// In en, this message translates to:
+  /// **'The money stays held until the problem is solved. We will contact both sides.'**
+  String get marketDoDispute;
+
+  /// No description provided for @marketDoCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was cancelled. Nothing has to be paid.'**
+  String get marketDoCancelled;
+
+  /// No description provided for @marketDoRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'The buyer gets the money back.'**
+  String get marketDoRefunded;
+
+  /// No description provided for @marketUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String marketUntil(String date);
+
+  /// No description provided for @marketConfirmCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get marketConfirmCrop;
+
+  /// No description provided for @marketDeclineOrderQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this order?'**
+  String get marketDeclineOrderQ;
+
+  /// No description provided for @marketDeclineOrderText.
+  ///
+  /// In en, this message translates to:
+  /// **'The crop goes back on sale and the buyer is told.'**
+  String get marketDeclineOrderText;
+
+  /// No description provided for @marketCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get marketCancelOrder;
+
+  /// No description provided for @marketCancelOrderQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get marketCancelOrderQ;
+
+  /// No description provided for @marketCancelOrderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not cancel if you have already paid.'**
+  String get marketCancelOrderText;
+
+  /// No description provided for @marketKeepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get marketKeepOrder;
+
+  /// No description provided for @marketPayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay to'**
+  String get marketPayTo;
+
+  /// No description provided for @marketUpiId.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get marketUpiId;
+
+  /// No description provided for @marketOpenUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Open UPI app'**
+  String get marketOpenUpi;
+
+  /// No description provided for @marketUpiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No UPI app found. Pay to the UPI ID shown.'**
+  String get marketUpiFailed;
+
+  /// No description provided for @marketNoPaymentSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are not open yet. Please try again later.'**
+  String get marketNoPaymentSetup;
+
+  /// No description provided for @marketReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction number (UTR)'**
+  String get marketReference;
+
+  /// No description provided for @marketReferenceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the letters and digits only, at least 6'**
+  String get marketReferenceInvalid;
+
+  /// No description provided for @marketIPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I have paid'**
+  String get marketIPaid;
+
+  /// No description provided for @marketPaymentSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We will check the payment.'**
+  String get marketPaymentSent;
+
+  /// No description provided for @marketPaymentRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not found: {note}'**
+  String marketPaymentRejected(String note);
+
+  /// No description provided for @marketPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get marketPickup;
+
+  /// No description provided for @marketSchedulePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan pickup'**
+  String get marketSchedulePickup;
+
+  /// No description provided for @marketChangePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Change pickup'**
+  String get marketChangePickup;
+
+  /// No description provided for @marketPickupDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup date'**
+  String get marketPickupDate;
+
+  /// No description provided for @marketVehicleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle number'**
+  String get marketVehicleNumber;
+
+  /// No description provided for @marketDriverName.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s name'**
+  String get marketDriverName;
+
+  /// No description provided for @marketDriverPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s phone number'**
+  String get marketDriverPhone;
+
+  /// No description provided for @marketPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number'**
+  String get marketPhoneInvalid;
+
+  /// No description provided for @marketPickupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup planned. The farmers have been told.'**
+  String get marketPickupSaved;
+
+  /// No description provided for @marketHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop handed over'**
+  String get marketHandOver;
+
+  /// No description provided for @marketHandOverQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you handed over the crop?'**
+  String get marketHandOverQ;
+
+  /// No description provided for @marketHandOverText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle {vehicle}. Confirm only after it is loaded.'**
+  String marketHandOverText(String vehicle);
+
+  /// No description provided for @marketConfirmDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is right'**
+  String get marketConfirmDelivery;
+
+  /// No description provided for @marketConfirmDeliveryQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Is everything right?'**
+  String get marketConfirmDeliveryQ;
+
+  /// No description provided for @marketConfirmDeliveryText.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmers are paid now. You cannot report a problem after this.'**
+  String get marketConfirmDeliveryText;
+
+  /// No description provided for @marketReportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get marketReportProblem;
+
+  /// No description provided for @marketProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get marketProblem;
+
+  /// No description provided for @marketProblemWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong?'**
+  String get marketProblemWhat;
+
+  /// No description provided for @marketProblemText.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get marketProblemText;
+
+  /// No description provided for @marketProblemSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. The money is held until this is solved.'**
+  String get marketProblemSent;
+
+  /// No description provided for @marketPhotoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get marketPhotoAdded;
+
+  /// No description provided for @problemQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality is not as promised'**
+  String get problemQuality;
+
+  /// No description provided for @problemQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity is not right'**
+  String get problemQuantity;
+
+  /// No description provided for @problemNotDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered'**
+  String get problemNotDelivered;
+
+  /// No description provided for @problemDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get problemDamaged;
+
+  /// No description provided for @problemOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get problemOther;
+
+  /// No description provided for @marketReportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}'**
+  String marketReportedBy(String name);
+
+  /// No description provided for @marketRefundValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund: {amount}'**
+  String marketRefundValue(String amount);
+
+  /// No description provided for @marketFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers'**
+  String get marketFarmers;
+
+  /// No description provided for @marketYourPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your part'**
+  String get marketYourPart;
+
+  /// No description provided for @marketBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get marketBuyer;
+
+  /// No description provided for @marketPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Money to you'**
+  String get marketPayouts;
+
+  /// No description provided for @marketPayoutDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get marketPayoutDue;
+
+  /// No description provided for @marketPayoutPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent, number {reference}'**
+  String marketPayoutPaid(String reference);
+
+  /// No description provided for @marketAddUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your UPI ID in your market profile so that we can pay you.'**
+  String get marketAddUpi;
+
+  /// No description provided for @marketInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice (PDF)'**
+  String get marketInvoice;
+
+  /// No description provided for @marketInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get marketInvoiceTitle;
+
+  /// No description provided for @marketRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get marketRate;
+
+  /// No description provided for @marketRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the crop from {name}?'**
+  String marketRateTitle(String name);
+
+  /// No description provided for @marketStarsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stars'**
+  String marketStarsLabel(String count);
+
+  /// No description provided for @marketRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for the rating'**
+  String get marketRated;
+
+  /// No description provided for @marketProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Market profile'**
+  String get marketProfile;
+
+  /// No description provided for @marketProfileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers and sellers see your name. Your phone number and address are shared only once an order is paid.'**
+  String get marketProfileHint;
+
+  /// No description provided for @marketNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or business name'**
+  String get marketNameLabel;
+
+  /// No description provided for @marketBuyerType.
+  ///
+  /// In en, this message translates to:
+  /// **'I buy as'**
+  String get marketBuyerType;
+
+  /// No description provided for @marketBuyerTypeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'I buy as (optional)'**
+  String get marketBuyerTypeOptional;
+
+  /// No description provided for @buyerTrader.
+  ///
+  /// In en, this message translates to:
+  /// **'Trader'**
+  String get buyerTrader;
+
+  /// No description provided for @buyerMiller.
+  ///
+  /// In en, this message translates to:
+  /// **'Miller'**
+  String get buyerMiller;
+
+  /// No description provided for @buyerProcessor.
+  ///
+  /// In en, this message translates to:
+  /// **'Food processor'**
+  String get buyerProcessor;
+
+  /// No description provided for @buyerRetailer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get buyerRetailer;
+
+  /// No description provided for @buyerExporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporter'**
+  String get buyerExporter;
+
+  /// No description provided for @buyerCooperative.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooperative or FPO'**
+  String get buyerCooperative;
+
+  /// No description provided for @buyerConsumer.
+  ///
+  /// In en, this message translates to:
+  /// **'For my own use'**
+  String get buyerConsumer;
+
+  /// No description provided for @marketUpiOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID for payments to you (optional)'**
+  String get marketUpiOptional;
+
+  /// No description provided for @marketUpiInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: name@bank'**
+  String get marketUpiInvalid;
+
+  /// No description provided for @marketProfileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Market profile saved'**
+  String get marketProfileSaved;
+
+  /// No description provided for @marketVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get marketVerification;
+
+  /// No description provided for @verificationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers must be verified. Farmers get a badge that buyers trust.'**
+  String get verificationNone;
+
+  /// No description provided for @verificationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'We are checking your document'**
+  String get verificationPending;
+
+  /// No description provided for @verificationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is verified'**
+  String get verificationDone;
+
+  /// No description provided for @verificationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted: {note}'**
+  String verificationRejected(String note);
+
+  /// No description provided for @marketGetVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Get verified'**
+  String get marketGetVerified;
+
+  /// No description provided for @marketDocumentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get marketDocumentType;
+
+  /// No description provided for @marketDocumentPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the document'**
+  String get marketDocumentPhoto;
+
+  /// No description provided for @marketDocumentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is deleted as soon as it has been checked.'**
+  String get marketDocumentHint;
+
+  /// No description provided for @marketSendDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for checking'**
+  String get marketSendDocument;
+
+  /// No description provided for @documentAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar card'**
+  String get documentAadhaar;
+
+  /// No description provided for @documentPan.
+  ///
+  /// In en, this message translates to:
+  /// **'PAN card'**
+  String get documentPan;
+
+  /// No description provided for @documentGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST certificate'**
+  String get documentGst;
+
+  /// No description provided for @documentTradeLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade licence'**
+  String get documentTradeLicence;
+
+  /// No description provided for @documentLandRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Land record'**
+  String get documentLandRecord;
+
+  /// No description provided for @marketVerifyFirstQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Get verified first'**
+  String get marketVerifyFirstQ;
+
+  /// No description provided for @marketVerifyFirstText.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers sell to verified buyers only. Save your market profile and send a photo of one document.'**
+  String get marketVerifyFirstText;
+
+  /// No description provided for @marketNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get marketNotifications;
+
+  /// No description provided for @marketNoNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get marketNoNotifications;
+
+  /// No description provided for @noticeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is verified. You can buy now.'**
+  String get noticeVerified;
+
+  /// No description provided for @noticeVerificationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your document was not accepted. Please send another one.'**
+  String get noticeVerificationRejected;
+
+  /// No description provided for @noticeInspectionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: the inspection is done'**
+  String noticeInspectionDone(String crop);
+
+  /// No description provided for @noticeOfferReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} offers {amount} per quintal for your {crop}'**
+  String noticeOfferReceived(String person, String amount, String crop);
+
+  /// No description provided for @noticeOfferCountered.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} asks {amount} per quintal for {crop}'**
+  String noticeOfferCountered(String person, String amount, String crop);
+
+  /// No description provided for @noticeOfferAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} accepted the offer for {crop}: {amount}'**
+  String noticeOfferAccepted(String person, String crop, String amount);
+
+  /// No description provided for @noticeOfferRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} refused the offer for {crop}'**
+  String noticeOfferRejected(String person, String crop);
+
+  /// No description provided for @noticeSampleRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} asks for a sample of your {crop}'**
+  String noticeSampleRequested(String person, String crop);
+
+  /// No description provided for @noticeSampleSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} sent the sample of {crop}'**
+  String noticeSampleSent(String person, String crop);
+
+  /// No description provided for @noticeSampleDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} cannot send a sample of {crop}'**
+  String noticeSampleDeclined(String person, String crop);
+
+  /// No description provided for @noticeOrderReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} ordered your {crop} for {amount}. Please confirm.'**
+  String noticeOrderReceived(String person, String crop, String amount);
+
+  /// No description provided for @noticeItemDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} cannot deliver the {crop} you ordered'**
+  String noticeItemDeclined(String person, String crop);
+
+  /// No description provided for @noticeReadyToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: farmers have confirmed. Please pay {amount}.'**
+  String noticeReadyToPay(String crop, String amount);
+
+  /// No description provided for @noticeOrderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The order for {crop} was cancelled'**
+  String noticeOrderCancelled(String crop);
+
+  /// No description provided for @noticePaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: the payment of {amount} has arrived'**
+  String noticePaymentConfirmed(String crop, String amount);
+
+  /// No description provided for @noticePaymentRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: the payment was not found. Please check it.'**
+  String noticePaymentRejected(String crop);
+
+  /// No description provided for @noticePickupScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} planned the pickup of {crop}'**
+  String noticePickupScheduled(String person, String crop);
+
+  /// No description provided for @noticeDispatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} is on the way'**
+  String noticeDispatched(String crop);
+
+  /// No description provided for @noticeDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} received the {crop}. You will get {amount}.'**
+  String noticeDelivered(String person, String crop, String amount);
+
+  /// No description provided for @noticeDisputeOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} reported a problem with the order for {crop}'**
+  String noticeDisputeOpened(String person, String crop);
+
+  /// No description provided for @noticeDisputeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'The problem with {crop} is solved. Refund: {amount}.'**
+  String noticeDisputeResolved(String crop, String amount);
+
+  /// No description provided for @noticePayoutSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was sent to you for {crop}'**
+  String noticePayoutSent(String amount, String crop);
+
+  /// No description provided for @noticeRated.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} rated your {crop}'**
+  String noticeRated(String person, String crop);
+
+  /// No description provided for @adminMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market administration'**
+  String get adminMarket;
+
+  /// No description provided for @adminWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get adminWaiting;
+
+  /// No description provided for @adminVerifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifications'**
+  String get adminVerifications;
+
+  /// No description provided for @adminPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments to check'**
+  String get adminPayments;
+
+  /// No description provided for @adminPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts to send'**
+  String get adminPayouts;
+
+  /// No description provided for @adminDisputes.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get adminDisputes;
+
+  /// No description provided for @adminInspections.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspections'**
+  String get adminInspections;
+
+  /// No description provided for @adminActiveListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops on sale'**
+  String get adminActiveListings;
+
+  /// No description provided for @adminOpenOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders'**
+  String get adminOpenOrders;
+
+  /// No description provided for @adminMoneyHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Money held'**
+  String get adminMoneyHeld;
+
+  /// No description provided for @adminSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to farmers'**
+  String get adminSales;
+
+  /// No description provided for @adminTopCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Most sold crops'**
+  String get adminTopCrops;
+
+  /// No description provided for @adminTopRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Most ordered from'**
+  String get adminTopRegions;
+
+  /// No description provided for @adminMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales by month'**
+  String get adminMonths;
+
+  /// No description provided for @adminNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waits here'**
+  String get adminNothing;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminReason;
+
+  /// No description provided for @adminPaymentArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Money has arrived'**
+  String get adminPaymentArrived;
+
+  /// No description provided for @adminPaymentArrivedQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Has {amount} arrived?'**
+  String adminPaymentArrivedQ(String amount);
+
+  /// No description provided for @adminPaymentArrivedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the transaction number {reference} in the bank account first.'**
+  String adminPaymentArrivedText(String reference);
+
+  /// No description provided for @adminNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get adminNotFound;
+
+  /// No description provided for @adminMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get adminMarkPaid;
+
+  /// No description provided for @adminNoUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'No UPI ID. Please call them.'**
+  String get adminNoUpi;
+
+  /// No description provided for @adminPayoutFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'To farmer'**
+  String get adminPayoutFarmer;
+
+  /// No description provided for @adminPayoutRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund to buyer'**
+  String get adminPayoutRefund;
+
+  /// No description provided for @adminRefundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund to the buyer (₹)'**
+  String get adminRefundAmount;
+
+  /// No description provided for @adminDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get adminDecision;
+
+  /// No description provided for @adminResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Save decision'**
+  String get adminResolve;
+
+  /// No description provided for @adminPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get adminPassed;
+
+  /// No description provided for @adminFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed'**
+  String get adminFailed;
+
+  /// No description provided for @adminReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get adminReport;
+
+  /// No description provided for @adminOpenOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open order'**
+  String get adminOpenOrder;
+
+  /// No description provided for @errorOrderMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The order has already moved on. Please refresh.'**
+  String get errorOrderMoved;
+
+  /// No description provided for @errorPriceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'A price has changed. Please check the order again.'**
+  String get errorPriceChanged;
+
+  /// No description provided for @errorNotOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'This crop is no longer on sale'**
+  String get errorNotOnSale;
+
+  /// No description provided for @errorLessLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Less is left than you want to buy'**
+  String get errorLessLeft;
+
+  /// No description provided for @errorTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer does not sell such a small quantity'**
+  String get errorTooSmall;
+
+  /// No description provided for @errorOpenOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an open offer for this crop'**
+  String get errorOpenOffer;
+
+  /// No description provided for @errorOfferDone.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer is already answered'**
+  String get errorOfferDone;
+
+  /// No description provided for @errorOfferExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer has expired'**
+  String get errorOfferExpired;
+
+  /// No description provided for @errorSampleAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already asked for a sample'**
+  String get errorSampleAsked;
+
+  /// No description provided for @errorReferenceUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction number was already used'**
+  String get errorReferenceUsed;
+
+  /// No description provided for @errorRefundTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'The refund must cover what was not handed over'**
+  String get errorRefundTooLow;
+
+  /// No description provided for @errorRefundTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'The refund cannot be more than the order'**
+  String get errorRefundTooHigh;
+
+  /// No description provided for @errorNoVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the village where the crop is'**
+  String get errorNoVillage;
+
+  /// No description provided for @errorNoMoreFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No more files can be added'**
+  String get errorNoMoreFiles;
+
+  /// No description provided for @marketApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get marketApply;
+
+  /// No description provided for @marketCheckFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the marked fields'**
+  String get marketCheckFields;
+
+  /// No description provided for @marketGradeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the quality'**
+  String get marketGradeNeeded;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

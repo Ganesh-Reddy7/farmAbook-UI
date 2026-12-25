@@ -1,0 +1,99 @@
+{
+ "result": true,
+ "message": "Order fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "order": {
+   "id": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+   "orderNumber": 1023,
+   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+   "cropName": "Rice",
+   "cropDisplayName": "వరి",
+   "quantity": 60.0,
+   "amount": 153000.0,
+   "farmers": 2,
+   "buyer": {
+    "id": "c554f799-ffb9-4fc3-98e5-885e0c503395",
+    "name": "Sri Balaji Rice Mill",
+    "verified": true,
+    "rating": null,
+    "ratingCount": 0
+   },
+   "status": "IN_TRANSIT",
+   "itemStatus": null,
+   "dueAt": null,
+   "createdAt": "2026-12-25T05:09:19.263524"
+  },
+  "side": "BUYING",
+  "stateName": "Telangana",
+  "deliveryAddress": "12 Market Road, Warangal",
+  "buyerPhone": null,
+  "items": [
+   {
+    "id": "361a99ff-389a-4968-a43c-3e76337bf0d0",
+    "listingId": "01e1bc88-b7f8-43b6-b3a6-8ff4baf48678",
+    "seller": {
+     "id": "cb6cc058-3ab0-42be-a271-e8620f35d075",
+     "name": "Lakshmi Devi",
+     "verified": false,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "sellerPhone": "9155556002",
+    "variety": "Sona Masuri",
+    "grade": "B",
+    "villageName": "Mallapur",
+    "districtName": "Adilabad",
+    "quantity": 20.0,
+    "price": 2650.0,
+    "amount": 53000.0,
+    "status": "HANDED_OVER",
+    "rating": null
+   },
+   {
+    "id": "85896e5f-23de-4c06-a6fe-d15704b00e1d",
+    "listingId": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "seller": {
+     "id": "aa8b3d4e-871a-4e15-b95c-88bcff7ec1bb",
+     "name": "Ramesh Kumar",
+     "verified": false,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "sellerPhone": "9155556001",
+    "variety": "Sona Masuri",
+    "grade": "A",
+    "villageName": "Mallapur",
+    "districtName": "Adilabad",
+    "quantity": 40.0,
+    "price": 2500.0,
+    "amount": 100000.0,
+    "status": "HANDED_OVER",
+    "rating": null
+   }
+  ],
+  "payTo": null,
+  "payment": {
+   "id": "c7e872b6-1289-4432-923e-c54f36601141",
+   "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+   "orderNumber": 1023,
+   "buyerName": "Sri Balaji Rice Mill",
+   "amount": 153000.0,
+   "reference": "UTR1555561",
+   "status": "HELD",
+   "note": null,
+   "submittedAt": "2026-12-25T05:09:19.404449"
+  },
+  "shipment": {
+   "pickupDate": "2027-01-05",
+   "vehicleNumber": "TS03AB1234",
+   "driverName": "Ravi",
+   "driverPhone": "9000000001",
+   "departedAt": "2026-12-25T05:09:19.55517",
+   "deliveredAt": null
+  },
+  "dispute": null,
+  "payouts": []
+ },
+ "exMessage": null
+}

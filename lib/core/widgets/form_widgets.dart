@@ -41,6 +41,10 @@ class AppTextField extends StatelessWidget {
     required this.controller,
     this.decimal = false,
     this.validator,
+    this.maxLength = 100,
+    this.maxLines = 1,
+    this.keyboardType,
+    this.onChanged,
   });
 
   final String label;
@@ -48,6 +52,12 @@ class AppTextField extends StatelessWidget {
   final TextEditingController controller;
   final bool decimal;
   final String? Function(String?)? validator;
+  final int maxLength;
+
+  /// With more than one line the field grows up to this height.
+  final int maxLines;
+  final TextInputType? keyboardType;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -55,13 +65,17 @@ class AppTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       validator: validator,
-      keyboardType:
-          decimal ? const TextInputType.numberWithOptions(decimal: true) : null,
+      onChanged: onChanged,
+      minLines: 1,
+      maxLines: maxLines,
+      keyboardType: decimal
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : keyboardType,
       inputFormatters: [
         if (decimal)
           FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,4}'))
         else
-          LengthLimitingTextInputFormatter(100),
+          LengthLimitingTextInputFormatter(maxLength),
       ],
       style: TextStyle(color: colors.primaryText, fontSize: 15),
       cursorColor: colors.accent,

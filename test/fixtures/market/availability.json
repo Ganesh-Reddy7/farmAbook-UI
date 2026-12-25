@@ -1,0 +1,18 @@
+{
+ "result": true,
+ "message": "Availability fetched successfully",
+ "statusCode": 200,
+ "response": [
+  {
+   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+   "cropName": "Rice",
+   "cropDisplayName": "వరి",
+   "farmers": 2,
+   "quantity": 140.0,
+   "lowestPrice": 2500.0,
+   "averagePrice": 2607,
+   "highestPrice": 2650.0
+  }
+ ],
+ "exMessage": null
+}

@@ -1,0 +1,41 @@
+{
+ "result": true,
+ "message": "Overview fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "verifications": 0,
+  "payments": 0,
+  "payouts": 2,
+  "disputes": 0,
+  "inspections": 0,
+  "activeListings": 1,
+  "openOrders": 0,
+  "moneyHeld": 0,
+  "salesTotal": 153000.0,
+  "topCrops": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "quantity": 60.0,
+    "amount": 153000.0,
+    "averagePrice": 2550
+   }
+  ],
+  "topRegions": [
+   {
+    "districtName": "Adilabad",
+    "stateName": "Telangana",
+    "orders": 1,
+    "quantity": 60.0
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-12-01",
+    "orders": 1,
+    "amount": 153000.0
+   }
+  ]
+ },
+ "exMessage": null
+}

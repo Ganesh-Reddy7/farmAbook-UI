@@ -1,0 +1,13 @@
+{
+ "result": true,
+ "message": "Summary fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "onSale": 0,
+  "offersToAnswer": 0,
+  "ordersToDo": 1,
+  "moneyComing": 0,
+  "unread": 5
+ },
+ "exMessage": null
+}

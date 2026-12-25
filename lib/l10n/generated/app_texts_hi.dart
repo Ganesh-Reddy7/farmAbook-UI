@@ -2655,4 +2655,1202 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get keepJob => 'रहने दें';
+
+  @override
+  String get tabMarket => 'ई-मार्केट';
+
+  @override
+  String get roleBuyer => 'खरीदार';
+
+  @override
+  String get marketBuy => 'खरीदें';
+
+  @override
+  String get marketSell => 'बेचें';
+
+  @override
+  String get marketOffers => 'ऑफ़र';
+
+  @override
+  String get marketOrders => 'ऑर्डर';
+
+  @override
+  String get marketOnSale => 'बिक्री पर';
+
+  @override
+  String get marketOffersToAnswer => 'जवाब देने वाले ऑफ़र';
+
+  @override
+  String get marketOrdersToDo => 'आगे बढ़ाने वाले ऑर्डर';
+
+  @override
+  String get marketMoneyComing => 'आपको मिलने वाला पैसा';
+
+  @override
+  String quintalsValue(String value) {
+    return '$value क्विंटल';
+  }
+
+  @override
+  String perQuintalValue(String price) {
+    return '$price प्रति क्विंटल';
+  }
+
+  @override
+  String get quintalHint => '1 क्विंटल = 100 किलो';
+
+  @override
+  String get marketAllIndia => 'पूरा भारत';
+
+  @override
+  String get marketAnyDistrict => 'सभी ज़िले';
+
+  @override
+  String get marketChooseRegion => 'क्षेत्र चुनें';
+
+  @override
+  String get marketAllCrops => 'सभी फसलें';
+
+  @override
+  String get marketCropsOnSale => 'बिक्री पर फसलें';
+
+  @override
+  String get marketNothingOnSale =>
+      'यहाँ अभी कुछ बिक्री पर नहीं है। बड़ा क्षेत्र चुनें।';
+
+  @override
+  String marketFarmersValue(String count) {
+    return 'किसान: $count';
+  }
+
+  @override
+  String marketPriceRange(String low, String high) {
+    return '$low से $high प्रति क्विंटल';
+  }
+
+  @override
+  String marketAverageValue(String price) {
+    return 'औसत $price';
+  }
+
+  @override
+  String get marketFilters => 'फ़िल्टर';
+
+  @override
+  String get marketMinGrade => 'न्यूनतम गुणवत्ता';
+
+  @override
+  String get marketAnyGrade => 'कोई भी गुणवत्ता';
+
+  @override
+  String get marketOrganic => 'जैविक';
+
+  @override
+  String get marketOrganicOnly => 'केवल जैविक';
+
+  @override
+  String get marketInspected => 'जाँचा हुआ';
+
+  @override
+  String get marketInspectedOnly => 'केवल जाँचे हुए';
+
+  @override
+  String get marketSortNewest => 'नए पहले';
+
+  @override
+  String get marketSortPriceLow => 'कम दाम पहले';
+
+  @override
+  String get marketSortPriceHigh => 'ज़्यादा दाम पहले';
+
+  @override
+  String get marketSortRating => 'अच्छी रेटिंग पहले';
+
+  @override
+  String get marketBulkBuy => 'बड़ी मात्रा खरीदें';
+
+  @override
+  String get gradeA => 'ग्रेड A (सबसे अच्छा)';
+
+  @override
+  String get gradeB => 'ग्रेड B (अच्छा)';
+
+  @override
+  String get gradeC => 'ग्रेड C (साधारण)';
+
+  @override
+  String gradeShort(String grade) {
+    return 'ग्रेड $grade';
+  }
+
+  @override
+  String get marketVerified => 'सत्यापित';
+
+  @override
+  String get marketNoRating => 'अभी रेटिंग नहीं';
+
+  @override
+  String marketRatingValue(String stars, String count) {
+    return '$stars ($count)';
+  }
+
+  @override
+  String get marketSoldOut => 'सब बिक गया';
+
+  @override
+  String get marketPaused => 'रोका गया';
+
+  @override
+  String get marketClosed => 'बंद';
+
+  @override
+  String get marketSellOnlyFarmers => 'केवल किसान फसल बेच सकते हैं';
+
+  @override
+  String get marketNoListings =>
+      'आपने कुछ बिक्री पर नहीं रखा है। अपनी पहली फसल जोड़ें।';
+
+  @override
+  String get marketAddListing => 'फसल बेचें';
+
+  @override
+  String get marketEditListing => 'विवरण बदलें';
+
+  @override
+  String get marketVariety => 'किस्म (वैकल्पिक)';
+
+  @override
+  String get marketQuantityQuintals => 'मात्रा (क्विंटल)';
+
+  @override
+  String get marketMinOrder => 'सबसे छोटा ऑर्डर (क्विंटल)';
+
+  @override
+  String get marketMinOrderTooHigh => 'मात्रा से ज़्यादा नहीं हो सकता';
+
+  @override
+  String get marketPricePerQuintal => 'प्रति क्विंटल दाम (₹)';
+
+  @override
+  String get marketNegotiable => 'खरीदार दूसरा दाम बता सकते हैं';
+
+  @override
+  String get marketNegotiableShort => 'मोलभाव संभव';
+
+  @override
+  String get marketFixedPrice => 'तय दाम';
+
+  @override
+  String get marketGrade => 'गुणवत्ता';
+
+  @override
+  String get marketMoisture => 'नमी % (वैकल्पिक)';
+
+  @override
+  String get marketMoistureLabel => 'नमी';
+
+  @override
+  String get marketHarvestDate => 'कटाई की तारीख (वैकल्पिक)';
+
+  @override
+  String get marketHarvestLabel => 'कटाई की तारीख';
+
+  @override
+  String get marketAvailableFrom => 'उठाने के लिए तैयार';
+
+  @override
+  String get marketDescription => 'विवरण (वैकल्पिक)';
+
+  @override
+  String get marketCropPlace => 'फसल कहाँ है?';
+
+  @override
+  String get marketMyVillage => 'मेरा अपना गाँव';
+
+  @override
+  String get marketOtherVillage => 'दूसरा गाँव';
+
+  @override
+  String get marketListingSaved =>
+      'सेव हो गया। खरीदार देख सकें, इसलिए फोटो जोड़ें।';
+
+  @override
+  String marketSuggestedPrice(String price) {
+    return 'सुझाया गया दाम: $price';
+  }
+
+  @override
+  String get marketUsePrice => 'यह दाम रखें';
+
+  @override
+  String marketBasisSales(String count) {
+    return 'हाल की $count बिक्री से';
+  }
+
+  @override
+  String marketBasisListings(String count) {
+    return 'अभी बिक्री पर $count फसलों से';
+  }
+
+  @override
+  String get marketBasisMsp => 'सरकारी समर्थन मूल्य';
+
+  @override
+  String marketMspValue(String price) {
+    return 'समर्थन मूल्य (MSP): $price';
+  }
+
+  @override
+  String marketBelowMsp(String price) {
+    return 'यह समर्थन मूल्य $price से कम है';
+  }
+
+  @override
+  String get marketPause => 'रोकें';
+
+  @override
+  String get marketResume => 'फिर से बेचें';
+
+  @override
+  String get marketCloseListing => 'बिक्री बंद करें';
+
+  @override
+  String get marketCloseListingQ => 'यह बिक्री बंद करें?';
+
+  @override
+  String get marketCloseListingText =>
+      'खरीदारों को यह नहीं दिखेगा। इसे दोबारा नहीं खोला जा सकता।';
+
+  @override
+  String get marketPhotos => 'फोटो';
+
+  @override
+  String get marketAddPhoto => 'फोटो जोड़ें';
+
+  @override
+  String get marketCertificates => 'प्रमाणपत्र';
+
+  @override
+  String get marketAddCertificate => 'प्रमाणपत्र जोड़ें';
+
+  @override
+  String get marketInspectionReport => 'जाँच रिपोर्ट';
+
+  @override
+  String get marketRemoveFileQ => 'यह फ़ाइल हटाएँ?';
+
+  @override
+  String get marketRemoveFileText => 'खरीदारों को यह नहीं दिखेगी।';
+
+  @override
+  String get marketAskInspection => 'जाँच का अनुरोध करें';
+
+  @override
+  String get marketInspectionHint =>
+      'जाँच में पास होने पर खरीदार गुणवत्ता पर भरोसा करते हैं।';
+
+  @override
+  String get marketInspectionRequested => 'जाँच का अनुरोध किया गया';
+
+  @override
+  String get marketInspectionPassed => 'जाँच में पास';
+
+  @override
+  String get marketInspectionFailed => 'जाँच में पास नहीं';
+
+  @override
+  String get marketSeller => 'विक्रेता';
+
+  @override
+  String get marketDetails => 'विवरण';
+
+  @override
+  String get marketLeft => 'बिक्री के लिए बचा है';
+
+  @override
+  String get marketSmallestOrder => 'सबसे छोटा ऑर्डर';
+
+  @override
+  String get marketPlace => 'जगह';
+
+  @override
+  String get marketReviews => 'खरीदारों की राय';
+
+  @override
+  String get marketMakeOffer => 'अपना दाम बताएँ';
+
+  @override
+  String get marketYourPrice => 'आपका दाम, प्रति क्विंटल (₹)';
+
+  @override
+  String get marketMessage => 'संदेश (वैकल्पिक)';
+
+  @override
+  String get marketSendOffer => 'ऑफ़र भेजें';
+
+  @override
+  String get marketOfferSent =>
+      'ऑफ़र भेज दिया गया। किसान 48 घंटे में जवाब दे सकता है।';
+
+  @override
+  String get marketAskSample => 'नमूना माँगें';
+
+  @override
+  String get marketAskSampleQ => 'नमूना माँगें?';
+
+  @override
+  String get marketAskSampleText =>
+      'भेजने के लिए किसान को आपका पता और फोन नंबर दिखेगा।';
+
+  @override
+  String get marketSampleAsked => 'किसान को आपका अनुरोध मिल गया';
+
+  @override
+  String get marketOrderNow => 'ऑर्डर करें';
+
+  @override
+  String get marketHowMuch => 'आपको कितना चाहिए?';
+
+  @override
+  String marketQuantityBetween(String low, String high) {
+    return '$low से $high क्विंटल के बीच';
+  }
+
+  @override
+  String get marketDeliveryAddress => 'डिलीवरी का पता';
+
+  @override
+  String get marketPlaceOrder => 'ऑर्डर दें';
+
+  @override
+  String get marketOrderPlaced =>
+      'ऑर्डर दे दिया गया। किसान 48 घंटे में पुष्टि कर सकते हैं।';
+
+  @override
+  String get marketOrderHint => 'किसानों की पुष्टि के बाद ही आप भुगतान करेंगे।';
+
+  @override
+  String get marketFindFarmers => 'किसान खोजें';
+
+  @override
+  String get marketBulkHint =>
+      'हम क्षेत्र के सबसे सस्ते किसानों से आपका ऑर्डर पूरा करते हैं। एक ही गाड़ी सब उठाती है।';
+
+  @override
+  String marketMissing(String found, String wanted) {
+    return 'यहाँ $wanted में से केवल $found क्विंटल बिक्री पर है';
+  }
+
+  @override
+  String get marketStateNeeded => 'राज्य चुनें';
+
+  @override
+  String get marketCropNeeded => 'फसल चुनें';
+
+  @override
+  String get marketDistrictNeeded => 'ज़िला चुनें';
+
+  @override
+  String get marketDateNeeded => 'तारीख चुनें';
+
+  @override
+  String get marketEnterNumber => 'सही संख्या लिखें';
+
+  @override
+  String get marketFieldNeeded => 'कृपया इसे भरें';
+
+  @override
+  String get marketReceived => 'मिले हुए';
+
+  @override
+  String get marketSent => 'भेजे हुए';
+
+  @override
+  String get marketSamples => 'नमूने';
+
+  @override
+  String get marketNoOffers => 'अभी कोई ऑफ़र नहीं';
+
+  @override
+  String get marketNoSamples => 'अभी नमूने का कोई अनुरोध नहीं';
+
+  @override
+  String marketOfferFor(String quantity, String price) {
+    return '$quantity क्विंटल, दाम $price';
+  }
+
+  @override
+  String marketListedPrice(String price) {
+    return 'माँगा गया दाम $price';
+  }
+
+  @override
+  String marketCounterValue(String price) {
+    return 'किसान का दाम: $price';
+  }
+
+  @override
+  String get marketAccept => 'स्वीकार करें';
+
+  @override
+  String get marketReject => 'अस्वीकार करें';
+
+  @override
+  String get marketCounter => 'दूसरा दाम';
+
+  @override
+  String get marketWithdraw => 'वापस लें';
+
+  @override
+  String get marketAcceptOfferQ => 'यह ऑफ़र स्वीकार करें?';
+
+  @override
+  String marketAcceptOfferText(String quantity, String total) {
+    return '$quantity क्विंटल, कुल $total। यह ऑर्डर बन जाएगा।';
+  }
+
+  @override
+  String get marketOfferAccepted =>
+      'स्वीकार किया गया। ऑर्डर भुगतान के लिए तैयार है।';
+
+  @override
+  String get marketAnswerSent => 'जवाब भेज दिया गया';
+
+  @override
+  String marketValidUntil(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get offerPending => 'किसान के जवाब का इंतज़ार';
+
+  @override
+  String get offerCountered => 'खरीदार के जवाब का इंतज़ार';
+
+  @override
+  String get offerAccepted => 'स्वीकार';
+
+  @override
+  String get offerRejected => 'अस्वीकार';
+
+  @override
+  String get offerWithdrawn => 'वापस लिया गया';
+
+  @override
+  String get offerExpired => 'समय समाप्त';
+
+  @override
+  String get sampleRequested => 'अनुरोध किया गया';
+
+  @override
+  String get sampleSent => 'भेजा गया';
+
+  @override
+  String get sampleDeclined => 'मना किया गया';
+
+  @override
+  String get marketSampleSentButton => 'मैंने भेज दिया';
+
+  @override
+  String get marketDecline => 'मना करें';
+
+  @override
+  String get marketSales => 'मेरी बिक्री';
+
+  @override
+  String get marketPurchases => 'मेरी खरीद';
+
+  @override
+  String get marketNoOrders => 'अभी कोई ऑर्डर नहीं';
+
+  @override
+  String marketOrderNumber(String number) {
+    return 'ऑर्डर $number';
+  }
+
+  @override
+  String get orderAwaitingFarmers => 'किसानों की पुष्टि';
+
+  @override
+  String get orderAwaitingPayment => 'भुगतान';
+
+  @override
+  String get orderPaymentReview => 'भुगतान की जाँच';
+
+  @override
+  String get orderPaid => 'भुगतान हुआ, गाड़ी भेजें';
+
+  @override
+  String get orderPickupScheduled => 'गाड़ी तय';
+
+  @override
+  String get orderInTransit => 'रास्ते में';
+
+  @override
+  String get orderCompleted => 'पहुँच गया';
+
+  @override
+  String get orderDisputed => 'समस्या की जाँच';
+
+  @override
+  String get orderRefunded => 'पैसा वापस';
+
+  @override
+  String get orderCancelled => 'रद्द';
+
+  @override
+  String get itemPending => 'किसान का इंतज़ार';
+
+  @override
+  String get itemAccepted => 'पुष्टि हुई';
+
+  @override
+  String get itemDeclined => 'मना किया गया';
+
+  @override
+  String get itemHandedOver => 'सौंप दिया';
+
+  @override
+  String get itemDelivered => 'पहुँच गया';
+
+  @override
+  String get itemCancelled => 'रद्द';
+
+  @override
+  String get marketNextStep => 'अगला कदम';
+
+  @override
+  String get marketDoFarmersWait =>
+      'किसानों की पुष्टि का इंतज़ार है। उसके बाद आप भुगतान करेंगे।';
+
+  @override
+  String get marketDoConfirm =>
+      'क्या यह फसल अब भी आपके पास है? पुष्टि करें ताकि खरीदार भुगतान कर सके।';
+
+  @override
+  String get marketDoOthersConfirm =>
+      'आपने पुष्टि कर दी। दूसरे किसानों का इंतज़ार है।';
+
+  @override
+  String get marketDoPay =>
+      'UPI से कुल राशि भेजें, फिर लेनदेन नंबर यहाँ लिखें।';
+
+  @override
+  String get marketDoWaitPay =>
+      'खरीदार के भुगतान का इंतज़ार है। फसल रखें, अभी न सौंपें।';
+
+  @override
+  String get marketDoReview => 'हम जाँच रहे हैं कि भुगतान पहुँचा या नहीं।';
+
+  @override
+  String get marketDoPickup =>
+      'आपका पैसा सुरक्षित रखा है। फसल उठाने के लिए गाड़ी भेजें।';
+
+  @override
+  String get marketDoWaitPickup =>
+      'पैसा सुरक्षित रखा है। खरीदार अब गाड़ी भेजेगा।';
+
+  @override
+  String get marketDoHandOver =>
+      'गाड़ी का नंबर देखें, फसल सौंपें, फिर यहाँ पुष्टि करें।';
+
+  @override
+  String get marketDoWaitHandOver => 'गाड़ी किसानों से फसल उठा रही है।';
+
+  @override
+  String get marketDoReceive =>
+      'पहुँचने पर फसल जाँचें। सब ठीक हो तभी पुष्टि करें, क्योंकि तब किसानों को पैसा मिलेगा।';
+
+  @override
+  String get marketDoWaitReceive =>
+      'खरीदार के पास जा रहा है। उसकी पुष्टि के बाद आपको पैसा मिलेगा।';
+
+  @override
+  String get marketDoRate =>
+      'पहुँच गया। दूसरों की मदद के लिए किसानों को रेटिंग दें।';
+
+  @override
+  String get marketDoPaidOut => 'पहुँच गया। आपका पैसा भेजा जा रहा है।';
+
+  @override
+  String get marketDoDispute =>
+      'समस्या हल होने तक पैसा रोका जाएगा। हम दोनों से संपर्क करेंगे।';
+
+  @override
+  String get marketDoCancelled =>
+      'यह ऑर्डर रद्द हो गया। कुछ भुगतान नहीं करना है।';
+
+  @override
+  String get marketDoRefunded => 'खरीदार को पैसा वापस मिलेगा।';
+
+  @override
+  String marketUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get marketConfirmCrop => 'पुष्टि करें';
+
+  @override
+  String get marketDeclineOrderQ => 'यह ऑर्डर मना करें?';
+
+  @override
+  String get marketDeclineOrderText =>
+      'फसल फिर बिक्री पर आ जाएगी और खरीदार को बताया जाएगा।';
+
+  @override
+  String get marketCancelOrder => 'ऑर्डर रद्द करें';
+
+  @override
+  String get marketCancelOrderQ => 'यह ऑर्डर रद्द करें?';
+
+  @override
+  String get marketCancelOrderText =>
+      'अगर आप भुगतान कर चुके हैं तो रद्द न करें।';
+
+  @override
+  String get marketKeepOrder => 'रहने दें';
+
+  @override
+  String get marketPayTo => 'किसे भुगतान करें';
+
+  @override
+  String get marketUpiId => 'UPI ID';
+
+  @override
+  String get marketOpenUpi => 'UPI ऐप खोलें';
+
+  @override
+  String get marketUpiFailed =>
+      'कोई UPI ऐप नहीं मिला। दिखाई गई UPI ID पर भुगतान करें।';
+
+  @override
+  String get marketNoPaymentSetup =>
+      'भुगतान अभी शुरू नहीं हुआ है। बाद में कोशिश करें।';
+
+  @override
+  String get marketReference => 'लेनदेन नंबर (UTR)';
+
+  @override
+  String get marketReferenceInvalid => 'केवल अक्षर और अंक, कम से कम 6';
+
+  @override
+  String get marketIPaid => 'मैंने भुगतान किया';
+
+  @override
+  String get marketPaymentSent => 'धन्यवाद। हम भुगतान की जाँच करेंगे।';
+
+  @override
+  String marketPaymentRejected(String note) {
+    return 'भुगतान नहीं मिला: $note';
+  }
+
+  @override
+  String get marketPickup => 'गाड़ी';
+
+  @override
+  String get marketSchedulePickup => 'गाड़ी तय करें';
+
+  @override
+  String get marketChangePickup => 'गाड़ी बदलें';
+
+  @override
+  String get marketPickupDate => 'उठाने की तारीख';
+
+  @override
+  String get marketVehicleNumber => 'गाड़ी नंबर';
+
+  @override
+  String get marketDriverName => 'ड्राइवर का नाम';
+
+  @override
+  String get marketDriverPhone => 'ड्राइवर का फोन नंबर';
+
+  @override
+  String get marketPhoneInvalid => '10 अंकों का मोबाइल नंबर लिखें';
+
+  @override
+  String get marketPickupSaved => 'गाड़ी तय हो गई। किसानों को बता दिया गया।';
+
+  @override
+  String get marketHandOver => 'फसल सौंप दी';
+
+  @override
+  String get marketHandOverQ => 'क्या आपने फसल सौंप दी?';
+
+  @override
+  String marketHandOverText(String vehicle) {
+    return 'गाड़ी $vehicle। लादने के बाद ही पुष्टि करें।';
+  }
+
+  @override
+  String get marketConfirmDelivery => 'सब ठीक है';
+
+  @override
+  String get marketConfirmDeliveryQ => 'क्या सब ठीक है?';
+
+  @override
+  String get marketConfirmDeliveryText =>
+      'किसानों को अब पैसा मिलेगा। इसके बाद समस्या नहीं बता सकते।';
+
+  @override
+  String get marketReportProblem => 'समस्या बताएँ';
+
+  @override
+  String get marketProblem => 'समस्या';
+
+  @override
+  String get marketProblemWhat => 'क्या गलत है?';
+
+  @override
+  String get marketProblemText => 'समस्या बताएँ';
+
+  @override
+  String get marketProblemSent => 'धन्यवाद। हल होने तक पैसा रोका गया है।';
+
+  @override
+  String get marketPhotoAdded => 'फोटो जोड़ी गई';
+
+  @override
+  String get problemQuality => 'गुणवत्ता वादे जैसी नहीं';
+
+  @override
+  String get problemQuantity => 'मात्रा सही नहीं';
+
+  @override
+  String get problemNotDelivered => 'पहुँचा नहीं';
+
+  @override
+  String get problemDamaged => 'खराब हो गया';
+
+  @override
+  String get problemOther => 'कुछ और';
+
+  @override
+  String marketReportedBy(String name) {
+    return 'बताने वाले: $name';
+  }
+
+  @override
+  String marketRefundValue(String amount) {
+    return 'वापसी: $amount';
+  }
+
+  @override
+  String get marketFarmers => 'किसान';
+
+  @override
+  String get marketYourPart => 'आपका हिस्सा';
+
+  @override
+  String get marketBuyer => 'खरीदार';
+
+  @override
+  String get marketPayouts => 'आपको पैसा';
+
+  @override
+  String get marketPayoutDue => 'भेजा जा रहा है';
+
+  @override
+  String marketPayoutPaid(String reference) {
+    return 'भेजा गया, नंबर $reference';
+  }
+
+  @override
+  String get marketAddUpi =>
+      'हम भुगतान कर सकें, इसलिए अपने मार्केट प्रोफ़ाइल में UPI ID जोड़ें।';
+
+  @override
+  String get marketInvoice => 'इनवॉइस (PDF)';
+
+  @override
+  String get marketInvoiceTitle => 'इनवॉइस';
+
+  @override
+  String get marketRate => 'रेटिंग दें';
+
+  @override
+  String marketRateTitle(String name) {
+    return '$name की फसल कैसी थी?';
+  }
+
+  @override
+  String marketStarsLabel(String count) {
+    return '$count सितारे';
+  }
+
+  @override
+  String get marketRated => 'रेटिंग के लिए धन्यवाद';
+
+  @override
+  String get marketProfile => 'मार्केट प्रोफ़ाइल';
+
+  @override
+  String get marketProfileHint =>
+      'खरीदार और विक्रेता आपका नाम देखते हैं। फोन नंबर और पता ऑर्डर के भुगतान के बाद ही दिखता है।';
+
+  @override
+  String get marketNameLabel => 'नाम या व्यापार का नाम';
+
+  @override
+  String get marketBuyerType => 'मैं खरीदता हूँ';
+
+  @override
+  String get marketBuyerTypeOptional => 'खरीदार का प्रकार (वैकल्पिक)';
+
+  @override
+  String get buyerTrader => 'व्यापारी';
+
+  @override
+  String get buyerMiller => 'मिल मालिक';
+
+  @override
+  String get buyerProcessor => 'खाद्य प्रसंस्करण';
+
+  @override
+  String get buyerRetailer => 'दुकान';
+
+  @override
+  String get buyerExporter => 'निर्यातक';
+
+  @override
+  String get buyerCooperative => 'सहकारी समिति या FPO';
+
+  @override
+  String get buyerConsumer => 'अपने उपयोग के लिए';
+
+  @override
+  String get marketUpiOptional => 'आपको भुगतान की UPI ID (वैकल्पिक)';
+
+  @override
+  String get marketUpiInvalid => 'उदाहरण: name@bank';
+
+  @override
+  String get marketProfileSaved => 'मार्केट प्रोफ़ाइल सेव हो गई';
+
+  @override
+  String get marketVerification => 'सत्यापन';
+
+  @override
+  String get verificationNone =>
+      'खरीदारों का सत्यापन ज़रूरी है। किसानों को भरोसे का बैज मिलता है।';
+
+  @override
+  String get verificationPending => 'हम आपका दस्तावेज़ जाँच रहे हैं';
+
+  @override
+  String get verificationDone => 'आपका खाता सत्यापित है';
+
+  @override
+  String verificationRejected(String note) {
+    return 'स्वीकार नहीं हुआ: $note';
+  }
+
+  @override
+  String get marketGetVerified => 'सत्यापन कराएँ';
+
+  @override
+  String get marketDocumentType => 'दस्तावेज़';
+
+  @override
+  String get marketDocumentPhoto => 'दस्तावेज़ की फोटो';
+
+  @override
+  String get marketDocumentHint => 'जाँच होते ही फोटो हटा दी जाती है।';
+
+  @override
+  String get marketSendDocument => 'जाँच के लिए भेजें';
+
+  @override
+  String get documentAadhaar => 'आधार कार्ड';
+
+  @override
+  String get documentPan => 'पैन कार्ड';
+
+  @override
+  String get documentGst => 'GST प्रमाणपत्र';
+
+  @override
+  String get documentTradeLicence => 'व्यापार लाइसेंस';
+
+  @override
+  String get documentLandRecord => 'भूमि रिकॉर्ड';
+
+  @override
+  String get marketVerifyFirstQ => 'पहले सत्यापन कराएँ';
+
+  @override
+  String get marketVerifyFirstText =>
+      'किसान केवल सत्यापित खरीदारों को बेचते हैं। प्रोफ़ाइल सेव करें और एक दस्तावेज़ की फोटो भेजें।';
+
+  @override
+  String get marketNotifications => 'सूचनाएँ';
+
+  @override
+  String get marketNoNotifications => 'कुछ नया नहीं';
+
+  @override
+  String get noticeVerified =>
+      'आपका खाता सत्यापित हो गया। अब आप खरीद सकते हैं।';
+
+  @override
+  String get noticeVerificationRejected =>
+      'आपका दस्तावेज़ स्वीकार नहीं हुआ। कृपया दूसरा भेजें।';
+
+  @override
+  String noticeInspectionDone(String crop) {
+    return '$crop: जाँच पूरी हुई';
+  }
+
+  @override
+  String noticeOfferReceived(String person, String amount, String crop) {
+    return '$person आपके $crop के लिए $amount प्रति क्विंटल दे रहे हैं';
+  }
+
+  @override
+  String noticeOfferCountered(String person, String amount, String crop) {
+    return '$person $crop के लिए $amount प्रति क्विंटल माँग रहे हैं';
+  }
+
+  @override
+  String noticeOfferAccepted(String person, String crop, String amount) {
+    return '$person ने $crop का ऑफ़र स्वीकार किया: $amount';
+  }
+
+  @override
+  String noticeOfferRejected(String person, String crop) {
+    return '$person ने $crop का ऑफ़र अस्वीकार किया';
+  }
+
+  @override
+  String noticeSampleRequested(String person, String crop) {
+    return '$person आपके $crop का नमूना माँग रहे हैं';
+  }
+
+  @override
+  String noticeSampleSent(String person, String crop) {
+    return '$person ने $crop का नमूना भेजा';
+  }
+
+  @override
+  String noticeSampleDeclined(String person, String crop) {
+    return '$person $crop का नमूना नहीं भेज सकते';
+  }
+
+  @override
+  String noticeOrderReceived(String person, String crop, String amount) {
+    return '$person ने $amount में आपका $crop ऑर्डर किया। पुष्टि करें।';
+  }
+
+  @override
+  String noticeItemDeclined(String person, String crop) {
+    return '$person आपका ऑर्डर किया $crop नहीं दे सकते';
+  }
+
+  @override
+  String noticeReadyToPay(String crop, String amount) {
+    return '$crop: किसानों ने पुष्टि की। $amount का भुगतान करें।';
+  }
+
+  @override
+  String noticeOrderCancelled(String crop) {
+    return '$crop का ऑर्डर रद्द हुआ';
+  }
+
+  @override
+  String noticePaymentConfirmed(String crop, String amount) {
+    return '$crop: $amount का भुगतान मिल गया';
+  }
+
+  @override
+  String noticePaymentRejected(String crop) {
+    return '$crop: भुगतान नहीं मिला। कृपया जाँचें।';
+  }
+
+  @override
+  String noticePickupScheduled(String person, String crop) {
+    return '$person ने $crop की गाड़ी तय की';
+  }
+
+  @override
+  String noticeDispatched(String crop) {
+    return 'आपका $crop रास्ते में है';
+  }
+
+  @override
+  String noticeDelivered(String person, String crop, String amount) {
+    return '$person को $crop मिल गया। आपको $amount मिलेंगे।';
+  }
+
+  @override
+  String noticeDisputeOpened(String person, String crop) {
+    return '$person ने $crop के ऑर्डर में समस्या बताई';
+  }
+
+  @override
+  String noticeDisputeResolved(String crop, String amount) {
+    return '$crop की समस्या हल हुई। वापसी: $amount।';
+  }
+
+  @override
+  String noticePayoutSent(String amount, String crop) {
+    return '$crop के लिए आपको $amount भेजे गए';
+  }
+
+  @override
+  String noticeRated(String person, String crop) {
+    return '$person ने आपके $crop को रेटिंग दी';
+  }
+
+  @override
+  String get adminMarket => 'मार्केट प्रबंधन';
+
+  @override
+  String get adminWaiting => 'आपके इंतज़ार में';
+
+  @override
+  String get adminVerifications => 'सत्यापन';
+
+  @override
+  String get adminPayments => 'जाँचने वाले भुगतान';
+
+  @override
+  String get adminPayouts => 'भेजने वाले भुगतान';
+
+  @override
+  String get adminDisputes => 'समस्याएँ';
+
+  @override
+  String get adminInspections => 'जाँच';
+
+  @override
+  String get adminActiveListings => 'बिक्री पर फसलें';
+
+  @override
+  String get adminOpenOrders => 'खुले ऑर्डर';
+
+  @override
+  String get adminMoneyHeld => 'रोका हुआ पैसा';
+
+  @override
+  String get adminSales => 'किसानों को दिया';
+
+  @override
+  String get adminTopCrops => 'सबसे ज़्यादा बिकी फसलें';
+
+  @override
+  String get adminTopRegions => 'सबसे ज़्यादा ऑर्डर वाले क्षेत्र';
+
+  @override
+  String get adminMonths => 'महीने के अनुसार बिक्री';
+
+  @override
+  String get adminNothing => 'यहाँ कुछ नहीं है';
+
+  @override
+  String get adminApprove => 'मंज़ूर करें';
+
+  @override
+  String get adminReason => 'कारण';
+
+  @override
+  String get adminPaymentArrived => 'पैसा आ गया';
+
+  @override
+  String adminPaymentArrivedQ(String amount) {
+    return 'क्या $amount आ गया?';
+  }
+
+  @override
+  String adminPaymentArrivedText(String reference) {
+    return 'पहले बैंक खाते में लेनदेन नंबर $reference देखें।';
+  }
+
+  @override
+  String get adminNotFound => 'नहीं मिला';
+
+  @override
+  String get adminMarkPaid => 'भेजा हुआ लिखें';
+
+  @override
+  String get adminNoUpi => 'UPI ID नहीं है। कृपया फोन करें।';
+
+  @override
+  String get adminPayoutFarmer => 'किसान को';
+
+  @override
+  String get adminPayoutRefund => 'खरीदार को वापसी';
+
+  @override
+  String get adminRefundAmount => 'खरीदार को वापसी (₹)';
+
+  @override
+  String get adminDecision => 'फ़ैसला';
+
+  @override
+  String get adminResolve => 'फ़ैसला सेव करें';
+
+  @override
+  String get adminPassed => 'पास';
+
+  @override
+  String get adminFailed => 'पास नहीं';
+
+  @override
+  String get adminReport => 'रिपोर्ट';
+
+  @override
+  String get adminOpenOrder => 'ऑर्डर खोलें';
+
+  @override
+  String get errorOrderMoved => 'ऑर्डर आगे बढ़ चुका है। कृपया रीफ़्रेश करें।';
+
+  @override
+  String get errorPriceChanged => 'एक दाम बदल गया है। ऑर्डर फिर देखें।';
+
+  @override
+  String get errorNotOnSale => 'यह फसल अब बिक्री पर नहीं है';
+
+  @override
+  String get errorLessLeft => 'जितना आप चाहते हैं उतना नहीं बचा';
+
+  @override
+  String get errorTooSmall => 'किसान इतनी कम मात्रा नहीं बेचता';
+
+  @override
+  String get errorOpenOffer => 'इस फसल पर आपका ऑफ़र पहले से है';
+
+  @override
+  String get errorOfferDone => 'इस ऑफ़र का जवाब दिया जा चुका है';
+
+  @override
+  String get errorOfferExpired => 'इस ऑफ़र का समय समाप्त हो गया';
+
+  @override
+  String get errorSampleAsked => 'आप पहले ही नमूना माँग चुके हैं';
+
+  @override
+  String get errorReferenceUsed => 'यह लेनदेन नंबर पहले इस्तेमाल हो चुका है';
+
+  @override
+  String get errorRefundTooLow =>
+      'जो फसल नहीं सौंपी गई, उसकी राशि वापस करनी होगी';
+
+  @override
+  String get errorRefundTooHigh => 'वापसी ऑर्डर से ज़्यादा नहीं हो सकती';
+
+  @override
+  String get errorNoVillage => 'वह गाँव चुनें जहाँ फसल है';
+
+  @override
+  String get errorNoMoreFiles => 'और फ़ाइलें नहीं जोड़ सकते';
+
+  @override
+  String get marketApply => 'दिखाएँ';
+
+  @override
+  String get marketCheckFields => 'कृपया चिह्नित जानकारी जाँचें';
+
+  @override
+  String get marketGradeNeeded => 'गुणवत्ता चुनें';
 }

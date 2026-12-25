@@ -26,3 +26,7 @@ double? parseAmount(String? text, {double min = 0.01}) {
 
 /// "5 Jul 2026"
 String formatDate(DateTime date) => DateFormat('d MMM yyyy').format(date);
+
+/// "5 Jul, 4:30 PM"
+String formatDateTime(DateTime time) =>
+    DateFormat('d MMM, h:mm a').format(time);

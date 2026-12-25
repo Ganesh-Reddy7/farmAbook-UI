@@ -1,0 +1,107 @@
+{
+ "result": true,
+ "message": "Notifications fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "items": [
+   {
+    "id": "dc52ed47-c3f6-4925-8a6a-9e1550b01dd3",
+    "type": "ORDER_DELIVERED",
+    "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Sri Balaji Rice Mill",
+    "amount": 100000.0,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.607303"
+   },
+   {
+    "id": "e6022202-c23f-46d2-9f50-464ff75d6efb",
+    "type": "PICKUP_SCHEDULED",
+    "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Sri Balaji Rice Mill",
+    "amount": null,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.477964"
+   },
+   {
+    "id": "332f8050-2a93-4daf-8d7b-2b15f643c2c7",
+    "type": "PAYMENT_CONFIRMED",
+    "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Sri Balaji Rice Mill",
+    "amount": 100000.0,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.428488"
+   },
+   {
+    "id": "8ad099b6-db07-4137-a5ff-cfc347fa51a3",
+    "type": "ORDER_RECEIVED",
+    "orderId": "94451b37-0321-415e-bf9f-86c501ee2fa4",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Sri Balaji Rice Mill",
+    "amount": 100000.0,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.268692"
+   },
+   {
+    "id": "c358c1ae-be43-4f86-a220-766c9e56c0be",
+    "type": "ORDER_CANCELLED",
+    "orderId": "f4c69bd1-479c-40b6-b4b2-f8f8cb77b51a",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Anand Traders",
+    "amount": null,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.217566"
+   },
+   {
+    "id": "59a07c01-0c3b-406a-81da-370f5f8c8482",
+    "type": "ORDER_RECEIVED",
+    "orderId": "f4c69bd1-479c-40b6-b4b2-f8f8cb77b51a",
+    "listingId": null,
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Anand Traders",
+    "amount": 100000.0,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.17544"
+   },
+   {
+    "id": "36cfd694-e693-46d6-bb8f-b430888ecd1c",
+    "type": "SAMPLE_REQUESTED",
+    "orderId": null,
+    "listingId": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": "Sri Balaji Rice Mill",
+    "amount": null,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:19.056117"
+   },
+   {
+    "id": "e91771c5-1f9c-4847-b16c-0db73fc73b20",
+    "type": "INSPECTION_DONE",
+    "orderId": null,
+    "listingId": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "cropName": "Rice",
+    "cropDisplayName": "Rice",
+    "person": null,
+    "amount": null,
+    "read": false,
+    "createdAt": "2026-12-25T05:09:18.827489"
+   }
+  ],
+  "hasMore": false
+ },
+ "exMessage": null
+}
