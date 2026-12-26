@@ -3969,4 +3969,16 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get errorOwnInspection => 'आप अपनी ही फसल की जाँच नहीं कर सकते';
+
+  @override
+  String get inspectorWaiting => 'जाँच बाकी';
+
+  @override
+  String get inspectorDone => 'जाँची गई';
+
+  @override
+  String get inspectorDoneNone => 'यहाँ अभी कोई जाँच नहीं है';
+
+  @override
+  String get inspectorName => 'जाँच अधिकारी';
 }

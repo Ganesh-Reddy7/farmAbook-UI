@@ -7268,6 +7268,30 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'You cannot inspect your own crop'**
   String get errorOwnInspection;
+
+  /// No description provided for @inspectorWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'To inspect'**
+  String get inspectorWaiting;
+
+  /// No description provided for @inspectorDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspected'**
+  String get inspectorDone;
+
+  /// No description provided for @inspectorDoneNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No inspections here yet'**
+  String get inspectorDoneNone;
+
+  /// No description provided for @inspectorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspector'**
+  String get inspectorName;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

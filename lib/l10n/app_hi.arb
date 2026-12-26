@@ -1194,5 +1194,9 @@
   "inspectorTab": "जाँच",
   "inspectorHint": "किसान से मिलें, फसल जाँचें और नतीजा सेव करें",
   "inspectorNothing": "कोई फसल जाँच के इंतज़ार में नहीं है",
-  "errorOwnInspection": "आप अपनी ही फसल की जाँच नहीं कर सकते"
+  "errorOwnInspection": "आप अपनी ही फसल की जाँच नहीं कर सकते",
+  "inspectorWaiting": "जाँच बाकी",
+  "inspectorDone": "जाँची गई",
+  "inspectorDoneNone": "यहाँ अभी कोई जाँच नहीं है",
+  "inspectorName": "जाँच अधिकारी"
 }

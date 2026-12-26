@@ -288,4 +288,34 @@ void main() {
       expect(api.bodyOf('POST admin/inspections/$id')['passed'], isTrue);
     });
   });
+
+  testWidgets('an inspector finds their finished inspections again',
+      (tester) async {
+    FakeMarketApi.signIn(roles: ['QUALITY_INSPECTOR']);
+    await api.run(() async {
+      await open(tester, const MainDashboardScreen());
+      await tap(tester, find.text('Inspected'));
+      expect(find.text('Rice, Sona Masuri'), findsOneWidget);
+      expect(find.text('Dry and clean, 12 % moisture'), findsOneWidget);
+      expect(find.text('Many are wet'), findsOneWidget);
+      expect(find.text('26 Dec 2026'), findsOneWidget);
+      // They are all their own
+      expect(find.text('Inspector'), findsNothing);
+      await tap(tester, find.widgetWithText(ChoiceChip, 'Not passed'));
+      final asked = api.requests
+          .lastWhere((r) => r.url.path.endsWith('/inspections/done'));
+      expect(asked.url.queryParameters, {'page': '0', 'passed': 'false'});
+    });
+  });
+
+  testWidgets('an admin sees who inspected', (tester) async {
+    FakeMarketApi.signIn(roles: ['ADMIN']);
+    await api.run(() async {
+      await open(tester, const MarketAdminScreen());
+      await tap(tester, find.text('Inspections'));
+      await tap(tester, find.text('Inspected'));
+      expect(find.text('Suresh'), findsOneWidget);
+      expect(find.text('–'), findsOneWidget);
+    });
+  });
 }

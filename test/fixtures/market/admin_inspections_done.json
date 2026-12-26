@@ -1,0 +1,47 @@
+{
+ "result": true,
+ "message": "Inspections fetched successfully",
+ "statusCode": 200,
+ "response": {
+  "items": [
+   {
+    "id": "i1",
+    "listingId": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "variety": "Sona Masuri",
+    "grade": "A",
+    "quantity": 40.0,
+    "villageName": "Mallapur",
+    "districtName": "Adilabad",
+    "stateName": "Telangana",
+    "farmerName": "Ramesh Kumar",
+    "passed": true,
+    "note": "Dry and clean, 12 % moisture",
+    "fileId": "46c52dc8-84ba-444e-9a8d-fdcc0566186f",
+    "inspectorName": "Suresh",
+    "inspectedAt": "2026-12-26T16:36:07.327561"
+   },
+   {
+    "id": "i2",
+    "listingId": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "cropName": "Onion",
+    "cropDisplayName": null,
+    "variety": null,
+    "grade": "B",
+    "quantity": 12.5,
+    "villageName": "Mallapur",
+    "districtName": "Adilabad",
+    "stateName": "Telangana",
+    "farmerName": "Anitha",
+    "passed": false,
+    "note": "Many are wet",
+    "fileId": null,
+    "inspectorName": null,
+    "inspectedAt": "2026-12-25T10:05:00"
+   }
+  ],
+  "hasMore": false
+ },
+ "exMessage": null
+}

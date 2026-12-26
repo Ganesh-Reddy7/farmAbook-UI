@@ -1194,5 +1194,9 @@
   "inspectorTab": "తనిఖీలు",
   "inspectorHint": "రైతును కలిసి పంటను తనిఖీ చేసి ఫలితం సేవ్ చేయండి",
   "inspectorNothing": "తనిఖీ కోసం ఏ పంటా వేచి లేదు",
-  "errorOwnInspection": "మీ స్వంత పంటను మీరే తనిఖీ చేయలేరు"
+  "errorOwnInspection": "మీ స్వంత పంటను మీరే తనిఖీ చేయలేరు",
+  "inspectorWaiting": "తనిఖీ చేయాల్సినవి",
+  "inspectorDone": "తనిఖీ చేసినవి",
+  "inspectorDoneNone": "ఇక్కడ ఇంకా తనిఖీలు లేవు",
+  "inspectorName": "తనిఖీ అధికారి"
 }

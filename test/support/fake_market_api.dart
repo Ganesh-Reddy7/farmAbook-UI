@@ -31,6 +31,7 @@ class FakeMarketApi {
     'admin/payouts': 'admin_payouts',
     'admin/disputes': 'admin_disputes',
     'admin/inspections': 'admin_inspections',
+    'admin/inspections/done': 'admin_inspections_done',
   };
 
   /// "POST path" to the message the backend refuses it with.

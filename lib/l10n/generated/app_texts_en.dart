@@ -3982,4 +3982,16 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get errorOwnInspection => 'You cannot inspect your own crop';
+
+  @override
+  String get inspectorWaiting => 'To inspect';
+
+  @override
+  String get inspectorDone => 'Inspected';
+
+  @override
+  String get inspectorDoneNone => 'No inspections here yet';
+
+  @override
+  String get inspectorName => 'Inspector';
 }

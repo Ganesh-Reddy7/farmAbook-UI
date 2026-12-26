@@ -3974,4 +3974,16 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get errorOwnInspection => 'మీ స్వంత పంటను మీరే తనిఖీ చేయలేరు';
+
+  @override
+  String get inspectorWaiting => 'తనిఖీ చేయాల్సినవి';
+
+  @override
+  String get inspectorDone => 'తనిఖీ చేసినవి';
+
+  @override
+  String get inspectorDoneNone => 'ఇక్కడ ఇంకా తనిఖీలు లేవు';
+
+  @override
+  String get inspectorName => 'తనిఖీ అధికారి';
 }

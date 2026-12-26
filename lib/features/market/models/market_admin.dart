@@ -124,3 +124,58 @@ class InspectionRequest {
         farmerPhone: json['farmerPhone'] ?? '',
       );
 }
+
+/// A finished inspection, with the crop as it was that day.
+class Inspection {
+  const Inspection({
+    required this.id,
+    required this.listingId,
+    required this.cropName,
+    this.variety,
+    required this.grade,
+    required this.quantity,
+    required this.place,
+    required this.farmerName,
+    required this.passed,
+    required this.note,
+    this.fileId,
+    this.inspectorName,
+    required this.date,
+  });
+
+  final String id;
+  final String listingId;
+  final String cropName;
+  final String? variety;
+  final QualityGrade grade;
+  final double quantity;
+  final String place;
+  final String farmerName;
+  final bool passed;
+  final String note;
+  final String? fileId;
+
+  /// Null for inspections from before it was saved.
+  final String? inspectorName;
+  final DateTime date;
+
+  String get title => variety == null ? cropName : '$cropName, $variety';
+
+  factory Inspection.fromJson(Map<String, dynamic> json) => Inspection(
+        id: json['id'],
+        listingId: json['listingId'],
+        cropName: cropNameFrom(json['cropName'], json['cropDisplayName']),
+        variety: json['variety'],
+        grade: enumFromJson(QualityGrade.values, json['grade']) ??
+            QualityGrade.c,
+        quantity: numberFromJson(json['quantity'])!,
+        place: [json['villageName'], json['districtName'], json['stateName']]
+            .join(', '),
+        farmerName: json['farmerName'],
+        passed: json['passed'],
+        note: json['note'] ?? '',
+        fileId: json['fileId'],
+        inspectorName: json['inspectorName'],
+        date: dateFromJson(json['inspectedAt'])!,
+      );
+}

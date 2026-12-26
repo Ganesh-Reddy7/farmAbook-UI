@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/session/current_user.dart';
+import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
 import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/profile/widgets/profile_tiles.dart';
@@ -27,33 +29,163 @@ class InspectionQueue extends StatelessWidget {
       title: context.texts.adminInspections, child: const InspectionList());
 }
 
-/// Crops whose farmers asked for an inspection, oldest first.
-class InspectionList extends ConsumerWidget {
+/// What waits for an inspection and what is finished.
+class InspectionList extends StatelessWidget {
   const InspectionList({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = appColorsOf(context);
     final texts = context.texts;
     return ColoredBox(
       color: colors.card,
-      child: PagedList<InspectionRequest>(
-        query: 'inspections',
-        // The backend sends the first ones. More come after these are done.
-        load: (_) async => MarketPage(
-            await ref.read(marketAdminServiceProvider).getInspections()),
-        emptyIcon: Icons.fact_check_outlined,
-        emptyMessage: texts.inspectorNothing,
-        header: [
-          SectionTitle(texts.adminInspections),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Text(texts.inspectorHint,
-                style: TextStyle(fontSize: 13, color: colors.secondaryText)),
+      child: DefaultTabController(
+        length: 2,
+        child: Column(children: [
+          TabBar(
+            labelColor: colors.accent,
+            unselectedLabelColor: colors.secondaryText,
+            indicatorColor: colors.accent,
+            dividerColor: colors.border,
+            tabs: [
+              Tab(text: texts.inspectorWaiting),
+              Tab(text: texts.inspectorDone),
+            ],
           ),
-        ],
-        itemBuilder: (request) => _RequestCard(request),
+          const Expanded(
+            child: TabBarView(children: [_Requests(), _Finished()]),
+          ),
+        ]),
       ),
+    );
+  }
+}
+
+/// Crops whose farmers asked for an inspection, oldest first.
+class _Requests extends ConsumerWidget {
+  const _Requests();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final texts = context.texts;
+    return PagedList<InspectionRequest>(
+      query: 'inspections',
+      // The backend sends the first ones. More come after these are done.
+      load: (_) async => MarketPage(
+          await ref.read(marketAdminServiceProvider).getInspections()),
+      emptyIcon: Icons.fact_check_outlined,
+      emptyMessage: texts.inspectorNothing,
+      header: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(texts.inspectorHint,
+              style: TextStyle(
+                  fontSize: 13, color: appColorsOf(context).secondaryText)),
+        ),
+      ],
+      itemBuilder: (request) => _RequestCard(request),
+    );
+  }
+}
+
+/// Finished inspections, newest first. Inspectors see their own.
+class _Finished extends ConsumerStatefulWidget {
+  const _Finished();
+
+  @override
+  ConsumerState<_Finished> createState() => _FinishedState();
+}
+
+class _FinishedState extends ConsumerState<_Finished> {
+  /// Null for all.
+  bool? _passed;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = context.texts;
+    final passed = _passed;
+    final admin = ref.watch(currentUserProvider).valueOrNull?.isAdmin ?? false;
+    return PagedList<Inspection>(
+      query: (passed,),
+      load: (page) => ref
+          .read(marketAdminServiceProvider)
+          .getFinishedInspections(page, passed),
+      emptyIcon: Icons.fact_check_outlined,
+      emptyMessage: texts.inspectorDoneNone,
+      header: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: MarketChips<bool?>(
+              values: const [null, true, false],
+              label: (passed) => switch (passed) {
+                    null => texts.all,
+                    true => texts.adminPassed,
+                    false => texts.adminFailed,
+                  },
+              selected: passed,
+              onSelected: (passed) => setState(() => _passed = passed)),
+        ),
+      ],
+      itemBuilder: (inspection) =>
+          _FinishedCard(inspection, showInspector: admin),
+    );
+  }
+}
+
+class _FinishedCard extends StatelessWidget {
+  const _FinishedCard(this.inspection, {required this.showInspector});
+
+  final Inspection inspection;
+  final bool showInspector;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = appColorsOf(context);
+    final texts = context.texts;
+    final i = inspection;
+    final small = TextStyle(fontSize: 13, color: colors.secondaryText);
+    return SurfaceCard(
+      onTap: () => openMarketPage(context, ListingScreen(id: i.listingId)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (i.fileId != null) ...[
+            MarketPhoto(fileId: i.fileId, canOpen: true),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(i.title,
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: colors.primaryText)),
+              const SizedBox(height: 2),
+              Text(
+                  '${i.grade.short(texts)} · '
+                  '${texts.quintalsValue(formatNumber(i.quantity))}',
+                  style: small),
+              Text(formatDate(i.date), style: small),
+              const SizedBox(height: 6),
+              i.passed
+                  ? MarketTag(texts.adminPassed,
+                      color: Colors.green, icon: Icons.check_circle_outline)
+                  : MarketTag(texts.adminFailed,
+                      color: Colors.redAccent, icon: Icons.cancel_outlined),
+            ]),
+          ),
+        ]),
+        if (i.note.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(i.note,
+              style: TextStyle(fontSize: 14, color: colors.primaryText)),
+        ],
+        const SizedBox(height: 6),
+        DetailRow(texts.roleFarmer, i.farmerName),
+        DetailRow(texts.marketPlace, i.place),
+        if (showInspector)
+          DetailRow(texts.inspectorName, i.inspectorName ?? '–'),
+      ]),
     );
   }
 }

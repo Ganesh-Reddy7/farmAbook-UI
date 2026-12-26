@@ -5,6 +5,7 @@ import 'package:farmabook/core/network/api_client.dart';
 
 import '../models/market_admin.dart';
 import '../models/market_order.dart';
+import '../models/market_page.dart';
 
 /// Decisions only an admin can take. Errors are thrown as ApiException.
 class MarketAdminService {
@@ -55,6 +56,16 @@ class MarketAdminService {
 
   Future<List<InspectionRequest>> getInspections() =>
       _list('inspections', InspectionRequest.fromJson);
+
+  /// Newest first. Inspectors get their own, admins all.
+  Future<MarketPage<Inspection>> getFinishedInspections(
+          int page, bool? passed) async =>
+      MarketPage.fromJson(
+          await api.get('$_path/inspections/done', query: {
+            'page': page,
+            if (passed != null) 'passed': passed,
+          }),
+          Inspection.fromJson);
 
   Future<void> saveInspection(String listingId,
           {required bool passed, required String note, Uint8List? photo}) =>

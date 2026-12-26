@@ -2428,5 +2428,9 @@
   "inspectorTab": "Inspections",
   "inspectorHint": "Visit the farmer, check the crop and save the result",
   "inspectorNothing": "No crop is waiting for an inspection",
-  "errorOwnInspection": "You cannot inspect your own crop"
+  "errorOwnInspection": "You cannot inspect your own crop",
+  "inspectorWaiting": "To inspect",
+  "inspectorDone": "Inspected",
+  "inspectorDoneNone": "No inspections here yet",
+  "inspectorName": "Inspector"
 }
