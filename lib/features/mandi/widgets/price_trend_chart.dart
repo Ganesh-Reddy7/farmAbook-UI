@@ -18,8 +18,7 @@ class PriceTrendChart extends StatelessWidget {
   final double? msp;
 
   /// Days since the first one, so that days without a market leave room.
-  double _x(DateTime date) =>
-      date.difference(days.first.date).inHours / 24;
+  double _x(DateTime date) => date.difference(days.first.date).inHours / 24;
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +74,8 @@ class PriceTrendChart extends StatelessWidget {
                     axisSide: meta.axisSide,
                     fitInside: SideTitleFitInsideData.fromTitleMeta(meta),
                     child: Text(
-                        formatDate(days.first.date
-                            .add(Duration(days: value.round()))),
+                        formatDate(
+                            days.first.date.add(Duration(days: value.round()))),
                         style: small),
                   ),
                 ),
@@ -125,7 +124,18 @@ class PriceTrendChart extends StatelessWidget {
               LineChartBarData(
                 spots: [for (final d in days) FlSpot(_x(d.date), d.average)],
                 color: colors.accent,
-                barWidth: 2,
+                barWidth: 2.5,
+                belowBarData: BarAreaData(
+                  show: true,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      colors.accent.withValues(alpha: 0.28),
+                      colors.accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
                 isStrokeCapRound: true,
                 dotData: FlDotData(
                   // Only the newest price, unless there are few
@@ -150,6 +160,13 @@ class PriceTrendChart extends StatelessWidget {
     final value = max(raw, max(high * 0.01, 1));
     final power = pow(10, (log(value) / ln10).floor()).toDouble();
     final part = value / power;
-    return power * (part <= 1 ? 1 : part <= 2 ? 2 : part <= 5 ? 5 : 10);
+    return power *
+        (part <= 1
+            ? 1
+            : part <= 2
+                ? 2
+                : part <= 5
+                    ? 5
+                    : 10);
   }
 }

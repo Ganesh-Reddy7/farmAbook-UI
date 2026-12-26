@@ -3870,20 +3870,19 @@ class AppTextsTe extends AppTexts {
   String get mandiSearch => 'పంట వెతకండి';
 
   @override
-  String get mandiFollowed => 'నా పంటలు';
+  String get mandiFollowed => 'ఇష్టమైనవి';
 
   @override
   String get mandiAll => 'అన్ని పంటలు';
 
   @override
-  String get mandiFollowHint =>
-      'పంటపై నక్షత్రం నొక్కితే అది ఇక్కడ ముందుగా కనిపిస్తుంది';
+  String get mandiFollowHint => 'పంటపై నక్షత్రం నొక్కితే అది ఇక్కడ ఉంటుంది';
 
   @override
-  String get mandiFollow => 'నా పంటల్లో చేర్చండి';
+  String get mandiFollow => 'ఇష్టమైన వాటిలో చేర్చండి';
 
   @override
-  String get mandiUnfollow => 'నా పంటల నుండి తీసేయండి';
+  String get mandiUnfollow => 'ఇష్టమైన వాటి నుండి తీసేయండి';
 
   @override
   String get mandiNoPrices => 'ఇంకా ధరలు రాలేదు. తర్వాత మళ్లీ చూడండి.';
@@ -3986,4 +3985,52 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get inspectorName => 'తనిఖీ అధికారి';
+
+  @override
+  String get mandiMovers => 'ఎక్కువ మార్పు';
+
+  @override
+  String mandiEvery(String count) {
+    return 'అన్నీ $count';
+  }
+
+  @override
+  String mandiRising(String count) {
+    return 'పెరిగినవి $count';
+  }
+
+  @override
+  String mandiFalling(String count) {
+    return 'తగ్గినవి $count';
+  }
+
+  @override
+  String mandiPerKg(String amount) {
+    return 'కిలోకు $amount';
+  }
+
+  @override
+  String get mandiLowest => 'కనిష్ఠం';
+
+  @override
+  String get mandiHighest => 'గరిష్ఠం';
+
+  @override
+  String get mandiBest => 'అత్యుత్తమ ధర';
+
+  @override
+  String get mandiMine => 'నా పంటలు';
+
+  @override
+  String mandiSown(String year) {
+    return '$yearలో వేసిన పంటలు';
+  }
+
+  @override
+  String mandiNoneSown(String year) {
+    return '$yearలో వేసిన పంటలను చేర్చండి, వాటి ధరలు ఇక్కడ కనిపిస్తాయి';
+  }
+
+  @override
+  String get mandiCropNoPrice => 'ఈ ప్రాంతంలో ఇటీవలి ధర లేదు';
 }

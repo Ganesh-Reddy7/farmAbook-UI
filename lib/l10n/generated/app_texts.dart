@@ -7092,7 +7092,7 @@ abstract class AppTexts {
   /// No description provided for @mandiFollowed.
   ///
   /// In en, this message translates to:
-  /// **'My crops'**
+  /// **'Favorites'**
   String get mandiFollowed;
 
   /// No description provided for @mandiAll.
@@ -7104,19 +7104,19 @@ abstract class AppTexts {
   /// No description provided for @mandiFollowHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap the star on a crop to see it here first'**
+  /// **'Tap the star on a crop to keep it here'**
   String get mandiFollowHint;
 
   /// No description provided for @mandiFollow.
   ///
   /// In en, this message translates to:
-  /// **'Add to my crops'**
+  /// **'Add to favorites'**
   String get mandiFollow;
 
   /// No description provided for @mandiUnfollow.
   ///
   /// In en, this message translates to:
-  /// **'Remove from my crops'**
+  /// **'Remove from favorites'**
   String get mandiUnfollow;
 
   /// No description provided for @mandiNoPrices.
@@ -7292,6 +7292,78 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Inspector'**
   String get inspectorName;
+
+  /// No description provided for @mandiMovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest changes'**
+  String get mandiMovers;
+
+  /// No description provided for @mandiEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String mandiEvery(String count);
+
+  /// No description provided for @mandiRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising {count}'**
+  String mandiRising(String count);
+
+  /// No description provided for @mandiFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling {count}'**
+  String mandiFalling(String count);
+
+  /// No description provided for @mandiPerKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per kg'**
+  String mandiPerKg(String amount);
+
+  /// No description provided for @mandiLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get mandiLowest;
+
+  /// No description provided for @mandiHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get mandiHighest;
+
+  /// No description provided for @mandiBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price'**
+  String get mandiBest;
+
+  /// No description provided for @mandiMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My crops'**
+  String get mandiMine;
+
+  /// No description provided for @mandiSown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sown in {year}'**
+  String mandiSown(String year);
+
+  /// No description provided for @mandiNoneSown.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the crops you have sown in {year} to see their prices here'**
+  String mandiNoneSown(String year);
+
+  /// No description provided for @mandiCropNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price in this region'**
+  String get mandiCropNoPrice;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {
