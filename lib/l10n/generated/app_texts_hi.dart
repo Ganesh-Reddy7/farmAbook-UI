@@ -4029,4 +4029,158 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get mandiCropNoPrice => 'इस क्षेत्र में हाल का कोई भाव नहीं';
+
+  @override
+  String get askTitle => 'अग्रिवो से पूछें';
+
+  @override
+  String get askHello => 'अपने खेती के रिकॉर्ड के बारे में पूछें';
+
+  @override
+  String get askHow =>
+      'AI केवल यह समझता है कि आप क्या पूछ रहे हैं। रकम सीधे आपके रिकॉर्ड से आती है।';
+
+  @override
+  String get askHint => 'अपना सवाल लिखें';
+
+  @override
+  String get askSend => 'भेजें';
+
+  @override
+  String get askThinking => 'आपके रिकॉर्ड में देख रहे हैं…';
+
+  @override
+  String get askSlow => 'पहले सवाल में एक मिनट लग सकता है';
+
+  @override
+  String get askNotReady =>
+      'अभी सवाल लिखने की सुविधा उपलब्ध नहीं है। आप फिर भी नीचे का सवाल दबा सकते हैं।';
+
+  @override
+  String get askBusy => 'अभी कई किसान पूछ रहे हैं। थोड़ी देर बाद कोशिश करें।';
+
+  @override
+  String get askSummary => 'मेरी खेती कैसी चल रही है?';
+
+  @override
+  String get askProfit => 'मेरा मुनाफा कितना है?';
+
+  @override
+  String get askCrops => 'कौन सी फसल सबसे अच्छी रही?';
+
+  @override
+  String get askUnpaid => 'अभी किसे पैसे देने हैं?';
+
+  @override
+  String get askLoansTaken => 'मुझे कितना कर्ज चुकाना है?';
+
+  @override
+  String get askLoansGiven => 'मुझे किससे पैसे वापस लेने हैं?';
+
+  @override
+  String get askSown => 'मैंने क्या बोया है?';
+
+  @override
+  String get askCompare => 'पिछले सालों से तुलना';
+
+  @override
+  String get askSaySummary => 'एक नज़र में आपकी खेती';
+
+  @override
+  String askSayProfit(String amount) {
+    return 'आपको $amount का मुनाफा हुआ';
+  }
+
+  @override
+  String askSayLoss(String amount) {
+    return 'आपको $amount का नुकसान हुआ';
+  }
+
+  @override
+  String get askSayEven => 'न मुनाफा, न नुकसान';
+
+  @override
+  String askSaySpent(String amount) {
+    return 'आपने $amount खर्च किए';
+  }
+
+  @override
+  String askSayEarned(String amount) {
+    return 'आपने $amount कमाए';
+  }
+
+  @override
+  String askSayBest(String crop) {
+    return 'सबसे अच्छी फसल: $crop';
+  }
+
+  @override
+  String get askSayNoMoney => 'कोई खर्च या कमाई दर्ज नहीं है';
+
+  @override
+  String askSayUnpaid(String amount) {
+    return 'आपको अभी $amount देने हैं';
+  }
+
+  @override
+  String get askSayAllPaid => 'सब भुगतान हो चुका है';
+
+  @override
+  String askSayOwed(String amount) {
+    return 'आपको $amount कर्ज चुकाना है';
+  }
+
+  @override
+  String get askSayNoneOwed => 'आपको कोई कर्ज नहीं चुकाना है';
+
+  @override
+  String askSayLent(String amount) {
+    return 'आपको $amount वापस मिलने हैं';
+  }
+
+  @override
+  String get askSayNoneLent => 'किसी को आपके पैसे नहीं लौटाने हैं';
+
+  @override
+  String askSaySown(String count) {
+    return 'आपकी बोई फसलें: $count';
+  }
+
+  @override
+  String get askSayNoneSown => 'कोई बोई फसल दर्ज नहीं है';
+
+  @override
+  String get askSayYears => 'आपके पिछले साल';
+
+  @override
+  String askSayMissing(String crop) {
+    return '$crop का आपका कोई रिकॉर्ड नहीं है';
+  }
+
+  @override
+  String get askSayOther =>
+      'मैं केवल आपके अपने रिकॉर्ड के बारे में बता सकता हूँ: मुनाफा, खर्च, फसलें, भुगतान और कर्ज। नीचे का सवाल दबाएँ।';
+
+  @override
+  String get askSpent => 'खर्च';
+
+  @override
+  String get askStillToPay => 'अभी देना है';
+
+  @override
+  String get askToRepay => 'आपको चुकाना है';
+
+  @override
+  String get askToGetBack => 'आपको वापस मिलना है';
+
+  @override
+  String askOfInterest(String amount) {
+    return 'इसमें ब्याज $amount';
+  }
+
+  @override
+  String get askAllYears => 'सभी साल';
+
+  @override
+  String get askWithInterest => 'आज तक के ब्याज सहित';
 }

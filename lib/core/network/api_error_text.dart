@@ -44,6 +44,8 @@ String apiErrorText(Object error) {
     'Please choose the village where the crop is' => appTexts.errorNoVillage,
     'No more files can be added' => appTexts.errorNoMoreFiles,
     'You cannot inspect your own crop' => appTexts.errorOwnInspection,
+    'The assistant is not available now' => appTexts.askNotReady,
+    'The assistant is busy. Please try again in a moment' => appTexts.askBusy,
     'Payments are not set up yet' => appTexts.marketNoPaymentSetup,
     'Please get your account verified before buying' => appTexts.marketVerifyFirstText,
     'The price of this listing is fixed' => appTexts.marketFixedPrice,

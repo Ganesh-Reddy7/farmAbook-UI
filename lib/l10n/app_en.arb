@@ -2486,5 +2486,125 @@
       }
     }
   },
-  "mandiCropNoPrice": "No recent price in this region"
+  "mandiCropNoPrice": "No recent price in this region",
+  "askTitle": "Ask Agrivo",
+  "askHello": "Ask about your own farm records",
+  "askHow": "The AI only works out what you are asking. The amounts come straight from your records.",
+  "askHint": "Type your question",
+  "askSend": "Send",
+  "askThinking": "Looking in your records…",
+  "askSlow": "The first question can take a minute",
+  "askNotReady": "Typed questions are not available right now. You can still tap a question.",
+  "askBusy": "Many farmers are asking right now. Please try again in a moment.",
+  "askSummary": "How is my farm doing?",
+  "askProfit": "What is my profit?",
+  "askCrops": "Which crop is best?",
+  "askUnpaid": "Whom do I still have to pay?",
+  "askLoansTaken": "What do I have to repay?",
+  "askLoansGiven": "Who has to pay me back?",
+  "askSown": "What have I sown?",
+  "askCompare": "Compare with earlier years",
+  "askSaySummary": "Your farm at a glance",
+  "askSayProfit": "You made a profit of {amount}",
+  "@askSayProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayLoss": "You made a loss of {amount}",
+  "@askSayLoss": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayEven": "No profit and no loss",
+  "askSaySpent": "You spent {amount}",
+  "@askSaySpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayEarned": "You earned {amount}",
+  "@askSayEarned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayBest": "Best crop: {crop}",
+  "@askSayBest": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayNoMoney": "No spending or earnings recorded",
+  "askSayUnpaid": "You still have to pay {amount}",
+  "@askSayUnpaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayAllPaid": "Everything is paid",
+  "askSayOwed": "You have to repay {amount}",
+  "@askSayOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayNoneOwed": "You have no loan to repay",
+  "askSayLent": "You will get back {amount}",
+  "@askSayLent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayNoneLent": "Nobody has to pay you back",
+  "askSaySown": "Crops you have sown: {count}",
+  "@askSaySown": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayNoneSown": "No sown crops recorded",
+  "askSayYears": "Your last years",
+  "askSayMissing": "You have no records for {crop}",
+  "@askSayMissing": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "askSayOther": "I can only answer about your own records: profit, spending, crops, payments and loans. Tap a question below.",
+  "askSpent": "Spent",
+  "askStillToPay": "Still to pay",
+  "askToRepay": "You have to repay",
+  "askToGetBack": "You will get back",
+  "askOfInterest": "{amount} of it is interest",
+  "@askOfInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "askAllYears": "All years",
+  "askWithInterest": "With interest until today"
 }

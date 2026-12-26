@@ -1,0 +1,196 @@
+{
+ "SUMMARY": {
+  "topic": "SUMMARY",
+  "year": 2026,
+  "spent": 98500.0,
+  "earned": 142000.0,
+  "profit": 43500.0,
+  "unpaid": 6200.0,
+  "owed": 50000.0,
+  "owedInterest": 2833.33,
+  "lent": 20000.0,
+  "lentInterest": 566.67,
+  "rows": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "spent": 52000.0,
+    "earned": 96000.0,
+    "profit": 44000.0
+   },
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "spent": 46500.0,
+    "earned": 46000.0,
+    "profit": -500.0
+   }
+  ]
+ },
+ "PROFIT": {
+  "topic": "PROFIT",
+  "year": 2026,
+  "spent": 98500.0,
+  "earned": 142000.0,
+  "profit": 43500.0,
+  "rows": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "spent": 52000.0,
+    "earned": 96000.0,
+    "profit": 44000.0
+   },
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "spent": 46500.0,
+    "earned": 46000.0,
+    "profit": -500.0
+   }
+  ]
+ },
+ "CROPS": {
+  "topic": "CROPS",
+  "year": 2026,
+  "spent": 98500.0,
+  "earned": 142000.0,
+  "profit": 43500.0,
+  "rows": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "spent": 52000.0,
+    "earned": 96000.0,
+    "profit": 44000.0
+   },
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "spent": 46500.0,
+    "earned": 46000.0,
+    "profit": -500.0
+   }
+  ]
+ },
+ "UNPAID": {
+  "topic": "UNPAID",
+  "unpaid": 6200.0,
+  "rows": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "name": "Weeding",
+    "workers": [
+     "Lakshmi"
+    ],
+    "date": "2026-08-10",
+    "amount": 3700.0
+   },
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "name": "Weeding",
+    "workers": [
+     "Ravi"
+    ],
+    "date": "2026-09-12",
+    "amount": 2500.0
+   }
+  ]
+ },
+ "LOANS_TAKEN": {
+  "topic": "LOANS_TAKEN",
+  "owed": 50000.0,
+  "owedInterest": 2833.33,
+  "lent": 20000.0,
+  "lentInterest": 566.67,
+  "rows": [
+   {
+    "name": "Sharma",
+    "date": "2026-10-01",
+    "amount": 50000.0,
+    "interest": 2833.33
+   }
+  ]
+ },
+ "LOANS_GIVEN": {
+  "topic": "LOANS_GIVEN",
+  "owed": 50000.0,
+  "owedInterest": 2833.33,
+  "lent": 20000.0,
+  "lentInterest": 566.67,
+  "rows": [
+   {
+    "name": "Suresh",
+    "date": "2026-10-01",
+    "amount": 20000.0,
+    "interest": 566.67
+   }
+  ]
+ },
+ "SOWN": {
+  "topic": "SOWN",
+  "year": 2026,
+  "rows": [
+   {
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "season": "KHARIF",
+    "area": 3.0,
+    "date": "2026-06-20"
+   },
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "season": "KHARIF",
+    "area": 2.0,
+    "date": "2026-06-20"
+   }
+  ]
+ },
+ "COMPARE": {
+  "topic": "COMPARE",
+  "rows": [
+   {
+    "year": 2024,
+    "spent": 0.0,
+    "earned": 0.0,
+    "profit": 0.0
+   },
+   {
+    "year": 2025,
+    "spent": 80000.0,
+    "earned": 75000.0,
+    "profit": -5000.0
+   },
+   {
+    "year": 2026,
+    "spent": 98500.0,
+    "earned": 142000.0,
+    "profit": 43500.0
+   }
+  ]
+ },
+ "OTHER": {
+  "topic": "OTHER",
+  "rows": []
+ },
+ "cotton": {
+  "topic": "CROPS",
+  "year": 2026,
+  "onlyTheseCrops": true,
+  "spent": 46500.0,
+  "earned": 46000.0,
+  "profit": -500.0,
+  "rows": [
+   {
+    "cropName": "Diploid Cotton",
+    "cropDisplayName": "పత్తి",
+    "spent": 46500.0,
+    "earned": 46000.0,
+    "profit": -500.0
+   }
+  ]
+ }
+}

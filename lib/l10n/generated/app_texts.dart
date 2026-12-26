@@ -7364,6 +7364,264 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'No recent price in this region'**
   String get mandiCropNoPrice;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Agrivo'**
+  String get askTitle;
+
+  /// No description provided for @askHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your own farm records'**
+  String get askHello;
+
+  /// No description provided for @askHow.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI only works out what you are asking. The amounts come straight from your records.'**
+  String get askHow;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get askSend;
+
+  /// No description provided for @askThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking in your records…'**
+  String get askThinking;
+
+  /// No description provided for @askSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'The first question can take a minute'**
+  String get askSlow;
+
+  /// No description provided for @askNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed questions are not available right now. You can still tap a question.'**
+  String get askNotReady;
+
+  /// No description provided for @askBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Many farmers are asking right now. Please try again in a moment.'**
+  String get askBusy;
+
+  /// No description provided for @askSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'How is my farm doing?'**
+  String get askSummary;
+
+  /// No description provided for @askProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'What is my profit?'**
+  String get askProfit;
+
+  /// No description provided for @askCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crop is best?'**
+  String get askCrops;
+
+  /// No description provided for @askUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Whom do I still have to pay?'**
+  String get askUnpaid;
+
+  /// No description provided for @askLoansTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I have to repay?'**
+  String get askLoansTaken;
+
+  /// No description provided for @askLoansGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has to pay me back?'**
+  String get askLoansGiven;
+
+  /// No description provided for @askSown.
+  ///
+  /// In en, this message translates to:
+  /// **'What have I sown?'**
+  String get askSown;
+
+  /// No description provided for @askCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with earlier years'**
+  String get askCompare;
+
+  /// No description provided for @askSaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm at a glance'**
+  String get askSaySummary;
+
+  /// No description provided for @askSayProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'You made a profit of {amount}'**
+  String askSayProfit(String amount);
+
+  /// No description provided for @askSayLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'You made a loss of {amount}'**
+  String askSayLoss(String amount);
+
+  /// No description provided for @askSayEven.
+  ///
+  /// In en, this message translates to:
+  /// **'No profit and no loss'**
+  String get askSayEven;
+
+  /// No description provided for @askSaySpent.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {amount}'**
+  String askSaySpent(String amount);
+
+  /// No description provided for @askSayEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'You earned {amount}'**
+  String askSayEarned(String amount);
+
+  /// No description provided for @askSayBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best crop: {crop}'**
+  String askSayBest(String crop);
+
+  /// No description provided for @askSayNoMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending or earnings recorded'**
+  String get askSayNoMoney;
+
+  /// No description provided for @askSayUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You still have to pay {amount}'**
+  String askSayUnpaid(String amount);
+
+  /// No description provided for @askSayAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is paid'**
+  String get askSayAllPaid;
+
+  /// No description provided for @askSayOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have to repay {amount}'**
+  String askSayOwed(String amount);
+
+  /// No description provided for @askSayNoneOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no loan to repay'**
+  String get askSayNoneOwed;
+
+  /// No description provided for @askSayLent.
+  ///
+  /// In en, this message translates to:
+  /// **'You will get back {amount}'**
+  String askSayLent(String amount);
+
+  /// No description provided for @askSayNoneLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has to pay you back'**
+  String get askSayNoneLent;
+
+  /// No description provided for @askSaySown.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops you have sown: {count}'**
+  String askSaySown(String count);
+
+  /// No description provided for @askSayNoneSown.
+  ///
+  /// In en, this message translates to:
+  /// **'No sown crops recorded'**
+  String get askSayNoneSown;
+
+  /// No description provided for @askSayYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last years'**
+  String get askSayYears;
+
+  /// No description provided for @askSayMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no records for {crop}'**
+  String askSayMissing(String crop);
+
+  /// No description provided for @askSayOther.
+  ///
+  /// In en, this message translates to:
+  /// **'I can only answer about your own records: profit, spending, crops, payments and loans. Tap a question below.'**
+  String get askSayOther;
+
+  /// No description provided for @askSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get askSpent;
+
+  /// No description provided for @askStillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get askStillToPay;
+
+  /// No description provided for @askToRepay.
+  ///
+  /// In en, this message translates to:
+  /// **'You have to repay'**
+  String get askToRepay;
+
+  /// No description provided for @askToGetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'You will get back'**
+  String get askToGetBack;
+
+  /// No description provided for @askOfInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it is interest'**
+  String askOfInterest(String amount);
+
+  /// No description provided for @askAllYears.
+  ///
+  /// In en, this message translates to:
+  /// **'All years'**
+  String get askAllYears;
+
+  /// No description provided for @askWithInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'With interest until today'**
+  String get askWithInterest;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

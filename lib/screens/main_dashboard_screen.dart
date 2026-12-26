@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../utils/slide_route.dart';
 import 'dashboard_screen.dart';
+import 'package:farmabook/features/assistant/screens/assistant_screen.dart';
 import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 import 'package:farmabook/features/market/screens/market_notices_screen.dart';
@@ -79,6 +80,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
               photo: ref.watch(profilePhotoProvider).valueOrNull,
               onOpenProfile: _navigateToProfile,
               actions: [
+                if (user.valueOrNull?.isFarmer ?? false) const AssistantButton(),
                 if (selected == StartTab.market && user.hasValue)
                   const MarketNoticeButton(),
               ],

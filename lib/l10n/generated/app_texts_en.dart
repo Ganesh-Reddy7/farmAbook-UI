@@ -4042,4 +4042,159 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get mandiCropNoPrice => 'No recent price in this region';
+
+  @override
+  String get askTitle => 'Ask Agrivo';
+
+  @override
+  String get askHello => 'Ask about your own farm records';
+
+  @override
+  String get askHow =>
+      'The AI only works out what you are asking. The amounts come straight from your records.';
+
+  @override
+  String get askHint => 'Type your question';
+
+  @override
+  String get askSend => 'Send';
+
+  @override
+  String get askThinking => 'Looking in your records…';
+
+  @override
+  String get askSlow => 'The first question can take a minute';
+
+  @override
+  String get askNotReady =>
+      'Typed questions are not available right now. You can still tap a question.';
+
+  @override
+  String get askBusy =>
+      'Many farmers are asking right now. Please try again in a moment.';
+
+  @override
+  String get askSummary => 'How is my farm doing?';
+
+  @override
+  String get askProfit => 'What is my profit?';
+
+  @override
+  String get askCrops => 'Which crop is best?';
+
+  @override
+  String get askUnpaid => 'Whom do I still have to pay?';
+
+  @override
+  String get askLoansTaken => 'What do I have to repay?';
+
+  @override
+  String get askLoansGiven => 'Who has to pay me back?';
+
+  @override
+  String get askSown => 'What have I sown?';
+
+  @override
+  String get askCompare => 'Compare with earlier years';
+
+  @override
+  String get askSaySummary => 'Your farm at a glance';
+
+  @override
+  String askSayProfit(String amount) {
+    return 'You made a profit of $amount';
+  }
+
+  @override
+  String askSayLoss(String amount) {
+    return 'You made a loss of $amount';
+  }
+
+  @override
+  String get askSayEven => 'No profit and no loss';
+
+  @override
+  String askSaySpent(String amount) {
+    return 'You spent $amount';
+  }
+
+  @override
+  String askSayEarned(String amount) {
+    return 'You earned $amount';
+  }
+
+  @override
+  String askSayBest(String crop) {
+    return 'Best crop: $crop';
+  }
+
+  @override
+  String get askSayNoMoney => 'No spending or earnings recorded';
+
+  @override
+  String askSayUnpaid(String amount) {
+    return 'You still have to pay $amount';
+  }
+
+  @override
+  String get askSayAllPaid => 'Everything is paid';
+
+  @override
+  String askSayOwed(String amount) {
+    return 'You have to repay $amount';
+  }
+
+  @override
+  String get askSayNoneOwed => 'You have no loan to repay';
+
+  @override
+  String askSayLent(String amount) {
+    return 'You will get back $amount';
+  }
+
+  @override
+  String get askSayNoneLent => 'Nobody has to pay you back';
+
+  @override
+  String askSaySown(String count) {
+    return 'Crops you have sown: $count';
+  }
+
+  @override
+  String get askSayNoneSown => 'No sown crops recorded';
+
+  @override
+  String get askSayYears => 'Your last years';
+
+  @override
+  String askSayMissing(String crop) {
+    return 'You have no records for $crop';
+  }
+
+  @override
+  String get askSayOther =>
+      'I can only answer about your own records: profit, spending, crops, payments and loans. Tap a question below.';
+
+  @override
+  String get askSpent => 'Spent';
+
+  @override
+  String get askStillToPay => 'Still to pay';
+
+  @override
+  String get askToRepay => 'You have to repay';
+
+  @override
+  String get askToGetBack => 'You will get back';
+
+  @override
+  String askOfInterest(String amount) {
+    return '$amount of it is interest';
+  }
+
+  @override
+  String get askAllYears => 'All years';
+
+  @override
+  String get askWithInterest => 'With interest until today';
 }
