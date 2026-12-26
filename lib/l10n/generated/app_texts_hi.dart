@@ -3957,4 +3957,16 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get tabLoansShort => 'कर्ज़';
+
+  @override
+  String get inspectorTab => 'जाँच';
+
+  @override
+  String get inspectorHint => 'किसान से मिलें, फसल जाँचें और नतीजा सेव करें';
+
+  @override
+  String get inspectorNothing => 'कोई फसल जाँच के इंतज़ार में नहीं है';
+
+  @override
+  String get errorOwnInspection => 'आप अपनी ही फसल की जाँच नहीं कर सकते';
 }

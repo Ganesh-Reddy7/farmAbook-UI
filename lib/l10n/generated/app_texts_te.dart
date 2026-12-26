@@ -3962,4 +3962,16 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get tabLoansShort => 'అప్పులు';
+
+  @override
+  String get inspectorTab => 'తనిఖీలు';
+
+  @override
+  String get inspectorHint => 'రైతును కలిసి పంటను తనిఖీ చేసి ఫలితం సేవ్ చేయండి';
+
+  @override
+  String get inspectorNothing => 'తనిఖీ కోసం ఏ పంటా వేచి లేదు';
+
+  @override
+  String get errorOwnInspection => 'మీ స్వంత పంటను మీరే తనిఖీ చేయలేరు';
 }

@@ -7244,6 +7244,30 @@ abstract class AppTexts {
   /// In en, this message translates to:
   /// **'Loans'**
   String get tabLoansShort;
+
+  /// No description provided for @inspectorTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspections'**
+  String get inspectorTab;
+
+  /// No description provided for @inspectorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the farmer, check the crop and save the result'**
+  String get inspectorHint;
+
+  /// No description provided for @inspectorNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop is waiting for an inspection'**
+  String get inspectorNothing;
+
+  /// No description provided for @errorOwnInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot inspect your own crop'**
+  String get errorOwnInspection;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

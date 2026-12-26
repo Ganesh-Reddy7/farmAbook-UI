@@ -14,6 +14,7 @@ import 'package:farmabook/core/widgets/surface_card.dart';
 import 'package:farmabook/features/auth/screens/login_screen.dart';
 import 'package:farmabook/features/land/providers/parcel_providers.dart';
 import 'package:farmabook/features/land/screens/parcels_screen.dart';
+import 'package:farmabook/features/market/screens/inspections_screen.dart';
 import 'package:farmabook/features/market/screens/market_admin_screen.dart';
 import 'package:farmabook/features/market/screens/market_profile_screen.dart';
 import 'package:farmabook/features/loan/screens/interest_calculator_screen.dart';
@@ -121,7 +122,8 @@ class ProfileScreen extends ConsumerWidget {
     }
     final farmer = user.isFarmer;
     final settings = ref.watch(appSettingsProvider);
-    final tabs = StartTab.forUser(farmer: farmer);
+    final tabs = StartTab.forUser(
+        farmer: farmer, onlyInspector: user.isOnlyInspector);
     final startTab =
         tabs.contains(settings.startTab) ? settings.startTab : tabs.first;
     void open(Widget page) =>
@@ -180,12 +182,20 @@ class ProfileScreen extends ConsumerWidget {
               ]),
             ],
             TileGroup(title: context.texts.tabMarket, children: [
-              ProfileTile(
-                icon: Icons.storefront,
-                title: context.texts.marketProfile,
-                subtitle: context.texts.marketVerification,
-                onTap: () => open(const MarketProfileScreen()),
-              ),
+              if (!user.isOnlyInspector)
+                ProfileTile(
+                  icon: Icons.storefront,
+                  title: context.texts.marketProfile,
+                  subtitle: context.texts.marketVerification,
+                  onTap: () => open(const MarketProfileScreen()),
+                ),
+              // Admins have them in the market administration
+              if (user.isInspector && !user.isAdmin)
+                ProfileTile(
+                  icon: Icons.fact_check_outlined,
+                  title: context.texts.inspectorTab,
+                  onTap: () => open(const InspectionQueue()),
+                ),
               if (user.isAdmin)
                 ProfileTile(
                   icon: Icons.admin_panel_settings_outlined,
@@ -244,12 +254,13 @@ class ProfileScreen extends ConsumerWidget {
                 },
               ),
               const ThemePicker(),
-              ProfileTile(
-                icon: Icons.home_outlined,
-                title: context.texts.openAppOn,
-                value: startTab.label(context.texts),
-                onTap: () => _chooseStartTab(context, ref, tabs),
-              ),
+              if (tabs.length > 1)
+                ProfileTile(
+                  icon: Icons.home_outlined,
+                  title: context.texts.openAppOn,
+                  value: startTab.label(context.texts),
+                  onTap: () => _chooseStartTab(context, ref, tabs),
+                ),
             ]),
             TileGroup(title: context.texts.help, children: [
               ProfileTile(

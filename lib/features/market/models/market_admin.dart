@@ -1,6 +1,7 @@
 import 'package:farmabook/core/network/json_enum.dart';
 import 'package:farmabook/features/cultivation/models/crop_name.dart';
 
+import 'listing.dart';
 import 'market_enums.dart';
 
 /// What waits for an admin, and how the market does.
@@ -104,5 +105,22 @@ class VerificationRequest {
         document:
             enumFromJson(VerificationDocument.values, json['documentType']),
         image: json['image'],
+      );
+}
+
+/// A crop to look at, with what the inspector needs to get there.
+class InspectionRequest {
+  const InspectionRequest(
+      {required this.listing, required this.village, required this.farmerPhone});
+
+  final Listing listing;
+  final String village;
+  final String farmerPhone;
+
+  factory InspectionRequest.fromJson(Map<String, dynamic> json) =>
+      InspectionRequest(
+        listing: Listing.fromJson(json['listing']),
+        village: json['villageName'] ?? '',
+        farmerPhone: json['farmerPhone'] ?? '',
       );
 }

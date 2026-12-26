@@ -1190,5 +1190,9 @@
   "mandiSell": "ఈ-మార్కెట్‌లో అమ్మండి",
   "mandiSource": "మూలం: AGMARKNET, data.gov.in",
   "marketBasisMandi": "{count} మండీల ధరల నుండి",
-  "tabLoansShort": "అప్పులు"
+  "tabLoansShort": "అప్పులు",
+  "inspectorTab": "తనిఖీలు",
+  "inspectorHint": "రైతును కలిసి పంటను తనిఖీ చేసి ఫలితం సేవ్ చేయండి",
+  "inspectorNothing": "తనిఖీ కోసం ఏ పంటా వేచి లేదు",
+  "errorOwnInspection": "మీ స్వంత పంటను మీరే తనిఖీ చేయలేరు"
 }

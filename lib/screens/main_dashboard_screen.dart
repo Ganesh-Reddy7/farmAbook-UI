@@ -12,6 +12,7 @@ import 'dashboard_screen.dart';
 import 'package:farmabook/features/loan/screens/loan_management_screen.dart';
 import 'package:farmabook/features/tractor/screens/tractor_screen.dart';
 import 'package:farmabook/features/market/screens/market_notices_screen.dart';
+import 'package:farmabook/features/market/screens/inspections_screen.dart';
 import 'package:farmabook/features/market/screens/market_screen.dart';
 import 'package:farmabook/features/mandi/screens/mandi_screen.dart';
 
@@ -32,6 +33,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
         StartTab.tractor => const TractorScreen(),
         StartTab.market => const MarketScreen(),
         StartTab.mandi => const MandiScreen(),
+        StartTab.inspections => const InspectionList(),
       };
 
   static IconData _iconOf(StartTab tab) => switch (tab) {
@@ -40,6 +42,7 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
         StartTab.tractor => Icons.agriculture,
         StartTab.market => Icons.storefront,
         StartTab.mandi => Icons.currency_rupee,
+        StartTab.inspections => Icons.fact_check_outlined,
       };
 
   void _navigateToProfile() {
@@ -52,8 +55,9 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
     final user = ref.watch(currentUserProvider);
     // Keeps the reminders up to date while the app is open
     ref.listen(reminderSyncProvider, (_, __) {});
-    final tabs =
-        StartTab.forUser(farmer: user.valueOrNull?.isFarmer ?? true);
+    final tabs = StartTab.forUser(
+        farmer: user.valueOrNull?.isFarmer ?? true,
+        onlyInspector: user.valueOrNull?.isOnlyInspector ?? false);
     final selected = tabs.contains(_selected) ? _selected : tabs.first;
     final bool isDark = Theme.of(context).brightness != Brightness.dark;
     final Color scaffoldBg = isDark ? const Color(0xFF081712) : Colors.white;
@@ -87,23 +91,27 @@ class _MainDashboardScreenState extends ConsumerState<MainDashboardScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        // The default for more than three tabs hides the labels
-        type: BottomNavigationBarType.fixed,
-        currentIndex: tabs.indexOf(selected),
-        backgroundColor: scaffoldBg,
-        selectedItemColor: accent,
-        unselectedItemColor: secondaryText,
-        // Five labels have to fit next to each other
-        selectedFontSize: 12,
-        unselectedFontSize: 11,
-        onTap: (index) => setState(() => _selected = tabs[index]),
-        items: [
-          for (final tab in tabs)
-            BottomNavigationBarItem(
-                icon: Icon(_iconOf(tab)), label: tab.shortLabel(context.texts)),
-        ],
-      ),
+      // A bar needs at least two tabs
+      bottomNavigationBar: tabs.length < 2
+          ? null
+          : BottomNavigationBar(
+              // The default for more than three tabs hides the labels
+              type: BottomNavigationBarType.fixed,
+              currentIndex: tabs.indexOf(selected),
+              backgroundColor: scaffoldBg,
+              selectedItemColor: accent,
+              unselectedItemColor: secondaryText,
+              // Five labels have to fit next to each other
+              selectedFontSize: 12,
+              unselectedFontSize: 11,
+              onTap: (index) => setState(() => _selected = tabs[index]),
+              items: [
+                for (final tab in tabs)
+                  BottomNavigationBarItem(
+                      icon: Icon(_iconOf(tab)),
+                      label: tab.shortLabel(context.texts)),
+              ],
+            ),
     );
   }
 }

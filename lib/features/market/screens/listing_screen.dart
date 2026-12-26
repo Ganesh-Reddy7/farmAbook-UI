@@ -1,4 +1,5 @@
 import 'package:farmabook/core/l10n/texts.dart';
+import 'package:farmabook/core/session/current_user.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
 import 'package:farmabook/core/widgets/form_widgets.dart';
@@ -27,6 +28,8 @@ class ListingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(listingProvider(id));
+    final onlyInspector =
+        ref.watch(currentUserProvider).valueOrNull?.isOnlyInspector ?? false;
     return ProfilePage(
       title: detail.valueOrNull?.listing.cropName ?? '',
       child: MarketAsync(
@@ -59,7 +62,7 @@ class ListingScreen extends ConsumerWidget {
           ),
           if (detail.own)
             _OwnerActions(detail: detail)
-          else if (detail.listing.onSale)
+          else if (detail.listing.onSale && !onlyInspector)
             _BuyerActions(detail: detail),
         ]),
       ),

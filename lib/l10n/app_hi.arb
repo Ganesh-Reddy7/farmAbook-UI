@@ -1190,5 +1190,9 @@
   "mandiSell": "ई-मार्केट में बेचें",
   "mandiSource": "स्रोत: AGMARKNET, data.gov.in",
   "marketBasisMandi": "{count} मंडियों के भाव से",
-  "tabLoansShort": "कर्ज़"
+  "tabLoansShort": "कर्ज़",
+  "inspectorTab": "जाँच",
+  "inspectorHint": "किसान से मिलें, फसल जाँचें और नतीजा सेव करें",
+  "inspectorNothing": "कोई फसल जाँच के इंतज़ार में नहीं है",
+  "errorOwnInspection": "आप अपनी ही फसल की जाँच नहीं कर सकते"
 }

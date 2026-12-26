@@ -3969,4 +3969,17 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get tabLoansShort => 'Loans';
+
+  @override
+  String get inspectorTab => 'Inspections';
+
+  @override
+  String get inspectorHint =>
+      'Visit the farmer, check the crop and save the result';
+
+  @override
+  String get inspectorNothing => 'No crop is waiting for an inspection';
+
+  @override
+  String get errorOwnInspection => 'You cannot inspect your own crop';
 }

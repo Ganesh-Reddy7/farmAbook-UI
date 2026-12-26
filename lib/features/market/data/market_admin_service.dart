@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:farmabook/core/network/api_client.dart';
 
-import '../models/listing.dart';
 import '../models/market_admin.dart';
 import '../models/market_order.dart';
 
@@ -54,8 +53,8 @@ class MarketAdminService {
       api.post('$_path/disputes/$orderId/resolve',
           body: {'refundAmount': refund, 'resolution': resolution});
 
-  Future<List<Listing>> getInspections() =>
-      _list('inspections', Listing.fromJson);
+  Future<List<InspectionRequest>> getInspections() =>
+      _list('inspections', InspectionRequest.fromJson);
 
   Future<void> saveInspection(String listingId,
           {required bool passed, required String note, Uint8List? photo}) =>

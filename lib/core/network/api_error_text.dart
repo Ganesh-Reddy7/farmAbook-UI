@@ -43,6 +43,7 @@ String apiErrorText(Object error) {
     'The refund cannot be more than the order' => appTexts.errorRefundTooHigh,
     'Please choose the village where the crop is' => appTexts.errorNoVillage,
     'No more files can be added' => appTexts.errorNoMoreFiles,
+    'You cannot inspect your own crop' => appTexts.errorOwnInspection,
     'Payments are not set up yet' => appTexts.marketNoPaymentSetup,
     'Please get your account verified before buying' => appTexts.marketVerifyFirstText,
     'The price of this listing is fixed' => appTexts.marketFixedPrice,

@@ -4,30 +4,34 @@
  "statusCode": 200,
  "response": [
   {
-   "id": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
-   "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
-   "cropName": "Rice",
-   "cropDisplayName": "వరి",
-   "variety": "Sona Masuri",
-   "quantity": 40.0,
-   "minOrderQuantity": 5.0,
-   "price": 2500.0,
-   "negotiable": true,
-   "grade": "A",
-   "organic": true,
-   "availableFrom": "2026-12-28",
-   "districtName": "Adilabad",
-   "stateName": "Telangana",
-   "status": "ACTIVE",
-   "inspectionStatus": "REQUESTED",
-   "seller": {
-    "id": "aa8b3d4e-871a-4e15-b95c-88bcff7ec1bb",
-    "name": "Ramesh Kumar",
-    "verified": false,
-    "rating": null,
-    "ratingCount": 0
+   "listing": {
+    "id": "6b737032-aabe-44e0-a460-32f1c9bc65f0",
+    "cropId": "12a093b1-2c30-46c5-b2d6-b568ed197109",
+    "cropName": "Rice",
+    "cropDisplayName": "వరి",
+    "variety": "Sona Masuri",
+    "quantity": 40.0,
+    "minOrderQuantity": 5.0,
+    "price": 2500.0,
+    "negotiable": true,
+    "grade": "A",
+    "organic": true,
+    "availableFrom": "2026-12-28",
+    "districtName": "Adilabad",
+    "stateName": "Telangana",
+    "status": "ACTIVE",
+    "inspectionStatus": "REQUESTED",
+    "seller": {
+     "id": "aa8b3d4e-871a-4e15-b95c-88bcff7ec1bb",
+     "name": "Ramesh Kumar",
+     "verified": false,
+     "rating": null,
+     "ratingCount": 0
+    },
+    "photoId": "46c52dc8-84ba-444e-9a8d-fdcc0566186f"
    },
-   "photoId": "46c52dc8-84ba-444e-9a8d-fdcc0566186f"
+   "villageName": "Mallapur",
+   "farmerPhone": "9155556001"
   }
  ],
  "exMessage": null

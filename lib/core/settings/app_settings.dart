@@ -36,7 +36,8 @@ enum StartTab {
   loans,
   tractor,
   market,
-  mandi;
+  mandi,
+  inspections;
 
   String label(AppTexts texts) => switch (this) {
         dashboard => texts.tabDashboard,
@@ -44,6 +45,7 @@ enum StartTab {
         tractor => texts.tabTractor,
         market => texts.tabMarket,
         mandi => texts.tabMandi,
+        inspections => texts.inspectorTab,
       };
 
   /// For the bottom bar.
@@ -51,8 +53,15 @@ enum StartTab {
       this == loans ? texts.tabLoansShort : label(texts);
 
   /// The first three are about the user's own farm.
-  static List<StartTab> forUser({required bool farmer}) =>
-      farmer ? values : const [market, mandi];
+  static List<StartTab> forUser(
+          {required bool farmer, bool onlyInspector = false}) =>
+      onlyInspector
+          ? const [inspections]
+          : [
+              if (farmer) ...[dashboard, loans, tractor],
+              market,
+              mandi,
+            ];
 }
 
 /// Choices kept on this phone.

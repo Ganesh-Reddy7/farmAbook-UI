@@ -2424,5 +2424,9 @@
       }
     }
   },
-  "tabLoansShort": "Loans"
+  "tabLoansShort": "Loans",
+  "inspectorTab": "Inspections",
+  "inspectorHint": "Visit the farmer, check the crop and save the result",
+  "inspectorNothing": "No crop is waiting for an inspection",
+  "errorOwnInspection": "You cannot inspect your own crop"
 }

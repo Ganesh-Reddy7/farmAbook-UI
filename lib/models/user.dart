@@ -42,6 +42,13 @@ class User {
 
   bool get isAdmin => roles.contains('ADMIN');
 
+  /// Looks at crops that farmers want to have inspected.
+  bool get isInspector => roles.contains('QUALITY_INSPECTOR');
+
+  /// An inspector who does not trade has nothing to do in the other tabs.
+  bool get isOnlyInspector =>
+      isInspector && !isFarmer && !isAdmin && !roles.contains('BUYER');
+
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'],

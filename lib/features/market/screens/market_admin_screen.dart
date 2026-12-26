@@ -11,6 +11,7 @@ import '../providers/market_providers.dart';
 import '../widgets/market_actions.dart';
 import '../widgets/market_widgets.dart';
 import 'admin_queues.dart';
+import 'inspections_screen.dart';
 
 final adminOverviewProvider = FutureProvider.autoDispose<AdminOverview>((ref) {
   ref.watch(marketVersionProvider);

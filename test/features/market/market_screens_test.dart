@@ -263,4 +263,29 @@ void main() {
       expect(shared.single, matches(r'^FarmAbook-\d+\.pdf$'));
     });
   });
+
+  testWidgets('an inspector sees the requests and nothing else',
+      (tester) async {
+    FakeMarketApi.signIn(roles: ['QUALITY_INSPECTOR']);
+    final id =
+        FakeMarketApi.fixture('admin_inspections')[0]['listing']['id'];
+    api.answers['listings/$id'] = 'listing';
+    await api.run(() async {
+      await open(tester, const MainDashboardScreen());
+      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.text('9155556001'), findsOneWidget);
+      expect(find.textContaining('Mallapur'), findsOneWidget);
+      // Inspectors do not buy
+      await tap(tester, find.text('Rice, Sona Masuri'));
+      expect(find.byType(ListingScreen), findsOneWidget);
+      expect(find.text('Order'), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tap(tester, find.text('Report'));
+      await tap(tester, find.text('Passed'));
+      await tester.enterText(field('Report'), 'Dry and clean');
+      await tap(tester, find.text('Save'));
+      expect(api.bodyOf('POST admin/inspections/$id')['passed'], isTrue);
+    });
+  });
 }
