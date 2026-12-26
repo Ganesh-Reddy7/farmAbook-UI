@@ -1,6 +1,8 @@
 import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,6 +18,11 @@ Future<void> main() async {
   await Hive.initFlutter();
   await Hive.openBox("farmAbook_cache");
   await dotenv.load(fileName: ".env");
+
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['Noto Color Emoji (crop pictures)'],
+        await rootBundle.loadString('assets/crops/LICENSE.txt'));
+  });
 
   final preferences = await SharedPreferences.getInstance();
 

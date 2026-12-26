@@ -6,6 +6,12 @@ typedef Json = Map<String, dynamic>;
 
 DateTime? _date(dynamic value) => value == null ? null : DateTime.parse(value);
 
+/// How much [change] is of the price before it.
+double? percentChange(double? price, double? change) {
+  if (price == null || change == null || price - change <= 0) return null;
+  return change / (price - change) * 100;
+}
+
 /// Latest prices of a crop over the markets of a region, per quintal.
 class CommodityPrice {
   const CommodityPrice({
@@ -13,6 +19,7 @@ class CommodityPrice {
     required this.name,
     required this.englishName,
     this.cropId,
+    this.farmCropIds = const [],
     this.markets = 0,
     this.lowest,
     this.average,
@@ -32,6 +39,9 @@ class CommodityPrice {
 
   /// Null when farmers do not list it in the E-Market like this.
   final String? cropId;
+
+  /// Crops a farmer can have sown to get this price.
+  final List<String> farmCropIds;
   final int markets;
   final double? lowest;
   final double? average;
@@ -41,6 +51,12 @@ class CommodityPrice {
   final double? change;
   final DateTime? lastDate;
   final bool followed;
+
+  /// The change in percent, or null when it is unknown.
+  double? get changePercent => percentChange(average, change);
+
+  bool get rising => (change ?? 0).round() > 0;
+  bool get falling => (change ?? 0).round() < 0;
 
   bool matches(String search) {
     final text = search.trim().toLowerCase();
@@ -54,6 +70,7 @@ class CommodityPrice {
         name: cropNameFrom(json['name'], json['displayName']),
         englishName: json['name'],
         cropId: json['cropId'],
+        farmCropIds: [...?json['farmCropIds'] as List?],
         markets: json['markets'] ?? 0,
         lowest: numberFromJson(json['lowest']),
         average: numberFromJson(json['average']),
@@ -65,16 +82,37 @@ class CommodityPrice {
 }
 
 class MandiOverview {
-  const MandiOverview({this.updatedOn, this.commodities = const []});
+  const MandiOverview(
+      {this.updatedOn,
+      this.commodities = const [],
+      this.followedWithoutPrice = const []});
 
   /// Day of the newest price, or null while there are none.
   final DateTime? updatedOn;
   final List<CommodityPrice> commodities;
 
+  /// Favorites that have no recent price in the region.
+  final List<CommodityPrice> followedWithoutPrice;
+
+  /// Changes of 1 % and more, biggest first. Crops of one or two markets are
+  /// left out, a single load can change their price a lot.
+  List<CommodityPrice> get movers {
+    final moved = [
+      for (final c in commodities)
+        if (c.markets >= 3 && (c.changePercent ?? 0).abs() >= 1) c
+    ]..sort((a, b) => b.changePercent!.abs().compareTo(a.changePercent!.abs()));
+    return moved.take(8).toList();
+  }
+
   factory MandiOverview.fromJson(Json json) => MandiOverview(
         updatedOn: _date(json['updatedOn']),
         commodities: [
-          for (final e in json['commodities'] as List) CommodityPrice.fromJson(e)
+          for (final e in json['commodities'] as List)
+            CommodityPrice.fromJson(e)
+        ],
+        followedWithoutPrice: [
+          for (final e in json['followedWithoutPrice'] as List? ?? const [])
+            CommodityPrice.fromJson(e)
         ],
       );
 }
@@ -109,12 +147,15 @@ class MarketPrice {
   final double high;
   final double? change;
 
+  double? get changePercent => percentChange(modal, change);
+
   String get place => district.isEmpty ? state : '$district, $state';
 
   /// Empty for the names that say nothing.
   String get kind => [
         for (final text in [variety, grade])
-          if (text.isNotEmpty && !const {'other', 'faq'}.contains(text.toLowerCase()))
+          if (text.isNotEmpty &&
+              !const {'other', 'faq'}.contains(text.toLowerCase()))
             text
       ].join(' · ');
 

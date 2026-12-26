@@ -2347,11 +2347,11 @@
     }
   },
   "mandiSearch": "Search crop",
-  "mandiFollowed": "My crops",
+  "mandiFollowed": "Favorites",
   "mandiAll": "All crops",
-  "mandiFollowHint": "Tap the star on a crop to see it here first",
-  "mandiFollow": "Add to my crops",
-  "mandiUnfollow": "Remove from my crops",
+  "mandiFollowHint": "Tap the star on a crop to keep it here",
+  "mandiFollow": "Add to favorites",
+  "mandiUnfollow": "Remove from favorites",
   "mandiNoPrices": "No prices have arrived yet. Please check again later.",
   "mandiNoneHere": "No recent prices in this region. Choose a larger one.",
   "mandiNotFound": "No crop with this name",
@@ -2428,5 +2428,59 @@
   "inspectorTab": "Inspections",
   "inspectorHint": "Visit the farmer, check the crop and save the result",
   "inspectorNothing": "No crop is waiting for an inspection",
-  "errorOwnInspection": "You cannot inspect your own crop"
+  "errorOwnInspection": "You cannot inspect your own crop",
+  "mandiMovers": "Biggest changes",
+  "mandiEvery": "All {count}",
+  "@mandiEvery": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiRising": "Rising {count}",
+  "@mandiRising": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiFalling": "Falling {count}",
+  "@mandiFalling": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiPerKg": "{amount} per kg",
+  "@mandiPerKg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiLowest": "Lowest",
+  "mandiHighest": "Highest",
+  "mandiBest": "Best price",
+  "mandiMine": "My crops",
+  "mandiSown": "Sown in {year}",
+  "@mandiSown": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiNoneSown": "Add the crops you have sown in {year} to see their prices here",
+  "@mandiNoneSown": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiCropNoPrice": "No recent price in this region"
 }

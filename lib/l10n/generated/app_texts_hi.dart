@@ -3866,19 +3866,19 @@ class AppTextsHi extends AppTexts {
   String get mandiSearch => 'फसल खोजें';
 
   @override
-  String get mandiFollowed => 'मेरी फसलें';
+  String get mandiFollowed => 'पसंदीदा';
 
   @override
   String get mandiAll => 'सभी फसलें';
 
   @override
-  String get mandiFollowHint => 'फसल पर तारा दबाएँ, वह यहाँ सबसे पहले दिखेगी';
+  String get mandiFollowHint => 'फसल पर तारा दबाएँ, वह यहाँ रहेगी';
 
   @override
-  String get mandiFollow => 'मेरी फसलों में जोड़ें';
+  String get mandiFollow => 'पसंदीदा में जोड़ें';
 
   @override
-  String get mandiUnfollow => 'मेरी फसलों से हटाएँ';
+  String get mandiUnfollow => 'पसंदीदा से हटाएँ';
 
   @override
   String get mandiNoPrices => 'अभी कोई भाव नहीं आया। बाद में फिर देखें।';
@@ -3969,4 +3969,52 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get errorOwnInspection => 'आप अपनी ही फसल की जाँच नहीं कर सकते';
+
+  @override
+  String get mandiMovers => 'सबसे ज़्यादा बदलाव';
+
+  @override
+  String mandiEvery(String count) {
+    return 'सभी $count';
+  }
+
+  @override
+  String mandiRising(String count) {
+    return 'बढ़े $count';
+  }
+
+  @override
+  String mandiFalling(String count) {
+    return 'घटे $count';
+  }
+
+  @override
+  String mandiPerKg(String amount) {
+    return '$amount प्रति किलो';
+  }
+
+  @override
+  String get mandiLowest => 'सबसे कम';
+
+  @override
+  String get mandiHighest => 'सबसे ज़्यादा';
+
+  @override
+  String get mandiBest => 'सबसे अच्छा भाव';
+
+  @override
+  String get mandiMine => 'मेरी फसलें';
+
+  @override
+  String mandiSown(String year) {
+    return '$year में बोई गई फसलें';
+  }
+
+  @override
+  String mandiNoneSown(String year) {
+    return '$year में बोई गई फसलें जोड़ें, उनके भाव यहाँ दिखेंगे';
+  }
+
+  @override
+  String get mandiCropNoPrice => 'इस क्षेत्र में हाल का कोई भाव नहीं';
 }

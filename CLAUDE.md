@@ -26,7 +26,7 @@ The app is moving to a feature-first layout. `features/loan` and `features/tract
 - `lib/features/<name>/`: `data/` (services), `models/`, `providers/`, `screens/`, `widgets/`.
 - `features/cultivation` (crop cycles, investments, workers, returns, summary) replaces `lib/screens/dashboard/` and its services and models. Those are unused; do not extend them.
 - `features/market` (E-Market): quantities in quintals, prices per quintal. Send every change through `runMarketAction`, which shows the refusal of the backend and loads the market again. Users who are not farmers see only the market and mandi tabs (`StartTab.forUser`), and quality inspectors without another role only the inspections. Its tests play back answers recorded from the backend in `test/fixtures/market`; record them again when the API changes.
-- `features/mandi`: daily market prices per crop with trend and support price. Reuses region, buttons and `MarketAsync` of `features/market`.
+- `features/mandi`: daily market prices per crop with trend and support price. Three sections: all crops, favorites (followed) and my crops, which are the crop cycles of the current year matched by `farmCropIds`. Reuses region, buttons and `MarketAsync` of `features/market`. Crop pictures are in `assets/crops` and are chosen by the market's English name in `crop_picture.dart`; a crop without one of its own gets the seedling, never a similar crop.
 - PDF pages are drawn with `core/pdf/page_pdf.dart`, because the pdf fonts cannot join Telugu and Hindi letters.
 - After any change to investments, payments or returns call `refreshMoney(ref)`, which updates every tab and the dashboard cards.
 - The year runs April to March. Use `financialYearOf`; do not hardcode the months.

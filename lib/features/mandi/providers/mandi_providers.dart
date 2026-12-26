@@ -35,7 +35,12 @@ final commodityProvider = FutureProvider.autoDispose
   return ref.watch(mandiServiceProvider).getCommodity(key.id, key.region);
 });
 
-typedef TrendKey = ({String id, Region region, String? marketId, TrendSpan span});
+typedef TrendKey = ({
+  String id,
+  Region region,
+  String? marketId,
+  TrendSpan span
+});
 
 final trendProvider = FutureProvider.autoDispose
     .family<List<DayPrice>, TrendKey>((ref, key) => ref

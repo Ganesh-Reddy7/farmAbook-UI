@@ -3876,19 +3876,19 @@ class AppTextsEn extends AppTexts {
   String get mandiSearch => 'Search crop';
 
   @override
-  String get mandiFollowed => 'My crops';
+  String get mandiFollowed => 'Favorites';
 
   @override
   String get mandiAll => 'All crops';
 
   @override
-  String get mandiFollowHint => 'Tap the star on a crop to see it here first';
+  String get mandiFollowHint => 'Tap the star on a crop to keep it here';
 
   @override
-  String get mandiFollow => 'Add to my crops';
+  String get mandiFollow => 'Add to favorites';
 
   @override
-  String get mandiUnfollow => 'Remove from my crops';
+  String get mandiUnfollow => 'Remove from favorites';
 
   @override
   String get mandiNoPrices =>
@@ -3982,4 +3982,52 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get errorOwnInspection => 'You cannot inspect your own crop';
+
+  @override
+  String get mandiMovers => 'Biggest changes';
+
+  @override
+  String mandiEvery(String count) {
+    return 'All $count';
+  }
+
+  @override
+  String mandiRising(String count) {
+    return 'Rising $count';
+  }
+
+  @override
+  String mandiFalling(String count) {
+    return 'Falling $count';
+  }
+
+  @override
+  String mandiPerKg(String amount) {
+    return '$amount per kg';
+  }
+
+  @override
+  String get mandiLowest => 'Lowest';
+
+  @override
+  String get mandiHighest => 'Highest';
+
+  @override
+  String get mandiBest => 'Best price';
+
+  @override
+  String get mandiMine => 'My crops';
+
+  @override
+  String mandiSown(String year) {
+    return 'Sown in $year';
+  }
+
+  @override
+  String mandiNoneSown(String year) {
+    return 'Add the crops you have sown in $year to see their prices here';
+  }
+
+  @override
+  String get mandiCropNoPrice => 'No recent price in this region';
 }
