@@ -166,7 +166,7 @@ class AppTextsEn extends AppTexts {
       'Password reset is not available in the app yet.';
 
   @override
-  String get newToApp => 'New to FarmAbook?';
+  String get newToApp => 'New to Agrivo?';
 
   @override
   String get createAccount => 'Create account';
@@ -523,7 +523,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get allowNotifications =>
-      'Allow notifications for FarmAbook in your phone settings';
+      'Allow notifications for Agrivo in your phone settings';
 
   @override
   String get remindersFailed => 'Reminders do not work here';
@@ -593,7 +593,7 @@ class AppTextsEn extends AppTexts {
   String get help => 'Help';
 
   @override
-  String get howAppWorks => 'How FarmAbook works';
+  String get howAppWorks => 'How Agrivo works';
 
   @override
   String get about => 'About';
@@ -754,7 +754,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String statementTitle(String year) {
-    return 'FarmAbook statement, $year';
+    return 'Agrivo statement, $year';
   }
 
   @override
@@ -923,14 +923,14 @@ class AppTextsEn extends AppTexts {
   String get closing => 'Closing…';
 
   @override
-  String get unlockApp => 'Unlock FarmAbook';
+  String get unlockApp => 'Unlock Agrivo';
 
   @override
   String get noScreenLock =>
       'This phone has no screen lock. Set one up, or log out and log in again.';
 
   @override
-  String get appLocked => 'FarmAbook is locked';
+  String get appLocked => 'Agrivo is locked';
 
   @override
   String get unlock => 'Unlock';

@@ -1,4 +1,5 @@
 
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/utils/formatters.dart';
 import 'package:farmabook/core/widgets/feedback_widgets.dart';
@@ -60,7 +61,7 @@ class _PaymentFormState extends ConsumerState<PaymentForm> {
       'pn': payTo.payeeName,
       'am': payTo.amount.toStringAsFixed(2),
       'cu': 'INR',
-      'tn': 'FarmAbook ${widget.orderNumber}',
+      'tn': '$appName ${widget.orderNumber}',
     }.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value)}').join('&');
     var opened = false;
     try {

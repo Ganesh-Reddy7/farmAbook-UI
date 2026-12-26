@@ -166,7 +166,7 @@ class AppTextsTe extends AppTexts {
       'పాస్‌వర్డ్ మార్చుకునే సౌకర్యం యాప్‌లో ఇంకా లేదు.';
 
   @override
-  String get newToApp => 'FarmAbook కు కొత్తవారా?';
+  String get newToApp => 'Agrivo కు కొత్తవారా?';
 
   @override
   String get createAccount => 'ఖాతా తెరవండి';
@@ -524,7 +524,7 @@ class AppTextsTe extends AppTexts {
 
   @override
   String get allowNotifications =>
-      'మీ ఫోన్ సెట్టింగ్‌లలో FarmAbook కు నోటిఫికేషన్లు అనుమతించండి';
+      'మీ ఫోన్ సెట్టింగ్‌లలో Agrivo కు నోటిఫికేషన్లు అనుమతించండి';
 
   @override
   String get remindersFailed => 'ఇక్కడ రిమైండర్లు పని చేయవు';
@@ -754,7 +754,7 @@ class AppTextsTe extends AppTexts {
 
   @override
   String statementTitle(String year) {
-    return 'FarmAbook లెక్క, $year';
+    return 'Agrivo లెక్క, $year';
   }
 
   @override
@@ -922,14 +922,14 @@ class AppTextsTe extends AppTexts {
   String get closing => 'మూసివేస్తోంది…';
 
   @override
-  String get unlockApp => 'FarmAbook అన్‌లాక్ చేయండి';
+  String get unlockApp => 'Agrivo అన్‌లాక్ చేయండి';
 
   @override
   String get noScreenLock =>
       'ఈ ఫోన్‌లో స్క్రీన్ లాక్ లేదు. దాన్ని పెట్టుకోండి, లేదా లాగౌట్ చేసి మళ్లీ లాగిన్ అవ్వండి.';
 
   @override
-  String get appLocked => 'FarmAbook లాక్ అయింది';
+  String get appLocked => 'Agrivo లాక్ అయింది';
 
   @override
   String get unlock => 'అన్‌లాక్ చేయండి';

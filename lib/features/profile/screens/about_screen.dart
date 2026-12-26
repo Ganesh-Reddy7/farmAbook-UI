@@ -18,7 +18,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 16),
         const Center(child: AppLogo(size: 72)),
         const SizedBox(height: 14),
-        Text('FarmAbook',
+        Text(appName,
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: 20,
@@ -39,7 +39,7 @@ class AboutScreen extends StatelessWidget {
             title: context.texts.licences,
             onTap: () => showLicensePage(
                 context: context,
-                applicationName: 'FarmAbook',
+                applicationName: appName,
                 applicationVersion: appVersion),
           ),
         ]),

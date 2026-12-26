@@ -38,7 +38,7 @@ void main() {
 
   testWidgets('works before the user is loaded', (tester) async {
     await open(tester, null);
-    expect(find.text('FarmAbook'), findsOneWidget);
+    expect(find.text('Agrivo'), findsOneWidget);
     expect(find.byIcon(Icons.person_outline), findsOneWidget);
   });
 }

@@ -243,7 +243,7 @@ void main() {
         ('Reports', null),
         ('Personal details', 'Edit'),
         ('Change password', null),
-        ('How FarmAbook works', 'What is a tractor job?'),
+        ('How Agrivo works', 'What is a tractor job?'),
         ('About', null),
       ]) {
         await tester.scrollUntilVisible(find.text(tile), 150,

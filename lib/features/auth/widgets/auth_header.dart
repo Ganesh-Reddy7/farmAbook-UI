@@ -1,3 +1,4 @@
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/settings/app_settings.dart';
 import 'package:farmabook/core/widgets/app_logo.dart';
@@ -34,7 +35,7 @@ class AuthHeader extends StatelessWidget {
                     AppLogo(size: 56),
                     SizedBox(width: 14),
                     Expanded(
-                      child: Text('FarmAbook',
+                      child: Text(appName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

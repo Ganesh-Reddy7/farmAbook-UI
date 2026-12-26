@@ -70,7 +70,7 @@
   "forgotPassword": "Forgot password?",
   "forgotPasswordTitle": "Forgot your password?",
   "forgotPasswordText": "Password reset is not available in the app yet.",
-  "newToApp": "New to FarmAbook?",
+  "newToApp": "New to Agrivo?",
   "createAccount": "Create account",
   "accountCreated": "Account created. Enter your password to sign in.",
   "mobileNumber": "Mobile number",
@@ -225,7 +225,7 @@
   "lockTurnOn": "Turn on the app lock",
   "lockTurnOff": "Turn off the app lock",
   "setScreenLock": "Set up a screen lock on your phone first",
-  "allowNotifications": "Allow notifications for FarmAbook in your phone settings",
+  "allowNotifications": "Allow notifications for Agrivo in your phone settings",
   "remindersFailed": "Reminders do not work here",
   "openAppOn": "Open the app on",
   "reportsAndRecords": "Reports and records",
@@ -248,7 +248,7 @@
   "jobRemindersHint": "One hour before a job starts",
   "settings": "Settings",
   "help": "Help",
-  "howAppWorks": "How FarmAbook works",
+  "howAppWorks": "How Agrivo works",
   "about": "About",
   "versionLabel": "Version {version}",
   "@versionLabel": {
@@ -343,7 +343,7 @@
   "pdfFailed": "Could not make the PDF",
   "statementCopied": "Statement copied",
   "whatsAppFailed": "Could not open WhatsApp",
-  "statementTitle": "FarmAbook statement, {year}",
+  "statementTitle": "Agrivo statement, {year}",
   "@statementTitle": {
     "placeholders": {
       "year": {
@@ -446,9 +446,9 @@
   "confirmWithPassword": "Enter your password to confirm",
   "yourPassword": "Your password",
   "closing": "Closing…",
-  "unlockApp": "Unlock FarmAbook",
+  "unlockApp": "Unlock Agrivo",
   "noScreenLock": "This phone has no screen lock. Set one up, or log out and log in again.",
-  "appLocked": "FarmAbook is locked",
+  "appLocked": "Agrivo is locked",
   "unlock": "Unlock",
   "loanInWeek": "Loan matures in a week",
   "loanToday": "Loan matures today",

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
 import 'package:farmabook/core/pdf/page_pdf.dart';
@@ -81,7 +82,7 @@ class OrderScreen extends ConsumerWidget {
             try {
               final pdf = await buildInvoicePdf(detail);
               await ref.read(sharePdfProvider)(
-                  pdf, 'FarmAbook-${detail.order.number}.pdf');
+                  pdf, '$appName-${detail.order.number}.pdf');
             } catch (e) {
               if (context.mounted) showMessage(context, apiErrorText(e));
             }

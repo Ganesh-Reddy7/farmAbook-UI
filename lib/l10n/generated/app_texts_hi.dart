@@ -166,7 +166,7 @@ class AppTextsHi extends AppTexts {
       'ऐप में पासवर्ड रीसेट करने की सुविधा अभी नहीं है।';
 
   @override
-  String get newToApp => 'FarmAbook पर नए हैं?';
+  String get newToApp => 'Agrivo पर नए हैं?';
 
   @override
   String get createAccount => 'खाता बनाएँ';
@@ -522,7 +522,7 @@ class AppTextsHi extends AppTexts {
 
   @override
   String get allowNotifications =>
-      'फ़ोन की सेटिंग में FarmAbook को नोटिफ़िकेशन की अनुमति दें';
+      'फ़ोन की सेटिंग में Agrivo को नोटिफ़िकेशन की अनुमति दें';
 
   @override
   String get remindersFailed => 'यहाँ रिमाइंडर काम नहीं करते';
@@ -750,7 +750,7 @@ class AppTextsHi extends AppTexts {
 
   @override
   String statementTitle(String year) {
-    return 'FarmAbook हिसाब, $year';
+    return 'Agrivo हिसाब, $year';
   }
 
   @override
@@ -919,14 +919,14 @@ class AppTextsHi extends AppTexts {
   String get closing => 'बंद हो रहा है…';
 
   @override
-  String get unlockApp => 'FarmAbook अनलॉक करें';
+  String get unlockApp => 'Agrivo अनलॉक करें';
 
   @override
   String get noScreenLock =>
       'इस फ़ोन में स्क्रीन लॉक नहीं है। लॉक लगाएँ, या लॉगआउट करके फिर लॉगिन करें।';
 
   @override
-  String get appLocked => 'FarmAbook लॉक है';
+  String get appLocked => 'Agrivo लॉक है';
 
   @override
   String get unlock => 'अनलॉक करें';

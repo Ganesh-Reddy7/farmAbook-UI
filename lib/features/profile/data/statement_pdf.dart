@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' show Color;
 
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/pdf/page_pdf.dart';
 import 'package:farmabook/core/utils/financial_year.dart';
@@ -17,7 +18,7 @@ Future<Uint8List> buildStatementPdf(
   required List<CropProfit> crops,
   required DateTime today,
 }) =>
-    buildPagePdf('FarmAbook statement ${financialYearLabel(statement.year)}',
+    buildPagePdf('$appName statement ${financialYearLabel(statement.year)}',
         [(page) => _draw(page, statement, name, phone, crops, today)]);
 
 void _draw(PdfPageWriter page, YearStatement s, String name, String phone,
@@ -26,7 +27,7 @@ void _draw(PdfPageWriter page, YearStatement s, String name, String phone,
       page.row(label, amount.round(), bold: bold, color: color);
   Color result(double amount) => amount < 0 ? pdfRed : pdfGreen;
 
-  page.write('FarmAbook', size: 22, bold: true, color: pdfGreen);
+  page.write(appName, size: 22, bold: true, color: pdfGreen);
   page.y += page.write(financialYearLabel(s.year),
           size: 22, bold: true, toRight: true) +
       4;

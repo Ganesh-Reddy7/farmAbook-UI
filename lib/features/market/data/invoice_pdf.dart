@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/pdf/page_pdf.dart';
 import 'package:farmabook/core/utils/formatters.dart';
@@ -14,7 +15,7 @@ const _itemsPerPage = 12;
 Future<Uint8List> buildInvoicePdf(OrderDetail detail) {
   final items = detail.items.where((item) => item.status.isLive).toList();
   final pages = max(1, (items.length / _itemsPerPage).ceil());
-  return buildPagePdf('FarmAbook invoice ${detail.order.number}', [
+  return buildPagePdf('$appName invoice ${detail.order.number}', [
     for (var i = 0; i < pages; i++)
       (page) => _draw(
           page,
@@ -32,7 +33,7 @@ void _draw(PdfPageWriter page, OrderDetail detail, Iterable<OrderItem> items,
   void text(String value, {bool bold = false}) => page.y +=
       page.write(value, bold: bold, color: bold ? pdfDark : pdfGrey) + 4;
 
-  page.write('FarmAbook', size: 22, bold: true, color: pdfGreen);
+  page.write(appName, size: 22, bold: true, color: pdfGreen);
   page.y +=
       page.write(t.marketInvoiceTitle, size: 22, bold: true, toRight: true) + 4;
   page.write(t.marketOrderNumber('${order.number}'), color: pdfGrey);

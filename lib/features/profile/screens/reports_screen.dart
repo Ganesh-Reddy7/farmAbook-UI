@@ -1,3 +1,4 @@
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/pdf/page_pdf.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:farmabook/core/network/api_error_text.dart';
@@ -68,7 +69,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         today: DateTime.now(),
       );
       await ref.read(sharePdfProvider)(
-          file, 'FarmAbook ${financialYearLabel(statement.year)}.pdf');
+          file, '$appName ${financialYearLabel(statement.year)}.pdf');
     } catch (_) {
       if (mounted) showMessage(context, context.texts.pdfFailed);
     }

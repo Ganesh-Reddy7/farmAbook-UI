@@ -103,11 +103,11 @@ void main() {
     auth.answer = DeviceAuthResult.refused;
     await api.run(() async {
       await openApp(tester);
-      expect(find.text('FarmAbook is locked'), findsOneWidget);
+      expect(find.text('Agrivo is locked'), findsOneWidget);
       expect(find.byTooltip('Profile'), findsNothing);
       auth.answer = DeviceAuthResult.confirmed;
       await tap(tester, find.text('Unlock'));
-      expect(find.text('FarmAbook is locked'), findsNothing);
+      expect(find.text('Agrivo is locked'), findsNothing);
       expect(find.byTooltip('Profile'), findsOneWidget);
     });
   });
@@ -263,7 +263,7 @@ void main() {
       });
       final (pdf, name) = shared.single;
       expect(ascii.decode(pdf.sublist(0, 5)), '%PDF-');
-      expect(name, matches(r'^FarmAbook \d{4}-\d{2}\.pdf$'));
+      expect(name, matches(r'^Agrivo \d{4}-\d{2}\.pdf$'));
     });
   });
 

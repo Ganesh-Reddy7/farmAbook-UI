@@ -1,3 +1,4 @@
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ class FarmAbookApp extends ConsumerWidget {
     return MaterialApp(
       navigatorKey: _navigator,
       debugShowCheckedModeBanner: false,
-      title: 'FarmAbook',
+      title: appName,
       locale:
           ref.watch(appSettingsProvider.select((s) => s.language)).locale,
       supportedLocales: AppTexts.supportedLocales,

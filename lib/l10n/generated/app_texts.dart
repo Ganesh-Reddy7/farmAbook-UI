@@ -396,7 +396,7 @@ abstract class AppTexts {
   /// No description provided for @newToApp.
   ///
   /// In en, this message translates to:
-  /// **'New to FarmAbook?'**
+  /// **'New to Agrivo?'**
   String get newToApp;
 
   /// No description provided for @createAccount.
@@ -1080,7 +1080,7 @@ abstract class AppTexts {
   /// No description provided for @allowNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Allow notifications for FarmAbook in your phone settings'**
+  /// **'Allow notifications for Agrivo in your phone settings'**
   String get allowNotifications;
 
   /// No description provided for @remindersFailed.
@@ -1218,7 +1218,7 @@ abstract class AppTexts {
   /// No description provided for @howAppWorks.
   ///
   /// In en, this message translates to:
-  /// **'How FarmAbook works'**
+  /// **'How Agrivo works'**
   String get howAppWorks;
 
   /// No description provided for @about.
@@ -1500,7 +1500,7 @@ abstract class AppTexts {
   /// No description provided for @statementTitle.
   ///
   /// In en, this message translates to:
-  /// **'FarmAbook statement, {year}'**
+  /// **'Agrivo statement, {year}'**
   String statementTitle(String year);
 
   /// No description provided for @statementPeriod.
@@ -1806,7 +1806,7 @@ abstract class AppTexts {
   /// No description provided for @unlockApp.
   ///
   /// In en, this message translates to:
-  /// **'Unlock FarmAbook'**
+  /// **'Unlock Agrivo'**
   String get unlockApp;
 
   /// No description provided for @noScreenLock.
@@ -1818,7 +1818,7 @@ abstract class AppTexts {
   /// No description provided for @appLocked.
   ///
   /// In en, this message translates to:
-  /// **'FarmAbook is locked'**
+  /// **'Agrivo is locked'**
   String get appLocked;
 
   /// No description provided for @unlock.

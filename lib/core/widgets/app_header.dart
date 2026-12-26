@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:farmabook/core/app_info.dart';
 import 'package:farmabook/core/l10n/texts.dart';
 import 'package:flutter/material.dart';
 
@@ -53,7 +54,7 @@ class AppHeader extends StatelessWidget {
             children: [
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text('FarmAbook',
+                child: Text(appName,
                     style: TextStyle(
                         fontSize: 18,
                         height: 1.2,
